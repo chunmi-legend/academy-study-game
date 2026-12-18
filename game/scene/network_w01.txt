@@ -1,0 +1,351 @@
+; 컴퓨터 네트워크 1주차 - 데이터 통신과 네트워크의 기초 (슬라이드 18-45)
+; 지역: r07 리월항 (컴퓨터네트워크) / 수업 id: network_w01
+; 등장인물: c001 호두(왼쪽, 설명 담당), c002 향릉(오른쪽, 질문·퀴즈 진행) — 둘은 소꿉친구, 서로 반말
+;   c001 성격: 장난기 많고 엉뚱함, 즉석에서 짧은 시를 읊음, 사자성어와 속담을 섞음,
+;             평소엔 반말이지만 격식 있는 순간엔 존댓말, 속은 다정하고 담담한 철학이 있음
+;             리월 장례업체 「왕생당」의 77대 당주. 수업 중에도 능청스러운 영업 농담을 던짐
+;   c002 성격: 햇살처럼 밝은 요리사, 리월 「만민당」 주방장. 요리 비유와 의성어가 많음, 특이한 재료에 도전,
+;             작은 곰 「누룽지」와 함께 다님(불을 뿜어 요리를 도움). 친구에겐 반말, 어른·손님에겐 깍듯한 존댓말
+; 규칙 (academy.json과 함께 본다)
+;   캐릭터: changeFigure:<캐릭터id>/<포즈>.webp -left|-center|-right -next;
+;   포즈 = basic(기본) explain(설명) happy(웃음) surprised(놀람) thinking(고민) flustered(당황)
+;   배경: changeBg:<지역id>.webp -next;  (플레이어가 지역 배경을 안 골랐으면 기본 배경)
+;   끝: setVar:lesson_<수업id>=score -global; 다음 end;  (아카데미 화면의 진도와 점수)
+setVar:score=0;
+changeBg:r07.webp -next;
+changeFigure:c001/happy.webp -left -next;
+호두:짐은 다 풀었어? 그럼 리월항 첫 수업, 시작해 볼까~;
+호두:오늘은 컴퓨터 네트워크 1주차, 데이터 통신과 네트워크의 기초를 같이 공부해 볼 거야.;
+changeFigure:c002/happy.webp -right -next;
+향릉:누룽지도 맨 앞자리 잡았어! 준비 완료!;
+changeFigure:c002/explain.webp -right -next;
+향릉:그건 그렇고, 네트워크라니 와이파이 같은 거지?;
+changeFigure:c001/explain.webp -left -next;
+호두:맞아, 와이파이도 그중 하나야. 오늘은 데이터 통신이 뭔지, 네트워크는 어떻게 생겼는지, 인터넷을 움직이는 TCP/IP까지 한 바퀴 돌아볼 거야.;
+changeFigure:c001/happy.webp -left -next;
+호두:바람은 소식을 싣고, 전선은 비트를 싣고~ 어때, 방금 지은 시야.;
+changeFigure:c001/explain.webp -left -next;
+호두:중간중간 퀴즈도 낼 거니까, 귀는 쫑긋 눈은 반짝 부탁해.;
+changeFigure:c002/flustered.webp -right -next;
+향릉:퀴즈? 좋아, 간이 딱 맞는 문제로 부탁해!;
+
+; ===== 1. 데이터 통신이란 (슬라이드 19) =====
+changeFigure:c001/explain.webp -left -next;
+호두:먼저 용어부터. 전기 통신, 영어로 telecommunication은 멀리 떨어진 곳과 정보를 주고받는 일을 말해.;
+호두:여기에 데이터가 붙으면 좀 더 또렷해져. 데이터는 서로 약속한 형식으로 부호화한 정보야.;
+호두:그러니까 데이터 통신은, 이 데이터를 전선이나 광케이블 같은 통신 매체를 통해 두 장치가 주고받는 과정이지.;
+changeFigure:c002/thinking.webp -right -next;
+향릉:음... 그럼 전화랑은 뭐가 달라?;
+changeFigure:c001/happy.webp -left -next;
+호두:오, 날카로운데? 전화 통화 자체는 전기 통신이고, 그 안에서 네 목소리가 디지털 신호로 바뀌어 건너가는 과정이 데이터 통신이야.;
+
+; ===== 2. 섀넌의 통신 모형 (슬라이드 20) =====
+changeFigure:c001/basic.webp -left -next;
+호두:에헴. 이건 큰 어른의 이론이니까 예의 바르게 소개할게요.;
+changeFigure:c001/explain.webp -left -next;
+호두:모든 데이터 통신의 바탕에는 클로드 섀넌 선생님께서 제안하신 통신 모형이 있습니다. 정보가 어떻게 건너가는지 그린 설계도라고 할 수 있지요.;
+changeFigure:c001/happy.webp -left -next;
+호두:...인사는 여기까지! 다시 편하게 갈게. 구성 요소는 다섯이야. 정보원, 송신기, 채널, 수신기, 목적지.;
+changeFigure:c002/surprised.webp -right -next;
+향릉:다섯 개나? 재료 손질하듯 하나씩 알려 줘!;
+changeFigure:c001/explain.webp -left -next;
+호두:이메일을 보낸다고 치자. 메일을 쓰는 사람이 정보원, 그걸 신호로 바꿔 주는 네트워크 카드가 송신기, 인터넷 회선이 채널.;
+호두:받는 쪽에서 신호를 다시 정보로 되돌리는 게 수신기, 그걸 읽는 사람이 목적지야.;
+호두:그런데 이 모형의 진짜 핵심은 따로 있어. 잡음, Noise를 모형 안에 당당히 넣었다는 거야.;
+changeFigure:c002/thinking.webp -right -next;
+향릉:잡음? 기름 튀는 소리처럼 시끄러운 거?;
+changeFigure:c001/basic.webp -left -next;
+호두:비슷해. 신호가 채널을 지나면서 생기는 왜곡이나 간섭이야. 잡음 때문에 받은 신호는 보낸 신호와 절대 똑같을 수 없어.;
+changeFigure:c001/thinking.webp -left -next;
+호두:잡음 없는 길은 없다... 사람 사는 일도, 신호가 가는 길도 말이야.;
+changeFigure:c001/explain.webp -left -next;
+호두:그래서 네트워크 기술의 대부분은 결국 이 잡음을 이기고 정보를 제대로 전하려고 발전해 온 거야.;
+
+; ===== 3. 정보, 신호, 전송신호 (슬라이드 21) =====
+호두:정보가 건너가는 과정을 세 단계로 나눌 수도 있어. 정보, 신호, 전송신호.;
+호두:정보는 전하고 싶은 내용 그 자체야. 안녕이라는 마음 같은 거.;
+호두:신호는 그 정보를 물리적인 모양으로 바꾼 것. 사람 목소리, 그러니까 음파가 신호야.;
+호두:전송신호는 신호를 통신 매체에 태울 수 있게 한 번 더 바꾼 거야. 마이크가 목소리를 전기 파형으로 바꿔 케이블로 보내는 것처럼.;
+changeFigure:c002/happy.webp -right -next;
+향릉:아하! 재료가 반죽이 되고 반죽이 빵이 되듯, 마음이 목소리가 되고 목소리가 전기가 되는 거네!;
+changeFigure:c001/surprised.webp -left -next;
+호두:오~ 향릉, 방금 그거 시인데? 마음은 소리로, 소리는 전기로. 나보다 낫다 얘~;
+changeFigure:c002/flustered.webp -right -next;
+
+; ===== 4. 좋은 통신의 조건 (슬라이드 22) =====
+changeFigure:c001/explain.webp -left -next;
+호두:그럼 좋은 데이터 통신은 어떤 조건을 갖춰야 할까? 교재는 네 가지로 평가해.;
+호두:첫째, 전달. 정확한 목적지에 도착해야 해. 편지가 옆집으로 가면 곤란하잖아.;
+호두:둘째, 정확성. 가는 도중에 변하거나 망가지지 않고 원본 그대로 와야 해.;
+호두:셋째, 적시성. 필요한 때에 도착해야 해. 스트리밍이나 온라인 게임은 늦게 오면 아무 소용이 없거든. 버스 떠난 뒤에 손 흔들기랄까.;
+호두:넷째, 지터. 우리말로 파형 난조. 패킷이 도착하는 간격이 들쭉날쭉한 현상이야.;
+changeFigure:c002/surprised.webp -right -next;
+향릉:아! 영상 통화하다가 화면이 뚝뚝 끊기는 거? 불이 켜졌다 꺼졌다 하면 요리도 망치는데!;
+changeFigure:c001/happy.webp -left -next;
+호두:딩동댕~ 평균 속도가 빨라도 지터가 심하면 영상은 끊기고 목소리는 깨져. 박자가 엉망인 노래 같은 거지.;
+
+; ===== 5. 데이터 통신 시스템의 5대 구성 요소 (슬라이드 23) =====
+changeFigure:c001/explain.webp -left -next;
+호두:실제 데이터 통신 시스템도 다섯 요소로 이루어져. 메시지, 송신자, 수신자, 전송 매체, 프로토콜.;
+호두:메시지는 보내려는 글, 그림, 영상 같은 정보. 송신자와 수신자는 컴퓨터나 스마트폰 같은 장치고.;
+호두:전송 매체는 꼬임선, 광케이블, 공기 중의 전파처럼 데이터가 지나가는 물리적인 길이야.;
+호두:그리고 제일 중요한 프로토콜. 통신하려고 서로 정해 둔 규칙의 모음이야.;
+changeFigure:c002/thinking.webp -right -next;
+향릉:규칙이 없으면 안 돼?;
+changeFigure:c001/happy.webp -left -next;
+호두:안 되지~ 나는 시로 말하고 너는 레시피로 대답하면 동문서답이잖아. 송신자와 수신자가 같은 프로토콜을 써야 대화가 통해.;
+changeFigure:c002/happy.webp -right -next;
+향릉:레시피도 계량 단위가 같아야 똑같은 맛이 나지. 그게 프로토콜이구나!;
+
+; ===== 퀴즈 1 =====
+changeFigure:c002/explain.webp -right -next;
+향릉:이번엔 내가 퀴즈 낼게! 퀴즈 1. 통신에서 송신자와 수신자가 지켜야 하는 약속된 규칙의 모음을 뭐라고 할까?;
+changeFigure:c001/thinking.webp -left -next;
+choose:프로토콜:q1_right|전송 매체:q1_wrong|정보원:q1_wrong;
+label:q1_right;
+changeFigure:c002/happy.webp -right -next;
+setVar:score=score+1;
+changeFigure:c001/happy.webp -left -next;
+호두:정답! 프로토콜이야. 약속을 지켜야 말이 통한다~ 잘했어, 박수 짝짝짝.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c002/surprised.webp -right -next;
+changeFigure:c001/flustered.webp -left -next;
+호두:아이고, 아깝다. 정답은 프로토콜이야. 전송 매체는 데이터가 지나가는 길이고, 정보원은 섀넌 모형에서 정보를 만드는 쪽이야.;
+changeFigure:c001/basic.webp -left -next;
+호두:괜찮아. 틀린 답은 다음 정답의 씨앗이니까.;
+label:q1_end;
+
+; ===== 6. 데이터 표현 (슬라이드 24) =====
+changeFigure:c001/explain.webp -left -next;
+호두:다음은 데이터 표현. 컴퓨터는 모든 정보를 0과 1의 조합, 비트 패턴으로 다뤄.;
+호두:글자는 ASCII나 유니코드 같은 표준으로 문자마다 비트 패턴을 짝지어 주고, 숫자는 이진수로 바로 바꿔.;
+호두:이미지는 아주 작은 점, 픽셀의 색 정보로 나타내고, 비디오는 그런 이미지를 줄줄이 이어 붙인 거야.;
+호두:소리 같은 아날로그 신호도 디지털 신호로 바꾸는 과정을 거치고.;
+changeFigure:c002/explain.webp -right -next;
+향릉:결국 전부 0이랑 1로 바꿔서 보내고, 받는 쪽에서 다시 원래대로 돌리는 거네.;
+향릉:손질한 재료를 보내면 받는 쪽에서 다시 요리하는 느낌이야!;
+changeFigure:c001/happy.webp -left -next;
+호두:바로 그거야. 영과 일로 떠났다가, 그림과 노래로 돌아온다~ 이게 데이터 통신의 본질이지.;
+
+; ===== 7. 데이터 흐름 방식 (슬라이드 25-28) =====
+changeFigure:c001/explain.webp -left -next;
+호두:이제 데이터가 흐르는 방향을 보자. 단방향, 반이중, 전이중 세 가지야.;
+호두:단방향, Simplex는 한쪽으로만 흘러. 한쪽은 늘 보내기만, 다른 쪽은 늘 받기만.;
+호두:키보드는 컴퓨터로 보내기만 하고, 모니터는 받기만 하지. 라디오 방송도 대표적인 단방향이야.;
+호두:구조는 단순하지만 대화를 주고받을 수는 없어. 혼잣말만 하는 사이랄까.;
+호두:반이중, Half-duplex는 양쪽 다 보내고 받을 수 있지만 동시에는 못 해. 대표적인 예가 무전기야.;
+changeFigure:c002/happy.webp -right -next;
+향릉:아, 말하고 나서 오버! 하는 그거?;
+changeFigure:c001/happy.webp -left -next;
+호두:응, 오버~ 한 사람이 말하는 동안 다른 사람은 듣기만 해야 해서 차례를 기다려야 해. 보내기와 받기를 바꾸는 데 시간이 들어서 효율도 조금 떨어지고.;
+changeFigure:c001/explain.webp -left -next;
+호두:마지막으로 전이중, Full-duplex. 양쪽이 동시에 보내고 받는 가장 효율적인 방식이야. 전화 통화처럼.;
+호두:경로를 두 개로 나누거나, 채널 하나를 주파수나 시간으로 쪼개서 가능하게 해. 요즘 유선 이더넷은 대부분 전이중이야.;
+호두:이론상 100Mbps 링크라면 전이중에서는 보내기 100, 받기 100을 동시에 해서 총 200Mbps까지 처리할 수 있어. 일석이조지?;
+
+; ===== 퀴즈 2 =====
+changeFigure:c002/explain.webp -right -next;
+향릉:퀴즈 2! 무전기처럼 양쪽 다 보낼 수 있지만 동시에는 못 하고 차례를 기다려야 하는 방식은?;
+changeFigure:c001/thinking.webp -left -next;
+choose:단방향 (Simplex):q2_wrong|반이중 (Half-duplex):q2_right|전이중 (Full-duplex):q2_wrong;
+label:q2_right;
+changeFigure:c002/happy.webp -right -next;
+setVar:score=score+1;
+changeFigure:c001/happy.webp -left -next;
+호두:정답! 반이중이야. 길 하나를 나눠 쓰며 차례를 기다리는 방식이지. 오버~;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c002/surprised.webp -right -next;
+changeFigure:c001/flustered.webp -left -next;
+호두:땡~ 그래도 괜찮아. 이 정도로 왕생당 신세 질 일은 없으니까. 정답은 반이중이야. 단방향은 한쪽으로만, 전이중은 양쪽이 동시에 주고받는 방식이고.;
+label:q2_end;
+
+; ===== 8. 네트워크와 평가 기준 (슬라이드 29) =====
+changeFigure:c001/explain.webp -left -next;
+호두:이제 네트워크로 넘어가자. 네트워크는 전송 매체로 서로 이어진 장치, 즉 노드들의 모임이야.;
+호두:네트워크를 만드는 이유는 자원을 함께 쓰고, 일을 나눠서 처리하기 위해서고.;
+호두:좋은 네트워크는 세 가지로 평가해. 성능, 신뢰성, 보안.;
+호두:성능은 처리율이나 지연 시간으로 재고, 신뢰성은 얼마나 자주 고장 나는지, 고장 나면 얼마나 빨리 되살아나는지를 봐. 보안은 바이러스나 불법 접근을 막아 내는 힘이야.;
+
+; ===== 9. 연결 구성 (슬라이드 30-31) =====
+호두:장치를 잇는 기본 방법은 두 가지야. 점-대-점과 다중점.;
+호두:점-대-점, Point-to-Point는 두 장치 사이에 전용 회선을 두는 방식이야. 두 집 사이에만 난 비밀 오솔길 같은 거지.;
+호두:둘이서만 길을 쓰니까 속도가 보장되고 보안도 좋아. 대신 장치가 많아지면 비용이 커지고 늘리기 어려워.;
+호두:다중점, Multipoint는 셋 이상의 장치가 링크 하나를 같이 쓰는 방식이야. 여러 집이 큰길 하나를 나눠 쓰는 셈이지.;
+changeFigure:c002/flustered.webp -right -next;
+향릉:길을 같이 쓰면 싸긴 한데... 차가 부딪히지 않아? 주방에서도 둘이 화구 하나 쓰면 맨날 부딪히는데!;
+changeFigure:c001/thinking.webp -left -next;
+호두:바로 그게 문제야. 동시에 보내면 충돌이 날 수 있어서, 누가 언제 채널을 쓸지 정하는 매체 접근 제어 프로토콜이 꼭 필요해. 우왕좌왕하면 다 같이 멈추거든.;
+
+; ===== 10. 토폴로지 (슬라이드 32-37) =====
+changeFigure:c001/explain.webp -left -next;
+호두:다음은 토폴로지. 네트워크의 장치들이 물리적으로나 논리적으로 어떻게 놓이고 이어졌는지 보여 주는 지도야.;
+호두:대표 선수는 그물형, 스타형, 버스형, 링형. 하나씩 만나 보자.;
+호두:그물형, Mesh는 모든 장치가 다른 모든 장치와 점-대-점으로 직접 연결된 구조야.;
+호두:길 하나가 끊겨도 돌아갈 길이 있어서 통신이 멈추지 않아. 신뢰성은 최고야.;
+changeFigure:c001/thinking.webp -left -next;
+호두:대신 장치가 n개면 링크가 n 곱하기 n 빼기 1, 나누기 2개나 필요해. 그래서 인터넷 백본이나 군사 통신망처럼 신뢰성이 아주 중요한 곳에 주로 써.;
+changeFigure:c002/surprised.webp -right -next;
+향릉:잠깐, 그 공식은 퀴즈에 나올 것 같은 냄새가 나! 내 코는 못 속여~;
+changeFigure:c001/happy.webp -left -next;
+호두:킁킁... 역시 요리사 코는 다르네. 꼭 기억해 둬.;
+changeFigure:c001/explain.webp -left -next;
+호두:스타형, Star는 허브나 스위치 같은 중앙 장치를 가운데 두고 모든 장치가 1대1로 이어져. 통신은 꼭 중앙 장치를 거치고.;
+호두:케이블이 적게 들고 장치를 넣고 빼기 쉬워서, 대부분의 사무실과 집 LAN이 이 구조야.;
+changeFigure:c001/thinking.webp -left -next;
+호두:단점은 중앙 허브가 쓰러지면 전부 멈춘다는 거. 이걸 단일 실패 지점, Single Point of Failure라고 해.;
+changeFigure:c001/explain.webp -left -next;
+호두:버스형, Bus는 긴 메인 케이블 하나에 여러 장치가 매달린 구조야. 설치가 간단하고 비용도 제일 싸.;
+호두:하지만 메인 케이블이 한 군데만 끊겨도 전부 멈추고, 어디가 고장인지 찾기도 어려워. 줄줄이 이어진 옛날 크리스마스 전구처럼. 그래서 요즘은 거의 안 써.;
+changeFigure:c001/happy.webp -left -next;
+호두:한 곳이 끊기면 줄줄이 다 같이 멈춘다... 왕생당 단체 예약 상품 같네. 아, 농담이야 농담~;
+changeFigure:c002/flustered.webp -right -next;
+향릉:호두, 수업 중에 영업하지 마! ...할 거면 우리 만민당 신메뉴 홍보도 같이 해 주든가.;
+changeFigure:c001/thinking.webp -left -next;
+호두:신메뉴가 또 뭔데? 지난번 그 슬라임 응축액 볶음은 아니지?;
+changeFigure:c002/happy.webp -right -next;
+향릉:그건 실패가 아니라 도전이었어! 이번엔 절운고추 열 개 넣은 국수야. 누룽지가 불 뿜어서 한 번에 볶았지! 화끈하게 맵고 맛있다니까!;
+changeFigure:c001/explain.webp -left -next;
+호두:링형, Ring은 장치마다 양옆 두 장치와 손을 잡아 동그란 원을 만드는 구조야. 데이터는 한 방향으로 돌고, 각 장치가 중계기 노릇을 해.;
+changeFigure:c001/thinking.webp -left -next;
+호두:강강술래처럼 손 하나만 놓쳐도 원이 깨지지? 링도 한 곳이 끊기면 전체가 마비돼. 그래서 반대 방향으로도 도는 이중 링을 쓰거나, 고장 난 곳을 비켜 가는 스위치를 달기도 해.;
+changeFigure:c001/explain.webp -left -next;
+호두:실제 큰 네트워크는 이걸 섞은 혼합형, Hybrid가 많아. 층마다 스타형으로 묶고, 층의 허브들을 버스형 백본으로 잇는 스타-버스 구조가 흔해.;
+
+; ===== 퀴즈 3 =====
+changeFigure:c002/explain.webp -right -next;
+향릉:역시 나왔다! 퀴즈 3. 장치 5개를 그물형으로 연결하려면 링크가 몇 개 필요할까?;
+choose:5개:q3_wrong|20개:q3_wrong|10개:q3_right|25개:q3_wrong;
+label:q3_right;
+changeFigure:c002/happy.webp -right -next;
+setVar:score=score+1;
+changeFigure:c001/happy.webp -left -next;
+호두:정답! 5 곱하기 4는 20, 나누기 2 해서 10개. 장치가 늘면 링크는 눈덩이처럼 불어나지.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c002/surprised.webp -right -next;
+changeFigure:c001/flustered.webp -left -next;
+호두:아깝다~ n 곱하기 n 빼기 1, 나누기 2니까 5 곱하기 4 나누기 2, 정답은 10개야. 공식은 노래처럼 흥얼거리면 잘 외워져.;
+label:q3_end;
+
+; ===== 11. 토폴로지 비교 (슬라이드 38) =====
+changeFigure:c001/explain.webp -left -next;
+호두:정리해 볼까. 그물형은 비용도 아주 높고 신뢰성도 아주 높아. 버스형은 비용이 아주 낮지만 신뢰성도 낮고.;
+호두:스타형은 그 사이의 타협점이야. 비용은 중간이고 늘리기 쉽지만 중앙 장치에 기대지.;
+호두:링형은 비용이 낮은 편이지만 한 곳의 고장에 약해.;
+changeFigure:c002/thinking.webp -right -next;
+향릉:그럼 제일 좋은 토폴로지는 뭐야?;
+changeFigure:c001/thinking.webp -left -next;
+호두:흠... 완벽한 건 없어. 꽃마다 피는 계절이 다르듯, 네트워크 설계는 비용, 신뢰성, 확장성 사이의 저울질이야.;
+호두:제일 좋은 걸 고르는 게 아니라, 주어진 예산과 요구에 제일 알맞은 걸 고르는 거지.;
+changeFigure:c002/explain.webp -right -next;
+향릉:요리랑 똑같다! 제일 비싼 재료보다, 그날 손님한테 맞는 재료가 최고거든.;
+
+; ===== 퀴즈 4 =====
+changeFigure:c002/explain.webp -right -next;
+향릉:퀴즈 4! 중앙 허브가 고장 나면 네트워크 전체가 멈추는, 단일 실패 지점 문제가 있는 토폴로지는?;
+choose:스타형 (Star):q4_right|그물형 (Mesh):q4_wrong|혼합형 (Hybrid):q4_wrong;
+label:q4_right;
+changeFigure:c002/happy.webp -right -next;
+setVar:score=score+1;
+changeFigure:c001/happy.webp -left -next;
+호두:정답! 스타형이야. 모든 길이 가운데로 통하니까 거기가 막히면 끝이지. 오늘 감이 좋은데?;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c002/surprised.webp -right -next;
+changeFigure:c001/flustered.webp -left -next;
+호두:아쉽다. 정답은 스타형이야. 그물형은 오히려 돌아갈 길이 많아서 하나가 끊겨도 버텨.;
+label:q4_end;
+
+; ===== 12. LAN과 WAN (슬라이드 39-42) =====
+changeFigure:c001/explain.webp -left -next;
+호두:네트워크는 크기로도 나눠. 대표적인 게 LAN과 WAN이야.;
+호두:LAN, 근거리 통신망은 사무실 건물, 학교, 집처럼 좁은 곳 안의 장치들을 이어. 주로 개인이 소유하고 관리하지.;
+호두:거리가 짧아서 빠르고 오류도 적어. 이더넷이나 와이파이가 대표적인 LAN 기술이야.;
+호두:WAN, 광역 통신망은 도시, 나라, 대륙을 넘나드는 넓은 지역을 이어. 핵심은 멀리 떨어진 여러 LAN을 서로 잇는 거야.;
+호두:거리가 멀어서 LAN보다 느리고 오류가 날 가능성도 높아. 보통 통신 회사나 ISP의 설비를 빌려서 만들지.;
+호두:예를 들어 회사가 서울 본사와 뉴욕 지사의 LAN을 이으려고 전용 광케이블을 빌리면, 그게 점-대-점 WAN이야. 튼튼하고 안전하지만 임대료는 눈물 나게 비싸.;
+changeFigure:c001/happy.webp -left -next;
+호두:그에 비하면 왕생당 가격은 얼마나 착한지 몰라. 지금 예약하면 국화 한 송이 서비스!;
+changeFigure:c002/flustered.webp -right -next;
+향릉:아무도 예약 안 해... 그 돈이면 만민당에서 열 끼는 먹겠다!;
+
+; ===== 13. 인터넷과 라우터 (슬라이드 43-44) =====
+changeFigure:c002/thinking.webp -right -next;
+향릉:그럼 인터넷은 엄청 큰 WAN이야?;
+changeFigure:c001/happy.webp -left -next;
+호두:맞아. 수많은 LAN과 WAN이 서로 이어진 네트워크의 집합을 인터넷, internetwork라고 해. 대문자 I로 쓰는 The Internet은 전 세계를 잇는 바로 그 인터넷을 가리키는 고유명사고.;
+changeFigure:c001/explain.webp -left -next;
+호두:서로 다른 네트워크를 이어 주는 핵심 장비가 라우터야. 집배원처럼 패킷의 목적지 주소를 보고 가장 좋은 다음 길로 보내 줘.;
+호두:서울 A 대학 학생이 부산 B 대학 서버의 자료를 달라고 하면, 패킷은 A 대학 라우터를 지나 WAN으로 나가고, 부산까지 달려가서 B 대학 라우터를 거쳐 서버에 닿아.;
+changeFigure:c002/happy.webp -right -next;
+향릉:라우터가 네트워크 사이의 관문이구나! 주소 보고 길 찾는 배달원 같아!;
+changeFigure:c001/happy.webp -left -next;
+호두:그렇지. 이 항구의 등대 같은 거야. 배마다 어디로 갈지 길을 비춰 주잖아.;
+
+; ===== 14. TCP/IP (슬라이드 45) =====
+changeFigure:c001/explain.webp -left -next;
+호두:마지막은 TCP/IP. 운영체제도 네트워크 종류도 다른 수많은 컴퓨터가 문제없이 대화하는 비결은, 모두 TCP/IP라는 공통 언어를 쓰기 때문이야.;
+호두:IP는 컴퓨터마다 고유한 IP 주소를 붙이고, 라우터가 그 주소를 보고 패킷의 길을 정하게 해. 편지 봉투에 주소를 쓰는 것과 같아.;
+호두:TCP는 데이터가 정확하게, 순서대로 도착했는지 확인해. 큰 파일을 작은 패킷으로 나눠 보내고, 빠진 게 있으면 다시 보내 달라고 하지. 등기우편 배송 확인 같은 거야.;
+changeFigure:c001/thinking.webp -left -next;
+호두:놓친 건 다시 받으면 되고, 다 받았으면 깔끔하게 인사하고 연결을 닫는다... TCP는 꽤 멋지게 사는 녀석이야.;
+changeFigure:c001/explain.webp -left -next;
+호두:TCP/IP의 가장 멋진 점은 응용 프로그램과 물리적 네트워크를 떼어 놓는 추상화 계층을 준다는 거야.;
+호두:웹 브라우저 개발자는 사용자가 와이파이를 쓰는지 광케이블을 쓰는지 몰라도 되고, 통신 하드웨어 엔지니어는 그게 웹용인지 메일용인지 몰라도 돼.;
+호두:이렇게 각 계층이 따로 자랄 수 있었던 덕분에, 인터넷은 폭발적으로 커지면서도 안정을 지킬 수 있었어.;
+
+; ===== 퀴즈 5 =====
+changeFigure:c002/explain.webp -right -next;
+향릉:마지막 퀴즈 5! 데이터가 정확하게, 순서대로 도착했는지 확인하고 빠진 패킷은 다시 보내 달라고 하는 건 누구 담당일까?;
+changeFigure:c001/thinking.webp -left -next;
+choose:IP:q5_wrong|라우터:q5_wrong|TCP:q5_right;
+label:q5_right;
+changeFigure:c002/happy.webp -right -next;
+setVar:score=score+1;
+changeFigure:c001/happy.webp -left -next;
+호두:정답! TCP야. IP는 주소를 붙여 길을 찾게 하고, TCP는 믿을 수 있는 전송을 책임지지. 유종의 미를 거뒀네!;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c002/surprised.webp -right -next;
+changeFigure:c001/flustered.webp -left -next;
+호두:아이고, 마지막에 미끄러졌네. 정답은 TCP야. IP는 주소와 경로를 맡고, 라우터는 그 주소를 보고 패킷을 전달하는 장비야.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c001/basic.webp -left -next;
+호두:오늘 배운 걸 한 줄씩 정리해 볼게. 데이터 통신의 개념과 섀넌 모형, 좋은 통신의 네 가지 조건, 그리고 5대 구성 요소.;
+호두:단방향, 반이중, 전이중 세 가지 흐름. 그물형, 스타형, 버스형, 링형, 혼합형 토폴로지.;
+호두:LAN과 WAN, 인터넷과 라우터, 그리고 TCP/IP까지.;
+changeFigure:c002/happy.webp -right -next;
+향릉:퀴즈는 5문제 중에 {score}문제 맞혔어! 공부했으면 배고프지? 만민당 특제 볶음밥 먹으러 와!;
+changeFigure:c001/happy.webp -left -next;
+호두:수고했어~ 틀린 게 있으면 아래 「지난 대사」에서 다시 읽어 봐. 천 리 길도 한 걸음부터라잖아.;
+호두:그럼 오늘의 시 한 수로 마무리. 바람 따라 비트가 가고, 비트 따라 나도 간다~;
+호두:아, 그리고 왕생당 명함은 몰래 가방에 넣어 뒀어. 쓸 일은 없길 바라지만~;
+changeFigure:c002/surprised.webp -right -next;
+향릉:또 언제 넣었어?! ...그럼 나도. 만민당 쿠폰은 네 주머니에 넣어 뒀어!;
+; ===== 리월항 인장 (이 지역의 마지막 수업. 수업이 추가되면 새 마지막 수업으로 옮긴다) =====
+; 인장 기준: 퀴즈 5개 중 3개 이상 (academy.json passRate 0.6, 올림). 못 넘기면 다시 도전 안내.
+jumpLabel:seal_ok -when=score>=3;
+changeFigure:c001/thinking.webp -left -next;
+호두:음, 이번엔 {score}개구나. 리월항 인장은 다섯 문제 중에 셋 이상 맞혀야 찍어 줄 수 있어. 한 번 찍힌 인장은 안 지워지니까 걱정은 말고~;
+changeFigure:c002/happy.webp -right -next;
+향릉:요리도 한 번에 완성되는 건 없어! 지난 대사로 복습하고 다시 들으러 와. 맛있는 거 해 놓고 기다릴게!;
+changeFigure:c001/happy.webp -left -next;
+호두:서두를 것 없어. 실패는 성공의 어머니, 그럼 나는 성공의 이모쯤 되려나~ 다시 보자!;
+jumpLabel:lesson_end;
+label:seal_ok;
+changeFigure:c001/basic.webp -left -next;
+호두:자, 인장첩 꺼내 봐. 리월항 수업을 무사히 마친 기념으로...;
+changeFigure:c001/happy.webp -left -next;
+호두:쾅! 리월항 인장이야.;
+:인장첩의 첫 번째 칸에 리월항 인장이 찍혔다.;
+changeFigure:c002/explain.webp -right -next;
+향릉:다음 행선지는 번개의 나라 이나즈마! 거기선 컴퓨터의 몸, 컴퓨터 구조를 배운대.;
+changeFigure:c001/thinking.webp -left -next;
+호두:번개 치는 섬이라... 머리카락이 쭈뼛 서겠네. 잘 다녀와, 신입생. 리월항은 언제든 다시 들러도 돼~;
+label:lesson_end;
+setVar:lesson_network_w01=score -global;
+end;

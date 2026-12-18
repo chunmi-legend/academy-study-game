@@ -1,0 +1,1 @@
+var o=Object.defineProperty;var c=(n,t,s)=>t in n?o(n,t,{enumerable:!0,configurable:!0,writable:!0,value:s}):n[t]=s;var e=(n,t,s)=>c(n,typeof t!="symbol"?t+"":t,s);class h{constructor(){e(this,"_content","")}push(t){this._content=t}pop(){const t=this._content;return this._content="",t}}const r=new h;export{h as FigureConentsCash,r as figureCash};

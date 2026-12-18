@@ -1,0 +1,5 @@
+; Paper2GalGame start scene
+; API mode: START opens the paper upload screen and this scene is not used.
+; Static mode (VITE_STATIC_MODE=true): START plays this scene, an episode menu.
+changeBg:bg.webp -next;
+choose:1주차 데이터 통신과 네트워크의 기초:network_w01.txt;
