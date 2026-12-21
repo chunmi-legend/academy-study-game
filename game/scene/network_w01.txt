@@ -46,6 +46,7 @@ changeFigure:c001/explain.webp -left -next;
 호두:모든 데이터 통신의 바탕에는 클로드 섀넌 선생님께서 제안하신 통신 모형이 있습니다. 정보가 어떻게 건너가는지 그린 설계도라고 할 수 있지요.;
 changeFigure:c001/happy.webp -left -next;
 호두:...인사는 여기까지! 다시 편하게 갈게. 구성 요소는 다섯이야. 정보원, 송신기, 채널, 수신기, 목적지.;
+studyBoard:정보원 → 송신기 → 채널(+ 잡음 Noise) → 수신기 → 목적지|채널의 잡음 때문에 수신 신호는 송신 신호와 완전히 같을 수 없음 -title=섀넌(Shannon)의 통신 모형 -kind=note -note=임용 핵심·잡음(Noise)을 모형에 명시;
 changeFigure:c002/surprised.webp -right -next;
 향릉:다섯 개나? 재료 손질하듯 하나씩 알려 줘!;
 changeFigure:c001/explain.webp -left -next;
@@ -60,6 +61,7 @@ changeFigure:c001/thinking.webp -left -next;
 호두:잡음 없는 길은 없다... 사람 사는 일도, 신호가 가는 길도 말이야.;
 changeFigure:c001/explain.webp -left -next;
 호두:그래서 네트워크 기술의 대부분은 결국 이 잡음을 이기고 정보를 제대로 전하려고 발전해 온 거야.;
+studyBoard:close;
 
 ; ===== 3. 정보, 신호, 전송신호 (슬라이드 21) =====
 호두:정보가 건너가는 과정을 세 단계로 나눌 수도 있어. 정보, 신호, 전송신호.;
@@ -131,6 +133,7 @@ changeFigure:c001/happy.webp -left -next;
 ; ===== 7. 데이터 흐름 방식 (슬라이드 25-28) =====
 changeFigure:c001/explain.webp -left -next;
 호두:이제 데이터가 흐르는 방향을 보자. 단방향, 반이중, 전이중 세 가지야.;
+studyBoard:방식^전송 방향^동시 전송^대표 예시|단방향(Simplex)^한쪽만^불가^키보드·모니터·라디오|반이중(Half-duplex)^양쪽(교대)^불가^무전기|전이중(Full-duplex)^양쪽(동시)^가능^전화·유선 이더넷 -title=데이터 흐름 방식 비교 -kind=table -note=100Mbps 전이중 링크 = 송신 100 + 수신 100 → 총 200Mbps;
 호두:단방향, Simplex는 한쪽으로만 흘러. 한쪽은 늘 보내기만, 다른 쪽은 늘 받기만.;
 호두:키보드는 컴퓨터로 보내기만 하고, 모니터는 받기만 하지. 라디오 방송도 대표적인 단방향이야.;
 호두:구조는 단순하지만 대화를 주고받을 수는 없어. 혼잣말만 하는 사이랄까.;
@@ -143,6 +146,7 @@ changeFigure:c001/explain.webp -left -next;
 호두:마지막으로 전이중, Full-duplex. 양쪽이 동시에 보내고 받는 가장 효율적인 방식이야. 전화 통화처럼.;
 호두:경로를 두 개로 나누거나, 채널 하나를 주파수나 시간으로 쪼개서 가능하게 해. 요즘 유선 이더넷은 대부분 전이중이야.;
 호두:이론상 100Mbps 링크라면 전이중에서는 보내기 100, 받기 100을 동시에 해서 총 200Mbps까지 처리할 수 있어. 일석이조지?;
+studyBoard:close;
 
 ; ===== 퀴즈 2 =====
 changeFigure:c002/explain.webp -right -next;
@@ -186,10 +190,12 @@ changeFigure:c001/explain.webp -left -next;
 호두:길 하나가 끊겨도 돌아갈 길이 있어서 통신이 멈추지 않아. 신뢰성은 최고야.;
 changeFigure:c001/thinking.webp -left -next;
 호두:대신 장치가 n개면 링크가 n 곱하기 n 빼기 1, 나누기 2개나 필요해. 그래서 인터넷 백본이나 군사 통신망처럼 신뢰성이 아주 중요한 곳에 주로 써.;
+studyBoard:그물형(Mesh) 링크 수 = n(n-1) / 2|모든 장치 쌍을 점-대-점으로 직접 연결 -title=그물형 토폴로지 링크 공식 -kind=formula -note=신뢰성 최고 · 비용 최고 (백본·군사망);
 changeFigure:c002/surprised.webp -right -next;
 향릉:잠깐, 그 공식은 퀴즈에 나올 것 같은 냄새가 나! 내 코는 못 속여~;
 changeFigure:c001/happy.webp -left -next;
 호두:킁킁... 역시 요리사 코는 다르네. 꼭 기억해 둬.;
+studyBoard:close;
 changeFigure:c001/explain.webp -left -next;
 호두:스타형, Star는 허브나 스위치 같은 중앙 장치를 가운데 두고 모든 장치가 1대1로 이어져. 통신은 꼭 중앙 장치를 거치고.;
 호두:케이블이 적게 들고 장치를 넣고 빼기 쉬워서, 대부분의 사무실과 집 LAN이 이 구조야.;
@@ -231,6 +237,7 @@ label:q3_end;
 
 ; ===== 11. 토폴로지 비교 (슬라이드 38) =====
 changeFigure:c001/explain.webp -left -next;
+studyBoard:토폴로지^비용^신뢰성^핵심 특징|그물형(Mesh)^매우 높음^매우 높음^링크 n(n-1)/2개 · 우회 경로|스타형(Star)^중간^중앙 의존^확장 용이 · 단일 실패 지점(SPOF)|버스형(Bus)^매우 낮음^낮음^단일 케이블 단절 시 전체 마비|링형(Ring)^낮음^낮음^단방향 순환 · 이중 링으로 보완 -title=네트워크 토폴로지 비교 -kind=table -note=임용 빈출·링크 수 공식과 단일 실패 지점(SPOF);
 호두:정리해 볼까. 그물형은 비용도 아주 높고 신뢰성도 아주 높아. 버스형은 비용이 아주 낮지만 신뢰성도 낮고.;
 호두:스타형은 그 사이의 타협점이야. 비용은 중간이고 늘리기 쉽지만 중앙 장치에 기대지.;
 호두:링형은 비용이 낮은 편이지만 한 곳의 고장에 약해.;
@@ -241,6 +248,7 @@ changeFigure:c001/thinking.webp -left -next;
 호두:제일 좋은 걸 고르는 게 아니라, 주어진 예산과 요구에 제일 알맞은 걸 고르는 거지.;
 changeFigure:c002/explain.webp -right -next;
 향릉:요리랑 똑같다! 제일 비싼 재료보다, 그날 손님한테 맞는 재료가 최고거든.;
+studyBoard:close;
 
 ; ===== 퀴즈 4 =====
 changeFigure:c002/explain.webp -right -next;
@@ -286,6 +294,7 @@ changeFigure:c001/happy.webp -left -next;
 
 ; ===== 14. TCP/IP (슬라이드 45) =====
 changeFigure:c001/explain.webp -left -next;
+studyBoard:역할^담당 프로토콜^핵심 기능|주소·경로^IP^고유 IP 주소 부여 · 라우팅 경로 결정|신뢰성 전송^TCP^패킷 분할 · 순서 확인 · 누락 패킷 재전송 -title=TCP/IP 핵심 역할 구분 -kind=table -note=추상화 계층 → 응용 프로그램과 물리 네트워크의 독립적 발전;
 호두:마지막은 TCP/IP. 운영체제도 네트워크 종류도 다른 수많은 컴퓨터가 문제없이 대화하는 비결은, 모두 TCP/IP라는 공통 언어를 쓰기 때문이야.;
 호두:IP는 컴퓨터마다 고유한 IP 주소를 붙이고, 라우터가 그 주소를 보고 패킷의 길을 정하게 해. 편지 봉투에 주소를 쓰는 것과 같아.;
 호두:TCP는 데이터가 정확하게, 순서대로 도착했는지 확인해. 큰 파일을 작은 패킷으로 나눠 보내고, 빠진 게 있으면 다시 보내 달라고 하지. 등기우편 배송 확인 같은 거야.;
@@ -295,6 +304,7 @@ changeFigure:c001/explain.webp -left -next;
 호두:TCP/IP의 가장 멋진 점은 응용 프로그램과 물리적 네트워크를 떼어 놓는 추상화 계층을 준다는 거야.;
 호두:웹 브라우저 개발자는 사용자가 와이파이를 쓰는지 광케이블을 쓰는지 몰라도 되고, 통신 하드웨어 엔지니어는 그게 웹용인지 메일용인지 몰라도 돼.;
 호두:이렇게 각 계층이 따로 자랄 수 있었던 덕분에, 인터넷은 폭발적으로 커지면서도 안정을 지킬 수 있었어.;
+studyBoard:close;
 
 ; ===== 퀴즈 5 =====
 changeFigure:c002/explain.webp -right -next;
