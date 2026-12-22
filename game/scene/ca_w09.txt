@@ -101,22 +101,27 @@ studyBoard:close;
 changeFigure:c062/explain.webp -left -next;
 changeFigure:c069/basic.webp -right -next;
 
-; ===== 퀴즈 1 =====
+; ===== 퀴즈 1 (계산) =====
 changeFigure:c069/sd_explain.webp -right -next;
-시카노인 헤이조:첫 번째 추리 퀴즈! 2의 보수 부스(Booth) 곱셈 알고리즘에서 현재 승수 최하위 비트 Q_n과 이전 비트 Q_n+1의 쌍이 (Q_n, Q_n+1) = (1, 0)일 때 수행해야 할 동작은?;
+시카노인 헤이조:이번 사건은 전부 계산 문제야. 종이를 꺼내서 단계표를 그리는 게 가장 빠른 수사법이지~;
+시카노인 헤이조:첫 번째 추리! 부스로 BR = 0101(+5), QR = 1101(−3)을 곱해. 2단계가 끝난 뒤의 AC QR은?;
 changeFigure:c062/sd_thinking.webp -left -next;
-choose:AC ← AC + BR (피승수 더하기) 후 논리 우측 시프트:q1_wrong|AC ← AC + BR' + 1 (피승수 빼기) 후 산술 우측 시프트(ashr):q1_right|덧셈·뺄셈을 생략하고 바로 산술 우측 시프트(ashr):q1_wrong|AC ← AC + BR (피승수 더하기) 후 산술 우측 시프트(ashr):q1_wrong;
+choose:0101 0111:q1_wrong|0001 0111:q1_right|0010 1110:q1_wrong|1101 1110:q1_wrong;
 label:q1_right;
 setVar:score=score+1;
 changeFigure:c069/sd_happy.webp -right -next;
 changeFigure:c062/sd_happy.webp -left -next;
-카미사토 아야토:정답입니다! (1, 0)은 연속된 1의 시작점이므로 피승수 BR을 빼고(AC + BR' + 1), (0, 1)일 때 더한 뒤, 모든 경우에 산술 우측 시프트 ashr을 수행하지요.;
+카미사토 아야토:정답입니다! 빼기, 시프트, 더하기, 시프트. 순서를 하나도 놓치지 않으셨군요.;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c069/sd_surprised.webp -right -next;
 changeFigure:c062/sd_flustered.webp -left -next;
-카미사토 아야토:부스 규칙을 꼭 정리해 두세요. 10이면 빼기(AC ← AC + BR' + 1), 01이면 더하기(AC ← AC + BR), 00·11이면 생략이며, 시프트는 반드시 산술 우측 시프트 ashr입니다.;
+카미사토 아야토:단계표를 그려 보시지요. 비트 쌍을 보고 빼거나 더한 다음, 반드시 산술 우측 시프트입니다.;
 label:q1_end;
+studyBoard:단계^비트 쌍과 하는 일^ashr 후 AC QR Q_n+1|시작^AC = 0, Q_n+1 = 0^0000 1101 0|1단계^10 → 빼기: 0000 + 1011 = 1011^1101 1110 1|2단계^01 → 더하기: 1101 + 0101 = 0010^0001 0111 0 -title=풀이: 부스 (+5) × (−3)의 2단계까지 -kind=table -note=끝까지 하면 AC QR = 1111 0001 = −15;
+changeFigure:c062/sd_explain.webp -left -next;
+카미사토 아야토:1단계의 1011을 시프트할 때 맨 앞을 0이 아니라 1로 채워야 1101이 됩니다. 여기서 틀리면 답이 전부 어긋나지요.;
+studyBoard:close;
 
 ; ===== 10.4 나눗셈 알고리즘 (복원법 추적·비복원법·오버플로) =====
 changeFigure:c062/explain.webp -left -next;
@@ -188,39 +193,47 @@ studyBoard:연산^순서|덧셈·뺄셈 (4단계)^0 검사 → 지수 정렬 →
 시카노인 헤이조:나누기 전에 피제수를 미리 밀어 뒀으니까! 가수 A가 B보다 작게 맞춰 놓으면 몫이 넘칠 일도 없고.;
 studyBoard:close;
 
-; ===== 퀴즈 2 =====
+; ===== 퀴즈 2 (계산) =====
 changeFigure:c069/sd_explain.webp -right -next;
-시카노인 헤이조:퀴즈 2! 부동 소수점 두 수의 덧셈을 수행하기 위해 지수 정렬(소수점 맞추기)을 할 때 올바른 방법은?;
+시카노인 헤이조:퀴즈 2! 0.9500 × 10⁴ 더하기 0.8200 × 10³을 계산해서 정규화까지 마치면?;
 changeFigure:c062/sd_thinking.webp -left -next;
-choose:큰 지수를 작은 지수에 맞추고 큰 지수 쪽 가수를 좌측 시프트한다:q2_wrong|작은 지수를 큰 지수에 맞추고 작은 지수 쪽 가수를 우측 시프트한다:q2_right|두 지수를 더한 뒤 두 가수를 바로 곱한다:q2_wrong|부동 소수점 덧셈에서는 지수 정렬 과정이 필요 없다:q2_wrong;
+choose:1.0320 × 10⁴:q2_wrong|0.1770 × 10⁵:q2_wrong|0.1032 × 10⁵:q2_right|0.1032 × 10³:q2_wrong;
 label:q2_right;
 setVar:score=score+1;
 changeFigure:c069/sd_happy.webp -right -next;
 changeFigure:c062/sd_happy.webp -left -next;
-카미사토 아야토:정답입니다! 작은 지수를 큰 지수에 맞춰 증가시키면서 해당 가수를 우측 시프트해야 최상위 유효숫자 손실을 막을 수 있습니다.;
+카미사토 아야토:정답입니다! 지수 정렬과 정규화를 모두 빈틈없이 처리하셨군요.;
 jumpLabel:q2_end;
 label:q2_wrong;
 changeFigure:c069/sd_flustered.webp -right -next;
 changeFigure:c062/sd_flustered.webp -left -next;
-카미사토 아야토:정답은 두 번째입니다. 큰 지수 쪽 가수를 좌측 시프트하면 최상위 비트가 넘쳐 값이 망가지므로, 반드시 작은 지수 쪽을 큰 지수에 맞추고 가수를 우측 시프트해야 합니다.;
+카미사토 아야토:서두르셨군요. 지수부터 맞추고 더한 다음, 가수가 1을 넘으면 정규화까지 해야 끝입니다.;
 label:q2_end;
+studyBoard:지수 정렬: 0.8200 × 10³ → 0.0820 × 10⁴|가수 덧셈: 0.9500 + 0.0820 = 1.0320|정규화: 1.0320 × 10⁴ → 0.1032 × 10⁵ -title=풀이: 부동 소수점 덧셈 -kind=formula -note=정렬하지 않고 그대로 더하면 1.7700이라는 엉뚱한 값이 나옴;
+changeFigure:c062/sd_explain.webp -left -next;
+카미사토 아야토:1.0320 × 10⁴도 값은 같지만 아직 정규화 전입니다. 가수를 오른쪽으로 한 칸 밀었으니 지수는 하나 올라가지요.;
+studyBoard:close;
 
-; ===== 퀴즈 3 =====
+; ===== 퀴즈 3 (기입형 계산) =====
 changeFigure:c069/sd_explain.webp -right -next;
-시카노인 헤이조:퀴즈 3! 2n비트 피제수(상위 n비트 A, 하위 n비트 Q)를 n비트 제수 B로 나누어 몫을 n비트 레지스터 Q에 저장할 때, 나눗셈 오버플로(DVF=1)가 발생하는 조건은?;
+시카노인 헤이조:퀴즈 3! 복원법으로 A Q = 0101 1100(92)을 B = 0111(7)로 나눠. 끝난 뒤 A와 Q를 이은 8비트는?;
 changeFigure:c062/sd_thinking.webp -left -next;
-choose:A ≥ B 인 경우 (제수 B=0 포함):q3_right|A < B 인 경우:q3_wrong|Q = 0 인 경우:q3_wrong|나눗셈에서는 오버플로가 발생하지 않는다:q3_wrong;
+getUserInput:q3_ans -title=복원법 나눗셈에서 A Q = 0101 1100, B = 0111일 때, 끝난 뒤의 A Q 8비트는? -answer=00011101 -right=q3_right -wrong=q3_wrong -hint=끝나면 A에는 나머지, Q에는 몫이 남아요;
 label:q3_right;
 setVar:score=score+1;
 changeFigure:c069/sd_happy.webp -right -next;
 changeFigure:c062/sd_happy.webp -left -next;
-시카노인 헤이조:빙고! A가 B보다 크거나 같으면 몫이 2^n 이상이 되어 n비트 Q 레지스터에 담지 못하므로 나눗셈 오버플로(DVF=1)로 중단돼!;
+시카노인 헤이조:빙고! A에는 나머지 1, Q에는 몫 13. 자리까지 정확히 짚었네!;
 jumpLabel:q3_end;
 label:q3_wrong;
 changeFigure:c069/sd_surprised.webp -right -next;
 changeFigure:c062/sd_flustered.webp -left -next;
-카미사토 아야토:정답은 A ≥ B 입니다. 몫이 n비트 표현 범위를 초과하게 되므로, 하드웨어는 나눗셈 전에 A − B를 먼저 시험해 자리올림이 생기면(A ≥ B) 오버플로로 판정합니다.;
+카미사토 아야토:92를 7로 나누면 몫 13에 나머지 1이지요. A와 Q 중 어디에 무엇이 남는지가 핵심입니다.;
 label:q3_end;
+studyBoard:단계^시프트한 A에서 7 빼 보기^단계 끝 A Q|1단계^11 → 7을 뺌 → 4, 몫 1^0100 1001|2단계^9 → 7을 뺌 → 2, 몫 1^0010 0011|3단계^4 → 못 뺌 → 복원, 몫 0^0100 0110|4단계^8 → 7을 뺌 → 1, 몫 1^0001 1101 -title=풀이: 92 ÷ 7 복원법 -kind=table -note=시작 A Q = 0101 1100 · A의 값은 십진수로 적음 · 끝: 나머지 0001(1), 몫 1101(13);
+changeFigure:c062/sd_explain.webp -left -next;
+카미사토 아야토:마지막에 A에는 나머지 0001, Q에는 몫 1101이 남습니다. 그래서 이어 쓰면 00011101이지요.;
+studyBoard:close;
 
 ; ===== 10.6~10.7 BCD(십진) 산술 장치와 가산기 =====
 changeFigure:c062/explain.webp -left -next;
@@ -258,39 +271,47 @@ changeFigure:c069/basic.webp -right -next;
 changeFigure:c062/happy.webp -left -next;
 카미사토 아야토:여기까지 잘 따라오셨습니다. 밀크티라도 한 잔 드리고 싶지만, 탐정님의 다음 문제가 기다리는군요.;
 
-; ===== 퀴즈 4 (기입형) =====
+; ===== 퀴즈 4 (기입형 계산) =====
 changeFigure:c069/sd_explain.webp -right -next;
-시카노인 헤이조:퀴즈 4! 두 BCD 숫자를 4비트 이진 가산기로 더한 결과가 9를 초과하거나 자리올림(K=1)이 발생했을 때, 올바른 BCD 결과와 십진 자리올림을 얻기 위해 더해 주는 보정값(십진수)은?;
+시카노인 헤이조:퀴즈 4! BCD로 89 + 98을 더할 때, 십의 자리에서 보정하기 전의 4비트 이진 합 Z는? 자리올림 K는 빼고!;
 changeFigure:c062/sd_thinking.webp -left -next;
-getUserInput:q4_ans -title=BCD 가산기에서 이진 합이 9보다 크거나 캐리 K=1일 때 더해 주는 십진 보정값은? (숫자만 입력) -answer=6|0110|+6 -right=q4_right -wrong=q4_wrong -hint=4비트(16개)에서 BCD 사용 코드(10개)를 뺀 개수입니다;
+getUserInput:q4_ans -title=BCD 덧셈 89 + 98에서 십의 자리를 더한 보정 전 4비트 이진 합 Z는? (K 제외, 4비트로) -answer=0010 -right=q4_right -wrong=q4_wrong -hint=일의 자리에서 올라온 자리올림 1을 잊지 마세요. 합이 16을 넘으면 K = 1이에요;
 label:q4_right;
 setVar:score=score+1;
 changeFigure:c069/sd_happy.webp -right -next;
 changeFigure:c062/sd_happy.webp -left -next;
-카미사토 아야토:정답입니다! 6(이진수 0110)을 더해 주며, 이 보정 조건식이 바로 C = K + Z8·Z4 + Z8·Z2 입니다.;
+카미사토 아야토:정답입니다! 일의 자리에서 올라온 1과, 16이 넘어 빠져나간 K까지 챙기셨군요.;
 jumpLabel:q4_end;
 label:q4_wrong;
 changeFigure:c069/sd_flustered.webp -right -next;
 changeFigure:c062/sd_flustered.webp -left -next;
-카미사토 아야토:정답은 6(0110)입니다. 4비트에서 사용하지 않는 1010~1111의 6개 코드를 건너뛰어 십진 자리올림을 만들기 위해 +6을 더하지요.;
+카미사토 아야토:8 더하기 9에 일의 자리에서 올라온 1을 더하면 18입니다. 18을 K와 4비트로 나눠 보시지요.;
 label:q4_end;
+studyBoard:자리^보정 전 이진 합^보정 후|일의 자리^9 + 8 = 17 → K=1, Z=0001^+ 0110 → C=1, 0111 (7)|십의 자리^8 + 9 + 1 = 18 → K=1, Z=0010^+ 0110 → C=1, 1000 (8) -title=풀이: BCD 89 + 98 -kind=table -note=답 0001 1000 0111 = 187 · Z가 작아 보여도 K=1이면 반드시 보정;
+changeFigure:c062/sd_explain.webp -left -next;
+카미사토 아야토:Z만 보면 0010, 즉 2라서 보정이 필요 없어 보이지요. K = 1을 놓치지 않는 것이 이 문제의 급소입니다.;
+studyBoard:close;
 
-; ===== 퀴즈 5 (누적 응용) =====
+; ===== 퀴즈 5 (계산) =====
 changeFigure:c069/sd_explain.webp -right -next;
-시카노인 헤이조:마지막 퀴즈 5! 부스(Booth) 곱셈 알고리즘에서 승수 QR에 1이 연속된 구간(예 011110)이 많을수록 일반 곱셈보다 연산 횟수가 줄어드는 핵심 이유는?;
+시카노인 헤이조:마지막 퀴즈 5! 8비트 피제수를 4비트 제수 B = 0110(6)으로 나눌 때, 오버플로가 나는 피제수는?;
 changeFigure:c062/sd_thinking.webp -left -next;
-choose:00과 11 쌍에서는 덧셈·뺄셈을 생략하고 시프트만 수행하기 때문:q5_right|연속된 1을 만날 때마다 피승수를 두 배씩 더하기 때문:q5_wrong|산술 시프트 대신 순환 시프트를 사용해 카운터를 반으로 줄이기 때문:q5_wrong|음수 피승수를 항상 양수로 먼저 변환하기 때문:q5_wrong;
+choose:87:q5_wrong|91:q5_wrong|95:q5_wrong|100:q5_right;
 label:q5_right;
 setVar:score=score+1;
 changeFigure:c069/sd_happy.webp -right -next;
 changeFigure:c062/sd_happy.webp -left -next;
-시카노인 헤이조:명쾌한 추리야! 연속된 1의 시작(10)에서 한 번 빼고, 가운데(11)는 전부 시프트만 건너뛰고, 끝(01)에서 한 번 더하니까 덧셈·뺄셈 횟수가 확 줄어들지!;
+시카노인 헤이조:명쾌한 추리야! 상위 4비트만 보고 범인을 골라냈구나.;
 jumpLabel:q5_end;
 label:q5_wrong;
 changeFigure:c069/sd_surprised.webp -right -next;
 changeFigure:c062/sd_flustered.webp -left -next;
-카미사토 아야토:정답은 첫 번째입니다. 부스 알고리즘은 00과 11에서 덧셈·뺄셈을 건너뛰고 시프트만 수행하므로 연속된 1 구간을 뺄셈 1회와 덧셈 1회로 압축합니다.;
+카미사토 아야토:정답은 100입니다. 직접 나누지 않아도, 상위 4비트 A와 B만 비교하면 알 수 있습니다.;
 label:q5_end;
+studyBoard:피제수^A Q^A와 B 비교^몫|87^0101 0111^0101 < 0110 → 정상^14|91^0101 1011^0101 < 0110 → 정상^15|95^0101 1111^0101 < 0110 → 정상^15|100^0110 0100^0110 ≥ 0110 → 오버플로^16 -title=풀이: 나눗셈 오버플로 판정 -kind=table -note=오버플로 조건 A ≥ B · 4비트 몫의 최대는 15인데 100 ÷ 6의 몫은 16;
+changeFigure:c062/sd_explain.webp -left -next;
+카미사토 아야토:경계는 6 곱하기 16, 즉 96입니다. 96부터는 몫이 16 이상이라 4비트 Q에 담을 수 없지요.;
+studyBoard:close;
 
 ; ===== 마무리 =====
 changeFigure:c062/sd_explain.webp -left -next;

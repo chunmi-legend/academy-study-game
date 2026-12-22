@@ -45,20 +45,25 @@ studyBoard:close;
 
 ; ===== 퀴즈 1 (기입형 계산) =====
 changeFigure:c067/sd_explain.webp -right -next;
-고로:첫 번째 퀴즈 출격! 단계 수 k=4, 각 단계 소요 시간이 1클럭인 균일 파이프라인에서 작업 10개(n=10)를 모두 완료하는 데 걸리는 총 클럭 사이클 수는 몇 클럭일까?;
+고로:이번 퀴즈는 전부 계산 문제야! 모두, 종이와 연필을 들고 기운 내!;
+고로:첫 번째 퀴즈 출격! 세그먼트 지연 30, 55, 45, 20ns에 레지스터 지연 5ns. 작업 50개를 끝내는 시간은?;
 changeFigure:c066/sd_thinking.webp -left -next;
-getUserInput:q1_ans -title=4단계(k=4) 파이프라인에서 10개 작업(n=10)을 모두 완료하는 총 클럭 사이클 수는? (숫자만 입력) -answer=13|13클럭|13사이클 -right=q1_right -wrong=q1_wrong -hint=공식 (k + n − 1)에 k=4, n=10을 대입해 보세요;
+getUserInput:q1_ans -title=세그먼트 지연 30·55·45·20ns, 레지스터 지연 5ns, 작업 50개일 때 전체 시간은 몇 ns? (숫자만) -answer=3,180|3180ns|3180 -right=q1_right -wrong=q1_wrong -hint=클럭 주기를 먼저 정한 뒤 (k + n − 1)을 곱해 보세요;
 label:q1_right;
 setVar:score=score+1;
 changeFigure:c067/sd_happy.webp -right -next;
 changeFigure:c066/sd_happy.webp -left -next;
-산고노미야 코코미:정확해요! k + n − 1 = 4 + 10 − 1 = 13클럭이에요. 비파이프라인이면 40클럭이 걸렸을 작업을 13클럭에 끝낸 셈이지요.;
+산고노미야 코코미:정확해요! 클럭 주기를 먼저 구하고 공식에 넣는 순서까지 완벽하네요.;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c067/sd_surprised.webp -right -next;
 changeFigure:c066/sd_flustered.webp -left -next;
-산고노미야 코코미:공식을 다시 확인해 봐요. 첫 작업에 k클럭, 나머지 n-1개 작업에 1클럭씩 걸리므로 (k + n − 1) = 4 + 10 − 1 = 13클럭이 정답입니다.;
+산고노미야 코코미:괜찮아요. 클럭 주기, 클럭 수, 곱하기의 세 단계로 나누어 다시 볼까요?;
 label:q1_end;
+studyBoard:t_p = 가장 느린 세그먼트 + 레지스터 = 55 + 5 = 60ns|클럭 수 = k + n − 1 = 4 + 50 − 1 = 53|전체 시간 = 53 × 60 = 3180ns -title=풀이: 파이프라인 전체 시간 -kind=formula -note=지연을 모두 더한 값이나 평균값을 클럭 주기로 쓰면 안 됨;
+changeFigure:c066/sd_explain.webp -left -next;
+산고노미야 코코미:세그먼트가 네 개니까 k는 4예요. 레지스터 지연 5ns를 빼먹지 않는 것이 승부처랍니다.;
+studyBoard:close;
 
 ; ===== 9.3 산술 파이프라인 (부동 소수점 덧셈) =====
 changeFigure:c066/explain.webp -left -next;
@@ -130,39 +135,48 @@ changeFigure:c067/sd_happy.webp -right -next;
 산고노미야 코코미:네. 단, 옮긴 명령어가 분기 조건이나 프로그램의 결과를 바꾸면 안 돼요. 옮길 만한 명령어가 없으면 그때 NOP를 넣습니다.;
 studyBoard:close;
 
-; ===== 퀴즈 2 =====
+; ===== 퀴즈 2 (기입형 계산) =====
 changeFigure:c067/sd_explain.webp -right -next;
-고로:퀴즈 2! 앞 명령어의 ALU 연산 결과를 레지스터 파일에 저장할 때까지 기다리지 않고, 전용 우회 경로를 통해 다음 명령어의 ALU 입력으로 직접 전달해 데이터 해저드를 줄이는 기법은?;
+고로:퀴즈 2! FI·DA·FO·EX 파이프라인에서 명령어 6개를 실행해. 3번이 분기해서 새 주소로 간다면 몇 클럭?;
 changeFigure:c066/sd_thinking.webp -left -next;
-choose:메모리 인터리빙 (Memory Interleaving):q2_wrong|오퍼랜드 포워딩 (Operand Forwarding):q2_right|분기 타겟 버퍼 (Branch Target Buffer):q2_wrong|데이지 체인 (Daisy Chain):q2_wrong;
+getUserInput:q2_ans -title=4세그먼트 명령어 파이프라인에서 실제로 실행되는 명령어가 6개이고 3번에서 분기가 일어날 때 전체 클럭 수는? -answer=12클럭|12 -right=q2_right -wrong=q2_wrong -hint=분기가 없을 때의 클럭 수에, 분기로 손해 보는 클럭을 더해 보세요;
 label:q2_right;
 setVar:score=score+1;
 changeFigure:c067/sd_happy.webp -right -next;
 changeFigure:c066/sd_happy.webp -left -next;
-산고노미야 코코미:정답이에요! 오퍼랜드 포워딩(전방 전달, 바이패싱)은 데이터 의존성 해저드를 하드웨어 우회 경로로 해결하는 핵심 기법입니다.;
+산고노미야 코코미:정답이에요! 분기 뒤의 명령어가 언제 다시 인출되는지 정확히 읽었네요.;
 jumpLabel:q2_end;
 label:q2_wrong;
 changeFigure:c067/sd_flustered.webp -right -next;
 changeFigure:c066/sd_flustered.webp -left -next;
-산고노미야 코코미:정답은 오퍼랜드 포워딩(Operand Forwarding)이에요. BTB는 분기 해저드 해결책이고, 메모리 인터리빙은 벡터 처리에서 메모리 대역폭을 높이는 기법이랍니다.;
+산고노미야 코코미:시간표를 그려 보면 금방 보여요. 3번의 EX가 끝나야 4번을 새로 인출할 수 있습니다.;
 label:q2_end;
+studyBoard:명령어^FI 클럭^EX 클럭|1^1^4|2^2^5|3 (분기)^3^6|4^7 (3번의 EX 다음)^10|5^8^11|6^9^12 -title=풀이: 분기가 있는 시간표 -kind=table -note=분기가 없으면 4 + 6 − 1 = 9클럭, 분기 때문에 3클럭이 늘어 12클럭;
+changeFigure:c066/sd_explain.webp -left -next;
+산고노미야 코코미:3번은 6클럭째에 EX를 마쳐요. 그래서 4번의 FI가 4가 아니라 7클럭째가 되고, 뒤가 모두 3클럭씩 밀립니다.;
+studyBoard:close;
 
-; ===== 퀴즈 3 =====
+; ===== 퀴즈 3 (계산) =====
 changeFigure:c067/sd_explain.webp -right -next;
-고로:퀴즈 3! 명령어 파이프라인의 제어 해저드(분기 곤란)를 해결하기 위해 컴파일러가 분기 명령어 바로 뒤의 빈 슬롯(지연 슬롯)에 분기 여부와 무관한 유용한 명령어를 재배치하는 기법은?;
+고로:퀴즈 3! 이번엔 RISC의 I·A·E 파이프라인이야. LOAD로 읽은 값은 바로 다음 명령어가 쓸 수 없다는 거, 기억하지?;
+고로:LOAD R1, ADD R2←R1+R5, LOAD R4, SUB R6←R4−R7. NOP만 넣을 때와 순서를 바꿀 때, 각각 몇 클럭?;
 changeFigure:c066/sd_thinking.webp -left -next;
-choose:지연 분기 (Delayed Branch):q3_right|하드웨어 인터록 (Hardware Interlock):q3_wrong|가상 메모리 (Virtual Memory):q3_wrong|직접 메모리 접근 (DMA):q3_wrong;
+choose:NOP 7클럭, 순서 바꾸기 6클럭:q3_wrong|NOP 8클럭, 순서 바꾸기 7클럭:q3_wrong|NOP 8클럭, 순서 바꾸기 6클럭:q3_right|NOP 6클럭, 순서 바꾸기 4클럭:q3_wrong;
 label:q3_right;
 setVar:score=score+1;
 changeFigure:c067/sd_happy.webp -right -next;
 changeFigure:c066/sd_happy.webp -left -next;
-산고노미야 코코미:완벽해요! 지연 분기(Delayed Branch)는 RISC 컴파일러가 분기 직후 슬롯을 채워 파이프라인 거품(버블)을 없애는 대표 기법이에요.;
+산고노미야 코코미:완벽해요! 필요한 NOP의 개수도, 재배치의 효과도 정확히 계산했어요.;
 jumpLabel:q3_end;
 label:q3_wrong;
 changeFigure:c067/sd_surprised.webp -right -next;
 changeFigure:c066/sd_flustered.webp -left -next;
-산고노미야 코코미:정답은 지연 분기(Delayed Branch)입니다. 하드웨어 인터록은 데이터 의존성이 감지될 때 파이프라인을 자동으로 지연시키는 회로 기법이에요.;
+산고노미야 코코미:LOAD 바로 뒤에서 그 값을 쓰는 곳이 몇 군데인지부터 찾아보세요. 거기에 NOP가 들어갑니다.;
 label:q3_end;
+studyBoard:충돌: LOAD R1 → ADD,  LOAD R4 → SUB  → 두 군데|NOP 2개 → 명령어 6개: 3 + 6 − 1 = 8클럭|재배치: LOAD R1, LOAD R4, ADD, SUB  → 충돌 없음|명령어 4개: 3 + 4 − 1 = 6클럭 -title=풀이: 지연 적재와 재배치 -kind=formula -note=I·A·E 파이프라인은 k = 3 · 재배치하면 NOP 없이도 한 박자씩 벌어짐;
+changeFigure:c066/sd_explain.webp -left -next;
+산고노미야 코코미:두 LOAD를 앞으로 모으는 것이 묘책이에요. 서로의 빈틈을 메워 주니까 NOP가 필요 없어집니다.;
+studyBoard:close;
 
 ; ===== 9.6 벡터 처리 & 9.7 배열 프로세서 =====
 changeFigure:c066/explain.webp -left -next;
@@ -193,39 +207,47 @@ changeFigure:c067/sd_explain.webp -right -next;
 산고노미야 코코미:아주 정확해요. 에너지가 조금 줄었지만… 아직 괜찮아요! 마지막 두 문제까지 힘내 볼까요?;
 studyBoard:close;
 
-; ===== 퀴즈 4 =====
+; ===== 퀴즈 4 (계산) =====
 changeFigure:c067/sd_explain.webp -right -next;
-고로:퀴즈 4! 플린(Flynn)의 분류에서 벡터 프로세서와 배열 프로세서처럼 하나의 명령어 스트림으로 여러 데이터를 동시에 처리하는 구조는?;
+고로:퀴즈 4! 메모리 모듈 8개로 인터리빙했을 때, 십진 주소 46은 어느 모듈의 몇 번 워드에 있을까?;
 changeFigure:c066/sd_thinking.webp -left -next;
-choose:SISD:q4_wrong|MISD:q4_wrong|SIMD:q4_right|MIMD:q4_wrong;
+choose:모듈 6의 5번 워드:q4_right|모듈 5의 6번 워드:q4_wrong|모듈 2의 11번 워드:q4_wrong|모듈 6의 6번 워드:q4_wrong;
 label:q4_right;
 setVar:score=score+1;
 changeFigure:c067/sd_happy.webp -right -next;
 changeFigure:c066/sd_happy.webp -left -next;
-산고노미야 코코미:정답이에요! Single Instruction, Multiple Data, 즉 SIMD가 벡터·배열 프로세서의 대표 분류입니다.;
+산고노미야 코코미:정답이에요! 아래 3비트와 위쪽 비트를 정확히 나누었네요.;
 jumpLabel:q4_end;
 label:q4_wrong;
 changeFigure:c067/sd_flustered.webp -right -next;
 changeFigure:c066/sd_flustered.webp -left -next;
-산고노미야 코코미:정답은 SIMD예요. SISD는 단일 CPU, MIMD는 멀티프로세서(멀티코어)에 해당합니다.;
+산고노미야 코코미:모듈이 8개면 아래쪽 몇 비트가 모듈 번호일까요? 거기서부터 다시 풀어 봐요.;
 label:q4_end;
+studyBoard:모듈 8개 → 모듈 번호 = 주소의 아래 3비트 (8 = 2³)|46 = 101 110|아래 110 = 모듈 6,   위 101 = 5번 워드|나눗셈으로도 확인: 46 ÷ 8 = 5 나머지 6 -title=풀이: 주소 46의 위치 -kind=formula -note=모듈이 4개였다면 아래 2비트 → 모듈 2의 11번 워드;
+changeFigure:c066/sd_explain.webp -left -next;
+산고노미야 코코미:모듈 수로 나눈 나머지가 모듈 번호, 몫이 워드 번호예요. 이진수로는 비트를 자르기만 하면 되고요.;
+studyBoard:close;
 
-; ===== 퀴즈 5 (누적 응용) =====
+; ===== 퀴즈 5 (계산) =====
 changeFigure:c067/sd_explain.webp -right -next;
-고로:마지막 퀴즈 5! 파이프라인에서 명령어 인출 단계(FI)와 데이터 메모리 접근 단계(FO)가 동시에 단일 메모리에 접근하려 할 때 발생하는 해저드와 그 해결책은?;
+고로:마지막 퀴즈 5! t_n = 100ns, 세그먼트 5개, t_p = 25ns, 작업 76개. 속도 향상률과 최대 속도 향상은?;
 changeFigure:c066/sd_thinking.webp -left -next;
-choose:자원 충돌(구조적 해저드) / 명령어 메모리와 데이터 메모리 분리:q5_right|데이터 해저드 / 분기 타겟 버퍼(BTB) 도입:q5_wrong|제어 해저드 / 오퍼랜드 포워딩 도입:q5_wrong|자원 충돌 / 지연 분기 슬롯 삽입:q5_wrong;
+choose:4.75배, 최대 5배:q5_wrong|3.8배, 최대 4배:q5_right|3.8배, 최대 5배:q5_wrong|4배, 최대 4배:q5_wrong;
 label:q5_right;
 setVar:score=score+1;
 changeFigure:c067/sd_happy.webp -right -next;
 changeFigure:c066/sd_happy.webp -left -next;
-산고노미야 코코미:완벽한 전술 판단이에요! 명령어와 데이터가 단일 메모리를 다투는 것은 자원 충돌(구조적 해저드)이며, 명령어·데이터 메모리(캐시) 분리로 해결합니다.;
+산고노미야 코코미:완벽한 전술 판단이에요! t_n이 따로 주어졌다는 함정을 꿰뚫어 보았네요.;
 jumpLabel:q5_end;
 label:q5_wrong;
 changeFigure:c067/sd_surprised.webp -right -next;
 changeFigure:c066/sd_flustered.webp -left -next;
-산고노미야 코코미:세 가지 해저드와 해결책을 짝지어 기억해 두세요. 메모리 동시 접근은 자원 충돌(구조적 해저드)이고, 명령어·데이터 메모리 분리가 정석 해결책입니다.;
+산고노미야 코코미:함정에 걸렸을지도 몰라요. t_n이 따로 주어지면 k 곱하기 t_p로 바꿔 쓰면 안 됩니다.;
 label:q5_end;
+studyBoard:비파이프라인 = 76 × 100 = 7600ns|파이프라인 = (5 + 76 − 1) × 25 = 80 × 25 = 2000ns|S = 7600 ÷ 2000 = 3.8배|최대 = t_n ÷ t_p = 100 ÷ 25 = 4배 -title=풀이: 속도 향상률 -kind=formula -note=nk ÷ (k + n − 1) = 4.75는 t_n = k · t_p일 때만 쓰는 식 (여기서는 5 × 25 = 125 ≠ 100);
+changeFigure:c066/sd_explain.webp -left -next;
+산고노미야 코코미:세그먼트가 5개라고 최대 5배가 아니에요. 언제나 두 시간을 직접 구해서 나누는 것이 가장 안전한 전술입니다.;
+studyBoard:close;
 
 ; ===== 마무리 =====
 changeFigure:c066/sd_explain.webp -left -next;
