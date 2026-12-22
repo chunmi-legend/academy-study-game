@@ -12,10 +12,10 @@ changeFigure:c069/happy.webp -right -next;
 changeFigure:c062/explain.webp -left -next;
 카미사토 아야토:10.2절에서 정수는 주로 2의 보수로, 부동 소수점의 가수는 부호-절대값으로 표현해 산술 연산을 수행합니다. 2의 보수 뺄셈은 A + B' + 1로, 오버플로는 V = C_in ⊕ C_out으로 검출하지요.;
 카미사토 아야토:이제 10.3절의 하이라이트, 부호 있는 2의 보수 숫자를 부호 변환 없이 바로 곱하는 부스, Booth 곱셈 알고리즘을 봅시다.;
-studyBoard:부스(Booth) 곱셈 알고리즘 규칙 (피승수 BR, 승수 QR, 누적 AC=0, Q_n+1=0, 카운터 SC=n):|Q_n Q_n+1^수행 동작^이후 공통 동작|1 0 (연속 1의 시작)^AC ← AC + BR' + 1  (피승수 빼기)^ashr (AC, QR, Q_n+1), SC ← SC - 1|0 1 (연속 1의 끝)^AC ← AC + BR       (피승수 더하기)^ashr (AC, QR, Q_n+1), SC ← SC - 1|0 0 또는 1 1^덧셈·뺄셈 생략!^ashr (AC, QR, Q_n+1), SC ← SC - 1 -title=부스(Booth) 곱셈 알고리즘 (Mano 10.3) -kind=table -note=핵심 원리: 001110(=2^4-2^1)처럼 연속된 1 구간을 '시작점 빼기 + 끝점 더하기' 2회로 단축!;
+studyBoard:Q_n Q_n+1^수행 동작^이후 공통 동작|1 0 (연속 1의 시작)^AC ← AC + BR' + 1  (피승수 빼기)^ashr (AC, QR, Q_n+1), SC ← SC − 1|0 1 (연속 1의 끝)^AC ← AC + BR       (피승수 더하기)^ashr (AC, QR, Q_n+1), SC ← SC − 1|0 0 또는 1 1^덧셈·뺄셈 생략!^ashr (AC, QR, Q_n+1), SC ← SC − 1 -title=부스(Booth) 곱셈 알고리즘 (Mano 10.3) -kind=table -note=시작값 AC=0, Q_n+1=0, SC=n (피승수 BR, 승수 QR) · 핵심 원리: 001110(=2^4-2^1)처럼 연속된 1 구간을 '시작점 빼기 + 끝점 더하기' 2회로 단축!;
 changeFigure:c062/sd_explain.webp -left -next;
 changeFigure:c069/sd_happy.webp -right -next;
-시카노인 헤이조:오! 이거 수학 트릭이 예술인데? 예를 들어 승수에 1이 연속으로 네 번(011110) 나오면 원래 4번 더해야 하지만, 2^5 - 2^1 로 바꿔서 10일 때 한 번 빼고 01일 때 한 번 더하면 끝이잖아!;
+시카노인 헤이조:오! 이거 수학 트릭이 예술인데? 예를 들어 승수에 1이 연속으로 네 번(011110) 나오면 원래 4번 더해야 하지만, 2^5 − 2^1 로 바꿔서 10일 때 한 번 빼고 01일 때 한 번 더하면 끝이잖아!;
 카미사토 아야토:정확히 꿰뚫으셨습니다. 그리고 매 단계 끝에 논리 시프트가 아니라 반드시 부호 비트를 유지하는 산술 우측 시프트 ashr을 수행한다는 점이 핵심입니다.;
 studyBoard:close;
 
@@ -80,7 +80,7 @@ jumpLabel:q3_end;
 label:q3_wrong;
 changeFigure:c069/sd_surprised.webp -right -next;
 changeFigure:c062/sd_flustered.webp -left -next;
-카미사토 아야토:정답은 A ≥ B 입니다. 몫이 n비트 표현 범위를 초과하게 되므로, 하드웨어는 나눗셈 전에 A - B를 먼저 시험해 자리올림이 생기면(A ≥ B) 오버플로로 판정합니다.;
+카미사토 아야토:정답은 A ≥ B 입니다. 몫이 n비트 표현 범위를 초과하게 되므로, 하드웨어는 나눗셈 전에 A − B를 먼저 시험해 자리올림이 생기면(A ≥ B) 오버플로로 판정합니다.;
 label:q3_end;
 
 ; ===== 10.6~10.7 BCD(십진) 산술 장치와 가산기 =====
@@ -135,6 +135,6 @@ changeFigure:c069/sd_happy.webp -right -next;
 시카노인 헤이조:퀴즈는 5문제 중에 {score}문제 맞혔네! 계산 추리 실력이 수준급이야~;
 changeFigure:c062/happy.webp -left -next;
 changeFigure:c069/happy.webp -right -next;
-카미사토 아야토:다음 10주차에는 키라라 씨, 쿠죠 사라 대장, 고로 대장과 함께 11장 입출력 구조(핸드셰이킹, 데이지 체인 인터럽트, DMA)를 살펴보겠습니다. 수고하셨습니다.;
+카미사토 아야토:다음 10주차에는 키라라 씨, 쿠죠 사라 대장과 함께 11장 입출력 구조(핸드셰이킹, 데이지 체인 인터럽트, DMA)를 살펴보겠습니다. 수고하셨습니다.;
 setVar:lesson_ca_w09=score -global;
 end;

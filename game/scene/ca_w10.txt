@@ -97,7 +97,7 @@ label:q3_end;
 
 ; ===== 퀴즈 4 =====
 changeFigure:c068/sd_explain.webp -right -next;
-쿠죠 사라:퀴즈 4! DMA 데이터 전송 방식 중, DMA 제어기가 한 번에 1워드(1바이트)씩만 버스를 빌려 전송한 뒤 곧바로 CPU에 버스 제어권을 돌려주는 방식은?;
+쿠죠 사라:퀴즈 4! DMA 데이터 전송 방식 중, DMA 제어기가 한 번에 1워드씩만 버스를 빌려 전송한 뒤 곧바로 CPU에 버스 제어권을 돌려주는 방식은?;
 changeFigure:c073/sd_thinking.webp -left -next;
 choose:버스트 전송 (Burst Transfer):q4_wrong|폴링 전송 (Polling Transfer):q4_wrong|사이클 스틸링 (Cycle Stealing):q4_right|스트로브 전송 (Strobe Transfer):q4_wrong;
 label:q4_right;

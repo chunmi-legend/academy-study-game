@@ -75,7 +75,7 @@ changeFigure:c014/explain.webp -left -next;
 changeFigure:c063/happy.webp -right -next;
 토마:자, 여기서부터는 정리 정돈 전문가인 내가 도울게! 레지스터랑 카운터는 1장에서 배운 플립플롭을 나란히 세워 둔 순차 회로야.;
 카미사토 아야카:토마 씨, 고마워요. n비트 레지스터는 플립플롭 n개로 구성되어 n비트 이진 정보를 저장해요.;
-studyBoard:레지스터(Register): n개 플립플롭 묶음 · 병렬 로드(Load) 입력으로 갱신 제어|  Load=1 → 다음 클럭에서 새 입력 적재  /  Load=0 → 피드백으로 기존 값 유지|시프트 레지스터(Shift Register): 클럭마다 비트를 좌·우로 1칸씩 이동 (직렬 전송·곱셈/나눗셈)|이진 카운터(Binary Counter): 클럭 펄스마다 정해진 순서로 상태 증가·감소 (0 ~ 2^n - 1) -title=순차 부속품: 레지스터·시프트 레지스터·카운터 (Mano 2.4~2.6) -kind=note -note=클럭을 직접 차단하기보다 Load=0일 때 출력을 D입력으로 되먹임(피드백)해 값을 유지;
+studyBoard:레지스터(Register): n개 플립플롭 묶음 · 병렬 로드(Load) 입력으로 갱신 제어|  Load=1 → 다음 클럭에서 새 입력 적재  /  Load=0 → 피드백으로 기존 값 유지|시프트 레지스터(Shift Register): 클럭마다 비트를 좌·우로 1칸씩 이동 (직렬 전송·곱셈/나눗셈)|이진 카운터(Binary Counter): 클럭 펄스마다 정해진 순서로 상태 증가·감소 (0 ~ 2^n − 1) -title=순차 부속품: 레지스터·시프트 레지스터·카운터 (Mano 2.4~2.6) -kind=note -note=클럭을 직접 차단하기보다 Load=0일 때 출력을 D입력으로 되먹임(피드백)해 값을 유지;
 changeFigure:c014/sd_explain.webp -left -next;
 changeFigure:c063/sd_explain.webp -right -next;
 토마:여기서 시험에 잘 나오는 포인트 하나! 주 클럭은 모든 레지스터에 계속 들어가잖아? 그런데 값을 안 바꾸고 유지하고 싶을 땐 어떻게 할까?;

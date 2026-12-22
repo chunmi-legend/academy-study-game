@@ -73,7 +73,7 @@ label:q2_end;
 changeFigure:c064/explain.webp -left -next;
 changeFigure:c068/basic.webp -right -next;
 카에데하라 카즈하:이제 4.6절 시프트 마이크로 연산 세 가지를 바람의 흐름처럼 비교해 볼까요? 논리 시프트, 순환 시프트, 산술 시프트입니다.;
-studyBoard:시프트 종류^기호^동작 및 빈 자리 처리^핵심 주의점|논리 시프트^shl, shr^좌·우 이동 후 빈 자리에 무조건 0 삽입^부호 없는 데이터 이동|순환 시프트^cil, cir^밀려난 끝 비트가 반대편 끝으로 순환^비트 손실 없음|산술 시프트^ashl, ashr^부호 있는 2진수 ×2(좌) / ÷2(우)|  ashr: 최상위 부호 비트 유지(복사)  /  ashl: 부호 변화 시 오버플로(Vs = R_n-1 ⊕ R_n-2) -title=3대 시프트 마이크로 연산 비교 (Mano 4.6) -kind=table -note=산술 우측 시프트(ashr)는 음수(부호 1)일 때 왼쪽 빈 자리에 1을 채움!;
+studyBoard:시프트 종류^기호^동작 및 빈 자리 처리^핵심 주의점|논리 시프트^shl, shr^좌·우 이동 후 빈 자리에 무조건 0 삽입^부호 없는 데이터 이동|순환 시프트^cil, cir^밀려난 끝 비트가 반대편 끝으로 순환^비트 손실 없음|산술 시프트^ashl, ashr^부호 있는 2진수 ×2(좌) / ÷2(우) · ashr은 부호 비트 복사, ashl은 빈 자리에 0^ashl은 부호가 바뀌면 오버플로 (Vs = R(n-1) ⊕ R(n-2)) -title=3대 시프트 마이크로 연산 비교 (Mano 4.6) -kind=table -note=산술 우측 시프트(ashr)는 음수(부호 1)일 때 왼쪽 빈 자리에 1을 채움!;
 changeFigure:c064/sd_explain.webp -left -next;
 changeFigure:c068/sd_explain.webp -right -next;
 쿠죠 사라:산술 시프트는 임용에서 가장 함정이 많은 곳이다! 8비트 2의 보수 음수 11110100(-12)을 산술 우측 시프트 ashr 하면 부호 비트 1이 유지되어 11111010(-6)이 된다.;

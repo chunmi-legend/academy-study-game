@@ -40,7 +40,7 @@ label:q1_end;
 changeFigure:c062/explain.webp -left -next;
 changeFigure:c013/basic.webp -right -next;
 카미사토 아야토:이제 8장의 꽃, 8.5절 어드레싱 모드, 즉 주소지정방식입니다. 명령어의 주소 필드를 해석해 최종 유효 주소 EA와 피연산자를 찾는 규칙이지요.;
-studyBoard:즉시(Immediate): 명령어 주소 필드 자체가 피연산자 값 (추가 메모리 접근 0회, 상수 초기화)|직접(Direct): EA = A (메모리 1회 접근)  /  간접(Indirect): EA = M[A] (메모리 2회 접근)|레지스터(Register): 피연산자가 CPU 레지스터에 존재  /  레지스터 간접: EA = R|상대(Relative): EA = PC + A (분기 · 위치 독립 코드, 재배치 용이)|인덱스(Indexed): EA = XR + A (배열 원소 순차 접근)  /  베이스 레지스터: EA = BR + A (재배치) -title=핵심 주소지정방식과 유효 주소(EA) 공식 (Mano 8.5) -kind=table -note=상대 주소(PC+A) 계산 시 PC는 명령어 인출 직후 이미 '다음 명령어 주소'로 증가해 있음!;
+studyBoard:방식^유효 주소(EA)^접근 횟수^주로 쓰는 곳|즉시(Immediate)^없음 (주소 필드가 값)^0회^상수 초기화|직접(Direct)^EA = A^1회^변수 접근|간접(Indirect)^EA = M[A]^2회^포인터|레지스터^없음 (레지스터 안의 값)^0회^빠른 연산|레지스터 간접^EA = R^1회^포인터 · 순차 접근|상대(Relative)^EA = PC + A^1회^분기 · 재배치|인덱스(Indexed)^EA = XR + A^1회^배열 순차 접근|베이스 레지스터^EA = BR + A^1회^프로그램 재배치 -title=핵심 주소지정방식과 유효 주소(EA) 공식 (Mano 8.5) -kind=table -note=상대 주소(PC+A) 계산 시 PC는 명령어 인출 직후 이미 '다음 명령어 주소'로 증가해 있음!;
 changeFigure:c062/sd_explain.webp -left -next;
 changeFigure:c013/sd_happy.webp -right -next;
 야에 미코:잠깐, 함정 경보! 임용 계산 문제에서 상대 주소 지정 EA = PC + A 를 구할 때, PC 값은 현재 명령어 번지가 아니라 이미 인출 후 증가한 '다음 명령어 번지'라는 거! 이거 놓치면 다 틀린다?;

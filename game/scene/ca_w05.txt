@@ -13,7 +13,7 @@ changeFigure:c012/flustered.webp -left -next;
 ; ===== 5.1~5.3 명령어 코드, 8대 레지스터, 3종 명령어 =====
 changeFigure:c012/explain.webp -left -next;
 라이덴 쇼군:마노 기본 컴퓨터는 저장 프로그램 방식을 따른다. 메모리는 4096워드(4K), 한 워드는 16비트이며, 주소는 12비트다.;
-studyBoard:16비트 명령어 형식: [ I (15) | Opcode (14~12, 3비트) | Address (11~0, 12비트) ]|  I=0: 직접 주소 (Address가 곧 유효 주소)  /  I=1: 간접 주소 (M[Address]가 유효 주소)|3종 명령어 구분 (Opcode 디코딩 결과 D0~D7):|  1) 메모리 참조(D0~D6): AND, ADD, LDA, STA, BUN, BSA, ISZ|  2) 레지스터 참조(D7, I=0): CLA, CMA, INC, HLT 등 (11~0 비트로 연산 지정)|  3) 입출력 명령어(D7, I=1): INP, OUT, SKI, SKO, ION, IOF -title=기본 컴퓨터 명령어 형식과 3가지 유형 (Mano 5.1, 5.3) -kind=note -note=Opcode가 111(D7=1)이면 I=0은 레지스터 참조, I=1은 입출력 명령어!;
+studyBoard:16비트 명령어 형식: [ I (15) \| Opcode (14~12, 3비트) \| Address (11~0, 12비트) ]|  I=0: 직접 주소 (Address가 곧 유효 주소)  /  I=1: 간접 주소 (M[Address]가 유효 주소)|3종 명령어 구분 (Opcode 디코딩 결과 D0~D7):|  1) 메모리 참조(D0~D6): AND, ADD, LDA, STA, BUN, BSA, ISZ|  2) 레지스터 참조(D7, I=0): CLA, CMA, INC, HLT 등 (11~0 비트로 연산 지정)|  3) 입출력 명령어(D7, I=1): INP, OUT, SKI, SKO, ION, IOF -title=기본 컴퓨터 명령어 형식과 3가지 유형 (Mano 5.1, 5.3) -kind=note -note=Opcode가 111(D7=1)이면 I=0은 레지스터 참조, I=1은 입출력 명령어!;
 changeFigure:c012/sd_explain.webp -left -next;
 changeFigure:c013/sd_explain.webp -right -next;
 야에 미코:후후, 3비트 연산 코드로 8가지(D0~D7)를 나누는데, D0부터 D6까지 7개는 메모리 참조 명령어에 쓰고, 마지막 D7 하나에 I 비트를 결합해 레지스터 참조와 입출력 명령어로 갈랐구나?;
