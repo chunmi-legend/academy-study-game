@@ -10,135 +10,259 @@ changeFigure:c013/happy.webp -right -next;
 changeFigure:c012/flustered.webp -left -next;
 라이덴 쇼군:미코, 쓸데없는 농담은 삼가라. ...하지만 5장은 컴퓨터가 명령어 한 줄을 어떻게 읽어 실행하는지 처음부터 끝까지 드러내는 핵심 장이니 집중해야 한다.;
 
-; ===== 5.1~5.3 명령어 코드, 8대 레지스터, 3종 명령어 =====
+; ===== 5.1 명령어 코드, 직접 주소와 간접 주소 =====
 changeFigure:c012/explain.webp -left -next;
 라이덴 쇼군:마노 기본 컴퓨터는 저장 프로그램 방식을 따른다. 메모리는 4096워드(4K), 한 워드는 16비트이며, 주소는 12비트다.;
-studyBoard:16비트 명령어 형식: [ I (15) \| Opcode (14~12, 3비트) \| Address (11~0, 12비트) ]|  I=0: 직접 주소 (Address가 곧 유효 주소)  /  I=1: 간접 주소 (M[Address]가 유효 주소)|3종 명령어 구분 (Opcode 디코딩 결과 D0~D7):|  1) 메모리 참조(D0~D6): AND, ADD, LDA, STA, BUN, BSA, ISZ|  2) 레지스터 참조(D7, I=0): CLA, CMA, INC, HLT 등 (11~0 비트로 연산 지정)|  3) 입출력 명령어(D7, I=1): INP, OUT, SKI, SKO, ION, IOF -title=기본 컴퓨터 명령어 형식과 3가지 유형 (Mano 5.1, 5.3) -kind=note -note=Opcode가 111(D7=1)이면 I=0은 레지스터 참조, I=1은 입출력 명령어!;
+라이덴 쇼군:명령어도 데이터도 같은 메모리에 둔다. 제어 장치가 명령어를 하나씩 읽어 와 뜻을 풀고 실행하는 것이지.;
+studyBoard:[ I (15) \| 연산 코드 (14~12) \| 주소 (11~0) ]|주소 12비트 → 2¹² = 4096워드를 모두 가리킴|연산 코드 3비트 → 2³ = 8가지 (D0 ~ D7)|I = 0 직접 주소,  I = 1 간접 주소 -title=기본 컴퓨터의 명령어 형식 (16비트) -kind=formula -note=1 + 3 + 12 = 16비트 = 메모리 한 워드;
 changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:워드 수에서 주소 비트가 나오고, 남은 비트를 연산 코드와 I가 나눠 갖는다. 비트 배분은 언제나 이 순서로 구해라.;
+야에 미코:후후, 명령어 한 줄이 곧 연산 하나라면, 마이크로 연산은 뭐가 다른 걸까?;
+라이덴 쇼군:명령어 하나는 여러 마이크로 연산의 묶음이다. 한 클럭에 일어나는 레지스터 전송 하나하나가 마이크로 연산이지.;
+studyBoard:^직접 ADD 215^간접 ADD I 320|명령어 코드^1215^9320|주소 부분^215^320|M[320]^안 봄^05A0|유효 주소^215^5A0|피연산자^M[215]^M[5A0]|피연산자까지 메모리 참조^1번^2번 -title=직접 주소와 간접 주소 (주소는 16진수) -kind=table -note=유효 주소(EA) = 피연산자가 실제로 있는 주소, 분기 명령이면 뛰어갈 주소;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:직접 주소는 주소 부분이 곧 유효 주소다. 간접 주소는 그 번지를 열어 보면 진짜 주소가 적혀 있다.;
+라이덴 쇼군:메모리 워드는 16비트지만 주소로 쓸 때는 아래 12비트만 쓴다. 그래서 05A0에서 5A0을 얻는 것이다.;
+야에 미코:편지를 뜯었더니 「진짜 편지는 다른 서랍에」라고 적혀 있는 셈이네. 내가 좋아하는 장난이야~;
+
+; ===== 5.2 레지스터와 공통 버스 =====
 changeFigure:c013/sd_explain.webp -right -next;
-야에 미코:후후, 3비트 연산 코드로 8가지(D0~D7)를 나누는데, D0부터 D6까지 7개는 메모리 참조 명령어에 쓰고, 마지막 D7 하나에 I 비트를 결합해 레지스터 참조와 입출력 명령어로 갈랐구나?;
-라이덴 쇼군:그렇다. 16비트라는 한정된 틀 안에 25개 명령어를 모두 담아낸 정교한 질서다. 이제 기본 컴퓨터의 핵심 레지스터 8종을 숙지해라.;
-studyBoard:레지스터^비트 수^핵심 역할|PC (Program Counter)^12비트^다음에 실행할 명령어의 메모리 주소 보유|AR (Address Register)^12비트^메모리에 접근할 유효 주소(EA) 보유|IR (Instruction Register)^16비트^메모리에서 인출한 현재 명령어 코드 저장|DR (Data Register)^16비트^메모리에서 읽어 온 피연산자 데이터 저장|AC (Accumulator)^16비트^산술·논리 연산의 중심이 되는 누산기|TR(16) · INPR(8) · OUTR(8)^16/8/8^임시 저장 · 입력 문자 · 출력 문자 레지스터 -title=기본 컴퓨터 8대 레지스터 (Mano 표 5-1) -kind=table -note=메모리 주소에 직접 연결된 레지스터는 오직 AR뿐! (그래서 T0: AR ← PC 필수);
+studyBoard:레지스터^비트^역할|PC^12^다음에 실행할 명령어의 주소|AR^12^메모리에 접근할 주소|IR^16^읽어 온 명령어|DR^16^메모리에서 읽은 피연산자|AC^16^연산의 중심이 되는 누산기|TR^16^임시 데이터|INPR · OUTR^8^입력 문자 · 출력 문자 -title=기본 컴퓨터의 레지스터 (Mano 표 5-1) -kind=table -note=주소를 담으면 12비트, 워드를 담으면 16비트, 문자를 담으면 8비트;
 changeFigure:c012/sd_explain.webp -left -next;
 라이덴 쇼군:특히 PC와 AR은 4096워드 주소를 담으므로 12비트, IR·DR·AC·TR은 한 워드 크기인 16비트, INPR과 OUTR은 8비트 문자용이라는 비트 수까지 정확히 기억해라.;
+야에 미코:어머, 그런데 레지스터마다 서로 전선을 이으면 엉망이 되지 않겠니?;
+라이덴 쇼군:그래서 16비트 공통 버스 하나를 함께 쓴다. 누가 버스에 값을 올릴지는 선택 신호 S2 S1 S0이 정한다.;
+studyBoard:S2 S1 S0^버스에 올라가는 것^S2 S1 S0^버스에 올라가는 것|000^없음^100^AC|001^AR^101^IR|010^PC^110^TR|011^DR^111^메모리 (Read 필요) -title=공통 버스 선택 신호 S2 S1 S0 -kind=table -note=받는 쪽은 LD 신호로 정함 · AR, PC가 버스에 오를 때 위 4비트는 0;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:보내는 쪽은 S2 S1 S0이, 받는 쪽은 LD가 정한다. AR에 PC를 옮기려면 010을 넣고 AR의 LD를 켠다.;
+라이덴 쇼군:LD는 적재, INR은 1 증가, CLR은 0으로 지우기다. IR과 OUTR은 LD만 있으니 스스로 증가하지 못한다.;
+studyBoard:된다: DR ← AC,  AC ← DR   (버스 = AC, DR은 가산 논리 회로로)|안 된다: IR ← M[PC]   → AR ← PC,  그다음 IR ← M[AR]|안 된다: AC ← M[AR]   → DR ← M[AR],  그다음 AC ← DR|안 된다: AC ← AC + TR → DR ← TR,  그다음 AC ← AC + DR -title=한 클럭에 되는 것과 안 되는 것 -kind=note -note=이유 두 가지: 메모리 주소는 AR에서만, AC의 입력은 가산 논리 회로에서만;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:메모리 주소 입력에는 AR만 이어져 있다. AC는 버스에서 직접 받지 못하고 가산 논리 회로를 거쳐야 한다.;
+라이덴 쇼군:DR과 AC의 맞바꿈이 한 클럭에 되는 까닭도 이것이다. 한쪽은 버스로, 한쪽은 가산 논리 회로로 지나가니 부딪치지 않는다.;
+야에 미코:「왜 두 단계로 나누는가」를 물으면, 길이 하나뿐이라서라고 답하면 되겠네. 똑똑하구나, 꼬마야.;
 studyBoard:close;
 
-; ===== 퀴즈 1 (기입형) =====
+; ===== 5.3 컴퓨터 명령어와 16진 코드 =====
+changeFigure:c012/explain.webp -left -next;
+야에 미코:후후, 3비트 연산 코드로 8가지(D0~D7)를 나누는데, D0부터 D6까지 7개는 메모리 참조 명령어에 쓰고, 마지막 D7 하나에 I 비트를 결합해 레지스터 참조와 입출력 명령어로 갈랐구나?;
+라이덴 쇼군:그렇다. 메모리 참조 7개, 레지스터 참조 12개, 입출력 6개. 합쳐서 25개다. 이제 코드를 보고 뜻을 읽어 보아라.;
+studyBoard:종류^조건^첫 자리^나머지 12비트|메모리 참조^D7 = 0, I = 0^0 ~ 6^주소 (직접)|메모리 참조^D7 = 0, I = 1^8 ~ E^주소 (간접)|레지스터 참조^D7 = 1, I = 0^7^할 일을 1비트로 표시|입출력^D7 = 1, I = 1^F^할 일을 1비트로 표시 -title=명령어 세 종류와 16진 첫 자리 -kind=table -note=AND 0 · ADD 1 · LDA 2 · STA 3 · BUN 4 · BSA 5 · ISZ 6 (간접이면 + 8);
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:16진수 첫 자리에 I와 연산 코드가 모두 들어 있다. 첫 자리가 8 이상이면 I가 1이니, 8을 빼면 연산 코드가 나온다.;
+studyBoard:코드^첫 자리의 2진수^뜻|1215^0 001^ADD 215 (직접)|B40C^1 011^STA I 40C (간접)|C2A0^1 100^BUN I 2A0 (간접)|7020^0 111^INC (레지스터 참조)|F200^1 111^SKI (입출력) -title=16진 코드 읽기 연습 -kind=table -note=7과 F는 I와 상관없이 주소가 아님 · 간접 주소로 읽으면 함정에 빠짐;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:B는 이진수로 1011이다. I는 1, 연산 코드는 011이니 간접 STA다. 이 풀이를 손에 익혀라.;
+야에 미코:명령어가 겨우 25개인데 정말 모든 계산을 할 수 있니? 뺄셈 명령어도 안 보이는걸~;
+studyBoard:LDA B   → AC = 9|CMA     → AC = 9의 1의 보수|INC     → AC = 9의 2의 보수 (−9)|ADD A   → AC = −9 + 30 = 21 -title=뺄셈 명령어 없이 뺄셈하기 (30 − 9) -kind=formula -note=명령어 집합의 완전성: 연산 · 자료 이동 · 조건 검사와 제어 · 입출력을 모두 갖춤;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:보수를 취하고 1을 더하면 음수가 된다. 거기에 더하면 곧 뺄셈이다. 필요한 네 부류가 모두 있으면 완전한 명령어 집합이라 한다.;
+studyBoard:close;
+
+; ===== 퀴즈 1 (기입형 계산) =====
 changeFigure:c013/sd_explain.webp -right -next;
-야에 미코:자, 첫 번째 문제~ 마노 기본 컴퓨터에서 다음에 실행할 명령어의 메모리 주소를 보관하고, 명령어 인출 직후 1씩 증가하는 12비트 레지스터의 영문 약자는 무엇일까?;
+야에 미코:자, 첫 번째 문제~ 메모리 31C번지에 05B7이 들어 있어. 명령어 코드 A31C의 유효 주소는 얼마일까?;
 changeFigure:c012/sd_thinking.webp -left -next;
-getUserInput:q1_ans -title=다음에 실행할 명령어의 메모리 주소를 저장하는 12비트 레지스터의 약자는? -answer=PC|pc|프로그램 카운터|Program Counter -right=q1_right -wrong=q1_wrong -hint=Program Counter의 두 글자 약자입니다;
+getUserInput:q1_ans -title=M[31C] = 05B7일 때, 명령어 코드 A31C의 유효 주소는? (16진수) -answer=05B7|5B7 -right=q1_right -wrong=q1_wrong -hint=첫 자리 A = 1010이에요. 맨 앞 비트가 I입니다;
 label:q1_right;
 setVar:score=score+1;
 changeFigure:c013/sd_happy.webp -right -next;
 changeFigure:c012/sd_happy.webp -left -next;
-라이덴 쇼군:정확하다. PC, 프로그램 카운터다. AR은 현재 메모리 접근 주소, IR은 현재 인출된 명령어를 담는 레지스터와 헷갈리지 마라.;
+라이덴 쇼군:정확하다. 첫 자리 A에서 간접 주소임을 읽어 냈군. 훌륭한 눈이다.;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c013/sd_surprised.webp -right -next;
 changeFigure:c012/sd_flustered.webp -left -next;
-라이덴 쇼군:집중이 흐트러졌군. 다음 명령어 주소를 기억하는 것은 PC(프로그램 카운터)다. AR은 메모리 주소 레지스터, IR은 명령어 레지스터다.;
+라이덴 쇼군:집중이 흐트러졌군. 첫 자리 A를 이진수로 풀고, I가 0인지 1인지부터 다시 보아라.;
 label:q1_end;
+studyBoard:A = 1 010 → I = 1 (간접), 연산 코드 010 = LDA|주소 부분 = 31C|M[31C] = 05B7 → 아래 12비트 = 5B7|유효 주소 = 5B7,  실행하면 AC ← M[5B7] -title=풀이: A31C의 유효 주소 -kind=formula -note=I = 0인 231C였다면 유효 주소는 31C;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:31C는 주소가 적힌 곳일 뿐, 데이터가 있는 곳은 5B7이다. 간접 주소에서는 한 번 더 들여다보아라.;
+studyBoard:close;
 
-; ===== 5.4~5.6 타이밍, 명령어 사이클, 메모리 참조 명령어 =====
+; ===== 5.4 타이밍과 제어 =====
 changeFigure:c012/explain.webp -left -next;
 changeFigure:c013/basic.webp -right -next;
 라이덴 쇼군:이제 5장의 심장, 5.4절 타이밍과 5.5절 명령어 사이클이다. 순차 카운터 SC가 T0, T1, T2, T3 순으로 타이밍 신호를 만들어 낸다.;
-studyBoard:T0 (인출 1): AR ← PC                      (PC 주소를 메모리 주소 레지스터 AR로)|T1 (인출 2): IR ← M[AR],  PC ← PC + 1     (명령어 인출과 동시에 다음 주소로 PC 증가)|T2 (해독):   D0~D7 ← Decode IR(12-14),  AR ← IR(0-11),  I ← IR(15)|D7'·I·T3 (간접): AR ← M[AR]               (간접 주소면 메모리에서 유효 주소를 한 번 더 읽음)|실행 완료 후: 반드시 SC ← 0 으로 초기화해 다음 명령어의 T0 시작! -title=명령어 사이클 RTL (Fetch → Decode → Indirect → Execute) -kind=formula -note=임용 최빈출 서술·기입 RTL! T0·T1·T2·D7'IT3를 통째로 암기;
+studyBoard:IR(14~12) → 3×8 디코더 → D0 ~ D7  (어떤 명령어인가)|순차 카운터 SC (4비트) → 4×16 디코더 → T0 ~ T15  (몇 번째 클럭인가)|D · T · I · IR(11~0) → 제어 논리 게이트 → 제어 신호|예) D3T4: SC ← 0   → 명령어 D3은 T4에서 끝나고 T0으로 -title=제어 장치의 구성 -kind=note -note=콜론 앞이 제어 함수(조건), 뒤가 그 순간 일어나는 마이크로 연산;
 changeFigure:c012/sd_explain.webp -left -next;
-changeFigure:c013/sd_happy.webp -right -next;
-야에 미코:어머, 이거 임용 시험지에 그대로 나오는 명장면이네~ T0에서 왜 바로 IR←M[PC]를 못 쓰고 AR←PC를 거치는지 아니? 메모리의 주소 입력선은 오직 AR에만 연결돼 있거든!;
-라이덴 쇼군:그리고 T2에서 명령어를 해독한 뒤, 메모리 참조 명령어(D7'=1)이면서 간접 비트 I=1이면 T3에서 AR ← M[AR]을 한 번 더 수행해 최종 유효 주소를 가져온다.;
-라이덴 쇼군:5.6절의 메모리 참조 명령어 중 특히 시험에 잘 나오는 세 가지를 짚어 주겠다. ADD, BSA, ISZ다.;
-studyBoard:ADD (D1): D1T4: DR ← M[AR]  /  D1T5: AC ← AC + DR, SC ← 0|BUN (D4): D4T4: PC ← AR, SC ← 0   (무조건 분기)|BSA (D5): D5T4: M[AR] ← PC, AR ← AR + 1  /  D5T5: PC ← AR, SC ← 0 (서브루틴 복귀주소 저장 후 분기)|ISZ (D6): 메모리 값 +1 후 0이면 PC ← PC + 1 (다음 명령어 건너뛰기 · 루프 카운터!) -title=주요 메모리 참조 명령어 RTL (Mano 5.6) -kind=note -note=BSA는 M[AR]에 복귀 주소 PC를 저장하고 AR+1부터 서브루틴을 실행!;
+라이덴 쇼군:D는 무엇을 하는지, T는 몇 번째 순간인지를 말한다. D3T4는 명령어 D3의 T4 순간이라는 뜻이다.;
+studyBoard:^하드와이어^마이크로 프로그램|제어 신호를 만드는 것^게이트, 디코더, 플립플롭^제어 메모리에 저장된 프로그램|속도^빠름^상대적으로 느림|설계를 바꿀 때^배선을 다시 해야 함^제어 메모리 내용만 갱신|다루는 곳^5장 기본 컴퓨터^7장 -title=하드와이어 제어와 마이크로 프로그램 제어 -kind=table -note=장단점이 정반대: 속도 대 융통성;
+changeFigure:c012/sd_explain.webp -left -next;
+야에 미코:번개처럼 빠르지만 고집불통인 하드와이어라... 누구를 닮았는데? 후후.;
+라이덴 쇼군:...흠. 융통성이 없다는 말로 들리는군. 계속하겠다.;
+
+; ===== 5.5 명령어 사이클 =====
+studyBoard:시간^레지스터 전송문^S2S1S0^켜지는 신호|T0^AR ← PC^010^AR의 LD|T1^IR ← M[AR], PC ← PC + 1^111^Read, IR의 LD, PC의 INR|T2^AR ← IR(0~11), I ← IR(15), 디코드^101^AR의 LD|D7'IT3^AR ← M[AR]^111^Read, AR의 LD -title=인출과 해독, 그때 켜지는 신호 -kind=table -note=T1에서 PC는 버스를 쓰지 않고 스스로 증가 → 그래서 동시에 가능;
+changeFigure:c012/sd_explain.webp -left -next;
+야에 미코:T0에서 왜 바로 메모리를 읽지 못하고 AR에 PC를 옮기는지 아니? 아까 배운 그 외길 때문이란다.;
+라이덴 쇼군:T1의 두 동작이 겹치지 않는 까닭도 보아라. 버스는 명령어가 쓰고, PC는 버스 없이 자기 카운터로 증가한다.;
+studyBoard:D7'IT3 : AR ← M[AR]   (메모리 참조, 간접)|D7'I'T3 : 아무 일도 하지 않음   (메모리 참조, 직접)|D7I'T3 : 레지스터 참조 명령어 실행, SC ← 0|D7IT3 : 입출력 명령어 실행, SC ← 0 -title=T3에서 갈라지는 네 갈래 -kind=formula -note=메모리 참조는 T4부터 실행 · 직접 주소도 T3을 그냥 보내므로 간접과 클럭 수가 같음;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:직접 주소라도 T3을 건너뛰지 않는다. 한 클럭을 쉬고 T4에서 실행을 시작하지. 그래서 간접과 걸리는 클럭 수가 같다.;
+studyBoard:코드^하는 일^코드^하는 일|7800 CLA^AC ← 0^7020 INC^AC ← AC + 1|7400 CLE^E ← 0^7010 SPA^AC(15) = 0이면 건너뜀|7200 CMA^AC를 보수로^7008 SNA^AC(15) = 1이면 건너뜀|7100 CME^E를 보수로^7004 SZA^AC = 0이면 건너뜀|7080 CIR^E와 함께 오른쪽 순환^7002 SZE^E = 0이면 건너뜀|7040 CIL^E와 함께 왼쪽 순환^7001 HLT^S ← 0 (정지) -title=레지스터 참조 명령어 12개 (T3에 끝) -kind=table -note=공통 조건 r = D7I'T3 · CLA는 rB11, CMA는 rB9처럼 켜진 비트로 구별;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:건너뛰기는 PC를 한 번 더 증가시키는 것이다. T1에서 이미 1이 늘었으니, 모두 2가 늘어 다음 명령어를 지나친다.;
+studyBoard:AC = 1000 1100 0000 0101,  E = 0|CIR: E가 맨 앞으로, 맨 끝 비트가 E로|→ AC = 0100 0110 0000 0010 = 4602,  E = 1|CIL: 맨 앞 비트가 E로, E가 맨 끝으로|→ AC = 0001 1000 0000 1010 = 180A,  E = 1 -title=순환 시프트 (AC = 8C05, E = 0) -kind=formula -note=AC 16비트 + E 1비트 = 17비트가 한 바퀴를 돈다;
+changeFigure:c012/sd_explain.webp -left -next;
+야에 미코:E까지 끼워서 17명이 둥글게 앉아 한 칸씩 자리를 옮기는 거네. 나란히 두고 화살표를 그리면 안 틀린단다.;
+
+; ===== 5.6 메모리 참조 명령어 =====
+라이덴 쇼군:이제 T4부터의 실행이다. 데이터를 AC에 넣는 세 명령어는 모두 먼저 DR로 읽어 온다. 길이 그것뿐이기 때문이지.;
+studyBoard:명령어^T4^T5|AND (D0)^DR ← M[AR]^AC ← AC ∧ DR|ADD (D1)^DR ← M[AR]^AC ← AC + DR,  E ← 캐리|LDA (D2)^DR ← M[AR]^AC ← DR|STA (D3)^M[AR] ← AC^(T4에 끝) -title=데이터를 다루는 명령어의 실행 -kind=table -note=각 명령어의 마지막 단계에는 SC ← 0이 함께 일어남;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:STA는 AC에서 버스로, 버스에서 메모리로 바로 갈 수 있으니 한 단계다. 들어오는 길과 나가는 길이 다르다는 점을 보아라.;
+studyBoard:명령어^T4^T5^T6|BUN (D4)^PC ← AR^^|BSA (D5)^M[AR] ← PC, AR ← AR + 1^PC ← AR^|ISZ (D6)^DR ← M[AR]^DR ← DR + 1^M[AR] ← DR -title=흐름을 바꾸는 명령어의 실행 -kind=table -note=ISZ는 T6에서 DR = 0이면 PC ← PC + 1도 함께 · 마지막 단계에 SC ← 0;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:메모리 값을 그 자리에서 늘릴 수는 없다. 그래서 ISZ는 DR로 읽고, 늘리고, 다시 쓰는 세 단계를 거친다.;
+야에 미코:표만 보면 졸리지? 실제 숫자를 넣어 보자꾸나. 아까 그 ADD I 320이야.;
+studyBoard:시간^바뀌는 값|T0^AR = 041|T1^IR = 9320,  PC = 042|T2^AR = 320,  I = 1,  D1 = 1|T3^AR = 5A0   (M[320] = 05A0)|T4^DR = 0019   (M[5A0] = 0019)|T5^AC = 0025 + 0019 = 003E,  E = 0,  SC = 0 -title=ADD I 320 추적 (PC = 041, AC = 0025) -kind=table -note=16진수 덧셈: 5 + 9 = E,  2 + 1 = 3;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:AR이 041, 320, 5A0으로 세 번 바뀐다. 명령어의 주소, 주소가 적힌 곳, 데이터가 있는 곳. 이 흐름이 명령어 사이클의 전부다.;
+studyBoard:명령어^끝나는 때^클럭^참조 (직접)^참조 (간접)|AND, ADD, LDA^T5^6^2^3|STA^T4^5^2^3|BUN^T4^5^1^2|BSA^T5^6^2^3|ISZ^T6^7^3^4|레지스터 참조 · 입출력^T3^4^1^없음 -title=명령어별 클럭 수와 메모리 참조 횟수 -kind=table -note=T0부터 세므로 T5에 끝나면 6클럭 · 참조 횟수에는 명령어 인출 1번 포함;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:T0부터 세는 것을 잊지 마라. T5에서 끝나면 6클럭이다. 가장 긴 ISZ도 T6에서 끝나니 7클럭이지.;
+야에 미코:간접 주소는 메모리를 한 번 더 보지만 클럭 수는 그대로. 시험지에서 헷갈리기 딱 좋은 자리네~;
+studyBoard:T1 뒤: PC = 031  ← 돌아올 주소|T4: M[2A0] ← 031,  AR ← 2A0 + 1 = 2A1|T5: PC ← 2A1   → 서브루틴 시작|돌아올 때: BUN I 2A0  → AR ← M[2A0] = 031 → PC ← 031 -title=BSA 2A0 추적 (030번지에서 실행) -kind=formula -note=첫 칸 2A0은 복귀 주소를 적는 자리, 실제 명령어는 2A1부터;
 changeFigure:c012/sd_explain.webp -left -next;
 라이덴 쇼군:BSA는 서브루틴을 호출할 때 복귀 주소 PC를 M[AR]에 먼저 저장하고 AR+1로 분기한다. 돌아올 때는 간접 BUN 명령어로 M[AR]에 적힌 복귀 주소로 되돌아오는 구조지.;
+라이덴 쇼군:다만 복귀 주소를 적는 칸이 하나뿐이다. 서브루틴이 자기를 다시 부르면 덮어써지니, 재귀 호출에는 쓸 수 없다.;
+studyBoard:주소^명령어^1바퀴^2바퀴^3바퀴|100^ADD 200^실행^실행^실행|101^ISZ 300^FFFE^FFFF^0000 → 건너뜀|102^BUN 100^100으로^100으로^실행 안 함|103^다음 일^^^여기로 -title=ISZ로 세 번 반복하기 (M[300] = FFFD = −3) -kind=table -note=n번 반복하려면 카운터에 −n의 2의 보수를 넣어 둠;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:마이너스 3에서 시작해 1씩 늘리면 세 번째에 0이 된다. 그때 BUN을 건너뛰어 반복에서 벗어나는 것이다.;
+야에 미코:단것을 딱 세 접시만 먹겠다고 세어 두는 거랑 같네. 에이는 늘 0이 되기 전에 다시 채워 넣지만~;
+라이덴 쇼군:미코...! 다음은 퀴즈다. 어서 내도록 해라.;
 studyBoard:close;
 
-; ===== 퀴즈 2 =====
+; ===== 퀴즈 2 (계산) =====
 changeFigure:c013/sd_explain.webp -right -next;
-야에 미코:퀴즈 2! 마노 기본 컴퓨터의 명령어 인출(Fetch) 단계 T0와 T1에서 수행되는 마이크로 연산으로 올바르게 짝지어진 것은?;
+야에 미코:퀴즈 2! 0C8번지에 있는 BSA 2F0(직접 주소)을 실행했어. 끝난 뒤 M[2F0]과 PC의 값은?;
 changeFigure:c012/sd_thinking.webp -left -next;
-choose:[T0] IR ← M[PC] / [T1] AR ← PC + 1:q2_wrong|[T0] AR ← PC / [T1] IR ← M[AR], PC ← PC + 1:q2_right|[T0] DR ← M[AR] / [T1] AC ← DR, SC ← 0:q2_wrong|[T0] AR ← IR(0-11) / [T1] AR ← M[AR]:q2_wrong;
+choose:M[2F0] = 0C8, PC = 2F1:q2_wrong|M[2F0] = 0C9, PC = 2F0:q2_wrong|M[2F0] = 0C9, PC = 2F1:q2_right|M[2F0] = 2F1, PC = 0C9:q2_wrong;
 label:q2_right;
 setVar:score=score+1;
 changeFigure:c013/sd_happy.webp -right -next;
 changeFigure:c012/sd_happy.webp -left -next;
-라이덴 쇼군:완벽하다! T0에서 AR←PC, T1에서 IR←M[AR]과 동시에 PC←PC+1이 수행된다. 이 두 줄은 자다가도 쓸 수 있어야 한다.;
+라이덴 쇼군:완벽하다! T1에서 이미 PC가 늘었다는 것과, 첫 칸을 비켜 간다는 것을 모두 지켰군.;
 jumpLabel:q2_end;
 label:q2_wrong;
 changeFigure:c013/sd_surprised.webp -right -next;
 changeFigure:c012/sd_flustered.webp -left -next;
-라이덴 쇼군:다시 새겨라. 메모리 주소 입력은 AR만 연결되어 있으므로 T0에서는 AR←PC, T1에서는 IR←M[AR]과 PC←PC+1이 정답이다.;
+라이덴 쇼군:다시 새겨라. BSA가 저장할 때 PC는 이미 다음 명령어를 가리키고, 서브루틴은 저장한 칸의 다음부터다.;
 label:q2_end;
+studyBoard:T1: PC ← 0C8 + 1 = 0C9|T2: AR ← 2F0|T4: M[2F0] ← PC = 0C9,  AR ← 2F1|T5: PC ← AR = 2F1 -title=풀이: BSA 2F0 -kind=formula -note=끝에서 BUN I 2F0을 실행하면 PC = 0C9로 돌아옴;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:0C8을 저장한다면 돌아와서 BSA를 또 실행하게 된다. 끝없이 맴도는 영원 따위는 필요 없다.;
+studyBoard:close;
 
-; ===== 퀴즈 3 =====
+; ===== 퀴즈 3 (기입형 계산) =====
 changeFigure:c013/sd_explain.webp -right -next;
-야에 미코:퀴즈 3! D7'·I·T3 조건이 참일 때 수행되는 마이크로 연산 AR ← M[AR] 은 어떤 역할을 하는 걸까?;
+야에 미코:퀴즈 3! LDA I 200, ADD 201, STA 202, INC. 이 네 명령어를 차례로 실행하면 모두 몇 클럭이 걸릴까?;
 changeFigure:c012/sd_thinking.webp -left -next;
-choose:간접 주소 지정에서 메모리로부터 최종 유효 주소를 읽어 AR에 저장한다:q3_right|입출력 장치에서 8비트 문자를 입력받아 AC에 저장한다:q3_wrong|서브루틴의 복귀 주소를 0번지에 저장한다:q3_wrong|누산기 AC의 내용을 0으로 초기화한다:q3_wrong;
+getUserInput:q3_ans -title=LDA I 200, ADD 201, STA 202, INC를 차례로 실행할 때 전체 클럭 수는? (숫자만) -answer=21클럭|21 -right=q3_right -wrong=q3_wrong -hint=명령어마다 SC ← 0이 나오는 때를 찾고, T0부터 세어 보세요;
 label:q3_right;
 setVar:score=score+1;
 changeFigure:c013/sd_happy.webp -right -next;
 changeFigure:c012/sd_happy.webp -left -next;
-야에 미코:후후, 꿰뚫어 봤네! 메모리 참조 명령어(D7'=1)이면서 간접 비트 I=1일 때, 메모리에서 한 번 더 주소를 꺼내 오는 간접 사이클이야.;
+야에 미코:어머, 간접 주소에도 넘어가지 않았네? 후후, 놀릴 거리가 줄어서 아쉬운걸.;
 jumpLabel:q3_end;
 label:q3_wrong;
-changeFigure:c013/sd_flustered.webp -right -next;
-changeFigure:c012/sd_flustered.webp -left -next;
-라이덴 쇼군:정답은 첫 번째다. D7'=1은 메모리 참조 명령어, I=1은 간접 주소를 뜻하므로 T3에서 AR←M[AR]로 유효 주소를 읽어 온다.;
-label:q3_end;
-
-; ===== 5.7 입출력과 인터럽트 사이클 =====
-changeFigure:c012/explain.webp -left -next;
-changeFigure:c013/basic.webp -right -next;
-라이덴 쇼군:마지막으로 5.7절 입출력과 인터럽트 사이클이다. CPU는 매우 빠르고 키보드·프린터는 매우 느리므로, 동기화를 위해 입력 플래그 FGI와 출력 플래그 FGO를 둔다.;
-라이덴 쇼군:CPU가 매번 플래그를 검사하는 프로그램 제어 입출력은 시간 낭비가 크다. 그래서 입출력 준비가 되었을 때 장치가 CPU를 부르는 인터럽트, Interrupt를 사용한다.;
-studyBoard:인터럽트 발생 조건: IEN=1 이고 (FGI=1 또는 FGO=1) 이며 T0~T2가 아닐 때 → R ← 1|인터럽트 사이클 (R=1일 때 명령어 사이클 대신 실행):|  R·T0 : AR ← 0,  TR ← PC           (복귀 주소 PC를 TR에 대피, 저장할 0번지 지정)|  R·T1 : M[AR] ← TR,  PC ← 0        (메모리 0번지에 복귀 주소 저장)|  R·T2 : PC ← PC + 1,  IEN ← 0,  R ← 0,  SC ← 0   (1번지 ISR로 분기, 추가 인터럽트 금지) -title=기본 컴퓨터 인터럽트 사이클 RTL (Mano 5.7) -kind=formula -note=복귀 주소는 0번지에 저장, 인터럽트 서비스 루틴(ISR)은 1번지부터 시작!;
-changeFigure:c012/sd_explain.webp -left -next;
 changeFigure:c013/sd_surprised.webp -right -next;
-야에 미코:오호, 복귀 주소 PC를 메모리 0번지에 안전하게 맡겨 두고, 1번지로 점프해서 인터럽트 서비스 루틴을 실행하는구나? 그동안 또 끼어들지 못하게 IEN을 0으로 끄는 센스까지!;
-라이덴 쇼군:정확하다. 서비스 루틴이 끝나면 ION으로 인터럽트를 다시 켜고, 간접 BUN 0 명령어로 0번지에 보관해 둔 원래 PC 주소로 돌아와 중단된 작업을 이어 간다.;
+changeFigure:c012/sd_flustered.webp -left -next;
+라이덴 쇼군:각 명령어가 어느 T에서 끝나는지 적어 보아라. T0부터 세므로 거기에 1을 더하면 클럭 수다.;
+label:q3_end;
+studyBoard:명령어^끝나는 때^클럭|LDA I 200^T5 (간접이어도 같음)^6|ADD 201^T5^6|STA 202^T4^5|INC^T3^4|합계^^21 -title=풀이: 네 명령어의 클럭 수 -kind=table -note=한 타이밍 신호 = 한 클럭, 인터럽트는 없다고 봄;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:LDA가 간접이라고 1을 더했다면 함정에 빠진 것이다. T3은 직접이든 간접이든 지나가는 자리다.;
 studyBoard:close;
 
-; ===== 퀴즈 4 =====
+; ===== 5.7 입출력과 인터럽트 =====
+changeFigure:c012/explain.webp -left -next;
+changeFigure:c013/basic.webp -right -next;
+라이덴 쇼군:이제 5.7절 입출력과 인터럽트다. CPU는 빠르고 키보드와 프린터는 느리니, 서로 준비되었는지 알리는 플래그가 필요하다.;
+studyBoard:코드^하는 일|F800 INP^AC(0~7) ← INPR,  FGI ← 0|F400 OUT^OUTR ← AC(0~7),  FGO ← 0|F200 SKI^FGI = 1이면 건너뜀|F100 SKO^FGO = 1이면 건너뜀|F080 ION^IEN ← 1 (인터럽트 허용)|F040 IOF^IEN ← 0 (인터럽트 금지) -title=입출력 명령어 6개 (T3에 끝) -kind=table -note=FGI = 1: 새 글자가 들어와 있음 · FGO = 1: 다음 글자를 내보내도 됨;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:플래그는 장치가 1로 세우고, CPU가 문자를 옮기면서 0으로 내린다. FGI가 1인 동안 새 글자는 INPR에 들어오지 못한다.;
+studyBoard:050 SKI   ← FGI가 1이면 다음을 건너뜀|051 BUN 050  ← 아직이면 되돌아가 또 검사|052 INP   ← 글자 받기|초당 50글자 장치 → 한 글자에 20000µs|명령어 하나 4µs → 한 번 검사(SKI + BUN)에 8µs|20000 ÷ 8 = 2500번을 헛되이 검사 -title=프로그램 제어 입출력은 왜 느린가 -kind=note -note=해결책: 준비되면 장치가 CPU를 부르게 함 = 인터럽트;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:글자 하나를 받으려고 2500번을 묻는 꼴이다. 그래서 CPU는 자기 일을 하고, 준비된 장치가 CPU를 부르게 한다.;
+야에 미코:원고 다 됐냐고 2500번 물어보는 편집장이라니, 끔찍하네~ 다 쓰면 작가가 찾아오는 게 맞지.;
+studyBoard:T0'T1'T2'(IEN)(FGI + FGO) : R ← 1|RT0 : AR ← 0,  TR ← PC|RT1 : M[AR] ← TR,  PC ← 0|RT2 : PC ← PC + 1,  IEN ← 0,  R ← 0,  SC ← 0 -title=인터럽트가 걸리는 조건과 사이클 -kind=formula -note=R = 0일 때만 인출하므로, 인출의 조건은 이제 R'T0, R'T1, R'T2가 됨;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:R이 1이면 명령어를 인출하는 대신 이 세 단계를 거친다. 복귀 주소는 0번지에 적고, PC는 1번지를 가리킨다.;
+라이덴 쇼군:T0, T1, T2에서 R을 세우지 않는 까닭은, 인출 도중에 R이 바뀌면 두 사이클의 동작이 뒤섞이기 때문이다.;
+studyBoard:때^값|1A3 실행을 마침^PC = 1A4,  R = 1|RT0^AR = 000,  TR = 01A4|RT1^M[000] = 01A4,  PC = 000|RT2^PC = 001,  IEN = 0,  R = 0|001번지: BUN 600^PC = 600 → 서비스 루틴 시작|루틴의 끝: ION^IEN = 1|루틴의 끝: BUN I 000^PC = M[000] = 1A4 → 원래 자리로 -title=인터럽트 추적 (1A3번지 실행 중에 발생) -kind=table -note=하던 명령어는 끝까지 마친 뒤에 인터럽트 사이클로 들어감;
+changeFigure:c012/sd_explain.webp -left -next;
+야에 미코:1번지에는 명령어 하나만 들어갈 자리니까, 진짜 서비스 루틴으로 가는 BUN을 적어 두는 거구나?;
+라이덴 쇼군:그렇다. RT2에서 IEN을 0으로 내리는 까닭도 중요하다. 또 인터럽트가 걸리면 0번지의 복귀 주소가 덮어써지기 때문이다.;
+라이덴 쇼군:ION 바로 뒤에 새 인터럽트가 와도 안전하다. 마지막 BUN을 마친 뒤에야 받으니, 0번지의 주소는 이미 쓰고 난 다음이지.;
+studyBoard:close;
+
+; ===== 퀴즈 4 (계산) =====
 changeFigure:c013/sd_explain.webp -right -next;
-야에 미코:퀴즈 4! 마노 기본 컴퓨터의 인터럽트 사이클(R=1)에서 중단된 프로그램의 복귀 주소(PC)가 저장되는 메모리 번지와, 인터럽트 서비스 루틴으로 분기하는 번지의 짝은?;
+야에 미코:퀴즈 4! 3B0번지의 ADD를 실행하는 중에 R이 1이 됐어. 서비스 루틴은 700번지. 인터럽트 사이클 직후의 상태는?;
 changeFigure:c012/sd_thinking.webp -left -next;
-choose:복귀 주소 1번지 저장, 0번지로 분기:q4_wrong|복귀 주소 0번지 저장, 1번지로 분기:q4_right|복귀 주소 4095번지 저장, 0번지로 분기:q4_wrong|복귀 주소 AC에 저장, 100번지로 분기:q4_wrong;
+choose:M[0] = 3B1, PC = 001, IEN = 0:q4_right|M[0] = 3B0, PC = 001, IEN = 0:q4_wrong|M[0] = 3B1, PC = 700, IEN = 0:q4_wrong|M[0] = 3B1, PC = 001, IEN = 1:q4_wrong;
 label:q4_right;
 setVar:score=score+1;
 changeFigure:c013/sd_happy.webp -right -next;
 changeFigure:c012/sd_happy.webp -left -next;
-라이덴 쇼군:정확하다. M[0] ← PC로 0번지에 복귀 주소를 저장하고, PC ← 1로 1번지 서비스 루틴으로 이동하며 IEN←0으로 추가 인터럽트를 막는다.;
+라이덴 쇼군:정확하다. 700번지로 가는 것은 그다음 명령어의 몫임을 꿰뚫어 보았군.;
 jumpLabel:q4_end;
 label:q4_wrong;
-changeFigure:c013/sd_flustered.webp -right -next;
+changeFigure:c013/sd_surprised.webp -right -next;
 changeFigure:c012/sd_flustered.webp -left -next;
-라이덴 쇼군:RT0~RT2를 다시 보아라. AR←0 후 M[0]에 복귀 주소 PC를 저장하고, PC←0 다음 PC←PC+1을 거쳐 1번지로 분기하는 것이 정답이다.;
+라이덴 쇼군:RT0부터 RT2까지 한 줄씩 값을 적어 보아라. 인터럽트 사이클은 1번지를 가리키는 데서 끝난다.;
 label:q4_end;
+studyBoard:ADD를 마치면 PC = 3B1|RT0: AR ← 0,  TR ← 3B1|RT1: M[0] ← 3B1,  PC ← 0|RT2: PC ← 1,  IEN ← 0,  R ← 0 -title=풀이: 3B0에서 걸린 인터럽트 -kind=formula -note=그다음 명령어 사이클에서 1번지의 BUN 700(코드 4700)이 실행되어 PC = 700;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:하드웨어가 하는 일은 1번지까지다. 700번지로 뛰는 것은 1번지에 적힌 명령어가 하는 일이니 구별해라.;
+studyBoard:close;
 
-; ===== 퀴즈 5 (누적 응용) =====
+; ===== 5.8~5.10 제어 논리와 누산기의 설계 =====
+changeFigure:c012/explain.webp -left -next;
+changeFigure:c013/basic.webp -right -next;
+라이덴 쇼군:마지막은 설계다. 지금까지의 레지스터 전송문을 모두 모으면, 제어 회로의 식은 저절로 나온다.;
+studyBoard:메모리 4096 × 16,  16비트 공통 버스|레지스터 9개: AR, PC, DR, AC, IR, TR, OUTR, INPR, SC|플립플롭 7개: I, S, E, R, IEN, FGI, FGO|디코더 2개: 3×8 (연산 코드), 4×16 (타이밍)|제어 논리 게이트,  AC에 이어진 가산 논리 회로 -title=기본 컴퓨터를 이루는 부품 -kind=note -note=순차 카운터 SC도 레지스터로 셈;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:AR을 예로 들겠다. AR의 값을 바꾸는 문장을 모두 찾아, 적재인지 증가인지 지우기인지로 나눈다.;
+studyBoard:AR을 바꾸는 문장^신호|R'T0 : AR ← PC^LD|R'T2 : AR ← IR(0~11)^LD|D7'IT3 : AR ← M[AR]^LD|RT0 : AR ← 0^CLR|D5T4 : AR ← AR + 1 (BSA)^INR -title=AR의 제어 신호 구하기 -kind=table -note=LD(AR) = R'T0 + R'T2 + D7'IT3 · CLR(AR) = RT0 · INR(AR) = D5T4;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:같은 신호를 켜는 조건끼리 OR로 묶으면 끝이다. 조건 안은 AND, 조건 사이는 OR. 다른 레지스터도 똑같이 구한다.;
+studyBoard:Read = R'T1 + D7'IT3 + (D0 + D1 + D2 + D6)T4|x1 (AR을 버스에) = D4T4 + D5T5|IEN (JK 플립플롭): J = pB7,  K = pB6 + RT2 -title=같은 방법으로 구하는 식 -kind=formula -note=Read는 화살표 오른쪽에 M[AR]이 있는 문장, x1은 오른쪽에 AR이 있는 문장을 모은 것;
+changeFigure:c012/sd_explain.webp -left -next;
+야에 미코:Read는 M이 화살표 오른쪽에 있는 줄만 줍는 거구나? 그럼 왼쪽에 있는 줄은... 후후, 조금 있다가 물어볼게.;
+studyBoard:신호^제어 함수와 하는 일|LD^D0T5 AND,  D1T5 ADD,  D2T5 DR 전송|LD^pB11 INPR 전송,  rB9 보수|LD^rB7 오른쪽 순환,  rB6 왼쪽 순환|INR^rB5 (INC)|CLR^rB11 (CLA) -title=AC를 바꾸는 문장과 신호 -kind=table -note=가산 논리 회로의 한 비트: AND 게이트 7개, OR 게이트 1개, 전가산기 1개;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:LD를 켜는 일이 일곱 가지니 AND 게이트도 일곱 개다. 증가와 지우기는 AC가 스스로 하므로 가산 논리 회로를 거치지 않는다.;
+studyBoard:close;
+
+; ===== 퀴즈 5 (계산) =====
 changeFigure:c013/sd_explain.webp -right -next;
-야에 미코:마지막 퀴즈 5! 16비트 명령어에서 Opcode 비트가 111(D7=1)이고, 최상위 비트 I가 1일 때 이 명령어는 어떤 유형에 속할까?;
+야에 미코:마지막 퀴즈 5! 메모리에 쓰는 신호 Write를 구해 보렴. 표에서 M[AR]이 화살표 왼쪽에 오는 줄을 모두 모으면?;
 changeFigure:c012/sd_thinking.webp -left -next;
-choose:직접 메모리 참조 명령어:q5_wrong|간접 메모리 참조 명령어:q5_wrong|입출력 명령어:q5_right|레지스터 참조 명령어:q5_wrong;
+choose:D3T4 + D5T4 + D6T6:q5_wrong|D3T4 + D5T5 + D6T6 + RT1:q5_wrong|R'T1 + D7'IT3 + D3T4:q5_wrong|D3T4 + D5T4 + D6T6 + RT1:q5_right;
 label:q5_right;
 setVar:score=score+1;
 changeFigure:c013/sd_happy.webp -right -next;
 changeFigure:c012/sd_happy.webp -left -next;
-야에 미코:후후, 완벽하구나! D0~D6는 메모리 참조, D7이면서 I=0은 레지스터 참조, D7이면서 I=1은 입출력 명령어! 깔끔하게 정리됐어.;
+야에 미코:후후, 완벽하구나! 인터럽트 사이클에 숨어 있던 한 줄까지 찾아냈네.;
 jumpLabel:q5_end;
 label:q5_wrong;
 changeFigure:c013/sd_surprised.webp -right -next;
 changeFigure:c012/sd_flustered.webp -left -next;
-라이덴 쇼군:구분 기준을 명심해라. D7=1일 때는 메모리 참조가 아니다. D7·I'=레지스터 참조 명령어, D7·I=입출력 명령어가 정답이다.;
+라이덴 쇼군:메모리에 쓰는 순간은 모두 네 번이다. STA, BSA, ISZ, 그리고 인터럽트 사이클을 차례로 살펴라.;
 label:q5_end;
+studyBoard:명령어^문장|STA^D3T4 : M[AR] ← AC|BSA^D5T4 : M[AR] ← PC|ISZ^D6T6 : M[AR] ← DR|인터럽트^RT1 : M[AR] ← TR -title=풀이: Write 신호 -kind=table -note=Write = D3T4 + D5T4 + D6T6 + RT1;
+changeFigure:c012/sd_explain.webp -left -next;
+라이덴 쇼군:복귀 주소도 메모리에 쓰는 데이터다. 인터럽트의 RT1을 빠뜨리지 않는 것이 이 문제의 핵심이다.;
+studyBoard:close;
 
 ; ===== 마무리 =====
 changeFigure:c012/sd_explain.webp -left -next;
 changeFigure:c013/sd_happy.webp -right -next;
-라이덴 쇼군:오늘 5장 핵심 키워드다. 8대 레지스터(PC·AR·IR·DR·AC), 명령어 3유형(D0~D6, D7I', D7I), 인출·해독·간접 RTL(T0~T3), BSA·ISZ, 그리고 인터럽트 사이클(0번지 저장·1번지 분기·IEN=0).;
+라이덴 쇼군:오늘의 이치를 정리하겠다. 첫 자리로 명령어를 읽고, T0부터 값을 적어 내려가고, 전송문을 묶어 제어 식을 만든다.;
+라이덴 쇼군:BSA는 M[AR]에 복귀 주소를 적고 AR + 1로, 인터럽트는 0번지에 적고 1번지로. 이 둘을 나란히 기억해라.;
 야에 미코:퀴즈는 5문제 중에 {score}문제 맞혔네! 꽤 쓸 만한 제자인걸? 에이도 내심 흡족해서 경단 우유라도 사 주고 싶을 텐데~;
 changeFigure:c012/happy.webp -left -next;
 changeFigure:c013/happy.webp -right -next;
