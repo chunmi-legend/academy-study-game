@@ -1,0 +1,161 @@
+; 컴퓨터구조 11주차 - 12장 메모리 구조 & 13장 멀티프로세서 요약 (Mano 12장 핵심 + 13장 간략 압축)
+; 지역: r04 이나즈마 (컴퓨터구조) / 수업 id: ca_w11 (이나즈마 마지막 수업 · 인장 수여)
+; 등장인물: c063 토마(왼쪽, 메모리 계층·캐시 살림 비유), c013 야에 미코(오른쪽, 퀴즈 진행), c012 라이덴 쇼군(오른쪽 교대, 가상메모리·13장 요약·이나즈마 인장 수여)
+setVar:score=0;
+changeBg:r04.webp -next;
+changeFigure:c063/happy.webp -left -next;
+토마:드디어 이나즈마 마지막 수업이야! 오늘은 임용 출제 빈도 1순위로 꼽히는 마노 12장 메모리 구조에 집중하고, 13장 멀티프로세서는 핵심만 간단히 짚고 마무리할게!;
+changeFigure:c013/happy.webp -right -next;
+야에 미코:후후, 12장 캐시 사상이랑 가상 메모리는 매년 빠지지 않는 단골이거든. 오늘 퀴즈 5문제 중 3문제 이상 맞히면 이나즈마 인장을 찍어 줄 테니 단단히 준비하렴~;
+
+; ===== 12.1~12.4 메모리 계층, 참조의 지역성, 연관 메모리 =====
+changeFigure:c063/explain.webp -left -next;
+토마:12.1절 메모리 계층 구조부터 보자. 위로 갈수록 빠르고 비싸고 용량이 작고, 아래로 갈수록 느리고 싸고 용량이 커져. 레지스터, 캐시, 주기억장치, 보조기억장치 순서야.;
+토마:캐시가 작은 용량으로도 엄청난 속도 향상을 내는 비결은 바로 참조의 지역성, Locality of Reference 때문이야!;
+studyBoard:메모리 계층: 레지스터 → 캐시(SRAM, 고속) → 주기억장치(DRAM) → 보조기억장치(디스크·SSD)|참조의 지역성(Locality of Reference):|  1) 시간 지역성(Temporal): 최근에 참조한 명령어·데이터(루프 변수 등)가 곧 다시 참조됨|  2) 공간 지역성(Spatial): 참조한 주소와 인접한 주소(배열·순차 명령어)가 곧 참조됨|연관 메모리(Associative Memory, CAM): 주소가 아니라 '내용(키)'을 병렬 비교해 검색 (Argument·Key·Match) -title=메모리 계층·지역성·연관 메모리 (Mano 12.1~12.4) -kind=note -note=자주 쓰는 냄비만 가스레인지 옆(캐시)에 두고, 계절 식기는 창고(디스크)에 두는 살림 정리 원리!;
+changeFigure:c063/sd_explain.webp -left -next;
+changeFigure:c013/sd_explain.webp -right -next;
+토마:주방 살림이랑 똑같아! 방금 쓴 국자(시간 지역성)랑 그 옆 양념통(공간 지역성)은 손 닿는 선반(캐시)에 올려 두면 창고까지 뛰어갈 일이 확 줄어들지!;
+야에 미코:그리고 12.4절 연관 메모리, CAM은 주소를 넣는 대신 찾고 싶은 내용(키)을 넣으면 모든 워드를 동시에 병렬 비교해서 찾아 주는 고속 메모리야. 캐시 태그 비교랑 TLB에 쓰이지.;
+studyBoard:close;
+
+; ===== 12.5 캐시 메모리 3대 사상 방식 · 쓰기 정책 · 평균 접근 시간 =====
+changeFigure:c063/explain.webp -left -next;
+changeFigure:c013/basic.webp -right -next;
+토마:이제 12장의 최강 핵심, 12.5절 캐시 메모리 사상(Mapping) 3가지와 쓰기 정책이야. 주 메모리 블록을 캐시의 어느 칸에 넣을지 정하는 규칙이지.;
+studyBoard:사상 방식^배치 규칙 및 주소 분할^장점과 단점 (임용 최빈출 비교!)|연관 사상(Associative)^캐시 빈 칸 어디든 자유 배치 (주소+데이터 저장)^충돌 적고 적중률 최고 · 검색 회로 비용 매우 높음|직접 사상(Direct)^[태그(Tag) | 인덱스(Index)] → 정해진 1칸만 배치^회로 단순·저렴 · 같은 인덱스 블록 교대 참조 시 충돌 미스(스래싱)!|집합 연관 사상(Set-Associative)^한 인덱스에 k개(2-way, 4-way) 태그·데이터 저장^직접+연관의 절충 · 충돌 미스 대폭 감소 (현대 CPU 표준!) -title=캐시 사상(Mapping) 3대 방식 비교 (Mano 12.5) -kind=table -note=직접 사상 주소: 총 주소 비트 = 태그 비트 + 인덱스 비트 (인덱스 = log2(캐시 라인 수));
+changeFigure:c063/sd_explain.webp -left -next;
+changeFigure:c013/sd_explain.webp -right -next;
+야에 미코:예를 들어 주 메모리가 32K(15비트 주소), 캐시가 512워드(9비트 인덱스)인 직접 사상 캐시라면, 태그 필드는 15 빼기 9 해서 6비트가 되는 거야. 이 계산은 눈 감고도 풀어야 해~;
+토마:캐시에 데이터를 수정할 때의 쓰기 정책도 꼭 구분해! Write-through(즉시 쓰기)는 캐시와 주 메모리를 동시에 갱신해 일관성은 완벽하지만 버스 트래픽이 많아.;
+토마:반면 Write-back(나중 쓰기)은 캐시만 먼저 고치고 수정 비트(Dirty Bit)를 표시해 두었다가, 나중에 그 블록이 쫓겨날 때만 주 메모리에 기록해서 훨씬 빨라!;
+studyBoard:캐시 적중률(Hit Ratio): H = 적중 횟수 / (적중 횟수 + 실패 횟수)|평균 메모리 접근 시간 (직렬 확인 시): T_avg = H · T_c + (1 - H) · (T_c + T_m)|  예) T_c=10ns, T_m=100ns, H=0.9 → T_avg = 0.9×10 + 0.1×110 = 20ns (또는 T_c + (1-H)·T_m = 10 + 10 = 20ns) -title=캐시 적중률과 평균 접근 시간 공식 (Mano 12.5) -kind=formula -note=캐시 미스 시 캐시 확인(T_c) 후 주 메모리 접근(T_m)하므로 미스 페널티가 (1-H)에 곱해짐;
+changeFigure:c063/sd_explain.webp -left -next;
+studyBoard:close;
+
+; ===== 퀴즈 1 (기입형 계산) =====
+changeFigure:c013/sd_explain.webp -right -next;
+야에 미코:첫 번째 문제! 주 메모리가 32K 워드(주소 15비트), 캐시가 512 워드(인덱스 9비트)인 직접 사상(Direct Mapping) 캐시에서, 캐시 메모리의 각 칸에 저장해야 하는 태그(Tag) 필드는 몇 비트일까?;
+changeFigure:c063/sd_thinking.webp -left -next;
+getUserInput:q1_ans -title=주 메모리 주소 15비트, 캐시 인덱스 9비트인 직접 사상 캐시의 태그(Tag) 비트 수는? (숫자만 입력) -answer=6|6비트 -right=q1_right -wrong=q1_wrong -hint=태그 비트 = 전체 주 메모리 주소 비트 - 캐시 인덱스 비트 입니다;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c013/sd_happy.webp -right -next;
+changeFigure:c063/sd_happy.webp -left -next;
+토마:정답! 15비트에서 인덱스 9비트를 뺀 6비트가 태그야. 직접 사상 주소 분할 공식은 임용 계산 문제의 단골이지!;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c013/sd_surprised.webp -right -next;
+changeFigure:c063/sd_flustered.webp -left -next;
+토마:아깝다! 주 메모리 주소 15비트는 [태그 + 인덱스]로 나뉘므로 15 - 9 = 6비트가 정답이야.;
+label:q1_end;
+
+; ===== 퀴즈 2 =====
+changeFigure:c013/sd_explain.webp -right -next;
+야에 미코:퀴즈 2! 캐시 쓰기(Write) 정책 중, 캐시 내용만 먼저 수정하고 변경 표시(Dirty Bit)를 두었다가 해당 블록이 교체될 때 주 메모리에 한꺼번에 반영해 쓰기 속도가 빠른 방식은?;
+changeFigure:c063/sd_thinking.webp -left -next;
+choose:Write-through (즉시 쓰기):q2_wrong|Write-back (나중 쓰기):q2_right|FIFO 교체:q2_wrong|직접 사상 (Direct Mapping):q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c013/sd_happy.webp -right -next;
+changeFigure:c063/sd_happy.webp -left -next;
+야에 미코:정답이야! Write-back(나중 쓰기)은 불필요한 주 메모리 쓰기를 줄여 빠르지만, 다른 프로세서나 DMA와 데이터 일관성 관리에 신경 써야 해.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c013/sd_flustered.webp -right -next;
+changeFigure:c063/sd_flustered.webp -left -next;
+토마:정답은 Write-back(나중 쓰기)이야. Write-through는 수정할 때마다 캐시와 주 메모리를 동시에 갱신하는 방식이니 둘을 꼭 구분해 둬.;
+label:q2_end;
+
+; ===== 12.6~12.7 가상 메모리 & 13장 멀티프로세서 간략 요약 =====
+changeFigure:c063/explain.webp -left -next;
+changeFigure:c012/basic.webp -right -next;
+라이덴 쇼군:12.6절 가상 메모리와 13장 멀티프로세서 요약은 내가 마무리하겠다. 가상 메모리는 실제 주기억장치보다 훨씬 큰 프로그램도 실행할 수 있게 가상(논리) 주소 공간을 제공하는 기법이다.;
+studyBoard:가상 메모리(Virtual Memory): 가상(논리) 주소 → 페이지 테이블을 통해 물리 주소로 변환|  페이징(Paging): 고정 크기 페이지·프레임 분할 · 부재 시 페이지 폴트(Page Fault) 발생|  교체 정책: FIFO(먼저 들어온 페이지 교체) vs LRU(가장 오래 미사용 페이지 교체, 지역성 반영)|  TLB(변환 색인 버퍼): 자주 쓰는 페이지 테이블 항목을 연관 메모리에 캐싱해 주소 변환 고속화!|세그멘테이션(Segmentation): 코드·데이터·스택처럼 논리적 의미 단위의 가변 크기 분할 -title=가상 메모리·페이징·TLB 핵심 정리 (Mano 12.6~12.7) -kind=note -note=캐시(CPU↔주기억장치, 속도 향상 목적) vs 가상 메모리(주기억장치↔보조기억장치, 대용량 지원 목적);
+changeFigure:c063/sd_explain.webp -left -next;
+changeFigure:c012/sd_explain.webp -right -next;
+라이덴 쇼군:캐시와 가상 메모리의 차이를 명심해라. 캐시는 CPU와 주기억장치 사이의 속도 격차를 줄이는 것이 목적이고, 가상 메모리는 보조기억장치를 활용해 주기억장치보다 큰 주소 공간을 제공하는 것이 목적이다.;
+라이덴 쇼군:마지막으로 13장 멀티프로세서는 임용 범위에서 출제 비중이 낮은 편이니 꼭 알아야 할 핵심 세 가지만 간략히 정리한다.;
+studyBoard:13장 멀티프로세서 초압축 요약 (MIMD 구조):|1) 강결합(Tightly Coupled: 공유 메모리 사용)  vs  약결합(Loosely Coupled: 각 CPU 전용 로컬 메모리·메시지 전달)|2) 상호연결 구조: 시분할 공통 버스 · 다중 포트 메모리 · 크로스바 스위치 · 다단계 망 · 하이퍼큐브|3) 캐시 일관성(Cache Coherence) 문제: 여러 CPU가 각자 개인 캐시에 같은 공유 변수를 복사해 수정 시 값 불일치 발생|   → 해결: 스누피(Snoopy) 캐시 제어기(버스 감시 후 무효화/갱신) 또는 Write-through 정책 활용 -title=13장 멀티프로세서 핵심 요약 (Mano 13.1~13.5) -kind=note -note=임용에서는 '강결합 vs 약결합'과 '캐시 일관성(스누피 프로토콜)' 개념만 확실히 챙기면 충분!;
+changeFigure:c012/sd_explain.webp -right -next;
+토마:13장은 딱 강결합 대 약결합 차이, 상호연결망 이름들, 그리고 멀티코어 개인 캐시 사이 값이 꼬이는 캐시 일관성 문제와 스누피 해결책만 알면 완벽해!;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c013/sd_explain.webp -right -next;
+야에 미코:퀴즈 3! 가상 메모리 페이징 시스템에서 최근에 가장 오랫동안 참조되지 않은 페이지를 골라 교체함으로써 참조의 시간 지역성을 잘 반영하는 교체 알고리즘은?;
+changeFigure:c063/sd_thinking.webp -left -next;
+choose:LRU (Least Recently Used):q3_right|FIFO (First-In First-Out):q3_wrong|Write-through:q3_wrong|데이지 체인 (Daisy Chain):q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c013/sd_happy.webp -right -next;
+changeFigure:c063/sd_happy.webp -left -next;
+라이덴 쇼군:정답이다. LRU는 가장 오래 사용되지 않은 페이지를 교체하므로 참조의 시간 지역성에 잘 부합한다.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c013/sd_flustered.webp -right -next;
+changeFigure:c063/sd_flustered.webp -left -next;
+토마:정답은 LRU(Least Recently Used)야. FIFO는 가장 오래전에 적재된 페이지를 내보내서 자주 쓰이는 페이지가 쫓겨날 수도 있지.;
+label:q3_end;
+
+; ===== 퀴즈 4 =====
+changeFigure:c013/sd_explain.webp -right -next;
+야에 미코:퀴즈 4! 가상 메모리에서 페이지 테이블 조회를 위해 매번 주 메모리에 두 번 접근하는 오버헤드를 줄이기 위해, 최근 사용한 가상-물리 주소 변환 쌍을 저장하는 고속 연관 메모리 캐시는?;
+changeFigure:c063/sd_thinking.webp -left -next;
+choose:DMA 제어기:q4_wrong|순차 카운터 (SC):q4_wrong|TLB (변환 색인 버퍼):q4_right|누산기 (AC):q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c013/sd_happy.webp -right -next;
+changeFigure:c063/sd_happy.webp -left -next;
+야에 미코:정답! TLB(Translation Lookaside Buffer)는 연관 메모리(CAM)로 만들어져 주소 변환을 한 번에 병렬 검색해 주지~;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c013/sd_surprised.webp -right -next;
+changeFigure:c063/sd_flustered.webp -left -next;
+라이덴 쇼군:정답은 TLB(변환 색인 버퍼)다. 12.4절의 연관 메모리가 가상 메모리 주소 변환 고속화에 그대로 쓰이는 대표적인 사례지.;
+label:q4_end;
+
+; ===== 퀴즈 5 (13장 요약 확인) =====
+changeFigure:c013/sd_explain.webp -right -next;
+야에 미코:이나즈마의 마지막 퀴즈 5! 멀티프로세서 시스템에서 각 CPU가 개별 캐시에 공유 메모리의 같은 데이터를 복사해 두고 수정할 때 발생하는 데이터 불일치 문제와 이를 해결하는 버스 감시 기법의 짝은?;
+changeFigure:c063/sd_thinking.webp -left -next;
+choose:캐시 일관성 문제 / 스누피(Snoopy) 캐시 제어기:q5_right|단일 실패 지점 문제 / 매체 접근 제어:q5_wrong|전방 참조 문제 / 2-패스 어셈블러:q5_wrong|나눗셈 오버플로 / 부스 알고리즘:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c013/sd_happy.webp -right -next;
+changeFigure:c063/sd_happy.webp -left -next;
+라이덴 쇼군:훌륭하다! 멀티프로세서의 핵심 이슈인 캐시 일관성(Cache Coherence) 문제와 버스를 감시해 무효화·갱신하는 스누피 프로토콜까지 정확히 짚어 냈다.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c013/sd_flustered.webp -right -next;
+changeFigure:c063/sd_flustered.webp -left -next;
+토마:정답은 첫 번째, 캐시 일관성 문제와 스누피 캐시 제어기야. 멀티프로세서(13장)에서는 이 개념과 강결합·약결합 구분을 꼭 기억해 둬!;
+label:q5_end;
+
+; ===== 마무리 & 이나즈마 인장 수여 (마지막 수업) =====
+changeFigure:c063/sd_explain.webp -left -next;
+changeFigure:c013/sd_happy.webp -right -next;
+토마:12~13장 핵심 정리! 참조의 지역성(시간·공간), 연관 메모리, 캐시 3대 사상(연관·직접·집합연관), Write-through vs Write-back, 평균 접근 시간, 가상 메모리(페이징·LRU·TLB), 그리고 멀티프로세서의 강결합·약결합과 캐시 일관성(스누피)!;
+야에 미코:오늘 퀴즈는 5문제 중에 {score}문제 맞혔네! 자, 그럼 이나즈마 인장 기준을 확인해 볼까?;
+jumpLabel:seal_ok -when=score>=3;
+changeFigure:c012/thinking.webp -right -next;
+changeFigure:c063/basic.webp -left -next;
+라이덴 쇼군:음, 이번에는 {score}문제구나. 이나즈마 인장은 다섯 문제 중 셋 이상 맞혀야 수여할 수 있다. 한 번 찍힌 인장은 사라지지 않으니 걱정하지 말고 다시 도전해라.;
+changeFigure:c063/happy.webp -left -next;
+토마:12장은 범위가 넓어서 한 번에 다 외우기 쉽지 않아! 아래 「지난 대사」나 복습 카드로 캐시 사상이랑 가상 메모리를 훑고 다시 오면 금방 통과할 거야. 기다릴게!;
+jumpLabel:lesson_end;
+label:seal_ok;
+changeFigure:c012/basic.webp -right -next;
+changeFigure:c063/happy.webp -left -next;
+라이덴 쇼군:훌륭하다, 신입생. 논리 게이트에서 시작해 CPU, 파이프라인, 입출력, 캐시와 가상 메모리까지 번개의 나라 이나즈마의 모든 이치를 꿰뚫었구나.;
+changeFigure:c012/happy.webp -right -next;
+라이덴 쇼군:인장첩을 펼쳐라. 나 라이덴 쇼군의 이름으로 이나즈마의 인장을 내리겠다.;
+:인장첩의 두 번째 칸에 이나즈마 인장이 찍혔다.;
+changeFigure:c013/happy.webp -right -next;
+야에 미코:어머, 축하해 꼬마야~ 이제 두 번째 인장까지 손에 넣었네! 다음 행선지는 불꽃처럼 뜨거운 부족들의 땅, 나타란다.;
+토마:나타에서는 직접 부딪치며 익히는 3장 과목, 프로그래밍(C언어·포인터·Python·객체지향)이 기다리고 있대! 이나즈마에서 배운 하드웨어 원리가 포인터랑 메모리 이해에 엄청 큰 힘이 될 거야!;
+changeFigure:c012/happy.webp -right -next;
+라이덴 쇼군:부디 나타에서도 흔들림 없이 정진해라. 이나즈마의 문은 언제든 열려 있다.;
+label:lesson_end;
+setVar:lesson_ca_w11=score -global;
+end;

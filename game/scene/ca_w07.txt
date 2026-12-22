@@ -1,0 +1,142 @@
+; 컴퓨터구조 7주차 - 8장 중앙 처리 장치 (Mano 8.1~8.8)
+; 지역: r04 이나즈마 (컴퓨터구조) / 수업 id: ca_w07
+; 등장인물: c062 카미사토 아야토(왼쪽, 정교한 CPU 구조·주소지정방식 해설), c013 야에 미코(오른쪽, 퀴즈 진행), c012 라이덴 쇼군(오른쪽 교대, RISC vs CISC 정리)
+setVar:score=0;
+changeBg:r04.webp -next;
+changeFigure:c062/happy.webp -left -next;
+카미사토 아야토:어서 오십시오, 신입생님. 야시로 봉행 가주 카미사토 아야토입니다. 밀크티 한 잔과 함께 마노 8장, 중앙 처리 장치 CPU의 핵심 구조를 정리해 볼까요?;
+changeFigure:c013/happy.webp -right -next;
+야에 미코:후후, 8장은 임용 시험에서 출제 비중이 아주 높은 보물창고야. 스택, 명령어 형식, 주소지정방식, RISC 대 CISC까지 하나도 빠뜨리면 안 돼~;
+
+; ===== 8.2~8.4 범용 레지스터, 스택(RPN), 명령어 형식 =====
+changeFigure:c062/explain.webp -left -next;
+카미사토 아야토:CPU의 내부 구조는 크게 세 가지로 나뉩니다. 단일 누산기 구조, 범용 레지스터 구조, 그리고 스택 구조이지요.;
+카미사토 아야토:스택 구조는 후입선출 LIFO 방식으로 스택 포인터 SP가 꼭대기를 가리킵니다. 특히 괄호 없이 수식을 왼쪽에서 오른쪽으로 계산하는 역폴란드 표기법, RPN이 핵심입니다.;
+studyBoard:명령어 형식^사용 구조^수식 X = (A+B)*(C+D) 예시^특징|3주소 명령어^범용 레지스터^ADD R1, A, B / MUL X, R1, R2^프로그램 짧음 · 명령어 길이 김|2주소 명령어^범용 레지스터^MOV R1, A / ADD R1, B^상용 컴퓨터에서 가장 널리 사용|1주소 명령어^단일 누산기(AC)^LOAD A / ADD B / STORE T^묵시적으로 누산기 AC 사용|0주소 명령어^스택(Stack)^PUSH A / PUSH B / ADD / MUL^연산 명령어에 주소 필드 없음 (RPN!) -title=명령어 형식 4종 비교 (Mano 8.4) -kind=table -note=주소 수가 줄수록 명령어 길이는 짧아지지만 프로그램 전체 명령어 개수는 증가!;
+changeFigure:c062/sd_explain.webp -left -next;
+changeFigure:c013/sd_explain.webp -right -next;
+야에 미코:중위 표기법 (A+B)*(C+D)를 후위 표기법 RPN으로 바꾸면 AB+CD+* 가 되지? 스택 컴퓨터에서는 숫자는 PUSH, 연산자는 POP 두 번 후 계산해서 다시 PUSH하면 끝이야!;
+카미사토 아야토:네. 그리고 명령어 내 주소 필드 수가 줄어들수록 명령어 한 줄은 짧아지지만, 같은 수식을 계산하는 데 필요한 전체 명령어 개수는 늘어난다는 반비례 관계를 꼭 기억하세요.;
+studyBoard:close;
+
+; ===== 퀴즈 1 (기입형) =====
+changeFigure:c013/sd_explain.webp -right -next;
+야에 미코:첫 번째 문제~ 중위 표기식 (A + B) * (C + D) 를 스택 컴퓨터가 괄호 없이 바로 처리할 수 있는 후위 표기법(역폴란드 표기법, RPN)으로 변환하면 어떻게 될까?;
+changeFigure:c062/sd_thinking.webp -left -next;
+getUserInput:q1_ans -title=중위 표기식 (A + B) * (C + D) 의 후위 표기법(RPN)을 공백 없이 쓰시오 -answer=AB+CD+*|ab+cd+*|A B + C D + * -right=q1_right -wrong=q1_wrong -hint=각 괄호 안 연산자를 피연산자 뒤로 보내고, 마지막 곱셈(*)을 맨 뒤에 적습니다;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c013/sd_happy.webp -right -next;
+changeFigure:c062/sd_happy.webp -left -next;
+카미사토 아야토:후후, 예상대로 정확하시군요. AB+CD+* 입니다. PUSH A, PUSH B, ADD, PUSH C, PUSH D, ADD, MUL 순으로 실행되지요.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c013/sd_surprised.webp -right -next;
+changeFigure:c062/sd_flustered.webp -left -next;
+카미사토 아야토:아쉽군요. A+B는 AB+, C+D는 CD+로 바꾼 뒤 둘의 곱셈 *를 맨 끝에 붙여 AB+CD+* 가 정답입니다.;
+label:q1_end;
+
+; ===== 8.5 어드레싱 모드 (주소지정방식) =====
+changeFigure:c062/explain.webp -left -next;
+changeFigure:c013/basic.webp -right -next;
+카미사토 아야토:이제 8장의 꽃, 8.5절 어드레싱 모드, 즉 주소지정방식입니다. 명령어의 주소 필드를 해석해 최종 유효 주소 EA와 피연산자를 찾는 규칙이지요.;
+studyBoard:즉시(Immediate): 명령어 주소 필드 자체가 피연산자 값 (추가 메모리 접근 0회, 상수 초기화)|직접(Direct): EA = A (메모리 1회 접근)  /  간접(Indirect): EA = M[A] (메모리 2회 접근)|레지스터(Register): 피연산자가 CPU 레지스터에 존재  /  레지스터 간접: EA = R|상대(Relative): EA = PC + A (분기 · 위치 독립 코드, 재배치 용이)|인덱스(Indexed): EA = XR + A (배열 원소 순차 접근)  /  베이스 레지스터: EA = BR + A (재배치) -title=핵심 주소지정방식과 유효 주소(EA) 공식 (Mano 8.5) -kind=table -note=상대 주소(PC+A) 계산 시 PC는 명령어 인출 직후 이미 '다음 명령어 주소'로 증가해 있음!;
+changeFigure:c062/sd_explain.webp -left -next;
+changeFigure:c013/sd_happy.webp -right -next;
+야에 미코:잠깐, 함정 경보! 임용 계산 문제에서 상대 주소 지정 EA = PC + A 를 구할 때, PC 값은 현재 명령어 번지가 아니라 이미 인출 후 증가한 '다음 명령어 번지'라는 거! 이거 놓치면 다 틀린다?;
+카미사토 아야토:정곡을 찌르셨네요. 예를 들어 200번지와 201번지 2워드를 차지하는 명령어의 주소 필드가 500이라면, 인출 후 PC는 202가 되므로 상대 주소 EA는 202 + 500 = 702가 됩니다.;
+카미사토 아야토:또한 레지스터 값을 자동으로 1 늘리거나 줄여 테이블을 훑는 자동 증가·자동 감소 모드도 함께 알아 두셔야 합니다.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c013/sd_explain.webp -right -next;
+야에 미코:퀴즈 2! 200번지부터 2워드(200, 201번지)를 차지하는 명령어의 주소 필드 값이 500이고, 인덱스 레지스터 XR=100, M[500]=800이다. 상대 주소 지정(Relative)과 인덱스 주소 지정(Indexed)의 유효 주소 EA 짝은?;
+changeFigure:c062/sd_thinking.webp -left -next;
+choose:상대 700, 인덱스 600:q2_wrong|상대 702, 인덱스 600:q2_right|상대 702, 인덱스 900:q2_wrong|상대 800, 인덱스 700:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c013/sd_happy.webp -right -next;
+changeFigure:c062/sd_happy.webp -left -next;
+카미사토 아야토:훌륭합니다! 2워드 명령어 인출 후 PC=202이므로 상대 주소는 202+500=702, 인덱스 주소는 XR+A=100+500=600입니다. 함정에 빠지지 않으셨군요.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c013/sd_surprised.webp -right -next;
+changeFigure:c062/sd_flustered.webp -left -next;
+카미사토 아야토:PC 증가를 주의하셔야 합니다. 200·201번지 2워드를 읽고 나면 PC는 202가 되므로 상대 주소는 202+500=702, 인덱스 주소는 100+500=600이 정답입니다.;
+label:q2_end;
+
+; ===== 8.7 프로그램 제어 (상태 비트·인터럽트 3유형) & 8.8 RISC vs CISC =====
+changeFigure:c062/explain.webp -left -next;
+changeFigure:c012/basic.webp -right -next;
+라이덴 쇼군:이어서 8.7절 프로그램 제어와 8.8절 RISC 대 CISC는 내가 짚어 주겠다. ALU 연산 결과는 네 개의 상태 비트 C, S, Z, V에 기록되어 조건부 분기에 쓰인다.;
+라이덴 쇼군:C는 캐리, S는 부호, Z는 결과가 0인지 여부, V는 2의 보수 오버플로다. 그리고 인터럽트는 외부 인터럽트, 내부 인터럽트(트랩), 소프트웨어 인터럽트 세 가지로 나뉜다.;
+카미사토 아야토:외부 인터럽트는 입출력 장치나 타이머, 내부 인터럽트(트랩)는 0으로 나누기나 불법 명령어·오버플로, 소프트웨어 인터럽트는 시스템 호출 명령어로 발생합니다.;
+라이덴 쇼군:이제 임용 서술형의 단골 중 단골, CISC와 RISC의 대조를 칠판에 새겨라.;
+studyBoard:구분^CISC (복잡 명령어 집합)^RISC (축소 명령어 집합)|명령어 수·길이^많음(100~250개) · 가변 길이^적음 · 고정 길이 (해독 단순)|메모리 접근^연산 명령어가 메모리 직접 참조 가능^Load와 Store 명령어만 메모리 접근 (레지스터 연산)|제어 장치·실행^마이크로프로그램 제어 · 다중 사이클^하드와이어드 제어 · 단일 사이클 · 파이프라인 최적화|레지스터^상대적으로 적음^매우 많음 (중첩 레지스터 윈도우로 호출 오버헤드 감소) -title=CISC vs RISC 핵심 비교 (Mano 8.8) -kind=table -note=RISC의 '중첩 레지스터 윈도우(Overlapped Register Windows)'는 프로시저 호출 시 매개변수 전달 고속화!;
+changeFigure:c062/sd_explain.webp -left -next;
+changeFigure:c012/sd_explain.webp -right -next;
+라이덴 쇼군:RISC의 핵심은 단순함에서 나오는 극한의 속도다. 고정 길이 명령어, Load-Store 구조, 하드와이어드 제어, 단일 사이클 실행, 그리고 많은 레지스터와 중첩 레지스터 윈도우가 핵심 키워드다.;
+카미사토 아야토:특히 중첩 레지스터 윈도우는 함수를 호출할 때 인접 윈도우끼리 공통 레지스터 영역을 겹쳐 두어, 메모리에 스택을 오르내리지 않고도 매개변수를 즉시 전달하는 RISC만의 우아한 기법이지요.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c013/sd_explain.webp -right -next;
+야에 미코:퀴즈 3! 다음 중 RISC(간소화된 명령어 집합 컴퓨터)의 특징으로 옳지 않은 것은 무엇일까?;
+changeFigure:c062/sd_thinking.webp -left -next;
+choose:메모리 접근을 Load와 Store 명령어로만 제한한다:q3_wrong|고정 길이 명령어 형식을 사용해 해독과 파이프라이닝에 유리하다:q3_wrong|마이크로프로그램 제어보다는 하드와이어드 제어를 주로 채택한다:q3_wrong|가변 길이 명령어와 수많은 복잡한 주소지정방식을 제공한다:q3_right;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c013/sd_happy.webp -right -next;
+changeFigure:c062/sd_happy.webp -left -next;
+라이덴 쇼군:정답이다! 가변 길이 명령어와 수많은 복잡한 주소지정방식은 CISC의 특징이다. RISC는 고정 길이·소수의 단순한 주소지정방식을 택한다.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c013/sd_flustered.webp -right -next;
+changeFigure:c062/sd_flustered.webp -left -next;
+카미사토 아야토:네 번째가 CISC의 특징이므로 옳지 않은 보기입니다. RISC는 고정 길이, Load-Store 구조, 하드와이어드 제어, 소수의 주소지정방식이 핵심이지요.;
+label:q3_end;
+
+; ===== 퀴즈 4 =====
+changeFigure:c013/sd_explain.webp -right -next;
+야에 미코:퀴즈 4! 프로그램 실행 도중 0으로 나누기(Divide by Zero), 산술 오버플로, 불법 연산 코드처럼 명령어 실행 오류로 인해 CPU 내부에서 발생하는 인터럽트는?;
+changeFigure:c062/sd_thinking.webp -left -next;
+choose:내부 인터럽트 (트랩, Trap):q4_right|외부 인터럽트 (External Interrupt):q4_wrong|소프트웨어 인터럽트 (System Call):q4_wrong|직접 메모리 접근 (DMA):q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c013/sd_happy.webp -right -next;
+changeFigure:c062/sd_happy.webp -left -next;
+카미사토 아야토:정확합니다! 0으로 나누기·오버플로·불법 명령어 등 실행 중 오류로 발생하는 것은 내부 인터럽트, 즉 트랩(Trap)이지요.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c013/sd_surprised.webp -right -next;
+changeFigure:c062/sd_flustered.webp -left -next;
+카미사토 아야토:세 가지 인터럽트를 구분해 두세요. 외부 장치·타이머는 외부 인터럽트, 0 나누기·불법 명령어 같은 실행 오류는 내부 인터럽트(트랩), 의도적 호출 명령은 소프트웨어 인터럽트입니다.;
+label:q4_end;
+
+; ===== 퀴즈 5 (누적 응용) =====
+changeFigure:c013/sd_explain.webp -right -next;
+야에 미코:마지막 퀴즈 5! 피연산자가 명령어의 주소 필드에 직접 들어 있어, 명령어 인출 외에 데이터를 꺼내기 위한 추가 메모리 접근이 0회인 주소지정방식은?;
+changeFigure:c062/sd_thinking.webp -left -next;
+choose:직접 주소 지정 (Direct):q5_wrong|간접 주소 지정 (Indirect):q5_wrong|즉시 주소 지정 (Immediate):q5_right|인덱스 주소 지정 (Indexed):q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c013/sd_happy.webp -right -next;
+changeFigure:c062/sd_happy.webp -left -next;
+야에 미코:정답이야! 즉시 주소 지정은 피연산자 값이 명령어 자체에 담겨 있어서 메모리 추가 접근이 0회지. 직접은 1회, 간접은 2회라는 점까지 세트로 외워 두렴~;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c013/sd_flustered.webp -right -next;
+changeFigure:c062/sd_flustered.webp -left -next;
+카미사토 아야토:정답은 즉시 주소 지정(Immediate)입니다. 상수 초기화 등에 쓰이며, 피연산자가 명령어 안에 바로 들어 있어 추가 메모리 접근이 필요 없지요.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c062/sd_explain.webp -left -next;
+changeFigure:c013/sd_happy.webp -right -next;
+카미사토 아야토:오늘 8장 핵심 키워드입니다. 0·1·2·3주소 명령어와 RPN, 주소지정방식(즉시·직접·간접·상대 PC+A·인덱스 XR+A), 상태 비트(C·S·Z·V)와 3종 인터럽트, 그리고 RISC(Load-Store·고정길이·하드와이어드·중첩 레지스터 윈도우) 대 CISC 비교.;
+야에 미코:퀴즈는 5문제 중에 {score}문제 맞혔어! 꽤 깊은 내용인데 잘 소화했네~;
+changeFigure:c062/happy.webp -left -next;
+changeFigure:c013/happy.webp -right -next;
+카미사토 아야토:다음 8주차에는 산고노미야 코코미 님과 고로 대장이 9장 파이프라인 속도 향상 공식과 3대 해저드 대응 전술을 펼쳐 보일 것입니다. 수고 많으셨습니다.;
+setVar:lesson_ca_w07=score -global;
+end;

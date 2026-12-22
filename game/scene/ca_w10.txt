@@ -1,0 +1,141 @@
+; 컴퓨터구조 10주차 - 11장 입출력 구조 (Mano 11.1~11.8)
+; 지역: r04 이나즈마 (컴퓨터구조) / 수업 id: ca_w10
+; 등장인물: c073 키라라(왼쪽, 특급 I/O 배송 비유·해설), c068 쿠죠 사라(오른쪽, 인터럽트·DMA 규율 정리·퀴즈)
+setVar:score=0;
+changeBg:r04.webp -next;
+changeFigure:c073/happy.webp -left -next;
+키라라:코마니야 특급 배송 출발! 오늘은 마노 11장, CPU와 키보드·디스크 같은 주변 장치가 데이터를 주고받는 입출력 구조를 배울 거예요!;
+changeFigure:c068/basic.webp -right -next;
+쿠죠 사라:11장은 고립형 대 메모리 맵 입출력, 핸드셰이킹, 데이지 체인 우선순위 인터럽트, 그리고 DMA까지 임용 기출 키워드가 촘촘히 모인 단원이다. 하나도 놓치지 마라.;
+
+; ===== 11.2 입출력 인터페이스 & 11.3 비동기 데이터 전송 =====
+changeFigure:c073/explain.webp -left -next;
+키라라:먼저 11.2절 입출력 인터페이스예요. CPU가 메모리와 주변 장치를 주소로 구분하는 방법은 고립형 I/O와 메모리 맵 I/O 두 가지가 있어요.;
+studyBoard:구분^고립형 I/O (Isolated I/O)^메모리 맵 I/O (Memory-Mapped I/O)|주소 공간^메모리와 I/O 주소 공간 분리^메모리 주소 공간 일부를 I/O에 할당|명령어^전용 입출력 명령어(IN, OUT) 사용^일반 메모리 참조 명령어 그대로 사용|장단점^메모리 주소 공간 손실 없음 · 제어선 별도 필요^명령어 활용 유연 · 사용 가능 메모리 공간 감소 -title=고립형 I/O vs 메모리 맵 I/O (Mano 11.2) -kind=table -note=메모리 맵 I/O는 별도 I/O 명령어 없이 LOAD·STORE로 주변 장치를 제어!;
+changeFigure:c073/sd_explain.webp -left -next;
+changeFigure:c068/sd_explain.webp -right -next;
+쿠죠 사라:다음은 11.3절 비동기 데이터 전송이다. 클럭을 공유하지 않는 두 장치 사이에 데이터를 주고받는 기법은 스트로브 제어와 핸드셰이킹 두 가지로 나뉜다.;
+studyBoard:스트로브 제어(Strobe Control): 단일 제어선으로 송신(또는 수신) 시작만 알림|  → 단점: 상대방이 데이터를 실제로 잘 받았는지 응답(확인)을 받지 못함!|핸드셰이킹(Handshaking): 두 개의 제어선(Data Valid + Data Accepted)으로 상호 확인|  → 송신: 데이터 올리고 Valid=1 → 수신: 읽고 Accepted=1 → 송신: Valid=0 → 수신: Accepted=0 (높은 신뢰성!) -title=비동기 전송: 스트로브 vs 핸드셰이킹 (Mano 11.3) -kind=note -note=택배를 문 앞에 두고만 가는 스트로브 vs 수령 서명까지 받는 핸드셰이킹!;
+changeFigure:c073/sd_happy.webp -left -next;
+키라라:딱 저희 배송 방식이랑 같아요! 문 앞에 두고 띵동만 누르는 게 스트로브, 손님한테 직접 받고 사인(수령 확인)까지 주고받는 게 핸드셰이킹이네요!;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c068/sd_explain.webp -right -next;
+쿠죠 사라:퀴즈 1! 비동기 데이터 전송에서 단일 제어선만 쓰는 스트로브(Strobe) 방식의 단점을 보완해, 두 개의 제어선으로 송수신 완료를 서로 확인하는 고신뢰성 기법은?;
+changeFigure:c073/sd_thinking.webp -left -next;
+choose:메모리 인터리빙 (Memory Interleaving):q1_wrong|핸드셰이킹 (Handshaking):q1_right|사이클 스틸링 (Cycle Stealing):q1_wrong|오퍼랜드 포워딩 (Operand Forwarding):q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c068/sd_happy.webp -right -next;
+changeFigure:c073/sd_happy.webp -left -next;
+키라라:배송 완료, 정답이에요! 핸드셰이킹은 Data Valid와 Data Accepted 두 제어선으로 확실하게 확인을 주고받아요.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c068/sd_flustered.webp -right -next;
+changeFigure:c073/sd_flustered.webp -left -next;
+쿠죠 사라:정답은 핸드셰이킹(Handshaking)이다. 스트로브는 응답 확인이 없어 신뢰성이 떨어지는 반면, 핸드셰이킹은 두 제어선으로 상호 확인을 거친다.;
+label:q1_end;
+
+; ===== 11.4~11.5 전송 모드와 우선순위 인터럽트 =====
+changeFigure:c073/explain.webp -left -next;
+changeFigure:c068/basic.webp -right -next;
+쿠죠 사라:11.4절 데이터 전송 모드는 프로그램 제어 I/O(CPU가 플래그를 계속 폴링), 인터럽트 기반 I/O, 그리고 직접 메모리 접근 DMA 세 가지다.;
+쿠죠 사라:11.5절에서는 여러 장치가 동시에 인터럽트를 요청할 때 누가 먼저 서비스를 받을지 가리는 우선순위 인터럽트를 다룬다.;
+studyBoard:1) 소프트웨어 폴링(Polling): 서비스 루틴이 우선순위 높은 장치부터 순서대로 플래그 검사 (장치 많으면 느림)|2) 데이지 체인(Daisy Chain, 직렬 하드웨어): PI(입력)·PO(출력) 선을 직렬 연결|   → CPU에 물리적으로 가장 가까운 장치가 최우선순위! 벡터 주소(VAD)를 데이터 버스에 출력|3) 병렬 우선순위 인터럽트: 인터럽트 레지스터 + 마스크 레지스터(개별 허용/차단) + 우선순위 인코더 -title=우선순위 인터럽트 3가지 방식 (Mano 11.5) -kind=note -note=데이지 체인은 별도 하드웨어가 적지만 CPU에 가까운 장치가 우선순위를 독점(기아 가능);
+changeFigure:c073/sd_explain.webp -left -next;
+changeFigure:c068/sd_explain.webp -right -next;
+키라라:데이지 체인은 CPU가 인터럽트 승인 신호 INTA를 맨 앞 장치의 PI로 보내면, 자기가 요청한 장치는 PO를 0으로 막아 뒤로 안 보내고 자기 벡터 주소 VAD를 바로 올려 주는 구조예요!;
+쿠죠 사라:요청하지 않은 장치는 PI 신호를 PO로 그대로 넘겨 다음 장치에 차례를 준다. 그래서 CPU에 가까울수록 우선순위가 높아지지.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c068/sd_explain.webp -right -next;
+쿠죠 사라:퀴즈 2! 하드웨어 직렬 우선순위 방식인 데이지 체인(Daisy Chain) 인터럽트에서 가장 높은 우선순위를 갖는 장치는 어느 위치의 장치인가?;
+changeFigure:c073/sd_thinking.webp -left -next;
+choose:CPU에서 물리적으로 가장 가까운(INTA 신호를 가장 먼저 받는) 장치:q2_right|CPU에서 가장 멀리 떨어진 마지막 장치:q2_wrong|인터럽트 요청 신호를 가장 늦게 보낸 장치:q2_wrong|마스크 레지스터 비트가 0으로 설정된 장치:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c068/sd_happy.webp -right -next;
+changeFigure:c073/sd_happy.webp -left -next;
+쿠죠 사라:정확하다! 데이지 체인은 CPU의 INTA 승인 신호가 직렬(PI→PO)로 흐르므로 CPU에 가장 가까운 장치가 최우선순위를 갖는다.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c068/sd_surprised.webp -right -next;
+changeFigure:c073/sd_flustered.webp -left -next;
+쿠죠 사라:정답은 첫 번째다. INTA 신호를 가장 먼저 받는 CPU 최근접 장치가 최우선순위를 가지며, 요청 시 PO=0으로 뒤 장치들을 차단한다.;
+label:q2_end;
+
+; ===== 11.6 직접 메모리 접근 (DMA) & 11.7 IOP =====
+changeFigure:c073/explain.webp -left -next;
+changeFigure:c068/basic.webp -right -next;
+키라라:이제 11장의 최고 핵심, 11.6절 직접 메모리 접근, DMA예요! 디스크처럼 대용량 데이터를 옮길 때마다 CPU가 한 바이트씩 끼어들면 CPU가 다른 일을 못 하잖아요?;
+studyBoard:DMA 제어기 내부 3대 레지스터: 주소 레지스터(AR) · 워드 카운터(WC) · 제어 레지스터|DMA 동작 절차:|  1) DMA가 CPU에 버스 요청(BR) 신호 전송|  2) CPU가 현재 버스 사이클 완료 후 주소·데이터·제어 버스를 고임피던스로 비우고 버스 승인(BG) 응답|  3) DMA가 CPU 개입 없이 주변장치↔주기억장치 직접 전송 → 완료(WC=0) 시 인터럽트로 CPU에 보고!|전송 방식: 버스트 전송(블록 전체 연속 점유) vs 사이클 스틸링(CPU에서 1워드씩 틈틈이 버스 빌려 전송) -title=직접 메모리 접근(DMA) 동작과 전송 방식 (Mano 11.6) -kind=note -note=DMA 완료 시점에만 CPU에 인터럽트를 걸어 CPU 오버헤드를 대폭 절감!;
+changeFigure:c073/sd_explain.webp -left -next;
+changeFigure:c068/sd_explain.webp -right -next;
+키라라:CPU한테 매번 결재받지 않고, 아예 DMA 전담 배달 기사한테 버스 열쇠(BG)를 잠깐 맡겨서 창고(메모리)로 직배송하고 다 끝나면 완료 보고(인터럽트)만 올리는 거예요!;
+쿠죠 사라:특히 전송 방식 두 가지를 정확히 구분해라. 버스트(Burst) 전송은 한 블록을 끝낼 때까지 버스를 통째로 점유하고, 사이클 스틸링(Cycle Stealing)은 CPU가 일하는 틈에 한 워드씩만 버스를 빌려 전송한다.;
+쿠죠 사라:11.7절 입출력 프로세서(IOP)는 DMA에서 한 걸음 더 나아가 자체 명령어를 실행하며 여러 입출력 장치를 독립 제어하는 전용 프로세서다.;
+studyBoard:close;
+
+; ===== 퀴즈 3 (기입형) =====
+changeFigure:c068/sd_explain.webp -right -next;
+쿠죠 사라:퀴즈 3! 대용량 데이터를 전송할 때 CPU의 직접 개입 없이 전용 제어기가 버스 사용권을 넘겨받아 주변장치와 주기억장치 사이에 고속으로 데이터를 직접 전송하는 기법의 영문 약자(3글자)는?;
+changeFigure:c073/sd_thinking.webp -left -next;
+getUserInput:q3_ans -title=CPU 개입 없이 주변장치와 주기억장치 간 데이터를 고속 직접 전송하는 기법의 영문 약자(3글자)는? -answer=DMA|dma|직접 메모리 접근|Direct Memory Access -right=q3_right -wrong=q3_wrong -hint=Direct Memory Access의 3글자 약자입니다;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c068/sd_happy.webp -right -next;
+changeFigure:c073/sd_happy.webp -left -next;
+키라라:정답이에요! DMA, Direct Memory Access! BR(버스 요청)과 BG(버스 승인) 신호까지 같이 기억해 두세요!;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c068/sd_flustered.webp -right -next;
+changeFigure:c073/sd_flustered.webp -left -next;
+쿠죠 사라:정답은 DMA(직접 메모리 접근)다. DMA 제어기는 주소 레지스터, 워드 카운터, 제어 레지스터를 이용해 고속 직접 전송을 수행한다.;
+label:q3_end;
+
+; ===== 퀴즈 4 =====
+changeFigure:c068/sd_explain.webp -right -next;
+쿠죠 사라:퀴즈 4! DMA 데이터 전송 방식 중, DMA 제어기가 한 번에 1워드(1바이트)씩만 버스를 빌려 전송한 뒤 곧바로 CPU에 버스 제어권을 돌려주는 방식은?;
+changeFigure:c073/sd_thinking.webp -left -next;
+choose:버스트 전송 (Burst Transfer):q4_wrong|폴링 전송 (Polling Transfer):q4_wrong|사이클 스틸링 (Cycle Stealing):q4_right|스트로브 전송 (Strobe Transfer):q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c068/sd_happy.webp -right -next;
+changeFigure:c073/sd_happy.webp -left -next;
+쿠죠 사라:정확하다! 사이클 스틸링은 한 번에 1워드씩만 메모리 사이클을 빌려 쓰므로 CPU가 완전히 멈추지 않고 작업을 이어 갈 수 있다.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c068/sd_surprised.webp -right -next;
+changeFigure:c073/sd_flustered.webp -left -next;
+쿠죠 사라:정답은 사이클 스틸링(Cycle Stealing)이다. 버스트 전송은 블록 전체 전송이 끝날 때까지 버스를 연속 점유하는 방식이니 둘을 대비해 암기해라.;
+label:q4_end;
+
+; ===== 퀴즈 5 (누적 비교) =====
+changeFigure:c068/sd_explain.webp -right -next;
+쿠죠 사라:마지막 퀴즈 5! 메모리 맵 I/O(Memory-Mapped I/O) 방식에 대한 설명으로 옳은 것은?;
+changeFigure:c073/sd_thinking.webp -left -next;
+choose:입출력 장치에 메모리 주소 공간의 일부를 할당해 일반 메모리 참조 명령어로 제어한다:q5_right|반드시 전용 입출력 명령어(IN, OUT)를 사용해야만 주변 장치에 접근할 수 있다:q5_wrong|메모리와 입출력 주소 공간이 완전히 분리되어 사용 가능한 메모리 용량이 줄지 않는다:q5_wrong|DMA 전송을 사용할 수 없다:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c068/sd_happy.webp -right -next;
+changeFigure:c073/sd_happy.webp -left -next;
+키라라:완벽해요! 메모리 맵 I/O는 일반 메모리 명령어를 그대로 쓸 수 있는 대신 메모리 주소 공간의 일부를 I/O에 내어 준다는 점이 핵심이에요.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c068/sd_flustered.webp -right -next;
+changeFigure:c073/sd_flustered.webp -left -next;
+쿠죠 사라:정답은 첫 번째다. 2번과 3번은 고립형 I/O(Isolated I/O)의 특징이다. 두 방식의 장단점을 표로 정리해 두어라.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c073/sd_explain.webp -left -next;
+changeFigure:c068/sd_happy.webp -right -next;
+쿠죠 사라:오늘 11장 핵심 키워드다. 고립형 vs 메모리 맵 I/O, 스트로브 vs 핸드셰이킹, 폴링·데이지 체인·병렬 우선순위 인터럽트, 그리고 DMA(BR·BG·고임피던스·버스트 vs 사이클 스틸링)!;
+키라라:퀴즈는 5문제 중에 {score}문제 맞혔어요! 별점 다섯 개 만점 드릴게요!;
+changeFigure:c073/happy.webp -left -next;
+changeFigure:c068/happy.webp -right -next;
+키라라:이제 드디어 이나즈마의 마지막 11주차 수업만 남았어요! 토마 씨, 라이덴 쇼군 님, 야에 미코 님과 함께 임용 최고 빈출 12장 메모리 구조와 13장 멀티프로세서 요약, 그리고 이나즈마 인장 수여식이 기다리고 있답니다!;
+setVar:lesson_ca_w10=score -global;
+end;

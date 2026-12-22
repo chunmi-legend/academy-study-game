@@ -67,12 +67,102 @@
       "name": "이나즈마",
       "subject": "컴퓨터구조 (디지털논리회로 포함)",
       "topics": [
-        "부울대수",
-        "조합/순차 논리회로",
-        "CPU 설계, 파이프라이닝",
-        "캐시·기억장치"
+        "부울대수 · 카르노 맵",
+        "조합·순차 논리회로 · 디지털 부속품",
+        "데이터 표현 · 산술/논리 마이크로 연산",
+        "CPU 설계 · 주소지정방식 · 파이프라이닝",
+        "입출력(DMA) · 캐시·가상메모리 · 멀티프로세서"
       ],
-      "lessons": [],
+      "lessons": [
+        {
+          "id": "ca_w01",
+          "title": "1주차 디지털 논리회로 (Mano 1장)",
+          "scene": "ca_w01.txt",
+          "study": "ca_w01.json",
+          "quizzes": 5,
+          "characters": ["c014", "c065", "c074"]
+        },
+        {
+          "id": "ca_w02",
+          "title": "2주차 디지털 부속품 (Mano 2장)",
+          "scene": "ca_w02.txt",
+          "study": "ca_w02.json",
+          "quizzes": 5,
+          "characters": ["c014", "c073", "c063"]
+        },
+        {
+          "id": "ca_w03",
+          "title": "3주차 데이터의 표현 (Mano 3장)",
+          "scene": "ca_w03.txt",
+          "study": "ca_w03.json",
+          "quizzes": 5,
+          "characters": ["c071", "c070", "c069"]
+        },
+        {
+          "id": "ca_w04",
+          "title": "4주차 레지스터 전송과 마이크로 연산 (Mano 4장)",
+          "scene": "ca_w04.txt",
+          "study": "ca_w04.json",
+          "quizzes": 5,
+          "characters": ["c064", "c068", "c073"]
+        },
+        {
+          "id": "ca_w05",
+          "title": "5주차 기본 컴퓨터의 구조와 설계 (Mano 5장)",
+          "scene": "ca_w05.txt",
+          "study": "ca_w05.json",
+          "quizzes": 5,
+          "characters": ["c012", "c013"]
+        },
+        {
+          "id": "ca_w06",
+          "title": "6주차 6~7장 핵심 요약 · 어셈블러와 마이크로프로그램 제어",
+          "scene": "ca_w06.txt",
+          "study": "ca_w06.json",
+          "quizzes": 5,
+          "characters": ["c072", "c071"]
+        },
+        {
+          "id": "ca_w07",
+          "title": "7주차 중앙 처리 장치 CPU (Mano 8장)",
+          "scene": "ca_w07.txt",
+          "study": "ca_w07.json",
+          "quizzes": 5,
+          "characters": ["c062", "c013", "c012"]
+        },
+        {
+          "id": "ca_w08",
+          "title": "8주차 파이프라인과 벡터 처리 (Mano 9장)",
+          "scene": "ca_w08.txt",
+          "study": "ca_w08.json",
+          "quizzes": 5,
+          "characters": ["c066", "c067"]
+        },
+        {
+          "id": "ca_w09",
+          "title": "9주차 컴퓨터 산술 연산 (Mano 10장)",
+          "scene": "ca_w09.txt",
+          "study": "ca_w09.json",
+          "quizzes": 5,
+          "characters": ["c062", "c069"]
+        },
+        {
+          "id": "ca_w10",
+          "title": "10주차 입출력 구조 (Mano 11장)",
+          "scene": "ca_w10.txt",
+          "study": "ca_w10.json",
+          "quizzes": 5,
+          "characters": ["c073", "c068"]
+        },
+        {
+          "id": "ca_w11",
+          "title": "11주차 메모리 구조 & 멀티프로세서 요약 (Mano 12~13장)",
+          "scene": "ca_w11.txt",
+          "study": "ca_w11.json",
+          "quizzes": 5,
+          "characters": ["c063", "c013", "c012"]
+        }
+      ],
       "chapter": 2,
       "story": "번개가 내리치는 섬나라. 전기가 흐르는 회로와 0과 1의 논리로 컴퓨터의 몸을 배운다."
     },

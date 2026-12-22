@@ -1,0 +1,153 @@
+{
+  "lessonId": "ca_w05",
+  "regionId": "r04",
+  "title": "5주차 기본 컴퓨터의 구조와 설계 (Mano 5장)",
+  "summary": [
+    {
+      "id": "ca05-note-1",
+      "topic": "명령어 형식(16비트)과 3가지 명령어 유형",
+      "points": [
+        "마노 기본 컴퓨터는 4096워드(4K)×16비트 메모리이며 명령어는 {{I(1비트) | Opcode(3비트) | Address(12비트)}} 구조이다.",
+        "I=0은 {{직접 주소}}, I=1은 M[Address]에서 유효 주소를 한 번 더 읽는 {{간접 주소}}이다.",
+        "Opcode 디코딩(D0~D7)에 따라 {{D0~D6 = 메모리 참조}}, {{D7·I' = 레지스터 참조}}, {{D7·I = 입출력 명령어}}로 분류된다."
+      ],
+      "examKeywords": ["I|Opcode|Address", "직접 vs 간접 주소", "D0~D6 / D7I' / D7I"]
+    },
+    {
+      "id": "ca05-note-2",
+      "topic": "기본 컴퓨터 8대 레지스터",
+      "points": [
+        "12비트 주소 계열: {{PC}}(다음 명령어 주소), {{AR}}(메모리 접근 주소 — 메모리 주소 입력에 유일하게 연결).",
+        "16비트 데이터 계열: {{IR}}(현재 명령어), {{DR}}(메모리 피연산자), {{AC}}(누산기), {{TR}}(임시 레지스터).",
+        "8비트 입출력 계열: {{INPR}}(입력 문자), {{OUTR}}(출력 문자) 및 동기화 플래그 {{FGI}}, {{FGO}}."
+      ],
+      "examKeywords": ["PC(12)", "AR(12)", "IR(16)", "DR(16)", "AC(16)", "FGI·FGO"]
+    },
+    {
+      "id": "ca05-note-3",
+      "topic": "명령어 사이클 RTL과 주요 메모리 참조 명령어",
+      "points": [
+        "인출(Fetch): {{T0: AR ← PC}}, {{T1: IR ← M[AR], PC ← PC + 1}}.",
+        "해독(Decode): {{T2: D0~D7 ← Decode IR(12-14), AR ← IR(0-11), I ← IR(15)}}. 간접 주소: {{D7'·I·T3: AR ← M[AR]}}.",
+        "{{BSA}}(서브루틴 분기)는 {{M[AR] ← PC, AR ← AR + 1}} 후 {{PC ← AR}}로 복귀 주소를 저장하고 분기하며, {{ISZ}}는 메모리 값을 1 증가시켜 0이면 다음 명령어를 건너뛴다(PC←PC+1)."
+      ],
+      "examKeywords": ["T0: AR←PC", "T1: IR←M[AR], PC←PC+1", "D7'IT3: AR←M[AR]", "BSA", "ISZ", "SC←0"]
+    },
+    {
+      "id": "ca05-note-4",
+      "topic": "인터럽트 사이클(R=1) RTL",
+      "points": [
+        "인터럽트 허용 플립플롭 {{IEN=1}}이고 입출력 플래그({{FGI=1 또는 FGO=1}})가 세트되면 명령어 실행 후 {{R ← 1}}이 된다.",
+        "인터럽트 사이클: {{RT0: AR ← 0, TR ← PC}}, {{RT1: M[AR] ← TR, PC ← 0}}, {{RT2: PC ← PC + 1, IEN ← 0, R ← 0, SC ← 0}}.",
+        "복귀 주소 PC를 {{0번지}}에 저장하고 {{1번지}} 인터럽트 서비스 루틴(ISR)으로 분기하며, 처리 중 중첩을 막기 위해 {{IEN ← 0}}으로 끈다."
+      ],
+      "examKeywords": ["IEN=1", "R←1", "M[0]←PC (0번지 저장)", "PC←1 (1번지 분기)", "IEN←0"]
+    }
+  ],
+  "questions": [
+    {
+      "id": "ca05-q01",
+      "type": "short",
+      "topic": "명령어 인출 T0 RTL",
+      "prompt": "[기입형] 마노 기본 컴퓨터에서 명령어 인출의 첫 타이밍 T0에서 수행되는 레지스터 전송문(RTL)을 쓰시오.",
+      "canonicalAnswer": "AR ← PC",
+      "acceptedAnswers": ["AR ← PC", "AR<-PC", "AR <- PC", "T0: AR ← PC", "T0 : AR ← PC"],
+      "hint": "메모리 주소 입력은 오직 AR에만 연결되어 있습니다.",
+      "explanation": "PC가 가진 다음 명령어 주소를 메모리 주소 레지스터 AR로 옮겨야 T1에서 M[AR]을 읽을 수 있으므로 T0: AR ← PC가 수행됩니다.",
+      "keywords": ["T0", "AR ← PC", "메모리 주소 입력"]
+    },
+    {
+      "id": "ca05-q02",
+      "type": "short",
+      "topic": "메모리 참조 명령어(BSA)",
+      "prompt": "[기입형] 마노 기본 컴퓨터에서 서브루틴 호출 시 복귀 주소 PC를 M[AR]에 저장하고 AR+1 번지로 분기하는 메모리 참조 명령어의 기호(3글자)를 쓰시오.",
+      "canonicalAnswer": "BSA",
+      "acceptedAnswers": ["BSA", "bsa"],
+      "hint": "Branch and Save Return Address의 약자입니다.",
+      "explanation": "BSA(Branch and Save Return Address)는 D5T4: M[AR]←PC, AR←AR+1 / D5T5: PC←AR, SC←0으로 동작하며, 복귀 시 간접 BUN 명령어를 사용합니다.",
+      "keywords": ["BSA", "서브루틴 호출", "M[AR]←PC"]
+    },
+    {
+      "id": "ca05-q03",
+      "type": "short",
+      "topic": "명령어 유형 분류",
+      "prompt": "[기입형] 마노 기본 컴퓨터의 16비트 명령어에서 Opcode가 111(D7=1)이고 간접 비트 I=0일 때, 이 명령어가 속하는 유형의 이름을 쓰시오.",
+      "canonicalAnswer": "레지스터 참조 명령어",
+      "acceptedAnswers": ["레지스터 참조 명령어", "레지스터 참조", "레지스터참조명령어", "register-reference"],
+      "hint": "D0~D6은 메모리 참조, D7·I=1은 입출력 명령어입니다.",
+      "explanation": "Opcode=111(D7=1)일 때 I=0이면 레지스터 참조 명령어(CLA, CMA, INC 등), I=1이면 입출력 명령어(INP, OUT, ION 등)입니다.",
+      "keywords": ["D7·I'", "레지스터 참조 명령어"]
+    },
+    {
+      "id": "ca05-q04",
+      "type": "short",
+      "topic": "순차 카운터 초기화",
+      "prompt": "[기입형] 명령어 실행의 마지막 마이크로 연산에서 다음 명령어의 T0 인출 단계로 돌아가기 위해 0으로 초기화(Clear)하는 타이밍 제어 레지스터의 약자는?",
+      "canonicalAnswer": "SC",
+      "acceptedAnswers": ["SC", "sc", "순차 카운터", "순서 카운터", "Sequence Counter"],
+      "hint": "Sequence Counter의 약자이며, 매 명령어 종료 시 '○○ ← 0'을 실행합니다.",
+      "explanation": "순차 카운터 SC(Sequence Counter)가 T0, T1, T2… 타이밍 신호를 발생시키므로, 명령어 실행이 끝나면 반드시 SC ← 0으로 리셋해 다음 명령어의 T0로 돌아갑니다.",
+      "keywords": ["SC(순차 카운터)", "SC ← 0"]
+    },
+    {
+      "id": "ca05-q05",
+      "type": "choice",
+      "topic": "유효 주소(EA) 계산",
+      "prompt": "메모리 200번지에 간접 비트 I=1, Opcode=001(ADD), 주소부=300인 명령어가 있고, M[300]=450, M[450]=77일 때 ADD 명령어가 AC에 더하는 피연산자 값과 최종 유효 주소(EA)는?",
+      "options": [
+        "유효 주소 300, 피연산자 450",
+        "유효 주소 450, 피연산자 77",
+        "유효 주소 200, 피연산자 300",
+        "유효 주소 450, 피연산자 300"
+      ],
+      "answerIndex": 1,
+      "explanation": "I=1(간접 주소)이므로 T2에서 AR←300이 되고, T3에서 AR←M[300]=450으로 최종 유효 주소(EA=450)를 얻습니다. T4에서 DR←M[450]=77을 읽어 AC에 더합니다.",
+      "keywords": ["간접 주소", "AR←M[AR]", "유효 주소 450", "피연산자 77"]
+    },
+    {
+      "id": "ca05-q06",
+      "type": "choice",
+      "topic": "ISZ 명령어 동작",
+      "prompt": "메모리 참조 명령어 ISZ(Increment and Skip if Zero)의 실행 결과로 옳은 설명은?",
+      "options": [
+        "AC의 값을 1 증가시키고 0이면 다음 명령어를 건너뛴다",
+        "M[AR]의 값을 1 증가시켜 메모리에 다시 쓰고, 그 값이 0이면 PC를 1 증가시켜 다음 명령어를 건너뛴다",
+        "M[AR]의 값을 0으로 초기화하고 무조건 0번지로 분기한다",
+        "PC의 값을 1 감소시켜 직전 명령어를 반복한다"
+      ],
+      "answerIndex": 1,
+      "explanation": "ISZ는 DR←M[AR], DR←DR+1, M[AR]←DR을 수행한 뒤 DR=0이면 PC←PC+1을 추가로 실행해 다음 명령어를 건너뜁니다. 주로 루프 카운터 종료 판정에 쓰입니다.",
+      "keywords": ["ISZ", "M[AR] 1 증가", "0이면 PC←PC+1"]
+    },
+    {
+      "id": "ca05-q07",
+      "type": "essay",
+      "topic": "명령어 사이클(Fetch·Decode·Indirect) RTL 서술",
+      "prompt": "[서술형] 마노 기본 컴퓨터에서 명령어 인출(T0, T1), 해독(T2), 그리고 간접 주소 결정(T3) 단계의 레지스터 전송문(RTL)을 쓰고, T0에서 AR ← PC 과정이 반드시 필요한 하드웨어적 이유를 서술하시오.",
+      "modelAnswer": "T0: AR ← PC, T1: IR ← M[AR], PC ← PC + 1, T2: D0~D7 ← Decode IR(12-14), AR ← IR(0-11), I ← IR(15), D7'·I·T3: AR ← M[AR] 순으로 수행된다. 기본 컴퓨터에서 메모리의 주소 입력선은 오직 주소 레지스터(AR)에만 연결되어 있으므로, PC에 담긴 명령어 주소를 바로 메모리에 넣을 수 없어 반드시 T0에서 AR ← PC 전송을 먼저 거쳐야 한다.",
+      "rubric": [
+        "T0: AR ← PC 및 T1: IR ← M[AR], PC ← PC + 1 정확히 작성",
+        "T2 해독(Opcode 디코딩, AR←IR(0-11), I←IR(15)) 및 간접(D7'·I·T3: AR ← M[AR]) 작성",
+        "T0가 필요한 이유: 메모리 주소 입력이 오직 AR에만 연결되어 있음을 명시"
+      ],
+      "passCount": 3,
+      "explanation": "명령어 사이클 T0~T3 RTL은 컴퓨터구조 임용 시험에서 가장 빈번히 출제되는 핵심 서술 문항입니다.",
+      "keywords": ["T0: AR←PC", "T1: IR←M[AR], PC←PC+1", "T2 해독", "D7'IT3: AR←M[AR]", "AR만 메모리 주소 연결"]
+    },
+    {
+      "id": "ca05-q08",
+      "type": "essay",
+      "topic": "인터럽트 사이클(RT0~RT2) 동작과 IEN=0의 이유",
+      "prompt": "[서술형] 마노 기본 컴퓨터에서 인터럽트 사이클(R=1)의 3단계 동작(RT0, RT1, RT2)을 설명하고, RT2에서 IEN ← 0을 수행하는 이유와 인터럽트 서비스 루틴(ISR) 종료 후 원래 프로그램으로 복귀하는 방법을 서술하시오.",
+      "modelAnswer": "인터럽트 사이클은 RT0: AR ← 0, TR ← PC로 복귀 주소를 대피시키고, RT1: M[AR] ← TR, PC ← 0으로 메모리 0번지에 복귀 주소를 저장하며, RT2: PC ← PC + 1, IEN ← 0, R ← 0, SC ← 0으로 1번지 인터럽트 서비스 루틴(ISR)으로 분기한다. RT2에서 IEN ← 0으로 인터럽트를 비활성화하는 이유는 현재 인터럽트를 처리하는 도중 또 다른 인터럽트가 들어와 0번지의 복귀 주소가 덮어씌워지는 것을 막기 위함이다. ISR이 끝나면 ION으로 인터럽트를 다시 허용하고 간접 BUN 0 명령어로 0번지에 저장된 복귀 주소로 돌아간다.",
+      "rubric": [
+        "RT0~RT2 동작: 복귀 주소 PC를 메모리 0번지에 저장하고 1번지 ISR로 분기함을 서술",
+        "IEN ← 0 이유: 인터럽트 처리 중 중첩 인터럽트로 인한 복귀 주소(0번지) 손실 방지",
+        "복귀 방법: ION 실행 후 간접 BUN 0 명령어로 원래 프로그램 복귀"
+      ],
+      "passCount": 3,
+      "explanation": "0번지 저장·1번지 분기와 IEN←0의 이유(0번지 덮어쓰기 방지)는 인터럽트 사이클의 핵심 채점 키워드입니다.",
+      "keywords": ["0번지 복귀주소 저장", "1번지 ISR 분기", "IEN←0(중첩 방지)", "간접 BUN 0"]
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+; 컴퓨터구조 2주차 - 2장 디지털 부속품 (Mano 2.1~2.7)
+; 지역: r04 이나즈마 (컴퓨터구조) / 수업 id: ca_w02
+; 등장인물: c014 카미사토 아야카(왼쪽, 핵심 개념 정리), c073 키라라(오른쪽, 택배 주소 분배 비유·퀴즈), c063 토마(오른쪽 교대, 레지스터·메모리 살림 비유)
+setVar:score=0;
+changeBg:r04.webp -next;
+changeFigure:c014/happy.webp -left -next;
+카미사토 아야카:어서 오세요, 신입생님. 오늘은 1장에서 배운 게이트와 플립플롭을 묶어 만든 디지털 부속품, 마노 2장을 배워 볼 거예요.;
+changeFigure:c073/happy.webp -right -next;
+키라라:코마니야 특급 배달원 키라라, 도착했어요! 오늘 배울 디코더랑 멀티플렉서는 딱 저희 택배 분류소랑 똑같아요, 냐앙~ 아니, 흠흠!;
+changeFigure:c014/explain.webp -left -next;
+카미사토 아야카:먼저 2.1절 집적 회로, IC예요. 실리콘 반도체 칩 위에 게이트를 얼마나 많이 담았는지에 따라 SSI, MSI, LSI, VLSI로 나뉘어요.;
+카미사토 아야카:디코더, 멀티플렉서, 레지스터, 카운터처럼 컴퓨터의 핵심 부속품들은 주로 수십에서 수백 게이트 규모의 MSI 부품에 속합니다.;
+
+; ===== 2.2 디코더 & 인코더 =====
+changeFigure:c014/explain.webp -left -next;
+카미사토 아야카:2.2절 디코더, Decoder는 n개의 이진 입력 코드를 해독해 최대 2^n개의 출력선 중 딱 하나만 활성화하는 조합 회로예요.;
+studyBoard:디코더(Decoder): n비트 입력 → 최대 2^n개 출력선 중 1개 활성화|  예) 3×8 디코더 = 3비트 입력으로 8개 출력(D0~D7) 중 하나 선택|  인에이블(Enable, E): E를 이용하면 3×8 디코더 2개로 4×16 디코더 확장 가능|인코더(Encoder): 디코더의 역동작 (2^n개 입력 중 1개 활성 → n비트 이진 코드 출력) -title=디코더와 인코더 비교 (Mano 2.2) -kind=note -note=NAND 게이트 디코더는 선택된 출력만 0이 되는 저전위(Active-Low) 동작;
+changeFigure:c014/sd_explain.webp -left -next;
+changeFigure:c073/sd_happy.webp -right -next;
+키라라:아하! 3자리 주소표를 보고 8개의 배달 상자 중 딱 맞는 상자 하나만 찰칵 열어 주는 게 3×8 디코더군요!;
+키라라:반대로 8개의 입력 버튼 중 하나를 눌렀을 때 몇 번인지 3비트 번호표로 바꿔 주는 건 인코더고요!;
+changeFigure:c014/sd_explain.webp -left -next;
+카미사토 아야카:네, 아주 정확해요. 임용에서 자주 묻는 포인트는 인에이블 입력 E를 이용한 디코더 확장입니다.;
+카미사토 아야카:3×8 디코더 두 개의 인에이블 단자에 최상위 입력 비트 w와 그 보수 w'을 각각 연결하면 4×16 디코더를 만들 수 있어요.;
+카미사토 아야카:또한 상용 디코더는 NAND 게이트로 구성해 선택된 출력만 0, 나머지는 1이 되는 Active-Low 방식을 많이 쓴다는 점도 기억해 두세요.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c073/sd_explain.webp -right -next;
+키라라:별점 다섯 개 걸고 첫 번째 퀴즈예요! 4개의 이진 입력을 받아 16개의 출력선 중 하나를 활성화하는 4×16 디코더를 3×8 디코더로 구성할 때, 3×8 디코더는 최소 몇 개 필요할까요?;
+changeFigure:c014/sd_thinking.webp -left -next;
+choose:1개:q1_wrong|2개:q1_right|4개:q1_wrong|8개:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c073/sd_happy.webp -right -next;
+changeFigure:c014/sd_happy.webp -left -next;
+카미사토 아야카:정답이에요! 3×8 디코더 2개에 최상위 비트를 인에이블 입력(E와 E')으로 분배하면 8+8=16개 출력을 깔끔하게 만들 수 있어요.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c073/sd_surprised.webp -right -next;
+changeFigure:c014/sd_flustered.webp -left -next;
+카미사토 아야카:아쉬워요. 3×8 디코더 하나가 출력 8개를 담당하므로, 출력 16개를 만들려면 3×8 디코더 2개를 두고 인에이블 입력으로 상위 비트를 나누면 된답니다.;
+label:q1_end;
+
+; ===== 2.3 멀티플렉서 (MUX) =====
+changeFigure:c014/explain.webp -left -next;
+changeFigure:c073/basic.webp -right -next;
+카미사토 아야카:다음은 2.3절 멀티플렉서, Multiplexer, 줄여서 MUX예요. 여러 개의 입력선 중 하나를 골라 단일 출력선으로 보내는 조합 회로입니다.;
+studyBoard:멀티플렉서(MUX): 2^n개 데이터 입력 + n개 선택선(S) → 1개 출력|  예) 4×1 MUX: 데이터 입력 I0~I3(4개), 선택선 S1·S0(2개), 출력 Y(1개)|  내부 구조: n×2^n 디코더 + AND 게이트 + OR 게이트|  역할: 데이터 선택기(Data Selector), 공통 버스 구성의 핵심 부품 -title=멀티플렉서 구조와 공식 (Mano 2.3) -kind=note -note=n개의 선택선으로 2^n개 입력 중 1개를 선택해 출력;
+changeFigure:c014/sd_explain.webp -left -next;
+changeFigure:c073/sd_explain.webp -right -next;
+키라라:여러 길에서 들어온 택배 중 선택선 신호에 맞는 한 줄만 메인 배송 트럭으로 실어 보내는 게 멀티플렉서군요!;
+카미사토 아야카:맞아요. 8×1 멀티플렉서라면 2^3=8이므로 선택선이 3개 필요하고, 16×1 멀티플렉서라면 선택선이 4개 필요합니다.;
+studyBoard:close;
+
+; ===== 퀴즈 2 (기입형) =====
+changeFigure:c073/sd_explain.webp -right -next;
+키라라:퀴즈 2! 8개의 입력 데이터선 중 하나를 골라 1개의 출력선으로 내보내는 8×1 멀티플렉서에는 선택선(Select line)이 몇 개 필요할까요?;
+changeFigure:c014/sd_thinking.webp -left -next;
+getUserInput:q2_ans -title=8×1 멀티플렉서(MUX)에 필요한 선택선(Select line)의 개수는? (숫자만 입력) -answer=3|3개 -right=q2_right -wrong=q2_wrong -hint=2^n = 8 이 되는 n을 구해 보세요;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c073/sd_happy.webp -right -next;
+changeFigure:c014/sd_happy.webp -left -next;
+키라라:배송 완료, 정답이에요! 2의 3제곱이 8이니까 선택선은 3개예요!;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c073/sd_flustered.webp -right -next;
+changeFigure:c014/sd_flustered.webp -left -next;
+카미사토 아야카:아쉬워요. 2^n개 입력을 선택하려면 선택선이 n개 필요하므로, 8=2^3에서 정답은 3개입니다.;
+label:q2_end;
+
+; ===== 2.4 레지스터, 2.5 시프트 레지스터, 2.6 이진 카운터 =====
+changeFigure:c014/explain.webp -left -next;
+changeFigure:c063/happy.webp -right -next;
+토마:자, 여기서부터는 정리 정돈 전문가인 내가 도울게! 레지스터랑 카운터는 1장에서 배운 플립플롭을 나란히 세워 둔 순차 회로야.;
+카미사토 아야카:토마 씨, 고마워요. n비트 레지스터는 플립플롭 n개로 구성되어 n비트 이진 정보를 저장해요.;
+studyBoard:레지스터(Register): n개 플립플롭 묶음 · 병렬 로드(Load) 입력으로 갱신 제어|  Load=1 → 다음 클럭에서 새 입력 적재  /  Load=0 → 피드백으로 기존 값 유지|시프트 레지스터(Shift Register): 클럭마다 비트를 좌·우로 1칸씩 이동 (직렬 전송·곱셈/나눗셈)|이진 카운터(Binary Counter): 클럭 펄스마다 정해진 순서로 상태 증가·감소 (0 ~ 2^n - 1) -title=순차 부속품: 레지스터·시프트 레지스터·카운터 (Mano 2.4~2.6) -kind=note -note=클럭을 직접 차단하기보다 Load=0일 때 출력을 D입력으로 되먹임(피드백)해 값을 유지;
+changeFigure:c014/sd_explain.webp -left -next;
+changeFigure:c063/sd_explain.webp -right -next;
+토마:여기서 시험에 잘 나오는 포인트 하나! 주 클럭은 모든 레지스터에 계속 들어가잖아? 그런데 값을 안 바꾸고 유지하고 싶을 땐 어떻게 할까?;
+토마:병렬 로드 입력 Load가 0일 때 플립플롭의 출력을 자기 자신의 D 입력으로 다시 되먹임(피드백)해서, 클럭이 와도 기존 값을 그대로 지키게 만들어!;
+카미사토 아야카:맞아요. 시프트 레지스터는 클럭마다 비트를 왼쪽이나 오른쪽으로 한 칸씩 밀어 직렬 통신이나 곱셈·나눗셈에 쓰이고, 이진 카운터는 클럭 펄스 개수를 세는 순차 회로예요.;
+카미사토 아야카:특히 4비트 이진 카운터는 0000부터 1111까지 16가지 상태를 순환하며, 계수(Count) 입력과 병렬 로드(Load) 입력을 함께 두면 프로그램 카운터 PC로 바로 쓸 수 있답니다.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c063/sd_explain.webp -right -next;
+토마:퀴즈 3! 병렬 로드(Load) 제어 입력을 가진 D 플립플롭 기반 레지스터에서, Load가 0일 때 클럭 펄스가 들어와도 레지스터 값이 바뀌지 않고 유지되는 이유는?;
+changeFigure:c014/sd_thinking.webp -left -next;
+choose:플립플롭 출력을 자신의 D 입력으로 피드백(되먹임) 연결하기 때문:q3_right|모든 플립플롭의 전원을 일시적으로 차단하기 때문:q3_wrong|디코더가 모든 비트를 0으로 초기화하기 때문:q3_wrong|멀티플렉서가 입력을 항상 1로 고정하기 때문:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c063/sd_happy.webp -right -next;
+changeFigure:c014/sd_happy.webp -left -next;
+토마:정답! 클럭 선을 억지로 끊으면 타이밍 지연 문제가 생길 수 있어서, Load=0일 때 출력을 D 입력으로 피드백해 값을 깔끔하게 유지하지!;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c063/sd_flustered.webp -right -next;
+changeFigure:c014/sd_flustered.webp -left -next;
+카미사토 아야카:정답은 첫 번째예요. Load=0일 때 외부 입력을 막고 현재 출력을 D 입력으로 피드백 연결해 다음 클럭에서도 기존 값이 유지되도록 설계합니다.;
+label:q3_end;
+
+; ===== 2.7 메모리 장치 (RAM & ROM) =====
+changeFigure:c014/explain.webp -left -next;
+changeFigure:c063/basic.webp -right -next;
+카미사토 아야카:마지막 2.7절은 메모리 장치예요. 메모리는 정보를 워드, word 단위로 저장하며 8비트를 1바이트, byte라 부릅니다.;
+studyBoard:메모리 규격: 2^k 워드 × n비트 (k개 주소선, n개 데이터 입출력선)|단위 암기: 1K = 2^10 (1024),  1M = 2^20,  1G = 2^30|  예) 64K × 16 RAM → 64K = 2^6 × 2^10 = 2^16 → 주소선 16개, 데이터선 16개|RAM(임의접근, 읽기·쓰기, 휘발성)  vs  ROM(읽기 전용, 비휘발성, 내부=디코더+OR 배열) -title=메모리 장치 핵심 공식과 RAM·ROM 비교 (Mano 2.7) -kind=formula -note=주소선 수 k = log2(워드 수), RAM은 위치와 무관하게 접근 시간 동일;
+changeFigure:c014/sd_explain.webp -left -next;
+changeFigure:c063/sd_explain.webp -right -next;
+토마:집안 수납장에 비유하면, 서랍 칸 수가 2^k개(워드 수), 서랍 번호표 자릿수가 k비트(주소선 수), 한 서랍에 들어가는 물건 크기가 n비트(데이터선 수)야!;
+카미사토 아야카:아주 쉬운 비유예요! 임의접근 메모리 RAM은 워드의 물리적 위치와 관계없이 접근 시간이 항상 같고, 내부 디코더가 주소 입력을 해독해 해당 워드를 선택합니다.;
+카미사토 아야카:반면 읽기 전용 메모리 ROM은 전원이 꺼져도 내용이 남는 비휘발성 메모리이며, 내부적으로는 k×2^k 디코더와 n개의 OR 게이트 배열로 조합 논리 함수를 구현할 수도 있어요.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c063/sd_explain.webp -right -next;
+토마:퀴즈 4! 용량이 64K × 16비트인 RAM 칩이 있을 때, 필요한 주소선 개수와 데이터선 개수의 짝으로 올바른 것은?;
+changeFigure:c014/sd_thinking.webp -left -next;
+choose:주소선 10개, 데이터선 16개:q4_wrong|주소선 14개, 데이터선 8개:q4_wrong|주소선 16개, 데이터선 16개:q4_right|주소선 64개, 데이터선 16개:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c063/sd_happy.webp -right -next;
+changeFigure:c014/sd_happy.webp -left -next;
+토마:정답! 64는 2의 6제곱, K는 2의 10제곱이라 64K는 2의 16제곱 워드야. 주소선 16개, 한 워드가 16비트니까 데이터선도 16개지!;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c063/sd_surprised.webp -right -next;
+changeFigure:c014/sd_flustered.webp -left -next;
+카미사토 아야카:계산을 같이 확인해 봐요. 64K = 2^6 × 2^10 = 2^16 워드이므로 주소선은 16개, 워드 크기가 16비트이므로 데이터선도 16개가 정답이에요.;
+label:q4_end;
+
+; ===== 퀴즈 5 (누적 비교) =====
+changeFigure:c073/sd_explain.webp -right -next;
+키라라:마지막 퀴즈 5예요! 2장에서 배운 부속품 중, 성격이 다른 조합 회로와 순차 회로의 짝이 올바르게 묶인 것은 무엇일까요?;
+changeFigure:c014/sd_thinking.webp -left -next;
+choose:조합 회로(디코더·멀티플렉서) / 순차 회로(레지스터·이진 카운터):q5_right|조합 회로(레지스터·디코더) / 순차 회로(멀티플렉서·인코더):q5_wrong|조합 회로(이진 카운터·시프트 레지스터) / 순차 회로(디코더·MUX):q5_wrong|조합 회로(시프트 레지스터·MUX) / 순차 회로(인코더·ROM):q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c073/sd_happy.webp -right -next;
+changeFigure:c014/sd_happy.webp -left -next;
+카미사토 아야카:완벽해요! 디코더·인코더·멀티플렉서·ROM은 조합 회로, 레지스터·시프트 레지스터·이진 카운터는 플립플롭을 쓰는 순차 회로랍니다.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c073/sd_flustered.webp -right -next;
+changeFigure:c014/sd_flustered.webp -left -next;
+카미사토 아야카:1장과 연결해서 정리해 두세요. 디코더·멀티플렉서는 기억이 없는 조합 회로이고, 레지스터·카운터는 플립플롭이 들어간 순차 회로예요.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c014/sd_explain.webp -left -next;
+changeFigure:c063/sd_happy.webp -right -next;
+카미사토 아야카:오늘 2장 핵심 키워드예요. 디코더(n→2^n, 인에이블 확장), 멀티플렉서(2^n→1, n개 선택선), 병렬 로드 레지스터의 피드백 유지, 시프트 레지스터·이진 카운터, 그리고 메모리 2^k×n 규격과 RAM·ROM 차이!;
+토마:퀴즈는 5문제 중에 {score}문제 맞혔어! 갈수록 탄탄해지는데?;
+changeFigure:c014/happy.webp -left -next;
+changeFigure:c063/happy.webp -right -next;
+카미사토 아야카:다음 3주차에는 쿠키 시노부 씨, 아라타키 이토 씨, 시카노인 헤이조 씨와 함께 진법·보수·부동소수점·오류 검출 코드를 배울 거예요.;
+토마:열심히 했으니까 잠깐 간식 먹고 와! 다음 수업도 파이팅이야!;
+setVar:lesson_ca_w02=score -global;
+end;

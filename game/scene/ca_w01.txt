@@ -1,0 +1,184 @@
+; 컴퓨터구조 1주차 - 1장 디지털 논리회로 (Mano 1.1~1.7)
+; 지역: r04 이나즈마 (컴퓨터구조) / 수업 id: ca_w01
+; 등장인물: c014 카미사토 아야카(왼쪽, 체계적 설명), c065 요이미야(오른쪽, 폭죽 비유·퀴즈 진행), c074 치오리(오른쪽 교대, 카르노 맵 간소화 첨삭)
+setVar:score=0;
+changeBg:r04.webp -next;
+:번개가 먼 바다 너머로 스친다. 리월항에서 호두와 향릉의 배웅을 받고 탄 배가 이나즈마 항구에 닿았다.;
+:품속 인장첩의 첫 번째 칸에는 리월항 인장이 선명하다. 이제 두 번째 땅, 번개의 나라에서 컴퓨터의 몸을 배울 차례다.;
+changeFigure:c014/happy.webp -left -next;
+카미사토 아야카:먼 길 오시느라 수고 많으셨어요, 신입생님. 야시로 봉행의 카미사토 아야카라고 합니다.;
+카미사토 아야카:리월항에서 호두 씨와 향릉 씨가 잘 부탁한다는 편지를 보내 주셨어요. 이나즈마에 오신 걸 진심으로 환영해요.;
+changeFigure:c065/happy.webp -right -next;
+요이미야:와아! 드디어 신입생 도착이네! 난 나가노하라 폭죽가게의 요이미야야. 잘 부탁해!;
+요이미야:이나즈마는 번개의 나라잖아? 전기가 찌릿찌릿 흐르는 0과 1의 세계, 디지털 논리회로랑 완전 찰떡이지!;
+changeFigure:c014/explain.webp -left -next;
+카미사토 아야카:네, 맞아요. 오늘은 마노 교재 1장, 디지털 논리회로의 기초부터 순차 회로까지 차근차근 살펴볼게요.;
+카미사토 아야카:먼저 디지털 컴퓨터의 하드웨어는 크게 세 부분으로 나뉘어요. 중앙 처리 장치 CPU, 임의접근 기억 장치 RAM, 입출력 프로세서 IOP입니다.;
+카미사토 아야카:그리고 하드웨어를 보는 세 가지 관점도 구분해 두세요. 컴퓨터 조직, 컴퓨터 설계, 컴퓨터 구조예요.;
+카미사토 아야카:조직은 부품들의 동작과 연결 방식, 설계는 사양에 맞춘 실제 하드웨어 구현, 구조는 사용자 관점의 명령어 집합과 주소 기법을 다뤄요.;
+
+; ===== 1.2 논리 게이트 & 1.3 부울 대수 =====
+changeFigure:c014/explain.webp -left -next;
+카미사토 아야카:디지털 컴퓨터는 전압 신호를 이용해 모든 이진 정보를 0과 1로 표현하고, 게이트라는 논리 회로로 이를 처리해요.;
+studyBoard:AND(x=AB)·OR(x=A+B)·NOT(x=A')·Buffer(x=A)|NAND(x=(AB)')·NOR(x=(A+B)') = 범용 게이트(Universal Gate)|XOR(x=A⊕B=A'B+AB', 다르면 1) · XNOR(x=(A⊕B)'=A'B'+AB, 같으면 1) -title=8대 기본 논리 게이트 (Mano 1.2) -kind=note -note=NAND 또는 NOR 하나만으로 모든 논리 회로 구현 가능;
+changeFigure:c014/sd_explain.webp -left -next;
+changeFigure:c065/sd_happy.webp -right -next;
+요이미야:오! 이건 내 전문 분야잖아! 논리 게이트는 폭죽 도화선으로 생각하면 한 번에 팡! 이해돼!;
+요이미야:AND 게이트는 두 도화선에 둘 다 불이 붙어야 팡! OR 게이트는 둘 중 하나만 붙어도 팡! NOT 인버터는 반대로 뒤집는 거지!;
+요이미야:그리고 XOR 배타적 논리합은 두 입력이 서로 다를 때만 1, XNOR은 서로 같을 때만 1이 나와. 동치 게이트라고도 부르지!;
+changeFigure:c014/sd_explain.webp -left -next;
+카미사토 아야카:훌륭한 비유예요, 요이미야 씨. 여기서 NAND와 NOR는 각각 하나만으로 AND, OR, NOT을 모두 만들 수 있어서 범용 게이트라 불러요.;
+카미사토 아야카:이제 논리식을 대수로 다루는 부울 대수, Boolean Algebra를 볼게요. 임용에서 가장 자주 쓰이는 법칙을 칠판에 정리했어요.;
+studyBoard:분배법칙 (일반 대수에 없는 식): x + yz = (x + y)(x + z)|흡수법칙: x + xy = x,  x + x'y = x + y|드모르간 정리: (x + y)' = x'y',  (xy)' = x' + y' -title=부울 대수 핵심 법칙 (Mano 표 1-1) -kind=formula -note=괄호 밖 보수(')를 안으로 넣으면 +와 ·가 서로 뒤바뀜;
+changeFigure:c014/sd_explain.webp -left -next;
+카미사토 아야카:일반 대수에 없는 제2분배법칙 x+yz=(x+y)(x+z)와, NAND·NOR 변환의 열쇠인 드모르간 정리는 반드시 외워 두셔야 해요.;
+changeFigure:c065/sd_surprised.webp -right -next;
+요이미야:드모르간 정리! 괄호 밖의 보수 기호를 안으로 넣으면 더하기랑 곱하기가 서로 휙 바뀌고, 각 변수에 보수가 붙는 거지?;
+changeFigure:c014/sd_happy.webp -left -next;
+카미사토 아야카:정확해요! (x+y)'은 x'y'가 되고, (xy)'은 x'+y'가 된답니다.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c065/sd_explain.webp -right -next;
+요이미야:자, 첫 번째 퀴즈 팡! 드모르간 정리에 따라 (A + B)' 과 항상 같은 부울 식은 무엇일까?;
+changeFigure:c014/sd_thinking.webp -left -next;
+choose:A' + B':q1_wrong|A' · B':q1_right|(A · B)':q1_wrong|A + B':q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c065/sd_happy.webp -right -next;
+changeFigure:c014/sd_happy.webp -left -next;
+카미사토 아야카:정답이에요! (A+B)'은 A'·B'와 같아요. NOR 게이트가 입력을 반전시킨 AND와 같다는 뜻이기도 합니다.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c065/sd_surprised.webp -right -next;
+changeFigure:c014/sd_flustered.webp -left -next;
+카미사토 아야카:아쉬워요. 드모르간 정리는 보수를 분배할 때 +와 · 연산자를 반드시 뒤바꿔요. 그래서 (A+B)'의 정답은 A'·B'랍니다.;
+label:q1_end;
+
+; ===== 1.4 카르노 맵 (K-Map) 간소화 =====
+changeFigure:c014/explain.webp -left -next;
+changeFigure:c074/basic.webp -right -next;
+치오리:부울 식으로만 줄이다 보면 실수가 나오기 쉬워. 군더더기를 깔끔하게 재단하려면 카르노 맵, Karnaugh Map을 써야지.;
+카미사토 아야카:아, 치오리 씨도 와 주셨군요. 카르노 맵은 진리표의 최소항들을 인접 칸끼리 딱 1비트만 다르게 배열한 도표예요.;
+studyBoard:인접성: 행·열 번호가 그레이 코드(00-01-11-10) 순 → 양 끝도 서로 인접|묶기 규칙: 1을 2^k개(1, 2, 4, 8) 직사각형으로 최대한 크게 묶음|SOP(곱의 합): 1을 묶음  /  POS(합의 곱): 0을 묶어 보수화|무관 조건(Don't-care, X): 0이든 1이든 상관없는 입력 → 묶음 확대에 유리하게 활용 -title=카르노 맵 간소화 원칙 (Mano 1.4) -kind=note -note=변수가 n개인 맵에서 2^k개를 묶으면 문자 k개가 소거됨;
+changeFigure:c014/sd_explain.webp -left -next;
+changeFigure:c074/sd_explain.webp -right -next;
+치오리:규칙은 간단해. 첫째, 행과 열은 00, 01, 11, 10 순이야. 10 다음이 아니라 11이 먼저 오지. 그래야 이웃 칸과 1비트만 달라지니까.;
+치오리:둘째, 1을 2개, 4개, 8개처럼 2의 거듭제곱 크기로 최대한 넓게 묶어. 4개를 묶으면 변수 2개가, 8개를 묶으면 변수 3개가 사라져.;
+치오리:셋째, 지도 위쪽 끝과 아래쪽 끝, 왼쪽 끝과 오른쪽 끝도 말려 있어서 서로 붙어 있다는 걸 잊지 마.;
+changeFigure:c014/sd_explain.webp -left -next;
+카미사토 아야카:1을 묶으면 곱의 합 SOP 형태가 나오고, 0을 묶어 F'를 구한 뒤 드모르간 정리를 적용하면 합의 곱 POS 형태를 얻을 수 있어요.;
+changeFigure:c074/sd_thinking.webp -right -next;
+치오리:그리고 실제 회로에선 절대 발생하지 않는 입력 조합이 있어. 예를 들어 BCD 코드의 10부터 15 같은 경우지.;
+치오리:출력값이 0이든 1이든 상관없는 이런 조건은 X로 표시하고, 1묶음을 더 크게 만들 수 있을 때만 1처럼 써먹으면 회로가 훨씬 깔끔해져.;
+studyBoard:close;
+
+; ===== 퀴즈 2 (기입형) =====
+changeFigure:c074/sd_explain.webp -right -next;
+치오리:어설프게 외우진 않았겠지? 직접 써 봐. 카르노 맵에서 출력이 0이든 1이든 상관없어 X로 표시하고 간소화에 유리하게 활용하는 조건을 무엇이라 부르지?;
+changeFigure:c014/sd_thinking.webp -left -next;
+getUserInput:q2_ans -title=카르노 맵에서 X로 표시하며 0 또는 1로 자유롭게 취급해 간소화에 활용하는 조건은? -answer=무관 조건|무관조건|Don't-care|don't-care|돈케어|돈트케어 -right=q2_right -wrong=q2_wrong -hint=한글로는 '무관 ○○', 영어로는 Don't-care라고 합니다;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c074/sd_happy.webp -right -next;
+changeFigure:c014/sd_happy.webp -left -next;
+치오리:생각보다 감각이 괜찮네. 정확히 무관 조건, Don't-care야. 꼭 필요한 X만 포함해서 묶음을 키워야 게이트 수가 줄어들어.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c074/sd_flustered.webp -right -next;
+changeFigure:c014/sd_flustered.webp -left -next;
+치오리:마감이 덜 됐군. 정답은 무관 조건, Don't-care야. 모든 X를 억지로 묶을 필요는 없고, 1묶음을 더 크게 키울 때만 활용한다는 점까지 기억해 둬.;
+label:q2_end;
+
+; ===== 1.5 조합 회로 =====
+changeFigure:c014/explain.webp -left -next;
+changeFigure:c065/basic.webp -right -next;
+카미사토 아야카:이제 1.5절 조합 회로, Combinational Circuit로 넘어가요. 조합 회로는 과거 기억 없이 오직 현재 입력값만으로 출력이 결정되는 회로예요.;
+카미사토 아야카:설계는 문제 파악, 입출력 변수 지정, 진리표 작성, 부울 식 간소화, 논리도 그리기 다섯 단계로 진행합니다.;
+studyBoard:반가산기(Half-Adder, 입력 x·y)|  합 S = x ⊕ y = x'y + xy'   /   자리올림 C = xy|전가산기(Full-Adder, 입력 x·y·z)|  합 S = x ⊕ y ⊕ z   /   자리올림 C = xy + z(x ⊕ y) -title=조합 회로 대표: 반가산기와 전가산기 (Mano 1.5) -kind=formula -note=전가산기 = 반가산기 2개 + OR 게이트 1개;
+changeFigure:c014/sd_explain.webp -left -next;
+changeFigure:c065/sd_explain.webp -right -next;
+요이미야:가장 유명한 조합 회로가 바로 가산기지! 반가산기는 비트 2개만 더하고, 전가산기는 아랫자리에서 올라온 자리올림수 z까지 3개 비트를 더해!;
+카미사토 아야카:맞아요. 반가산기는 합 S가 x⊕y, 자리올림 C가 xy예요. 그리고 반가산기 두 개와 OR 게이트 하나를 이으면 전가산기가 완성됩니다.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c065/sd_explain.webp -right -next;
+요이미야:퀴즈 3! 두 비트 x와 y를 더하는 반가산기에서 합 S와 자리올림 C의 부울 식으로 올바른 것은?;
+changeFigure:c014/sd_thinking.webp -left -next;
+choose:S = x ⊕ y, C = xy:q3_right|S = xy, C = x ⊕ y:q3_wrong|S = x + y, C = xy:q3_wrong|S = x ⊕ y, C = x + y:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c065/sd_happy.webp -right -next;
+changeFigure:c014/sd_happy.webp -left -next;
+요이미야:정답! 합 S는 XOR, 자리올림 C는 AND야. 둘 다 1일 때만 자리올림이 팡! 올라가고 합은 0이 되지!;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c065/sd_surprised.webp -right -next;
+changeFigure:c014/sd_flustered.webp -left -next;
+카미사토 아야카:헷갈리기 쉬워요. 1+1을 하면 합은 0이고 자리올림이 1이 되므로, 합 S는 x⊕y(XOR), 자리올림 C는 xy(AND)가 정답이에요.;
+label:q3_end;
+
+; ===== 1.6 플립플롭 & 1.7 순차 회로 =====
+changeFigure:c014/explain.webp -left -next;
+changeFigure:c065/basic.webp -right -next;
+카미사토 아야카:이제 1장의 하이라이트, 플립플롭과 순차 회로예요. 기억 소자가 필요한 이유를 생각해 볼까요?;
+카미사토 아야카:플립플롭, Flip-Flop은 1비트의 이진 정보를 저장하는 기본 기억 소자입니다. 클럭 펄스의 상승이나 하강 순간에 상태가 바뀌는 에지 트리거 방식을 많이 써요.;
+studyBoard:플립플롭^입력 조합별 다음 상태 Q(t+1)^특징|SR^00유지 · 01리셋(0) · 10세트(1)^11은 불확정(금지)|D^Q(t+1) = D^데이터 저장·지연(금지 상태 없음)|JK^00유지 · 01리셋 · 10세트 · 11보수(Q')^SR의 11금지를 토글로 해결|T^T=0 유지(Q) · T=1 보수(Q')^Q(t+1)=T⊕Q, 카운터에 활용 -title=4대 플립플롭 특성표 비교 (Mano 1.6) -kind=table -note=JK에서 J=K=T로 묶으면 T 플립플롭이 됨;
+changeFigure:c014/sd_explain.webp -left -next;
+changeFigure:c065/sd_surprised.webp -right -next;
+요이미야:오! SR 플립플롭은 S=1, R=1을 동시에 넣으면 세트할지 리셋할지 헷갈려서 금지 상태가 되는데, JK 플립플롭은 그걸 보수(토글)로 멋지게 해결했구나!;
+카미사토 아야카:네! 그리고 D 플립플롭은 입력 D가 그대로 다음 상태가 되어 레지스터에 쓰이고, T 플립플롭은 T=1일 때 상태를 뒤집어 카운터 설계에 자주 쓰여요.;
+카미사토 아야카:임용에서는 현재 상태 Q(t)에서 원하는 다음 상태 Q(t+1)로 가기 위해 어떤 입력을 넣어야 하는지 적은 여기표, Excitation Table도 매우 중요합니다.;
+studyBoard:Q(t) → Q(t+1)^D^T^J K|0 → 0^0^0^0 X|0 → 1^1^1^1 X|1 → 0^0^1^X 1|1 → 1^1^0^X 0 -title=플립플롭 여기표 (Excitation Table, Mano 표 1-4) -kind=table -note=순차 회로 설계 시 상태 전이표에서 입력식을 구할 때 필수;
+changeFigure:c014/sd_explain.webp -left -next;
+카미사토 아야카:이렇게 조합 회로에 플립플롭을 결합해, 현재 입력뿐 아니라 이전 상태까지 함께 반영해 출력과 다음 상태를 정하는 회로가 바로 순차 회로, Sequential Circuit예요.;
+카미사토 아야카:순차 회로를 해석할 때는 입력식, 상태표, 상태도 순으로 정리하고, 설계할 때는 반대로 상태도에서 상태표를 만든 뒤 여기표와 카르노 맵으로 플립플롭 입력식을 구한답니다.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c065/sd_explain.webp -right -next;
+요이미야:퀴즈 4! JK 플립플롭에 J=1, K=1을 넣고 클럭 펄스가 들어오면 다음 상태 Q(t+1)은 어떻게 될까?;
+changeFigure:c014/sd_thinking.webp -left -next;
+choose:항상 0으로 리셋된다:q4_wrong|현재 상태를 그대로 유지한다:q4_wrong|현재 상태의 보수 Q'로 반전(토글)된다:q4_right|불확정 상태가 되어 사용할 수 없다:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c065/sd_happy.webp -right -next;
+changeFigure:c014/sd_happy.webp -left -next;
+카미사토 아야카:정답이에요! JK 플립플롭은 J=1, K=1일 때 현재 상태를 뒤집는 보수(토글) 동작을 수행해, SR 플립플롭의 불확정 문제를 해결했지요.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c065/sd_surprised.webp -right -next;
+changeFigure:c014/sd_flustered.webp -left -next;
+카미사토 아야카:조심해야 해요. 불확정 상태는 SR 플립플롭(S=1, R=1)의 문제이고, JK 플립플롭에서 J=1, K=1은 현재 상태의 보수 Q'로 토글되는 것이 정답이에요.;
+label:q4_end;
+
+; ===== 퀴즈 5 (누적·비교 응용) =====
+changeFigure:c065/sd_explain.webp -right -next;
+요이미야:마지막 퀴즈 5! 조합 회로와 순차 회로의 결정적인 차이를 가장 정확하게 설명한 것은?;
+changeFigure:c014/sd_thinking.webp -left -next;
+choose:순차 회로는 플립플롭을 포함해 현재 입력과 이전 상태에 따라 출력이 결정된다:q5_right|조합 회로는 클럭 신호와 플립플롭이 반드시 필요하다:q5_wrong|순차 회로는 부울 대수나 카르노 맵으로 간소화할 수 없다:q5_wrong|반가산기와 전가산기는 대표적인 순차 회로이다:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c065/sd_happy.webp -right -next;
+changeFigure:c014/sd_happy.webp -left -next;
+카미사토 아야카:완벽해요! 기억 소자(플립플롭)와 이전 상태의 반영 여부가 조합 회로와 순차 회로를 가르는 핵심 서술형 키워드입니다.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c065/sd_flustered.webp -right -next;
+changeFigure:c014/sd_flustered.webp -left -next;
+카미사토 아야카:정답은 첫 번째예요. 반가산기·전가산기는 기억이 없는 조합 회로이고, 순차 회로도 여기표와 카르노 맵을 써서 입력식을 간소화한답니다.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c014/sd_explain.webp -left -next;
+changeFigure:c065/sd_happy.webp -right -next;
+카미사토 아야카:오늘 1장 핵심 키워드를 정리해 볼게요. 범용 게이트 NAND·NOR, 드모르간 정리, 카르노 맵의 그레이 코드 인접성과 무관 조건.;
+카미사토 아야카:그리고 반가산기·전가산기 논리식, 4대 플립플롭의 특성표·여기표, 조합 회로와 순차 회로의 차이까지 꼭 기억해 주세요.;
+요이미야:퀴즈는 5문제 중에 {score}문제 맞혔어! 첫 이나즈마 수업인데 대단한걸?;
+changeFigure:c014/happy.webp -left -next;
+changeFigure:c065/happy.webp -right -next;
+카미사토 아야카:다음 2주차에는 디코더, 멀티플렉서, 레지스터와 메모리 같은 디지털 부속품을 키라라 씨, 토마 씨와 함께 배울 거예요.;
+요이미야:잠깐 쉬고 다음 수업에서 또 만나자! 폭죽처럼 팡팡 터지게 응원할게!;
+setVar:lesson_ca_w01=score -global;
+end;
