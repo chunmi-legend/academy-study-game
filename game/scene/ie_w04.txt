@@ -8,7 +8,7 @@ changeBg:r01.webp -next;
 changeFigure:c004/basic.webp -left -next;
 다니카:오셨습니까. 다니카입니다. 오늘은 지금 학교에서 쓰는 2022 개정 교육과정을 먼지 한 톨 없이 정리하겠습니다.;
 changeFigure:c131/happy.webp -right -next;
-베스나:안녕, 친구! 겨울군 사령관 베스나야. 풋, 다니카가 어젯밤부터 칠판을 세 번이나 닦고 기다렸다는 건 비밀로 해 줄게.;
+베스나:신입생 안녕~ 베스나야! 다니카가 어젯밤부터 칠판을 세 번이나 닦고 기다렸다는 건 비밀이야.;
 changeFigure:c004/explain.webp -left -next;
 다니카:…베스나. 비밀은 그렇게 큰 소리로 말하는 것이 아닙니다. 시작하겠습니다.;
 
@@ -17,11 +17,11 @@ studyBoard:열쇠말^내용|기초 소양^언어, 수리, 디지털 소양을 �
 changeFigure:c004/sd_explain.webp -left -next;
 다니카:디지털 소양이 언어, 수리와 나란히 놓였습니다. 정보만이 아니라 모든 교과가 함께 닦아야 할 바닥이 된 것입니다.;
 changeFigure:c131/sd_thinking.webp -right -next;
-베스나:그럼 디지털 소양은 다른 과목에서 다 해 주니까, 정보 과목은 없어도 되는 거 아니야?;
+베스나:그럼 디지털 소양은 다른 과목에서 다 해 주니까, 정보 과목은 없어도 되는 거 아냐?;
 다니카:아닙니다. 디지털 소양의 근본을 가르치는 교과가 정보입니다. 그래서 오히려 시간이 두 배로 늘었습니다.;
 studyBoard:학교급^2015 개정^2022 개정|초등학교 (실과)^17시간 이상^34시간 이상|중학교 (정보)^34시간 이상^68시간 이상 -title=정보 교육 시간의 변화 -kind=table -note=중학교 = 정보 수업 시수 + 학교 자율 시간 등을 활용;
 changeFigure:c131/sd_explain.webp -right -next;
-베스나:17, 34, 68! 계속 두 배네. 풋, 외우기 쉽게 만들어 준 사람한테 차 한잔 사야겠어.;
+베스나:17, 34, 68! 계속 두 배네. 외우기 쉽게 만들어 준 사람한테 차 한잔 사야겠다.;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
@@ -49,12 +49,12 @@ changeFigure:c131/sd_explain.webp -right -next;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
-베스나:자, 친구! 직접 적어 봐. 고등학교 정보 교과군의 과목 중에서 「융합 선택」인 건 뭐지?;
+베스나:자, 직접 적어 봐! 고등학교 정보 교과군의 과목 중에서 「융합 선택」인 건 뭐야?;
 getUserInput:q2_ans -title=2022 개정 고등학교 정보 교과군의 융합 선택과목 -answer=소프트웨어와 생활|소프트웨어와생활|SW와 생활|SW와생활 -right=q2_right -wrong=q2_wrong -hint=「OO와 생활」의 꼴입니다;
 label:q2_right;
 setVar:score=score+1;
 changeFigure:c131/sd_happy.webp -right -next;
-베스나:딱 맞혔어! 스타트업이랑 시뮬레이션까지 배우는, 제일 신나는 과목이지.;
+베스나:딱 맞췄어! 스타트업이랑 시뮬레이션까지 배우는, 제일 신나는 과목이지.;
 jumpLabel:q2_end;
 label:q2_wrong;
 changeFigure:c131/sd_flustered.webp -right -next;
@@ -78,7 +78,7 @@ choose:인공지능 소양:q3_right|컴퓨팅 사고력:q3_wrong|디지털 문�
 label:q3_right;
 setVar:score=score+1;
 changeFigure:c131/sd_happy.webp -right -next;
-베스나:정답이야! 인공지능은 데이터를 먹고 자라니까, 데이터를 읽는 힘이 여기 들어가거든.;
+베스나:정답! 인공지능은 데이터를 먹고 자라니까, 데이터를 읽는 힘이 여기 들어가.;
 jumpLabel:q3_end;
 label:q3_wrong;
 changeFigure:c131/sd_flustered.webp -right -next;
@@ -92,7 +92,7 @@ changeFigure:c004/sd_explain.webp -left -next;
 다니카:내용 체계의 세 범주도 바뀌었습니다. 지식·이해, 과정·기능, 가치·태도입니다. 그 위에 「핵심 아이디어」가 놓입니다.;
 studyBoard:[9정03-02] 문제 해결을 위한 추상화의 중요성을 이해하고 핵심 요소를 중심으로 알고리즘을 표현한다.|9 = 중학교 1~3학년군|정 = 정보과|03 = 셋째 영역 (알고리즘과 프로그래밍)|02 = 그 영역의 둘째 성취기준 -title=성취기준 코드 읽기 -kind=note -note=초등 실과는 6, 중학교는 9, 고등학교는 12로 시작;
 changeFigure:c131/sd_explain.webp -right -next;
-베스나:창고 물건 번호랑 똑같네! 풋, 다니카 창고 번호표는 색깔별로 또 나뉘어 있긴 하지만.;
+베스나:창고 물건 번호랑 똑같네! 다니카 창고 번호표는 색깔별로 또 나뉘어 있지만.;
 changeFigure:c004/sd_flustered.webp -left -next;
 다니카:…색은 필요합니다. 아무튼, 내용 요소가 몇 번째 영역인지 떠올릴 수 있어야 합니다.;
 studyBoard:close;
@@ -113,32 +113,32 @@ label:q4_end;
 
 ; ===== 외국의 정보 교육과정 =====
 changeFigure:c003/basic.webp -right -next;
-아나스타샤:내가 왔어. 타국의 배움을 살피는 자리에 여왕이 빠질 수는 없잖아?;
+아나스타샤:짐이 왔노라. 타국의 배움을 살피는 자리에 여왕이 빠질 수는 없는 법이다.;
 changeFigure:c004/explain.webp -left -next;
-다니카:여왕 폐하. 자리를 닦아 두었습니다. 말씀해 주십시오.;
+다니카:폐하. 자리를 닦아 두었습니다. 말씀해 주십시오.;
 studyBoard:나라^특징|영국^2014년 ICT를 「컴퓨팅」으로 교체, 5~16세 Key Stage 1~4|미국^CSTA 표준과 K-12 컴퓨터 과학 프레임워크, 주마다 적용|인도^CBSE와 CISCE, 프로그래밍에 많은 시간|이스라엘^70년대부터 고교에서 교육, 교사 센터 설립|중국^정보 기술 필수화, 인공지능 교과서 발간 -title=외국의 정보 교육 -kind=table -note=공통점: ICT 활용에서 컴퓨팅 사고력으로, 초등부터 필수로;
 changeFigure:c003/sd_explain.webp -right -next;
-아나스타샤:영국을 봐. 쓰는 법만 가르치다 아이들이 흥미를 잃자, 과목의 이름과 뿌리를 통째로 바꾸었지. 결단이란 바로 그런 거야.;
+아나스타샤:영국을 보아라. 쓰는 법만 가르치다 아이들이 흥미를 잃자, 과목의 이름과 뿌리를 통째로 바꾸었다. 결단이란 그런 것이다.;
 studyBoard:핵심 개념 5^핵심 실천 7|컴퓨팅 시스템^컴퓨팅 문화 조성, 협업|네트워크와 인터넷^컴퓨팅 문제의 인식과 정의|데이터와 분석^추상화의 개발과 사용|알고리즘과 프로그래밍^컴퓨팅 결과물의 창작|컴퓨팅의 영향^실험과 개선, 소통 -title=K-12 컴퓨터 과학 프레임워크 (미국) -kind=table -note=개념 = 알고 이해할 것, 실천 = 할 수 있어야 할 것;
-아나스타샤:아는 것 다섯, 행하는 것 일곱. 앎과 행함이 나란히 서야 비로소 배움이 완성되는 법이야.;
+아나스타샤:아는 것 다섯, 행하는 것 일곱. 앎과 행함이 나란히 서야 배움이 완성되느니라.;
 changeFigure:c131/sd_explain.webp -right -next;
-베스나:여왕 폐하 말씀을 줄이면, 머리로 다섯 개, 손으로 일곱 개! …어, 다니카? 방금 웃었지?;
+베스나:폐하 말씀을 줄이면, 머리로 다섯 개, 손으로 일곱 개! …어, 다니카? 방금 웃었지?;
 changeFigure:c004/sd_flustered.webp -left -next;
-다니카:웃지 않았습니다. …크흠, 실례했습니다. 목에 먼지가 들어갔을 뿐입니다.;
+다니카:웃지 않았습니다. …목에 먼지가 들어갔을 뿐입니다.;
 studyBoard:close;
 
 ; ===== 퀴즈 5 =====
 changeFigure:c003/sd_explain.webp -right -next;
-아나스타샤:그대가 답해 봐. 2014년에 기존의 ICT 교과를 「컴퓨팅」으로 바꾸고 컴퓨터 과학의 원리를 중심에 둔 나라는 어디일까?;
+아나스타샤:답하라. 2014년에 기존의 ICT 교과를 「컴퓨팅」으로 바꾸고 컴퓨터 과학의 원리를 중심에 둔 나라는 어디인가?;
 choose:미국:q5_wrong|인도:q5_wrong|이스라엘:q5_wrong|영국:q5_right;
 label:q5_right;
 setVar:score=score+1;
 changeFigure:c003/sd_happy.webp -right -next;
-아나스타샤:훌륭해. 이름을 바꾸는 건 곧 방향을 바꾸는 것임을 늘 기억하도록 해.;
+아나스타샤:훌륭하다. 이름을 바꾸는 것은 곧 방향을 바꾸는 것임을 기억하라.;
 jumpLabel:q5_end;
 label:q5_wrong;
 changeFigure:c003/sd_flustered.webp -right -next;
-아나스타샤:영국이야. 미국은 주마다 CSTA 표준을 받아들이고, 이스라엘은 일찍부터 여러 과목으로 나누어 가르쳤거든.;
+아나스타샤:영국이니라. 미국은 주마다 CSTA 표준을 받아들이고, 이스라엘은 일찍부터 여러 과목으로 나누어 가르쳤다.;
 label:q5_end;
 
 ; ===== 마무리 =====
@@ -146,7 +146,7 @@ studyBoard:주제^핵심|시간^초 34, 중 68|고교 과목^정보 / 인공지�
 changeFigure:c004/sd_happy.webp -left -next;
 다니카:5문제 중 {score}문제입니다. 정리가 잘 되었습니다. 역량과 영역은 내일 한 번 더 닦아 주십시오.;
 changeFigure:c003/sd_basic.webp -right -next;
-아나스타샤:다음은 목표를 세우는 법이야. 뜻을 바로 세우지 못한 군대는 눈보라 속에서 길을 잃고 말지. 그걸 잊지 않도록 해.;
+아나스타샤:다음은 목표를 세우는 법이다. 뜻을 바로 세우지 못한 군대는 눈보라 속에서 길을 잃는다. 잊지 말거라.;
 studyBoard:close;
 setVar:lesson_ie_w04=score -global;
 end;
