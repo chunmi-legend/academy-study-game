@@ -1,0 +1,145 @@
+; 정보·컴퓨터 교과교육론 7주차 정보 교육의 학습 내용 2 EPL·피지컬·인공지능·윤리 (4장) (교재와 대조함)
+; 지역: r01 스네즈나야 / 수업 id: ie_w07
+; 등장인물: c128 산드로네, c133 발레리
+setVar:score=0;
+changeBg:r01.webp -next;
+
+; ===== 도입 =====
+changeFigure:c128/basic.webp -left -next;
+산드로네:흥, 제시간에 왔네. 난 산드로네. 오늘은 도구를 다룰 거야. 이유도 없이 유행하는 도구를 고르는 건 가장 비효율적인 짓이지.;
+changeFigure:c133/basic.webp -right -next;
+발레리:보고드립니다. 오늘의 일정은 교육용 프로그래밍 언어, 피지컬 컴퓨팅, 인공지능 교육, 정보 윤리의 순서입니다.;
+
+; ===== 교육용 프로그래밍 언어 =====
+changeFigure:c128/explain.webp -left -next;
+산드로네:우선 교육용 프로그래밍 언어, EPL이야. 처음 배우는 사람이 알고리즘과 프로그래밍을 익히도록 만든 언어지.;
+studyBoard:분류^뜻^예|Teaching Systems^나중에 범용 언어로 옮겨 갈 것을 가정^Basic, Pascal, Smalltalk|Empowering Systems^전이를 가정하지 않고 많은 사람이 쓰게 함^Logo, Alice, AgentSheets -title=EPL의 분류 (Kelleher, 2003) -kind=table -note=가르는 기준 = 범용 언어로의 전이를 가정하는가;
+changeFigure:c128/sd_explain.webp -left -next;
+산드로네:하나는 다음 언어로 가는 계단, 다른 하나는 그 자체로 쓰는 도구. 목적이 다르니까 고르는 기준도 달라져.;
+studyBoard:이름^특징|스크래치^MIT, 블록 조립, 작품을 사이트에서 공유|앱 인벤터^블록으로 안드로이드 앱 제작, 스마트폰 센서 활용|엔트리^국내 개발, 블록형, 파이썬과 연계, 인공지능 블록|러플^파이썬으로 로봇을 움직이며 학습|플레이봇^국내 정보 교사가 개발, 블록과 텍스트를 이어 줌|앨리스^카네기멜론 대학, 3D 이야기, 자바의 전 단계|블루제이^자바 통합 환경, 클래스의 관계를 그림으로 표시 -title=대표적인 EPL -kind=table -note=고를 때는 교사의 취향이 아니라 목표와 기준에 따라;
+changeFigure:c133/sd_thinking.webp -right -next;
+발레리:장비 목록이 많습니다. 초등학교 저학년에게는 어떤 것을 배정합니까?;
+산드로네:스크래치 주니어. 글자 대신 그림 블록이야. 객체지향을 처음 보는 자바 학습자라면 블루제이. 대상부터 확인해.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+산드로네:풀어 봐. 자바의 클래스와 클래스 사이 관계를 그림으로 보여 주는 초보자용 통합 개발 환경은?;
+choose:앨리스:q1_wrong|스냅:q1_wrong|앱 인벤터:q1_wrong|블루제이:q1_right;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c128/sd_happy.webp -left -next;
+산드로네:흥, 통과. 앨리스와 헷갈리지 않았네. 앨리스는 3D 이야기를 만드는 쪽이야.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c128/sd_flustered.webp -left -next;
+산드로네:블루제이야. 앨리스는 자바를 배우기 전에 쓰는 3D 도구, 블루제이는 자바 그 자체를 배우는 환경.;
+label:q1_end;
+
+; ===== 적용 방식 =====
+studyBoard:방식^뜻^장점^단점|NPR^언어를 쓰지 않음 (언플러그드, 종이)^언어를 배울 부담 없음^큰 값, 반복에 불편|PR^프로그래밍 언어를 사용^복잡한 반복 문제에 유리^언어 학습의 부담|MR^계산기, 스프레드시트 등을 활용^값을 바꿔 가며 시뮬레이션^도구 활용 능력 필요 -title=프로그래밍 교육의 세 방식 (언어에 의존하는 정도) -kind=table -note=스프레드시트에서 VBA 스크립트를 쓰면 PR로 분류;
+changeFigure:c133/sd_explain.webp -right -next;
+발레리:병기 없이 하는 도상 훈련, 실탄 훈련, 그리고 모의 장비 훈련이군요. 이해했습니다.;
+changeFigure:c128/sd_explain.webp -left -next;
+산드로네:…비유가 살벌하지만 논리는 맞아. NPR의 N은 Non, 언어가 없다는 뜻이야. MR은 섞였다는 Mixed고.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+발레리:출제하겠습니다. 스프레드시트의 셀 값을 바꾸어 가며 결과를 예측하되, 스크립트는 쓰지 않는 수업은 어느 방식입니까?;
+choose:NPR:q2_wrong|MR:q2_right|PR:q2_wrong|EPL:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c133/sd_happy.webp -right -next;
+발레리:정확합니다. 언어는 쓰지 않지만 컴퓨터 도구를 쓰므로 혼합 방식입니다.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c133/sd_flustered.webp -right -next;
+발레리:MR, 혼합 방식입니다. 언어를 쓰면 PR, 컴퓨터 자원도 언어도 없으면 NPR입니다.;
+label:q2_end;
+
+; ===== 피지컬 컴퓨팅 =====
+changeFigure:c128/happy.webp -left -next;
+산드로네:이제 내 전문이야. 피지컬 컴퓨팅. 현실에서 물리적으로 입력받아 처리하고, 다시 물리적으로 내보내는 컴퓨팅이지.;
+studyBoard:구성^역할^예|센서^입력, 현실의 상태를 읽음^온도, 빛, 거리 센서|마이크로컨트롤러^처리, 프로그램에 따라 판단^아두이노|액추에이터^출력, 현실을 움직임^모터, LED -title=피지컬 컴퓨팅의 구조 -kind=table -note=예: 온도 센서 → 설정 온도와 비교 → 난방기 작동;
+changeFigure:c128/sd_explain.webp -left -next;
+산드로네:내 자동인형도 원리는 같아. 눈이 센서, 머리가 마이크로컨트롤러, 팔이 액추에이터. 물론 정밀도는 비교도 안 되지.;
+changeFigure:c133/sd_explain.webp -right -next;
+발레리:화면 속 결과만 보는 것보다 손으로 만지고 확인하는 편이 병사들의 이해도 빨랐습니다.;
+studyBoard:프로그래밍 유형^도구|필요 없음^메이키 메이키, 리틀비츠|블록형^레고 마인드스톰, 알버트, 피코보드, 엔트리 보드|블록형과 텍스트^아두이노, 아두이노 변형 보드|텍스트^갈릴레오 보드 -title=피지컬 컴퓨팅 도구의 분류 -kind=table -note=회로와 프로그래밍의 부담을 학생 수준에 맞추어 고른다;
+산드로네:메이키 메이키는 바나나를 키보드로 바꾸는 물건이야. 리틀비츠는 자석으로 붙이면 끝. 둘 다 코드가 필요 없어.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+산드로네:다음 중 「액추에이터」에 해당하는 것은?;
+choose:서보모터:q3_right|조도 센서:q3_wrong|온도 센서:q3_wrong|버튼:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c128/sd_happy.webp -left -next;
+산드로네:맞아. 현실을 움직이는 출력 장치. 나머지는 전부 입력이야.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c128/sd_flustered.webp -left -next;
+산드로네:서보모터야. 센서와 버튼은 읽는 쪽, 액추에이터는 움직이는 쪽. 방향을 따져.;
+label:q3_end;
+
+; ===== 인공지능 교육 =====
+changeFigure:c133/explain.webp -right -next;
+발레리:다음 일정은 인공지능입니다. 연혁부터 보고드리겠습니다.;
+studyBoard:시기^사건|1950년^튜링 「계산 기계와 지능」, 튜링 테스트|1956년^다트머스 회의에서 인공지능이라는 용어 등장|1980년대^전문가 시스템(지식 기반), 1986년 역전파|1990년대 이후^데이터 기반 기계학습, 2006년 이후 딥러닝, LLM -title=인공지능의 역사 -kind=table -note=부흥기마다 계산 능력과 기술의 한계로 침체기가 뒤따름;
+changeFigure:c128/sd_explain.webp -left -next;
+산드로네:규칙을 사람이 다 넣어 주던 시대에서, 데이터로 스스로 규칙을 찾는 시대로 넘어온 거야. 이 전환이 핵심이지.;
+studyBoard:비교^컴퓨팅 사고^인공지능 사고|바탕^알고리즘과 논리^데이터|푸는 방식^절차를 설계해 해결^추론과 학습으로 해결 -title=컴퓨팅 사고와 인공지능 사고 (Zeng, 2013) -kind=table -note=서로 별개가 아니라 겹치는 과정이 많다;
+changeFigure:c133/sd_explain.webp -right -next;
+발레리:명령서를 써 주는 것과, 경험을 쌓게 하는 것의 차이로 이해하겠습니다.;
+studyBoard:영역^뜻|인식^센서로 세상을 알아차린다|표현과 추론^세상을 자료 구조로 나타내고 새 정보를 끌어낸다|학습^데이터에서 패턴을 배운다|자연스러운 상호작용^사람의 말과 표정, 의도를 이해한다|사회적 영향^좋은 영향과 나쁜 영향을 함께 준다 -title=AI4K12의 다섯 가지 빅 아이디어 (2019) -kind=table -note=유치원부터 고등학교까지 4단계로 내용 제시;
+산드로네:보고, 생각하고, 배우고, 말하고, 세상을 바꾼다. 이 순서로 외워. 마지막을 빼먹는 학자가 꼭 사고를 치지.;
+studyBoard:유형^예^특징|작업 흐름 기반^티처블 머신^모으기 → 학습시키기 → 내보내기|데이터 흐름 기반^오렌지^아이콘을 선으로 연결해 분석|블록 언어 기반^엔트리, 스크래치^학습한 모델을 블록으로 사용 -title=코드 없이 쓰는 기계학습 플랫폼 -kind=table -note=분류 기준 = 모델을 만드는 화면의 표현 방식;
+발레리:티처블 머신은 이미지, 소리, 자세의 세 가지를 학습시킵니다. 간편하지만 할 수 있는 학습은 제한됩니다.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+발레리:AI4K12의 빅 아이디어 가운데, 「컴퓨터가 카메라와 마이크로 세상을 알아차린다」는 어느 영역입니까?;
+choose:학습:q4_wrong|표현과 추론:q4_wrong|인식:q4_right|자연스러운 상호작용:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c133/sd_happy.webp -right -next;
+발레리:정답입니다. 보고 듣는 경계 임무에 해당합니다.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c133/sd_flustered.webp -right -next;
+발레리:인식입니다. 감각 신호에서 의미를 뽑아내는 과정이며, 다섯 영역의 첫째입니다.;
+label:q4_end;
+
+; ===== 정보 윤리 =====
+changeFigure:c128/thinking.webp -left -next;
+산드로네:마지막은 윤리야. 만들 수 있다는 것과 만들어도 된다는 건 다른 문제니까. …웃지 마, 나도 그 정도는 생각해.;
+changeFigure:c133/explain.webp -right -next;
+발레리:인공지능 윤리기준은 과학기술정보통신부가 2020년에 발표했습니다. 최고 가치는 인간성입니다.;
+studyBoard:구분^내용|핵심 가치^인간성 (Humanity)|3대 원칙^인간 존엄성, 사회의 공공선, 기술의 합목적성|10대 요건 (1)^인권 보장, 프라이버시 보호, 다양성 존중, 침해 금지, 공공성|10대 요건 (2)^연대성, 데이터 관리, 책임성, 안전성, 투명성 -title=사람이 중심이 되는 인공지능 윤리기준 (2020) -kind=table -note=3대 기본원칙과 10대 핵심요건;
+changeFigure:c133/sd_explain.webp -right -next;
+발레리:원칙이 셋, 요건이 열입니다. 원칙은 존엄성, 공공선, 합목적성. 이 셋은 반드시 암기하십시오.;
+changeFigure:c128/sd_explain.webp -left -next;
+산드로네:데이터가 한쪽으로 치우치면 판단도 치우쳐. 편향을 줄이라는 건 다양성 존중과 데이터 관리, 이유를 설명하라는 건 투명성이야.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+산드로네:끝으로 하나. 윤리기준의 3대 원칙은 인간 존엄성, 기술의 합목적성, 그리고 사회의 무엇?;
+getUserInput:q5_ans -title=사회의 ○○○ 원칙 -answer=공공선|공공선 원칙|사회의 공공선|사회의 공공선 원칙|公共善 -right=q5_right -wrong=q5_wrong -hint=되도록 많은 사람의 안녕과 행복을 추구합니다;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c128/sd_happy.webp -left -next;
+산드로네:…훌륭해. 아니, 뭐, 그 정도는 당연하지만.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c128/sd_flustered.webp -left -next;
+산드로네:공공선이야. 10대 요건의 공공성과 이름이 비슷하니까 조심해. 원칙은 공공선, 요건은 공공성.;
+label:q5_end;
+
+; ===== 마무리 =====
+studyBoard:주제^핵심|EPL^전이를 가정하면 Teaching, 아니면 Empowering|적용 방식^NPR, MR, PR|피지컬^센서 → 마이크로컨트롤러 → 액추에이터|인공지능 교육^인식, 표현과 추론, 학습, 상호작용, 사회적 영향 -title=오늘의 정리 -kind=table -note=유네스코도 2021년에 인공지능 윤리 권고안을 발표;
+changeFigure:c133/sd_explain.webp -right -next;
+발레리:5문제 중 {score}문제를 완수하셨습니다. 셋 이상이면 통과로 기록합니다. 훌륭한 수행이었습니다.;
+changeFigure:c128/sd_explain.webp -left -next;
+산드로네:다음은 교재야. 책 한 권을 고르는 데에도 기준이 있다는 걸 보여 주지. 졸면 자동인형을 보낼 거야.;
+studyBoard:close;
+setVar:lesson_ie_w07=score -global;
+end;

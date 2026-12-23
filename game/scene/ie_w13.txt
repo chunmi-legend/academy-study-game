@@ -1,0 +1,161 @@
+; 정보·컴퓨터 교과교육론 13주차 교육 평가와 정보 교과의 평가 (7장) (교재와 대조함)
+; 지역: r01 스네즈나야 / 수업 id: ie_w13
+; 등장인물: c003 아나스타샤, c004 다니카, c005 타르탈리아
+setVar:score=0;
+changeBg:r01.webp -next;
+
+; ===== 도입 =====
+changeFigure:c003/basic.webp -left -next;
+아나스타샤:신입생이여, 마침내 마지막 관문에 이르렀구나. 짐은 아나스타샤. 가르침은 평가로 완성되느니라.;
+changeFigure:c004/basic.webp -right -next;
+다니카:다니카입니다. 평가란 먼지를 찾아 벌하는 일이 아니라, 어디를 닦아야 할지 알려 주는 일입니다.;
+changeFigure:c005/happy.webp -right -next;
+타르탈리아:하하! 마지막 시험장에서 기다린다고 했지, 파트너? 평가라… 승부의 냄새가 나는데!;
+
+; ===== 평가의 이해 =====
+studyBoard:① 학생의 학업 성취도를 평가한다|② 개인과 학급이 어려움을 겪는 곳을 진단한다|③ 교육과정, 수업 자료, 수업 방법의 효과를 평가한다|④ 교육 문제를 이해하고 정책을 세우는 데 도움을 준다 -title=교육 평가의 기능 -kind=note -note=교육 평가 = 목표에 비추어 측정하고 가치를 판단하는 일;
+changeFigure:c004/sd_explain.webp -right -next;
+다니카:학생만 평가하는 것이 아닙니다. 수업과 교재도 평가의 대상입니다. 빗자루가 낡았다면 청소부 탓만 할 수 없지요.;
+studyBoard:비교^측정관^평가관^총평관|인간의 특성^변하지 않음^변화함^환경과 상호작용하며 변화|환경^오차, 통제할 것^변화의 자원^변화의 한 변인|강조^신뢰도, 객관도^내용 타당도^구인 타당도|방법^표준화 검사^변화의 증거를 얻는 모든 방법^면접, 관찰 등 전체적 판단 -title=검사를 보는 세 관점 -kind=table -note=서로 배타적이지 않고 보완하는 관계;
+changeFigure:c003/sd_explain.webp -left -next;
+아나스타샤:사람은 변하지 않는다고 여기는 눈과, 변한다고 믿는 눈. 가르치는 자가 어느 쪽에 서야 하는지는 분명하도다.;
+studyBoard:비교^상대평가 (규준 지향)^절대평가 (준거 지향)|비교 대상^집단 속의 다른 학생^미리 정한 교육 목표|이론적 분포^정상분포^부적편포 (대부분이 달성)|교육관^선발적^발달적|장점^개인차 변별, 객관성^수업 개선, 협동, 성공감|단점^지나친 경쟁, 타 집단과 비교 불가^변별이 어려움, 기준 설정이 어려움 -title=상대평가와 절대평가 -kind=table -note=지필고사 석차는 상대평가, 성취도 A~E는 절대평가;
+changeFigure:c005/sd_explain.webp -right -next;
+타르탈리아:남을 이기는 싸움이 상대평가, 어제의 목표를 넘는 싸움이 절대평가라… 둘 다 짜릿하잖아!;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+타르탈리아:1번 승부! 「우리 반에서 상위 10%까지 1등급을 준다.」 이 평가의 특징은?;
+choose:집단의 결과에 비추어 판단:q1_right|목표 달성도로 판단:q1_wrong|발달적 교육관:q1_wrong|부적편포를 가정:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c005/sd_happy.webp -right -next;
+타르탈리아:좋아! 내 점수가 그대로여도 남들이 잘하면 등급이 내려가지. 그게 규준 지향이야.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c005/sd_flustered.webp -right -next;
+타르탈리아:집단 안에서 비교하니까 상대평가야. 나머지 셋은 전부 절대평가의 특징이고!;
+label:q1_end;
+studyBoard:비교^진단평가^형성평가^총괄평가|시기^수업 전^수업 중^수업 후|목적^출발점 확인, 수업 계획^피드백, 수업 개선^목표 달성 판정, 성적|예^선수 학습 확인^쪽지 시험, 발문^중간·기말고사 -title=시기에 따른 평가 -kind=table -note=준비, 도중, 마무리;
+changeFigure:c004/sd_explain.webp -right -next;
+다니카:청소 전에 살피고, 하면서 확인하고, 끝나고 점검합니다. 형성평가는 성적을 매기기 위한 것이 아님을 명심하십시오.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+다니카:수업 도중에 짧은 문제를 내어, 많이 틀린 부분을 그 자리에서 다시 설명했습니다. 어느 평가입니까?;
+choose:진단평가:q2_wrong|상대평가:q2_wrong|형성평가:q2_right|총괄평가:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c004/sd_happy.webp -right -next;
+다니카:흠잡을 데 없습니다. 결과가 곧바로 수업을 고치는 데 쓰였으니 형성평가입니다.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c004/sd_flustered.webp -right -next;
+다니카:형성평가입니다. 「수업 중」과 「수업의 개선」, 이 두 가지를 확인하십시오.;
+label:q2_end;
+
+; ===== 좋은 평가 도구 =====
+studyBoard:조건^묻는 것^종류|타당도^재려던 것을 재는가^내용, 준거(예언, 공인), 구인 타당도|신뢰도^일관되고 정확하게 재는가^재검사, 동형검사, 반분, 문항내적 합치도|객관도^채점자가 바뀌어도 결과가 같은가^채점자 간, 채점자 내 -title=평가 도구가 갖출 조건 -kind=table -note=신뢰도는 타당도의 필요조건;
+changeFigure:c004/sd_explain.webp -right -next;
+다니카:눈금이 2킬로그램 틀린 저울은 언제 재도 똑같이 틀립니다. 신뢰도는 높으나 타당도는 낮은 저울이지요.;
+changeFigure:c005/sd_explain.webp -right -next;
+타르탈리아:거꾸로는 안 되는 거지? 잴 때마다 값이 널뛰는 저울이 제대로 재고 있을 리 없으니까!;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c003/sd_explain.webp -left -next;
+아나스타샤:짐이 묻겠다. 「반복문」을 가르치고 시험에는 「컴퓨터의 역사」만 냈다. 무엇이 무너졌느냐?;
+choose:객관도:q3_wrong|내용 타당도:q3_right|재검사 신뢰도:q3_wrong|반분 신뢰도:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c003/sd_happy.webp -left -next;
+아나스타샤:훌륭하도다. 가르친 것을 묻지 않은 시험은 이미 시험이 아니니라.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c003/sd_flustered.webp -left -next;
+아나스타샤:내용 타당도이니라. 이원 목적 분류표를 만들어 내용을 골고루 담았다면 막을 수 있었을 것이다.;
+label:q3_end;
+studyBoard:구분^유형^특징|선택형^진위형^많은 내용을 빠르게, 추측으로 맞힐 확률 50%|선택형^배합형^전제와 답지를 서로 연결|선택형^선다형^채점이 객관적, 좋은 오답 만들기가 어려움|서답형^완성형, 단답형^빈칸이나 짧은 답을 직접 씀|서답형^논문형^고등 사고 측정, 채점이 주관적 -title=지필평가 문항의 유형 -kind=table -note=고르면 선택형, 직접 쓰면 서답형;
+changeFigure:c005/sd_explain.webp -right -next;
+타르탈리아:선다형의 진짜 승부는 오답이야! 그럴듯한 함정이 없으면 공부 안 한 녀석도 맞혀 버리거든.;
+studyBoard:① 무엇을 묻는지 분명하고 간결하게 쓴다|② 되도록 긍정문으로 묻고, 부정문이면 밑줄을 친다|③ 매력적인 오답을 만든다|④ 정답의 단서가 되는 말을 넣지 않는다 -title=선다형 문항을 만들 때 -kind=note -note=답지의 길이는 비슷하게, 정답의 번호는 고르게;
+changeFigure:c004/sd_explain.webp -right -next;
+다니카:혼자만 긴 답지는 정답일 때가 많다고들 합니다. 그런 얼룩이 남지 않도록 길이를 맞추십시오.;
+studyBoard:close;
+
+; ===== 수행평가와 과정 중심 평가 =====
+studyBoard:비교^기존의 평가^수행평가|보는 것^암기한 지식의 양^비판적·창의적 사고력|지식^결과로서의 지식^과정으로서의 지식까지|상황^인위적인 시험 상황^실제이거나 비슷한 상황|시기^학습이 끝난 뒤^학습하는 과정에서 수시로 -title=기존의 평가와 수행평가 -kind=table -note=방법: 논문형, 실기, 실험·실습, 관찰, 토론, 구술, 면접, 자기·동료평가, 보고서, 포트폴리오;
+changeFigure:c003/sd_explain.webp -left -next;
+아나스타샤:과정 중심 평가란 과정과 결과를 함께 살피고 피드백하여, 성취기준에 이르도록 돕는 것이니라.;
+다니카:학습의 평가를 넘어 학습을 위한 평가, 그리고 스스로를 비추는 거울 같은 평가. 평가가 곧 수업입니다.;
+studyBoard:용어^뜻|성취기준^학습한 결과 할 수 있기를 기대하는 도달점|성취수준^성취기준에 도달한 정도, 정보과는 A~E 5수준|평가기준^성취기준별·영역별 성취수준 등을 통틀어 부르는 말 -title=2022 개정의 평가 용어 -kind=table -note=「평가준거 성취기준」은 더 이상 쓰지 않는다;
+아나스타샤:2022 개정의 중학교 정보에서는 평가 루브릭을 학생과 함께 만들도록 하였다. 기준을 아는 자만이 스스로를 돌아볼 수 있느니라.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+다니카:「데이터를 디지털로 표현하는 방법을 단계별로 설명하고 특성에 맞게 표현한다. (A)」 A부터 E까지 나눈 이것은 무엇입니까?;
+choose:성취기준:q4_wrong|문항정보표:q4_wrong|이원 목적 분류표:q4_wrong|성취수준:q4_right;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c004/sd_happy.webp -right -next;
+다니카:완벽하게 정돈된 답입니다. 도달점은 기준, 도달한 정도는 수준입니다.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c004/sd_flustered.webp -right -next;
+다니카:성취수준입니다. 기준은 하나의 도달점이고, 그 도달의 정도를 나눈 것이 수준입니다.;
+label:q4_end;
+
+; ===== 수업의 평가 =====
+studyBoard:비교^양적 분석^질적 분석|뜻^수치와 도표로 나타냄^의미를 깊이 해석함|방법^체크리스트, Flanders 언어 상호작용 분석^관찰 기록, 녹화와 수업 전사 자료|장점^객관적으로 비교^심층적으로 이해 -title=수업의 평가 -kind=table -note=절차: 목표·내용 확인 → 준거 설정 → 참관과 자료 수집 → 판단과 활용;
+changeFigure:c005/sd_explain.webp -right -next;
+타르탈리아:이번엔 교사가 평가받는 쪽이네! Flanders는 3초마다 교사와 학생이 하는 말을 10가지로 나눠 적었대.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+타르탈리아:마지막 일격이다, 파트너! 평가 도구가 「재려고 한 것을 얼마나 충실하게 재는가」를 뜻하는 말은?;
+getUserInput:q5_ans -title=세 글자 -answer=타당도|타당성|validity|Validity -right=q5_right -wrong=q5_wrong -hint=신뢰도, 객관도와 함께 갖출 조건;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c005/sd_happy.webp -right -next;
+타르탈리아:하하하! 끝내주는 마무리야! 넌 이제 시험을 보는 쪽만이 아니라 만드는 쪽이 될 수 있어!;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c005/sd_flustered.webp -right -next;
+타르탈리아:타당도야! 일관되면 신뢰도, 채점자가 바뀌어도 같으면 객관도. 셋을 한 묶음으로 외워 둬!;
+label:q5_end;
+
+; ===== 마무리 & 스네즈나야 인장 수여 (마지막 수업) =====
+studyBoard:주제^열쇠말|기준^상대(규준)와 절대(준거)|시기^진단, 형성, 총괄|도구^타당도, 신뢰도, 객관도|방법^지필평가와 수행평가, 과정 중심 평가|2022 개정^성취기준, 성취수준, 평가기준 -title=오늘의 정리 -kind=table -note=목표, 수업, 평가는 하나로 이어진다;
+changeFigure:c004/sd_explain.webp -right -next;
+다니카:5문제 중 {score}문제입니다. 이제 스네즈나야 인장의 기준과 대조하겠습니다. 이것은 절대평가입니다.;
+studyBoard:close;
+jumpLabel:seal_ok -when=score>=3;
+changeFigure:c003/thinking.webp -left -next;
+아나스타샤:이번에는 {score}문제로구나. 인장을 받으려면 다섯 문제 중 셋 이상을 맞혀야 하느니라.;
+changeFigure:c003/basic.webp -left -next;
+아나스타샤:한 번 찍힌 인장은 사라지지 않는다. 두려워 말고 다시 오라. 이 결과는 그대를 위한 형성평가이니라.;
+changeFigure:c005/happy.webp -right -next;
+타르탈리아:재시합은 언제든 환영이야! 복습 카드로 몸 풀고 와, 파트너!;
+jumpLabel:lesson_end;
+label:seal_ok;
+jumpLabel:seal_all -when=best_ie_w01>=3&&best_ie_w02>=3&&best_ie_w03>=3&&best_ie_w04>=3&&best_ie_w05>=3&&best_ie_w06>=3&&best_ie_w07>=3&&best_ie_w08>=3&&best_ie_w09>=3&&best_ie_w10>=3&&best_ie_w11>=3&&best_ie_w12>=3;
+changeFigure:c003/basic.webp -left -next;
+아나스타샤:이 수업은 통과이니라. 허나 앞선 수업 중에 아직 통과하지 못한 것이 있구나.;
+changeFigure:c004/explain.webp -right -next;
+다니카:지도에서 「통과」 표시가 없는 수업을 골라 다시 들으십시오. 모든 수업을 통과하면 인장이 찍힙니다.;
+jumpLabel:lesson_end;
+label:seal_all;
+changeFigure:c003/basic.webp -left -next;
+아나스타샤:장하도다, 신입생이여. 교육과정에서 목표와 내용, 방법과 평가까지, 얼음의 나라를 끝까지 걸어왔구나.;
+changeFigure:c004/happy.webp -right -next;
+다니카:13주의 기록에 먼지 한 톨 없습니다. …이건 농담이 아니라 진심입니다.;
+changeFigure:c003/happy.webp -left -next;
+아나스타샤:인장첩을 펼치거라. 짐의 이름으로 스네즈나야의 인장을 내리노라.;
+:인장첩의 일곱 번째 칸에 스네즈나야 인장이 찍혔다.;
+changeFigure:c005/happy.webp -right -next;
+타르탈리아:티바트 한 바퀴를 다 돌았구나, 파트너! 다음은 달빛 관문 노드크라이. 교육평가를 더 깊이 파고드는 곳이래!;
+changeFigure:c003/basic.webp -left -next;
+아나스타샤:가르침은 식지 않는 온기이니라. 그대가 만날 아이들에게 그 온기를 전하라.;
+label:lesson_end;
+setVar:lesson_ie_w13=score -global;
+end;

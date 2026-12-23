@@ -1,0 +1,152 @@
+; 정보·컴퓨터 교과교육론 4주차 정보 교육의 교육과정 3 2022 개정과 외국 (2장) (교재와 대조함)
+; 지역: r01 스네즈나야 / 수업 id: ie_w04
+; 등장인물: c004 다니카, c131 베스나, c003 아나스타샤
+setVar:score=0;
+changeBg:r01.webp -next;
+
+; ===== 도입 =====
+changeFigure:c004/basic.webp -left -next;
+다니카:오셨습니까. 다니카입니다. 오늘은 지금 학교에서 쓰는 2022 개정 교육과정을 먼지 한 톨 없이 정리하겠습니다.;
+changeFigure:c131/happy.webp -right -next;
+베스나:신입생 안녕~ 베스나야! 다니카가 어젯밤부터 칠판을 세 번이나 닦고 기다렸다는 건 비밀이야.;
+changeFigure:c004/explain.webp -left -next;
+다니카:…베스나. 비밀은 그렇게 큰 소리로 말하는 것이 아닙니다. 시작하겠습니다.;
+
+; ===== 총론 =====
+studyBoard:열쇠말^내용|기초 소양^언어, 수리, 디지털 소양을 모든 교과에서 기름|학교 자율 시간^학교가 필요한 과목과 활동을 개설|진로 연계 교육^학교급이 바뀌는 시기에 운영|고교학점제^학점 기반의 선택 교육과정|핵심 아이디어^꼭 배울 내용 중심으로 학습량 적정화 -title=2022 개정 총론의 주요 변화 -kind=table -note=비전: 포용성과 창의성을 갖춘 주도적인 사람;
+changeFigure:c004/sd_explain.webp -left -next;
+다니카:디지털 소양이 언어, 수리와 나란히 놓였습니다. 정보만이 아니라 모든 교과가 함께 닦아야 할 바닥이 된 것입니다.;
+changeFigure:c131/sd_thinking.webp -right -next;
+베스나:그럼 디지털 소양은 다른 과목에서 다 해 주니까, 정보 과목은 없어도 되는 거 아냐?;
+다니카:아닙니다. 디지털 소양의 근본을 가르치는 교과가 정보입니다. 그래서 오히려 시간이 두 배로 늘었습니다.;
+studyBoard:학교급^2015 개정^2022 개정|초등학교 (실과)^17시간 이상^34시간 이상|중학교 (정보)^34시간 이상^68시간 이상 -title=정보 교육 시간의 변화 -kind=table -note=중학교 = 정보 수업 시수 + 학교 자율 시간 등을 활용;
+changeFigure:c131/sd_explain.webp -right -next;
+베스나:17, 34, 68! 계속 두 배네. 외우기 쉽게 만들어 준 사람한테 차 한잔 사야겠다.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+다니카:확인하겠습니다. 2022 개정 교육과정에서 중학교 정보는 몇 시간 이상 편성하도록 했습니까?;
+choose:17시간:q1_wrong|34시간:q1_wrong|68시간:q1_right|102시간:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c004/sd_happy.webp -left -next;
+다니카:깔끔한 답입니다. 초등학교 34시간, 중학교 68시간입니다.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c004/sd_flustered.webp -left -next;
+다니카:68시간입니다. 34시간은 2015 개정의 중학교, 그리고 2022 개정의 초등학교 시간입니다. 헷갈리기 쉬운 자리입니다.;
+label:q1_end;
+
+; ===== 고등학교 과목 편제 =====
+changeFigure:c004/explain.webp -left -next;
+다니카:고등학교에는 「정보 교과(군)」이 새로 생겼습니다. 과목마다 서랍이 다르니 정확히 넣어 주십시오.;
+studyBoard:구분^과목^성격|일반 선택^정보^주요 내용의 이해와 탐구|진로 선택^인공지능 기초, 데이터 과학^심화 학습, 진로 관련|융합 선택^소프트웨어와 생활^주제 융합, 실생활 응용|과학 계열 진로 선택^정보 과학^특수 목적 고등학교 -title=고등학교 정보 교과(군)의 과목 -kind=table -note=선택과목 = 일반 선택, 진로 선택, 융합 선택;
+changeFigure:c004/sd_explain.webp -left -next;
+다니카:정보는 일반, 인공지능 기초와 데이터 과학은 진로, 소프트웨어와 생활은 융합입니다. 서랍은 셋입니다.;
+changeFigure:c131/sd_explain.webp -right -next;
+베스나:셋째 서랍이 새로 생긴 거지? 음악이랑 섞고, 그림이랑 섞고! 나는 융합 선택이 제일 마음에 들어.;
+다니카:총 이수량도 204단위에서 192학점으로 줄었습니다. 1학점은 50분 수업 16회입니다.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+베스나:자, 직접 적어 봐! 고등학교 정보 교과군의 과목 중에서 「융합 선택」인 건 뭐야?;
+getUserInput:q2_ans -title=2022 개정 고등학교 정보 교과군의 융합 선택과목 -answer=소프트웨어와 생활|소프트웨어와생활|SW와 생활|SW와생활 -right=q2_right -wrong=q2_wrong -hint=「OO와 생활」의 꼴입니다;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c131/sd_happy.webp -right -next;
+베스나:딱 맞췄어! 스타트업이랑 시뮬레이션까지 배우는, 제일 신나는 과목이지.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c131/sd_flustered.webp -right -next;
+베스나:정답은 「소프트웨어와 생활」이야. 인공지능 기초랑 데이터 과학은 진로 선택이니까 옆 서랍!;
+label:q2_end;
+
+; ===== 교과 역량 =====
+changeFigure:c004/explain.webp -left -next;
+다니카:교과 역량 셋을 닦겠습니다. 2015 개정과 이름이 비슷하니, 나란히 놓고 비교하셔야 합니다.;
+studyBoard:2015 개정^2022 개정|컴퓨팅 사고력^컴퓨팅 사고력|정보문화소양^디지털 문화 소양|협력적 문제 해결력^인공지능 소양 (새로 들어옴) -title=정보과 교과 역량의 변화 -kind=table -note=협력적 문제 해결력의 내용은 디지털 문화 소양 쪽으로 들어감;
+changeFigure:c131/sd_explain.webp -right -next;
+베스나:컴퓨팅 사고력은 그대로 있고, 인공지능이 새 식구로 들어왔네. 이름표가 바뀐 애는 디지털 문화 소양이고.;
+studyBoard:교과 역량^하위 역량|컴퓨팅 사고력^추상화 능력, 자동화 능력, 창의·융합 능력|디지털 문화 소양^디지털 의사소통·협업, 디지털 윤리의식, 디지털 기술 활용|인공지능 소양^인공지능 문제 해결력, 데이터 문해력, 인공지능 윤리의식 -title=2022 개정 교과 역량의 하위 역량 -kind=table -note=총론의 지식정보처리·창의적 사고·협력적 소통·공동체 역량과 연계;
+changeFigure:c004/sd_explain.webp -left -next;
+다니카:인공지능 소양의 정의도 새겨 두십시오. 사람 중심의 윤리의식과 데이터 이해를 바탕으로, 인공지능으로 문제를 해결하는 능력입니다.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+베스나:문제! 「데이터 문해력」은 어느 교과 역량의 하위 역량일까?;
+choose:인공지능 소양:q3_right|컴퓨팅 사고력:q3_wrong|디지털 문화 소양:q3_wrong|협력적 문제 해결력:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c131/sd_happy.webp -right -next;
+베스나:정답! 인공지능은 데이터를 먹고 자라니까, 데이터를 읽는 힘이 여기 들어가.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c131/sd_flustered.webp -right -next;
+베스나:인공지능 소양이야. 문제 해결력, 데이터 문해력, 윤리의식 이렇게 셋이 한 가족!;
+label:q3_end;
+
+; ===== 내용 영역 =====
+studyBoard:영역^중학교^고등학교|01 컴퓨팅 시스템^운영체제, 피지컬 컴퓨팅^네트워크, 사물인터넷|02 데이터^디지털 표현, 수집, 구조화^압축, 암호화, 빅데이터|03 알고리즘과 프로그래밍^추상화, 중첩 제어, 함수^정렬·탐색, 클래스|04 인공지능^개념과 특성, 시스템^지능 에이전트, 기계학습|05 디지털 문화^디지털 윤리, 저작권^정보보호와 보안 -title=정보과의 다섯 영역과 성취기준 코드 -kind=table -note=내용 체계의 범주: 지식·이해 / 과정·기능 / 가치·태도;
+changeFigure:c004/sd_explain.webp -left -next;
+다니카:중학교와 고등학교의 영역 이름이 똑같습니다. 다른 것은 깊이입니다. 줄마다 왼쪽에서 오른쪽으로 이어 읽으십시오.;
+다니카:내용 체계의 세 범주도 바뀌었습니다. 지식·이해, 과정·기능, 가치·태도입니다. 그 위에 「핵심 아이디어」가 놓입니다.;
+studyBoard:[9정03-02] 문제 해결을 위한 추상화의 중요성을 이해하고 핵심 요소를 중심으로 알고리즘을 표현한다.|9 = 중학교 1~3학년군|정 = 정보과|03 = 셋째 영역 (알고리즘과 프로그래밍)|02 = 그 영역의 둘째 성취기준 -title=성취기준 코드 읽기 -kind=note -note=초등 실과는 6, 중학교는 9, 고등학교는 12로 시작;
+changeFigure:c131/sd_explain.webp -right -next;
+베스나:창고 물건 번호랑 똑같네! 다니카 창고 번호표는 색깔별로 또 나뉘어 있지만.;
+changeFigure:c004/sd_flustered.webp -left -next;
+다니카:…색은 필요합니다. 아무튼, 내용 요소가 몇 번째 영역인지 떠올릴 수 있어야 합니다.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c004/sd_explain.webp -left -next;
+다니카:고등학교 정보에서 「암호화」와 「압축」을 배우는 영역은 어디입니까?;
+choose:컴퓨팅 시스템:q4_wrong|데이터:q4_right|인공지능:q4_wrong|디지털 문화:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c004/sd_happy.webp -left -next;
+다니카:정확합니다. 둘 다 데이터를 효율적으로 관리하고 보호하는 방법이므로 데이터 영역입니다.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c004/sd_flustered.webp -left -next;
+다니카:데이터 영역입니다. 정보보호와 보안의 실천은 디지털 문화에 있으니 구별하십시오.;
+label:q4_end;
+
+; ===== 외국의 정보 교육과정 =====
+changeFigure:c003/basic.webp -right -next;
+아나스타샤:짐이 왔노라. 타국의 배움을 살피는 자리에 여왕이 빠질 수는 없는 법이다.;
+changeFigure:c004/explain.webp -left -next;
+다니카:폐하. 자리를 닦아 두었습니다. 말씀해 주십시오.;
+studyBoard:나라^특징|영국^2014년 ICT를 「컴퓨팅」으로 교체, 5~16세 Key Stage 1~4|미국^CSTA 표준과 K-12 컴퓨터 과학 프레임워크, 주마다 적용|인도^CBSE와 CISCE, 프로그래밍에 많은 시간|이스라엘^70년대부터 고교에서 교육, 교사 센터 설립|중국^정보 기술 필수화, 인공지능 교과서 발간 -title=외국의 정보 교육 -kind=table -note=공통점: ICT 활용에서 컴퓨팅 사고력으로, 초등부터 필수로;
+changeFigure:c003/sd_explain.webp -right -next;
+아나스타샤:영국을 보아라. 쓰는 법만 가르치다 아이들이 흥미를 잃자, 과목의 이름과 뿌리를 통째로 바꾸었다. 결단이란 그런 것이다.;
+studyBoard:핵심 개념 5^핵심 실천 7|컴퓨팅 시스템^컴퓨팅 문화 조성, 협업|네트워크와 인터넷^컴퓨팅 문제의 인식과 정의|데이터와 분석^추상화의 개발과 사용|알고리즘과 프로그래밍^컴퓨팅 결과물의 창작|컴퓨팅의 영향^실험과 개선, 소통 -title=K-12 컴퓨터 과학 프레임워크 (미국) -kind=table -note=개념 = 알고 이해할 것, 실천 = 할 수 있어야 할 것;
+아나스타샤:아는 것 다섯, 행하는 것 일곱. 앎과 행함이 나란히 서야 배움이 완성되느니라.;
+changeFigure:c131/sd_explain.webp -right -next;
+베스나:폐하 말씀을 줄이면, 머리로 다섯 개, 손으로 일곱 개! …어, 다니카? 방금 웃었지?;
+changeFigure:c004/sd_flustered.webp -left -next;
+다니카:웃지 않았습니다. …목에 먼지가 들어갔을 뿐입니다.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c003/sd_explain.webp -right -next;
+아나스타샤:답하라. 2014년에 기존의 ICT 교과를 「컴퓨팅」으로 바꾸고 컴퓨터 과학의 원리를 중심에 둔 나라는 어디인가?;
+choose:미국:q5_wrong|인도:q5_wrong|이스라엘:q5_wrong|영국:q5_right;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c003/sd_happy.webp -right -next;
+아나스타샤:훌륭하다. 이름을 바꾸는 것은 곧 방향을 바꾸는 것임을 기억하라.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c003/sd_flustered.webp -right -next;
+아나스타샤:영국이니라. 미국은 주마다 CSTA 표준을 받아들이고, 이스라엘은 일찍부터 여러 과목으로 나누어 가르쳤다.;
+label:q5_end;
+
+; ===== 마무리 =====
+studyBoard:주제^핵심|시간^초 34, 중 68|고교 과목^정보 / 인공지능 기초·데이터 과학 / 소프트웨어와 생활|교과 역량^컴퓨팅 사고력, 디지털 문화 소양, 인공지능 소양|영역^시스템, 데이터, 알고리즘과 프로그래밍, 인공지능, 디지털 문화 -title=오늘의 정리 -kind=table -note=우리나라의 흐름도 활용 → 원리 → 사고력 → 인공지능;
+changeFigure:c004/sd_happy.webp -left -next;
+다니카:5문제 중 {score}문제입니다. 정리가 잘 되었습니다. 역량과 영역은 내일 한 번 더 닦아 주십시오.;
+changeFigure:c003/sd_basic.webp -right -next;
+아나스타샤:다음은 목표를 세우는 법이다. 뜻을 바로 세우지 못한 군대는 눈보라 속에서 길을 잃는다. 잊지 말거라.;
+studyBoard:close;
+setVar:lesson_ie_w04=score -global;
+end;

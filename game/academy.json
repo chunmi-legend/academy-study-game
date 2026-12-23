@@ -234,7 +234,155 @@
         "교수·학습 모형",
         "평가 방법"
       ],
-      "lessons": [],
+      "lessons": [
+        {
+          "id": "ie_w01",
+          "title": "1주차 정보 교과교육의 이해 (1장)",
+          "scene": "ie_w01.txt",
+          "study": "ie_w01.json",
+          "quizzes": 5,
+          "characters": [
+            "c003",
+            "c132",
+            "c004"
+          ]
+        },
+        {
+          "id": "ie_w02",
+          "title": "2주차 정보 교육의 교육과정 1 의미와 변천 (2장)",
+          "scene": "ie_w02.txt",
+          "study": "ie_w02.json",
+          "quizzes": 5,
+          "characters": [
+            "c133",
+            "c134"
+          ]
+        },
+        {
+          "id": "ie_w03",
+          "title": "3주차 정보 교육의 교육과정 2 2007 ~ 2015 개정 (2장)",
+          "scene": "ie_w03.txt",
+          "study": "ie_w03.json",
+          "quizzes": 5,
+          "characters": [
+            "c133",
+            "c134",
+            "c128"
+          ]
+        },
+        {
+          "id": "ie_w04",
+          "title": "4주차 정보 교육의 교육과정 3 2022 개정과 외국 (2장)",
+          "scene": "ie_w04.txt",
+          "study": "ie_w04.json",
+          "quizzes": 5,
+          "characters": [
+            "c004",
+            "c131",
+            "c003"
+          ]
+        },
+        {
+          "id": "ie_w05",
+          "title": "5주차 정보 교육의 목표 (3장)",
+          "scene": "ie_w05.txt",
+          "study": "ie_w05.json",
+          "quizzes": 5,
+          "characters": [
+            "c004",
+            "c131"
+          ]
+        },
+        {
+          "id": "ie_w06",
+          "title": "6주차 정보 교육의 학습 내용 1 선정·조직과 컴퓨팅 사고 (4장)",
+          "scene": "ie_w06.txt",
+          "study": "ie_w06.json",
+          "quizzes": 5,
+          "characters": [
+            "c134",
+            "c132"
+          ]
+        },
+        {
+          "id": "ie_w07",
+          "title": "7주차 정보 교육의 학습 내용 2 EPL·피지컬·인공지능·윤리 (4장)",
+          "scene": "ie_w07.txt",
+          "study": "ie_w07.json",
+          "quizzes": 5,
+          "characters": [
+            "c128",
+            "c133"
+          ]
+        },
+        {
+          "id": "ie_w08",
+          "title": "8주차 교재와 교과서 (5장)",
+          "scene": "ie_w08.txt",
+          "study": "ie_w08.json",
+          "quizzes": 5,
+          "characters": [
+            "c128",
+            "c130"
+          ]
+        },
+        {
+          "id": "ie_w09",
+          "title": "9주차 교수·학습의 이해와 학습이론 (6장)",
+          "scene": "ie_w09.txt",
+          "study": "ie_w09.json",
+          "quizzes": 5,
+          "characters": [
+            "c127",
+            "c129"
+          ]
+        },
+        {
+          "id": "ie_w10",
+          "title": "10주차 교수체제개발 모형과 교수설계이론 (6장)",
+          "scene": "ie_w10.txt",
+          "study": "ie_w10.json",
+          "quizzes": 5,
+          "characters": [
+            "c129",
+            "c130"
+          ]
+        },
+        {
+          "id": "ie_w11",
+          "title": "11주차 교수·학습 방법 1 강의·시범·협동·문제·프로젝트·토론 (6장)",
+          "scene": "ie_w11.txt",
+          "study": "ie_w11.json",
+          "quizzes": 5,
+          "characters": [
+            "c127",
+            "c005"
+          ]
+        },
+        {
+          "id": "ie_w12",
+          "title": "12주차 교수·학습 방법 2 발견·언플러그드·짝 프로그래밍·과정안·TPACK (6장)",
+          "scene": "ie_w12.txt",
+          "study": "ie_w12.json",
+          "quizzes": 5,
+          "characters": [
+            "c134",
+            "c131"
+          ]
+        },
+        {
+          "id": "ie_w13",
+          "title": "13주차 교육 평가와 정보 교과의 평가 (7장)",
+          "scene": "ie_w13.txt",
+          "study": "ie_w13.json",
+          "quizzes": 5,
+          "characters": [
+            "c003",
+            "c004",
+            "c005"
+          ]
+        }
+      ],
       "chapter": 7,
       "story": "북쪽 끝 얼음의 나라. 지금까지 배운 지식을 가르치는 법으로 바꾸는 교과교육론을 배운다."
     },
