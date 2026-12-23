@@ -8,7 +8,7 @@ changeBg:r01.webp -next;
 changeFigure:c004/basic.webp -left -next;
 다니카:다시 뵙습니다. 오늘은 교육 목표입니다. 청소도 어디를 어떻게 닦을지 정하지 않으면, 물만 뿌리다 끝납니다.;
 changeFigure:c131/happy.webp -right -next;
-베스나:그래서 다니카는 「소파 밑 먼지를 10분 안에 전부 없앤다」까지 정하고 시작한다니까? 진짜야!;
+베스나:풋, 그래서 다니카는 「소파 밑 먼지를 10분 안에 전부 없앤다」까지 정하고 시작한다니까? 진짜야!;
 changeFigure:c004/explain.webp -left -next;
 다니카:베스나, 그것이 바로 오늘 배울 Mager의 방법입니다. …놀리려던 것이겠지만, 좋은 예시입니다.;
 
@@ -38,12 +38,12 @@ changeFigure:c131/sd_explain.webp -right -next;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
-베스나:첫 문제! Anderson의 신분류에서 가장 높은 인지 과정은 뭘까?;
+베스나:자, 첫 문제야, 친구! Anderson의 신분류에서 가장 높은 인지 과정은 뭘까?;
 choose:평가하다:q1_wrong|분석하다:q1_wrong|개발하다:q1_right|적용하다:q1_wrong;
 label:q1_right;
 setVar:score=score+1;
 changeFigure:c131/sd_happy.webp -right -next;
-베스나:정답! 새로 만들어 내는 게 제일 높은 곳에 있어. 내가 만든 자장가처럼!;
+베스나:정답! 새로 만들어 내는 게 제일 높은 곳에 있어. 내가 새로 짠 작전처럼!;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c131/sd_flustered.webp -right -next;
@@ -81,7 +81,7 @@ changeFigure:c004/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
-베스나:Fuller의 분류에서 「생산」 차원에 들어가는 두 가지는?;
+베스나:Fuller의 분류에서 「생산」 차원에 들어가는 두 가지는 뭘까?;
 choose:적용하다, 개발하다:q3_right|기억하다, 이해하다:q3_wrong|분석하다, 평가하다:q3_wrong|이해하다, 적용하다:q3_wrong;
 label:q3_right;
 setVar:score=score+1;
@@ -109,7 +109,7 @@ choose:감수:q4_wrong|반응:q4_wrong|인격화:q4_wrong|가치화:q4_right;
 label:q4_right;
 setVar:score=score+1;
 changeFigure:c131/sd_happy.webp -right -next;
-베스나:정답! 둘 중에 뭐가 더 값진지 재 보는 단계야. 나였으면… 음, 놀러 갔을지도?;
+베스나:정답! 둘 중에 뭐가 더 값진지 재 보는 단계야. 나였으면… 풋, 놀러 갔을지도 모르겠네?;
 jumpLabel:q4_end;
 label:q4_wrong;
 changeFigure:c131/sd_flustered.webp -right -next;
@@ -125,7 +125,7 @@ changeFigure:c004/sd_explain.webp -left -next;
 changeFigure:c131/sd_explain.webp -right -next;
 베스나:아까 다니카의 「빗자루로, 10분 안에, 먼지를 없앤다」! 조건, 기준, 행동 다 있네!;
 changeFigure:c004/sd_flustered.webp -left -next;
-다니카:…네. 완벽한 진술입니다. 유감스럽게도 웃음이 나올 뻔했습니다.;
+다니카:…네, 완벽한 진술입니다. 크흠, 실례했습니다. 유감스럽게도 웃음이 나올 뻔했습니다.;
 studyBoard:① 학생이 주어가 되는 학습 결과로 쓴다.|② 관찰할 수 있는 명시적 동사를 쓴다. (설명하다, 비교하다, 작성하다)|③ 한 문장에는 하나의 결과만 쓴다.|④ 누가 읽어도 같은 뜻이 되게 쓴다. -title=수업 목표를 쓸 때 주의할 점 -kind=note -note=나쁜 예: 반복문과 함수를 안다 (행동이 흐리고 목표가 둘);
 changeFigure:c004/sd_explain.webp -left -next;
 다니카:「안다」, 「이해한다」는 눈에 보이지 않습니다. 「설명할 수 있다」처럼 보이는 동사로 바꾸어 적으십시오.;
@@ -151,7 +151,7 @@ studyBoard:영역^순서|Anderson^기억 → 이해 → 적용 → 분석 → �
 changeFigure:c004/sd_explain.webp -left -next;
 다니카:5문제 중 {score}문제입니다. 교과서의 목표를 하나 골라, 어느 칸에 들어가는지 직접 분류해 보시기 바랍니다.;
 changeFigure:c131/sd_happy.webp -right -next;
-베스나:다음은 뭘 가르칠지 고르는 시간이래. 고르는 거라면 신상 가죽 장갑도 같이 골라 줄게!;
+베스나:다음은 뭘 가르칠지 고르는 시간이래, 친구. 고르는 거라면 신상 가죽 장갑도 같이 골라 줄게!;
 studyBoard:close;
 setVar:lesson_ie_w05=score -global;
 end;
