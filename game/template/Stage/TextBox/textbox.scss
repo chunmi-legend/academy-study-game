@@ -25,7 +25,9 @@
 
 .TextBox_Background {
   z-index: 2;
-  background: linear-gradient(rgba(245, 247, 250, 1) 0%, rgba(189, 198, 222, 1) 100%);
+  background: linear-gradient(180deg, rgba(16, 25, 44, 0.94) 0%, rgba(10, 17, 32, 0.97) 100%);
+  border: 2px solid rgba(195, 220, 255, 0.28);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
 }
 
 @keyframes showSoftly {
@@ -40,7 +42,7 @@
 
 .TextBox_textElement_start {
   position: relative;
-  animation: TextDelayShow 1000ms ease-out forwards;
+  animation: TextDelayShow 260ms ease-out forwards;
   opacity: 0;
 }
 
@@ -49,7 +51,7 @@
   white-space: nowrap;
   left: 0;
   top: 0;
-  background-image: linear-gradient(#0B346E 0%, #141423 100%);
+  background-image: linear-gradient(#ffffff 0%, #eaf2ff 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -61,7 +63,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  -webkit-text-stroke: 0.1em rgba(255, 255, 255, 1);
+  -webkit-text-stroke: 0.08em rgba(8, 14, 28, 0.85);
   z-index: 1;
 }
 
