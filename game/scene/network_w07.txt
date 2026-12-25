@@ -5,12 +5,13 @@ setVar:score=0;
 changeBg:r07.webp -next;
 
 ; ===== 도입 =====
+:하룻밤 새 수리된 천형산 「귀종기」를 살피던 옥형성에게 길을 물어, 마침내 구름 위 「군옥각」에 올랐다.;
 changeFigure:c043/explain.webp -left -next;
-응광:어서 와. 군옥각의 응광이야. 오늘은 한 건물 안의 네트워크를 어떻게 짜야 이득인지 따져 볼까?;
+응광:어서 와. 칠성의 「천권」 응광이야. 내 군옥각에 온 걸 환영해. 선인들과 우인단이 수상하게 움직이는 요즘이지만, 오늘은 먼저 한 건물 안의 네트워크를 어떻게 짜야 이득인지 군옥각의 안목으로 따져 볼까?;
 changeFigure:c044/explain.webp -right -next;
-각청:옥형성 각청이야. 시간 낭비는 싫으니 바로 시작하자. 이더넷, 무선 LAN, 연결 장치, VLAN. 네 덩어리야.;
+각청:리월 칠성의 「옥형」 각청이야. 아까 천형산 귀종기를 고쳐 둔 장본인이 너였군. 군옥각 가는 길도 안내해 줬으니 시간 낭비는 그만하고 바로 시작하자. 이더넷, 무선 LAN, 연결 장치, VLAN. 딱 네 덩어리야.;
 changeFigure:c043/happy.webp -left -next;
-응광:옥형은 여전히 급하구나. 하지만 순서를 아는 사람과의 거래는 늘 즐겁지.;
+응광:후후, 옥형성은 여전히 급하군. 리월의 미래를 고민하는 칠성답지만, 순서를 아는 사람과의 거래는 늘 즐겁지.;
 
 ; ===== 유선 LAN: 이더넷 =====
 studyBoard:이름^맡은 일|LLC (논리 링크 제어)^흐름과 오류 제어, 모든 LAN에 공통|MAC (매체 접근 제어)^매체에 접근하는 방법, LAN마다 다름|802.3^이더넷|802.11^무선 LAN|802.15^블루투스 등 개인 통신망 -title=IEEE 802 표준과 부계층 -kind=table -note=데이터 링크층을 둘로 나누었다;
@@ -46,7 +47,7 @@ studyBoard:close;
 studyBoard:용어^뜻|BSS^기본 서비스 집합: 무선 지국들과 AP|애드 혹 구조^AP 없이 지국끼리 이룬 BSS|기반구조^AP가 있는 BSS|ESS^둘 이상의 BSS를 분산 시스템(주로 유선 LAN)으로 이은 것 -title=IEEE 802.11의 구조 -kind=table -note=AP: 접속점, 무선 지국의 중앙 기지국;
 응광:층마다 AP를 하나씩 두고 유선으로 묶으면 그게 ESS. 군옥각 어디를 거닐어도 끊기지 않는 비결이야.;
 studyBoard:① 보내면서 동시에 듣기가 어렵다: 장치 값과 전력이 듦|② 숨겨진 지국의 충돌은 들리지 않는다|③ 거리에 따라 신호가 약해져 충돌을 구별하기 어렵다 -title=무선에서 CSMA/CD를 못 쓰는 이유 -kind=note -note=그래서 충돌을 검출하지 않고 회피한다 (CA);
-각청:검출은 포기하고 회피로 간다. 실패를 인정하고 전략을 바꾸는 것도 실력이야.;
+각청:검출은 포기하고 회피로 전환하는 거야. 실패를 인정하고 전략을 바꾸는 것도 실력이거든.;
 studyBoard:① 채널이 비면 DIFS만큼 기다린 뒤 RTS를 보낸다|② 받는 쪽은 SIFS 뒤에 CTS로 답한다|③ 보내는 쪽은 SIFS 뒤에 데이터를 보낸다|④ 받는 쪽은 SIFS 뒤에 ACK를 보낸다|⑤ 다른 지국은 NAV 타이머가 끝날 때까지 기다린다 -title=CSMA/CA의 순서 (DCF) -kind=note -note=IFS가 짧을수록 우선권이 높다: SIFS < PIFS < DIFS;
 응광:RTS에는 「앞으로 얼마 동안 쓰겠다」는 시간이 적혀 있어. 다른 이들은 그걸 보고 NAV를 맞춰 놓고 물러나 있는 거지.;
 각청:CSMA/CD는 충돌이 없으면 성공으로 보지만, 무선은 충돌을 알 수 없어서 ACK가 꼭 필요해.;
@@ -55,16 +56,16 @@ studyBoard:문제^상황^결과|숨겨진 지국^B와 C가 서로 안 들리는�
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
-응광:C는 B의 신호를 들을 수 없어서 A에게 동시에 프레임을 보냈고 충돌이 났어. 이 문제와 해결책을 바르게 묶은 것은?;
+응광:C는 B의 신호를 들을 수 없어서 A에게 동시에 프레임을 보냈고 충돌이 났어. 이 문제와 해결책을 바르게 묶은 것은 뭘까?;
 choose:숨겨진 지국, RTS와 CTS:q2_right|노출된 지국, RTS와 CTS:q2_wrong|숨겨진 지국, 충돌 검출:q2_wrong|노출된 지국, 토큰 전달:q2_wrong;
 label:q2_right;
 setVar:score=score+1;
 changeFigure:c043/sd_happy.webp -left -next;
-응광:안목이 뛰어나구나. A가 보낸 CTS는 C에게도 들리니 C가 물러나게 되지.;
+응광:훗, 안목이 뛰어나군. A가 보낸 CTS는 C에게도 들리니 C가 물러나게 되지.;
 jumpLabel:q2_end;
 label:q2_wrong;
 changeFigure:c043/sd_flustered.webp -left -next;
-응광:숨겨진 지국 문제야. B의 RTS는 C에게 안 들려도, A의 CTS는 들려. 그 소리를 듣고 기다리는 거지.;
+응광:숨겨진 지국 문제야. 손실을 줄이려면 기준부터 다시 짚어야지. B의 RTS는 C에게 안 들려도, A의 CTS는 들려. 그 소리를 듣고 기다리는 거지.;
 label:q2_end;
 studyBoard:규격^방식^대역^최고 속도|802.11b^DSSS (고속)^2.4 GHz^11 Mbps|802.11a^OFDM^5 GHz^54 Mbps|802.11g^OFDM^2.4 GHz^54 Mbps|802.11n^MIMO (여러 안테나)^2.4, 5 GHz^600 Mbps -title=802.11의 전송 방식 -kind=table -note=규격마다 확산이나 다중화 방식이 다르다;
 changeFigure:c044/sd_explain.webp -right -next;
@@ -84,7 +85,7 @@ studyBoard:① ID가 가장 작은 교환기를 루트로 뽑는다|② 루트�
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
-각청:표가 빈 투명 교환기가 2번 포트로 발신지 X, 목적지 Y인 프레임을 받았어. 교환기가 하는 일은?;
+각청:표가 빈 투명 교환기가 2번 포트로 발신지 X, 목적지 Y인 프레임을 받았어. 이때 교환기가 하는 일은 뭐지?;
 choose:Y를 2번 포트로 기록하고 버린다:q3_wrong|X를 2번 포트로 기록하고 2번으로만 보낸다:q3_wrong|아무것도 기록하지 않고 모두에게 보낸다:q3_wrong|X를 2번 포트로 기록하고 나머지 포트로 보낸다:q3_right;
 label:q3_right;
 setVar:score=score+1;
@@ -93,7 +94,7 @@ changeFigure:c044/sd_happy.webp -right -next;
 jumpLabel:q3_end;
 label:q3_wrong;
 changeFigure:c044/sd_flustered.webp -right -next;
-각청:발신지 X가 2번에 있다는 걸 배우고, Y는 모르니 들어온 포트를 뺀 나머지로 플러딩해.;
+각청:발신지 X가 2번에 있다는 걸 먼저 배우고, Y는 모르니 들어온 포트를 뺀 나머지로 플러딩하는 거야. 바로 짚고 넘어가자.;
 label:q3_end;
 studyBoard:구분^교환기^라우터|프레임의 MAC 주소^그대로^발신지, 목적지 모두 새로 씀|자기 주소^지국이 존재를 모름^인터페이스마다 MAC과 IP|브로드캐스트^통과시킴^막음 -title=교환기와 라우터의 차이 -kind=table -note=라우터는 링크층 주소를 바꾸고, 교환기는 바꾸지 않는다;
 changeFigure:c043/sd_explain.webp -left -next;
@@ -104,7 +105,7 @@ studyBoard:close;
 studyBoard:항목^내용|소속의 기준^포트 번호, MAC 주소, IP 주소, 또는 조합|구성 방법^수동식, 자동식, 반자동식|교환기 간 통신^테이블 유지관리, 프레임 태깅(802.1Q), 시분할 다중화|장점^비용과 시간 절약, 가상 작업반, 보안 -title=VLAN: 선이 아니라 소프트웨어로 나눈 LAN -kind=table -note=하나의 VLAN = 하나의 브로드캐스트 도메인;
 changeFigure:c044/sd_explain.webp -right -next;
 각청:부서를 옮길 때마다 선을 다시 깔 거야? 설정만 바꾸면 끝나. 이게 효율이지.;
-응광:서로 다른 건물에 앉아 있어도 같은 VLAN이면 같은 방에 있는 것처럼 소식을 듣지. 반대로 옆자리라도 VLAN이 다르면 못 들어.;
+응광:서로 다른 건물에 앉아 있어도 같은 VLAN이면 같은 방에 있는 것처럼 소식을 듣지. 반대로 옆자리라도 VLAN이 다르면 못 들어. 군옥각의 정보망에서 우인단 첩자를 떼어 놓는 것과 같은 이치야.;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====
@@ -113,7 +114,7 @@ choose:1개:q4_wrong|3개:q4_right|포트의 수만큼:q4_wrong|0개:q4_wrong;
 label:q4_right;
 setVar:score=score+1;
 changeFigure:c043/sd_happy.webp -left -next;
-응광:정답. 장비 한 대로 세 살림을 차린 셈이니 투자할 가치가 있지.;
+응광:후후, 정답이야. 장비 한 대로 세 살림을 차린 셈이니 투자할 가치가 충분하지.;
 jumpLabel:q4_end;
 label:q4_wrong;
 changeFigure:c043/sd_flustered.webp -left -next;
@@ -137,9 +138,9 @@ label:q5_end;
 ; ===== 마무리 =====
 studyBoard:주제^열쇠말|이더넷^64~1,518바이트, 데이터 46~1,500바이트, 전이중|무선 LAN^BSS와 ESS, CSMA/CA, RTS와 CTS, NAV|연결 장치^허브 1계층, 교환기 2계층, 라우터 3계층|교환기^학습, 플러딩, 스패닝 트리|VLAN^브로드캐스트 도메인, 802.1Q -title=오늘의 정리 -kind=table -note=숫자는 이유와 함께 기억한다;
 changeFigure:c044/sd_explain.webp -right -next;
-각청:5문제 중 {score}문제. 틀린 건 오늘 안에 고쳐. 내일의 너는 내일 할 일이 있으니까.;
+각청:5문제 중 {score}문제. 신에게만 기대지 않고 직접 챙겨야 하듯, 틀린 건 오늘 안에 고쳐. 내일의 너는 내일 할 일이 있으니까.;
 changeFigure:c043/sd_explain.webp -left -next;
-응광:다음은 바다 건너까지 닿는 망, WAN이야. 남십자 함대의 그 여자가 맡는다더군. 배포에 놀라지 말도록 해.;
+응광:우인단이 리월 바깥까지 손을 뻗는 기색이 보여. 다음은 바다 건너까지 닿는 망, WAN이야. 남십자 함대의 그 함장이 맡는다더군. 배포에 놀라지 말도록 해.;
 studyBoard:close;
 setVar:lesson_network_w07=score -global;
 end;

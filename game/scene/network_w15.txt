@@ -5,21 +5,22 @@ setVar:score=0;
 changeBg:r07.webp -next;
 
 ; ===== 도입 =====
+:절운간의 선인들과 리월 칠성의 대치가 코앞으로 다가온 리월항. 뒤숭숭한 분위기 속에서도 만민당 앞만큼은 구수한 불향과 기타 소리로 활기가 넘친다.;
 changeFigure:c002/happy.webp -left -next;
-향릉:만민당에 어서 와! 오늘은 드디어 손님이 직접 만나는 층, 응용층이야! 누룽지도 앞치마 둘렀어!;
+향릉:만민당에 어서 와! 밖이 아무리 뒤숭숭해도 배고프고 기죽어 있으면 큰일을 못 치르지! 오늘은 드디어 손님이 직접 만나는 층, 응용층이야! 누룽지도 앞치마 둘렀어!;
 changeFigure:c051/explain.webp -right -next;
-신염:신염이다! 무대 뒤가 아무리 완벽해도 관객이 듣는 건 결국 노래잖아. 응용층이 바로 그 노래야!;
+신염:하하, 난 신염이야! 다들 걱정만 하고 있길래 로큰롤로 항구 사람들 기운 좀 돋워 주려고 왔지! 무대 뒤가 아무리 완벽해도 관객이 듣는 건 결국 노래잖아. 응용층이 바로 그 노래다구!;
 changeFigure:c002/explain.webp -left -next;
-향릉:먼저 손님과 가게가 만나는 방식부터 볼까? 크게 두 가지가 있어!;
+향릉:신염 말대로야! 먼저 손님과 가게가 만나는 방식부터 볼까? 크게 두 가지가 있어!;
 studyBoard:구분^클라이언트-서버^피어-투-피어 (P2P)|역할^서버는 제공, 클라이언트는 요청^모두가 주고받음|서버^항상 켜져 있어야 함^항상 켜진 서버가 필요 없음|장점^관리가 쉬움^사용자가 늘면 자원도 늘어남|약점^서버에 부담이 몰림^보안과 관리가 어려움|예^웹, 전자우편, FTP^비트토렌트, 인터넷 전화 -title=응용층의 두 패러다임 -kind=table -note=둘을 섞은 혼합형도 있다;
 changeFigure:c051/sd_explain.webp -right -next;
-신염:만민당에 손님이 몰리는 게 클라이언트-서버, 각자 요리를 싸 와서 나눠 먹는 게 P2P! 둘 다 신나지!;
+신염:향릉네 만민당에 손님이 몰리는 게 클라이언트-서버, 각자 요리를 싸 와서 나눠 먹는 게 P2P! 둘 다 신나지!;
 studyBoard:응용^전송 프로토콜^잘 알려진 포트|HTTP^TCP^80|FTP^TCP^21 (제어), 20 (데이터)|SMTP^TCP^25|POP3, IMAP4^TCP^110, 143|DNS^UDP, TCP^53 -title=어떤 전송 서비스를 고를까 -kind=table -note=응용마다 필요한 것이 다르다;
 신염:포트 번호는 무대 입구 번호야. 공연마다 들어가는 문이 정해져 있는 거지!;
 studyBoard:close;
 
 ; ===== 웹과 HTTP =====
-향릉:포트는 가게 자리 번호! 80번 가면 웹, 25번 가면 우체국. 자, 이제 웹 요리를 시작한다!;
+향릉:포트는 가게 자리 번호! 80번 가면 웹, 25번 가면 우체국. 자, 이제 웹 요리 시작할게!;
 studyBoard:http://www.example.com:80/menu/noodle.html|프로토콜 = http|호스트 = www.example.com|포트 = 80 (보통 생략)|경로 = /menu/noodle.html -title=URL의 네 부분 -kind=formula -note=프로토콜://호스트:포트/경로;
 신염:악보처럼 읽으면 돼. 어떤 장르로, 어느 공연장에서, 몇 번 문으로 들어가, 무슨 곡을!;
 studyBoard:종류^만들어지는 때와 곳|정적 문서^미리 만들어 서버에 저장한 그대로|동적 문서^요청이 올 때 서버가 프로그램을 돌려 만듦|액티브 문서^프로그램을 받아 클라이언트에서 실행 -title=웹 문서의 세 종류 -kind=table -note=누가, 언제 만드는가;
@@ -33,7 +34,7 @@ choose:정적 문서:q1_wrong|액티브 문서:q1_wrong|동적 문서:q1_right|�
 label:q1_right;
 setVar:score=score+1;
 changeFigure:c002/sd_happy.webp -left -next;
-향릉:정답! 주문받고 바로 볶아 낸 따끈따끈한 문서지!;
+향릉:헤헤, 정답! 주문받고 바로 볶아 낸 따끈따끈한 문서지!;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c002/sd_flustered.webp -left -next;
@@ -41,7 +42,7 @@ changeFigure:c002/sd_flustered.webp -left -next;
 label:q1_end;
 studyBoard:구분^비영속^영속|TCP 연결^객체 하나마다 새로^하나로 여러 객체|문서 + 그림 N개^연결 N + 1번^연결 1번|부담^설정과 해제를 되풀이^왕복 시간과 자원을 아낌 -title=비영속 연결과 영속 연결 -kind=table -note=HTTP 1.1은 영속 연결이 기본;
 changeFigure:c051/sd_explain.webp -right -next;
-신염:한 곡 끝날 때마다 관객을 내보내고 다시 입장시키면 공연이 되겠냐! 문은 한 번만 열면 돼!;
+신염:한 곡 끝날 때마다 관객을 내보내고 다시 입장시키면 공연이 되겠어! 문은 한 번만 열면 된다구!;
 studyBoard:비영속: 객체마다 연결 설정 1 RTT + 요청과 응답 1 RTT|= 5 × 2 RTT = 10 RTT|영속: 연결 설정 1 RTT + 객체마다 1 RTT|= 1 + 5 = 6 RTT|(하나씩 차례로 요청할 때) -title=걸리는 시간 비교 -kind=formula -note=그림 4개가 든 문서, 왕복 시간 RTT, 전송 시간은 무시;
 changeFigure:c002/sd_explain.webp -left -next;
 향릉:재료 하나 살 때마다 시장에 왔다 갔다 하면 국물이 다 식어! 한 번 갔을 때 차례로 사 와야지.;
@@ -132,9 +133,9 @@ label:q5_end;
 ; ===== 마무리 =====
 studyBoard:주제^열쇠말|HTTP^80번, 상태 없음, 비영속 N + 1번, 영속 1번|조건부 GET^If-Modified-Since, 304|FTP^제어 21, 데이터 20|전자우편^SMTP 밀기, POP3와 IMAP4 끌기, MIME -title=오늘의 정리 -kind=table -note=요청과 응답, 밀기와 끌기;
 changeFigure:c051/sd_happy.webp -right -next;
-신염:5문제 중 {score}문제! 앙코르가 필요하면 언제든 불러! 연습은 배신 안 하니까!;
+신염:하하, 5문제 중 {score}문제! 무슨 폭풍이 몰아쳐도 기죽지 마! 앙코르가 필요하면 언제든 불러! 연습은 배신 안 하니까!;
 changeFigure:c002/sd_explain.webp -left -next;
-향릉:다음엔 이름을 주소로 바꾸는 비밀 전화번호부 이야기래! 도시락 싸 줄 테니까 챙겨 가!;
+향릉:든든하게 먹었지? 황금옥 쪽이 심상치 않대서 다음엔 이름을 주소로 바꾸는 비밀 전화번호부 이야기를 들으러 간다며! 도시락 싸 줄 테니까 꼭 챙겨 가!;
 studyBoard:close;
 setVar:lesson_network_w15=score -global;
 end;

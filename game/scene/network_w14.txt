@@ -5,14 +5,15 @@ setVar:score=0;
 changeBg:r07.webp -next;
 
 ; ===== 도입 =====
+:송신의례에 바칠 야생 유리백합이 핀 적화주. 잔잔한 물가 너머로 3,700년 리월의 세월이 흐른다.;
 changeFigure:c044/explain.webp -left -next;
-각청:각청이야. 오늘은 혼잡 제어. 길이 막히는 걸 보고만 있는 건 내 방식이 아니지.;
+각청:리월 칠성의 옥형, 각청이야. 암왕제군이 떠나셨다고 길이 막힌 채 손 놓고 있을 순 없지. 이제 신에게만 기대지 않고 인간 스스로 리월을 이끌 때야. 오늘은 혼잡 제어부터 끝내자.;
 changeFigure:c045/explain.webp -right -next;
-감우:감우예요. 계산이 많으니 제가 표로 정리해 왔어요. 천천히 따라오시면 돼요.;
-각청:먼저 흐름 제어와 혼잡 제어부터 확실히 구별해. 여기서 헷갈리면 뒤는 볼 것도 없어.;
+감우:월해정 비서 감우예요. 적화주의 야생 유리백합을 따고 있자니, 3,700년 동안 암왕제군을 떠나보낸 적 없던 리월과 최초의 일곱 신 시절이 자꾸 떠올라요… 하지만 계산이 많으니 제가 표로 꼼꼼히 정리해 왔어요. 천천히 따라오시면 돼요.;
+각청:고마워, 감우. 지난 세월을 기리는 건 중요하지만, 지금은 우리가 버텨 내야 해. 먼저 흐름 제어와 혼잡 제어부터 확실히 구별해. 여기서 헷갈리면 뒤는 볼 것도 없어.;
 studyBoard:구분^흐름 제어^혼잡 제어|무엇을 지키나^받는 쪽의 버퍼^네트워크의 라우터|창^rwnd (받는 창)^cwnd (혼잡 창)|누가 정하나^받는 쪽이 알려 줌^보내는 쪽이 짐작함 -title=흐름 제어와 혼잡 제어 -kind=table -note=실제로 보내는 창 = min(rwnd, cwnd);
 changeFigure:c045/sd_explain.webp -right -next;
-감우:받는 분의 책상이 넓어도 복도가 좁으면 서류를 나를 수 없지요. 둘 중 더 좁은 쪽에 맞추는 거예요.;
+감우:네, 각청. 받는 분의 책상이 넓어도 복도가 좁으면 서류를 나를 수 없지요. 둘 중 더 좁은 쪽에 맞추는 거예요.;
 studyBoard:신호^뜻|타임아웃^ACK가 아예 끊김 → 심한 혼잡|3개의 중복 ACK^하나는 잃었지만 뒤의 것은 도착 → 가벼운 혼잡 -title=혼잡을 알아채는 두 신호 -kind=table -note=라우터가 알려 주지 않으니 스스로 짐작한다;
 감우:둘 다 나쁜 소식이지만 무게가 달라요. 이 차이가 조금 뒤에 아주 중요해져요.;
 studyBoard:close;
@@ -42,7 +43,7 @@ changeFigure:c044/sd_happy.webp -left -next;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c044/sd_flustered.webp -left -next;
-각청:ssthresh는 절반인 10, 타임아웃이면 cwnd는 1이야. 13은 3 중복 ACK일 때의 값이고.;
+각청:에휴, 집중해. ssthresh는 절반인 10, 타임아웃이면 cwnd는 1이야. 13은 3 중복 ACK일 때의 값이라구.;
 label:q1_end;
 
 ; ===== 퀴즈 2 =====
@@ -56,11 +57,11 @@ changeFigure:c045/sd_happy.webp -right -next;
 jumpLabel:q2_end;
 label:q2_wrong;
 changeFigure:c045/sd_flustered.webp -right -next;
-감우:먼저 절반인 8이 ssthresh가 되고, 빠른 회복에 들어가며 3을 더해서 11이 돼요.;
+감우:괜찮아요, 저도 처음엔 헷갈렸어요. 먼저 절반인 8이 ssthresh가 되고, 빠른 회복에 들어가며 3을 더해서 11이 돼요.;
 label:q2_end;
 studyBoard:평소: 한 왕복마다 1씩 더한다|혼잡: 절반으로 줄인다|처리량 ≒ 0.75 × Wmax ÷ RTT|Wmax: 혼잡이 일어날 때의 창 크기 -title=가산 증가, 지수 감소 (AIMD) -kind=note -note=긴 연결에서 cwnd는 톱니 모양이 된다;
 changeFigure:c044/sd_explain.webp -left -next;
-각청:올릴 땐 조금씩, 물러설 땐 과감하게. 모두가 이 규칙을 지키니까 네트워크가 무너지지 않는 거야.;
+각청:올릴 땐 조금씩, 물러설 땐 과감하게. 신의 가호 없이도 모두가 이 규칙을 지키니까 네트워크도, 인간의 리월도 무너지지 않는 거야.;
 studyBoard:Wmax = 100 KB, RTT = 200 ms|처리량 = 0.75 × 100,000 × 8 ÷ 0.2|= 600,000 ÷ 0.2 = 3,000,000 bps = 3 Mbps -title=처리량 계산 -kind=formula -note=최댓값과 절반을 오가므로 평균은 0.75배;
 각청:왕복 시간이 두 배가 되면 처리량은 절반. 가까운 서버가 빠른 이유야.;
 studyBoard:close;
@@ -98,7 +99,7 @@ changeFigure:c045/sd_explain.webp -right -next;
 감우:다중 스트림이면 한 스트림에서 막혀도 다른 스트림은 계속 흘러요. 회의실이 여러 개라 한 회의가 길어져도 괜찮은 거죠.;
 studyBoard:이름^하는 일|TSN^데이터 청크마다 붙는 번호, 오류와 흐름 제어|SI^어느 스트림의 것인지|SSN^스트림 안에서의 순서|쿠키^확인될 때까지 자원을 배정하지 않아 플러딩을 막음 -title=SCTP의 번호와 결합 -kind=table -note=설정은 4방향: INIT → INIT ACK → COOKIE ECHO → COOKIE ACK;
 changeFigure:c044/sd_explain.webp -left -next;
-각청:상대가 진짜인지 쿠키로 확인한 뒤에 자원을 준다. TCP의 약점을 보고 고친 설계야. 마음에 들어.;
+각청:흠, 상대가 진짜인지 쿠키로 확인한 뒤에 자원을 주거든. TCP의 약점을 보고 고친 설계야. 꽤 마음에 들어.;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====
@@ -131,9 +132,9 @@ label:q5_end;
 ; ===== 마무리 =====
 studyBoard:주제^열쇠말|혼잡 창^min(rwnd, cwnd), ssthresh = cwnd ÷ 2|정책^느린 시작(지수), 혼잡 회피(가산), 빠른 회복|타이머^재전송, 영속, 킵얼라이브, TIME-WAIT|RTO^RTTS + 4 × RTTD, 카른, 두 배|SCTP^결합, 다중 스트림, 멀티호밍, 쿠키 -title=오늘의 정리 -kind=table -note=절반으로 줄이고, 신호에 따라 출발점이 다르다;
 changeFigure:c044/sd_explain.webp -left -next;
-각청:다섯 문제 중 {score}문제. 계산이 틀렸다면 표로 한 줄씩 다시 써 봐. 지름길은 그것뿐이야.;
+각청:다섯 문제 중 {score}문제. 계산이 틀렸다면 표로 한 줄씩 다시 써 봐. 인간의 시대를 열어 가는 데 지름길은 그것뿐이야.;
 changeFigure:c045/sd_explain.webp -right -next;
-감우:다음은 드디어 응용층이에요. 만민당에서 수업한다니, 저도 점심시간에 들러 볼까 해요.;
+감우:각청 말씀대로 리월은 분명 괜찮을 거예요. 이제 절운간의 선인들과 칠성 사이의 긴장이 커지고 있지만… 다음 응용층 수업은 만민당에서 열린다니, 저도 점심시간에 들러 볼까 해요.;
 studyBoard:close;
 setVar:lesson_network_w14=score -global;
 end;
