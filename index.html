@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-  <head>
+  <head><meta name="robots" content="noindex, nofollow" />
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="./icons/favicon.ico" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
@@ -34,7 +34,7 @@
         height: 100%;
         width: 100%;
         position: absolute;
-        background: linear-gradient(135deg, #10192c 0%, #1c2d4d 55%, #273e66 100%);
+        background: radial-gradient(ellipse at 50% 42%, #3b4660 0%, #2a3246 40%, #1b2130 100%);
         top: 0;
         opacity: 1;
         transition: opacity 1s;
@@ -48,94 +48,66 @@
         opacity: 0;
         background: linear-gradient(
           165deg,
-          rgba(255, 255, 255, 0.25) 0%,
-          rgba(255, 255, 255, 1) 50%,
-          rgba(255, 255, 255, 0.25) 100%
+          rgba(236, 229, 216, 0.25) 0%,
+          rgba(236, 229, 216, 1) 50%,
+          rgba(236, 229, 216, 0.25) 100%
         );
         transition: opacity 1s;
       }
 
       .title-enter__container {
         width: 100%;
+        height: 100%;
         position: absolute;
         top: 0;
-        height: 100%;
-        opacity: 1;
-        font-size: 175%;
-        transition: opacity 1s;
         z-index: 15;
-        font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-        color: #f4f8ff;
-      }
-
-      .title-enter-container__center-text {
-        width: 100%;
-        height: 100%;
+        opacity: 1;
+        transition: opacity 1s;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        gap: 0.9em;
+        color: #f6f1e7;
+        font-family: 'Hahmlet', 'Noto Serif KR', serif;
       }
 
-      .title-enter-container__brand {
-        font-size: 240%;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        color: #ffffff;
-        text-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
-      }
-
-      .title-enter-container__sub {
-        font-size: 105%;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        color: #c8dcf8;
-      }
-
-      .title-enter-container__cta {
-        letter-spacing: 0.2em;
-        padding: 0.7em 1.8em;
-        margin-top: 0.8em;
-        border-radius: 999px;
-        border: 2px solid rgba(255, 255, 255, 0.45);
-        background: rgba(255, 255, 255, 0.12);
-        text-shadow: 0 0 24px rgba(0, 0, 0, 0.5);
-        transition: text-shadow 1s;
-        font-size: 120%;
-        animation: title-enter-container__center-text--blink 4s infinite;
-      }
-
-      @keyframes title-enter-container__center-text--blink {
-        0% {
-          text-shadow: 0 0 15px rgba(0, 0, 0, 0.65);
-        }
-        50% {
-          text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
-        }
-        100% {
-          text-shadow: 0 0 15px rgba(0, 0, 0, 0.65);
-        }
-      }
-
-      .title-enter-container__link-to-github {
+      .title-enter__chart {
         position: absolute;
-        bottom: 1em;
-        color: rgba(210, 224, 248, 0.72);
-        font-size: 70%;
-        display: flex;
-        justify-content: center;
-        width: 100%;
-        flex-flow: column;
-        align-items: center;
+        width: 1240px;
+        height: 1240px;
+        color: #d3bc8e;
+        opacity: 0.2;
       }
 
-      .title-enter-container__link-to-github > div {
-        padding: 0 0 0.25em 0;
+      .title-enter__brand {
+        position: relative;
+        font-size: 152px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      .title-enter__cta {
+        position: relative;
+        margin-top: 56px;
+        font-size: 46px;
+        color: #d3bc8e;
+        animation: title-enter-breathe 3.2s ease-in-out infinite;
+      }
+
+      @keyframes title-enter-breathe {
+        50% {
+          opacity: 0.45;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .title-enter__cta {
+          animation: none;
+        }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-B8SJpC9Z.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CZX2koeo.css">
+    <script type="module" crossorigin src="./assets/index-Gnl6wF19.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BCPHZVki.css">
   </head>
   <body>
     <!-- 背景模糊 -->
@@ -145,14 +117,15 @@
       <div class="title-enter__initial-background"></div>
       <div class="title-enter__white-background"></div>
       <div class="title-enter__container">
-        <div class="title-enter-container__center-text">
-          <div class="title-enter-container__brand">티바트 아카데미</div>
-          <div class="title-enter-container__sub">정보·컴퓨터 교사 임용고시 비주얼노벨 학습 게임</div>
-          <div class="title-enter-container__cta">화면을 눌러 시작하세요</div>
-        </div>
-        <div class="title-enter-container__link-to-github">
-          <div>컴퓨터구조 · 정보교육론 · 컴퓨터네트워크 · 단권화 노트 · 실전 모의고사</div>
-        </div>
+        <svg class="title-enter__chart" viewBox="0 0 800 800" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="400" cy="400" r="392" stroke-width="2" />
+          <circle cx="400" cy="400" r="356" />
+          <ellipse cx="400" cy="400" rx="356" ry="150" transform="rotate(-28 400 400)" />
+          <ellipse cx="400" cy="400" rx="356" ry="150" transform="rotate(62 400 400)" />
+          <path d="M400 8v36" transform="rotate(0 400 400)" /><path d="M400 8v14" transform="rotate(10 400 400)" /><path d="M400 8v14" transform="rotate(20 400 400)" /><path d="M400 8v36" transform="rotate(30 400 400)" /><path d="M400 8v14" transform="rotate(40 400 400)" /><path d="M400 8v14" transform="rotate(50 400 400)" /><path d="M400 8v36" transform="rotate(60 400 400)" /><path d="M400 8v14" transform="rotate(70 400 400)" /><path d="M400 8v14" transform="rotate(80 400 400)" /><path d="M400 8v36" transform="rotate(90 400 400)" /><path d="M400 8v14" transform="rotate(100 400 400)" /><path d="M400 8v14" transform="rotate(110 400 400)" /><path d="M400 8v36" transform="rotate(120 400 400)" /><path d="M400 8v14" transform="rotate(130 400 400)" /><path d="M400 8v14" transform="rotate(140 400 400)" /><path d="M400 8v36" transform="rotate(150 400 400)" /><path d="M400 8v14" transform="rotate(160 400 400)" /><path d="M400 8v14" transform="rotate(170 400 400)" /><path d="M400 8v36" transform="rotate(180 400 400)" /><path d="M400 8v14" transform="rotate(190 400 400)" /><path d="M400 8v14" transform="rotate(200 400 400)" /><path d="M400 8v36" transform="rotate(210 400 400)" /><path d="M400 8v14" transform="rotate(220 400 400)" /><path d="M400 8v14" transform="rotate(230 400 400)" /><path d="M400 8v36" transform="rotate(240 400 400)" /><path d="M400 8v14" transform="rotate(250 400 400)" /><path d="M400 8v14" transform="rotate(260 400 400)" /><path d="M400 8v36" transform="rotate(270 400 400)" /><path d="M400 8v14" transform="rotate(280 400 400)" /><path d="M400 8v14" transform="rotate(290 400 400)" /><path d="M400 8v36" transform="rotate(300 400 400)" /><path d="M400 8v14" transform="rotate(310 400 400)" /><path d="M400 8v14" transform="rotate(320 400 400)" /><path d="M400 8v36" transform="rotate(330 400 400)" /><path d="M400 8v14" transform="rotate(340 400 400)" /><path d="M400 8v14" transform="rotate(350 400 400)" />
+        </svg>
+        <div class="title-enter__brand">티바트 아카데미</div>
+        <div class="title-enter__cta">화면을 누르면 시작해요</div>
       </div>
     </div>
     <!-- 紧急回避页挂载点 -->
@@ -343,7 +316,7 @@
           }, 500); // 500ms后开始降低落地页透明度
           if (!isIOS && titleEnter) {
             titleEnter.style.pointerEvents = 'none'; // 落地页不再响应点击
-            titleEnter.style.background = 'linear-gradient( #a1c4fd 0%, #c2e9fb 100%)'; // 改变标题渐变效果
+            titleEnter.style.background = '#ece5d8'; // 改变标题渐变效果
           }
           setTimeout(() => {
             if (titleEnter) {
