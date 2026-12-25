@@ -1,0 +1,139 @@
+; 컴퓨터네트워크 9주차 네트워크층 1 패킷 교환, 지연, IPv4 주소와 서브넷 (7장) (교재와 대조함)
+; 지역: r07 리월항 / 수업 id: network_w09
+; 등장인물: c052 연비, c055 야란
+setVar:score=0;
+changeBg:r07.webp -next;
+
+; ===== 도입 =====
+changeFigure:c052/explain.webp -left -next;
+연비:연비 법률사무소야! 오늘의 의뢰는 주소! 인터넷의 모든 분쟁은 「누가 어디에 사는가」에서 시작하거든.;
+changeFigure:c055/explain.webp -right -next;
+야란:야란이야. 주소만 알면 사람도, 비밀도 찾아낼 수 있지. 그래서 재미있는 거야.;
+연비:우선 네트워크층의 직무 범위부터 조항으로 정리할게. 받아 적어!;
+studyBoard:서비스^내용|패킷화^위 계층의 데이터를 데이터그램에 담고, 목적지에서 꺼냄|라우팅^가장 좋은 경로를 정해 포워딩 테이블을 만듦|포워딩^도착한 패킷을 알맞은 인터페이스로 내보냄|오류, 흐름 제어^IP는 하지 않음, 위 계층이 맡음 -title=네트워크층의 서비스 -kind=table -note=발신지 호스트에서 목적지 호스트까지;
+changeFigure:c055/sd_explain.webp -right -next;
+야란:라우팅은 지도를 그리는 일, 포워딩은 갈림길에서 손가락으로 가리키는 일. 둘을 섞으면 들켜.;
+studyBoard:close;
+
+; ===== 패킷 교환과 성능 =====
+studyBoard:구분^데이터그램^가상 회선|연결^없음 (비연결형)^먼저 경로를 설정 (연결형)|경로^패킷마다 다를 수 있음^모두 같은 경로|포워딩의 기준^목적지 주소^레이블 (가상 회선 번호)|순서^뒤바뀔 수 있음^유지됨 -title=패킷 교환의 두 방식 -kind=table -note=인터넷은 데이터그램 방식;
+changeFigure:c052/sd_explain.webp -left -next;
+연비:데이터그램은 편지, 가상 회선은 계약서를 쓰고 전용 통로를 정해 둔 거야. 명쾌하지?;
+studyBoard:전송 지연 = 패킷 길이 ÷ 전송률|전파 지연 = 거리 ÷ 전파 속도|처리 지연 = 헤더를 살피고 포트를 정하는 시간|대기 지연 = 큐에서 순서를 기다리는 시간|전체 = (n + 1)(전송 + 전파 + 처리) + n × 대기 -title=네 가지 지연 -kind=formula -note=라우터가 n개면 링크는 n + 1개;
+야란:전송 지연은 화물을 배에 다 싣는 시간, 전파 지연은 배가 바다를 건너는 시간. 짐의 양과 거리, 서로 다른 문제야.;
+studyBoard:전송 = 8,000비트 ÷ 1,000,000 = 8 ms|처리 1 ms, 대기 3 ms라면|전체 = 3 × (8 + 2 + 1) + 2 × 3 = 39 ms -title=계산해 보기 -kind=formula -note=라우터 2개, 패킷 1,000바이트, 링크 1 Mbps, 전파 2 ms;
+연비:처리량은 가장 느린 링크가 결정해. 200, 100, 150 kbps가 이어지면 전체는 100 kbps. 병목 조항이야!;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+연비:라우터 1개를 지나는 경로야. 링크마다 전송 5 ms, 전파 3 ms, 처리 2 ms, 라우터의 대기는 4 ms. 전체 지연은?;
+choose:14 ms:q1_wrong|20 ms:q1_wrong|24 ms:q1_right|28 ms:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c052/sd_happy.webp -left -next;
+연비:정답! 링크 2개니까 2 × 10에 대기 한 번 4를 더해 24. 판결에 빈틈이 없네!;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c052/sd_flustered.webp -left -next;
+연비:라우터가 1개면 링크는 2개야. 2 × (5 + 3 + 2) + 1 × 4 = 24 ms. n + 1 조항을 잊지 마!;
+label:q1_end;
+
+; ===== IPv4 주소 =====
+studyBoard:주소 공간 2^32 = 4,294,967,296개|점-10진 표기: 8비트씩 넷, 각각 0~255|앞의 n비트 접두사 = 네트워크, 뒤의 32 − n비트 접미사 = 노드|다른 네트워크로 옮기면 주소도 바뀐다|라우터는 연결마다 주소를 하나씩 가진다 -title=IPv4 주소 32비트 -kind=note -note=장치가 아니라 「연결」의 주소;
+changeFigure:c055/sd_explain.webp -right -next;
+야란:번호판이 배가 아니라 정박지에 붙어 있는 셈이야. 항구를 옮기면 번호도 바뀌지.;
+studyBoard:클래스^첫 비트^첫 바이트^접두사|A^0^0~127^8비트|B^10^128~191^16비트|C^110^192~223^24비트|D^1110^224~239^멀티캐스트|E^1111^240~255^예약 -title=클래스 기반 주소 지정 (옛 방식) -kind=table -note=첫 바이트로 구별한다;
+changeFigure:c052/sd_explain.webp -left -next;
+연비:클래스 A는 너무 커서 남아돌고, 클래스 C는 256개뿐이라 모자랐어. 불공평한 분배는 결국 주소 고갈이라는 소송으로 돌아왔지.;
+studyBoard:주소의 수 N = 2^(32 − n)|첫 주소: 뒤의 32 − n비트를 모두 0으로 (네트워크 주소)|끝 주소: 뒤의 32 − n비트를 모두 1로 (브로드캐스트 주소)|마스크: 앞의 n비트가 1, 나머지는 0|첫 주소 = 주소 AND 마스크 -title=클래스 없는 주소 지정 CIDR -kind=note -note=주소 뒤에 /n을 붙여 접두사의 길이를 알린다;
+야란:패를 까 볼까? 필요한 만큼만 딱 떼어 주는 거야. 2의 거듭제곱 단위로.;
+studyBoard:주소의 수 = 2^5 = 32|마스크 = 255.255.255.224|77 = 010 01101 → 앞의 3비트 010만 남김|첫 주소 = 010 00000 = 64 → 192.168.10.64|끝 주소 = 010 11111 = 95 → 192.168.10.95 -title=192.168.10.77/27을 풀어 보기 -kind=formula -note=마지막 바이트만 보면 된다;
+연비:빨리 푸는 요령! 32의 배수 중 77을 넘지 않는 가장 큰 수가 64. 거기서 32개니까 95까지.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+야란:주소 10.20.30.150/28이 속한 네트워크의 주소는? 천천히 해도 돼. 난 기다리는 데 익숙하니까.;
+choose:10.20.30.128:q2_wrong|10.20.30.144:q2_right|10.20.30.150:q2_wrong|10.20.30.159:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c055/sd_happy.webp -right -next;
+야란:훌륭해. 16의 배수 중 150을 넘지 않는 건 144. 너, 정보상 해 볼 생각 없어?;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c055/sd_flustered.webp -right -next;
+야란:/28이면 묶음이 16개씩이야. 144에서 159까지가 한 묶음이니 네트워크 주소는 144.;
+label:q2_end;
+
+; ===== 서브넷팅과 집단화 =====
+studyBoard:① 서브넷의 주소 수는 2의 거듭제곱으로 올림|② 접두사 길이 = 32 − log2(주소의 수)|③ 서브넷의 첫 주소는 주소의 수로 나누어떨어져야 함 -title=서브넷을 나누는 세 가지 규칙 -kind=note -note=큰 것부터 나눠 줘야 첫 주소 조건이 저절로 맞는다;
+changeFigure:c052/sd_explain.webp -left -next;
+연비:의뢰인의 땅은 172.16.5.0/24. 부서별로 100개, 50개, 25개의 주소가 필요하대. 큰 곳부터 배정하자!;
+studyBoard:필요^배정^접두사^범위|100개^128개^/25^.0 ~ .127|50개^64개^/26^.128 ~ .191|25개^32개^/27^.192 ~ .223 -title=172.16.5.0/24의 분배 -kind=table -note=모두 256개, 남는 주소는 .224부터 .255까지 32개;
+changeFigure:c055/sd_explain.webp -right -next;
+야란:작은 것부터 나눠 주면 조각이 어긋나서 큰 덩어리가 들어갈 자리가 없어져. 짐 싸기랑 똑같지.;
+studyBoard:140.24.7.0/26, .64/26, .128/26, .192/26|→ 밖에서는 140.24.7.0/24 하나로 보인다|효과: 다른 라우터의 포워딩 테이블이 짧아진다 -title=주소 집단화 -kind=note -note=여러 작은 블록을 큰 블록 하나로 알린다;
+연비:네 명의 의뢰인을 대표하는 변호사 한 명! 밖에서는 나한테만 연락하면 되고, 안에서는 내가 나눠 주는 거야.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+연비:한 부서에 호스트 주소가 60개 필요해. 네트워크 주소와 브로드캐스트 주소도 포함해야 하면 알맞은 접두사는?;
+choose:/26:q3_right|/27:q3_wrong|/25:q3_wrong|/28:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c052/sd_happy.webp -left -next;
+연비:완벽해! 60 + 2 = 62, 64개면 충분하니 /26. 명쾌하지?;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c052/sd_flustered.webp -left -next;
+연비:62개가 필요하니 2의 거듭제곱으로 올리면 64. 32 − 6 = 26이라서 /26이야.;
+label:q3_end;
+
+; ===== DHCP와 NAT =====
+studyBoard:① 발견 (DISCOVER): 서버를 찾는 브로드캐스트|② 제안 (OFFER): 서버가 주소를 제안|③ 요청 (REQUEST): 하나를 골라 요청|④ 확인 (ACK): 임대 시작|함께 주는 것: 마스크, 기본 라우터, DNS 서버의 주소 -title=DHCP: 주소를 빌려주는 서버 -kind=note -note=응용층 프로토콜, UDP 67번(서버)과 68번(클라이언트);
+changeFigure:c052/sd_explain.webp -left -next;
+연비:임대 계약과 똑같아! 문의, 견적, 신청, 체결. 기간이 끝나기 전에 갱신도 해야 하고.;
+studyBoard:주소^쓰임|0.0.0.0^자기 주소를 아직 모를 때의 발신지|255.255.255.255^이 네트워크의 모두에게|127.0.0.0/8^루프백, 자기 자신을 시험|10.0.0.0/8, 172.16.0.0/12^사설 주소|192.168.0.0/16^사설 주소 -title=특수 주소와 사설 주소 -kind=table -note=사설 주소는 인터넷에서 라우팅되지 않는다;
+changeFigure:c055/sd_explain.webp -right -next;
+야란:사설 주소는 암호명 같은 거야. 안에서는 통하지만 밖에서는 아무도 모르지. 그래서 바꿔 줄 사람이 필요해.;
+studyBoard:나갈 때: 발신지 사설 주소 → 전역 주소로 바꾸고 표에 적음|들어올 때: 표를 보고 목적지를 사설 주소로 되돌림|여럿이 같은 서버에 접속하면 포트 번호로 구별|효과: 주소 절약, 내부 주소가 밖에 드러나지 않음 -title=NAT: 네트워크 주소 변환 -kind=note -note=전역 주소 하나로 여러 호스트가 인터넷을 쓴다;
+changeFigure:c055/sd_happy.webp -right -next;
+야란:겉으로는 한 사람, 속으로는 여럿. 내 일과 꼭 닮았네.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c055/sd_explain.webp -right -next;
+야란:다음 중 인터넷에서 그대로 쓸 수 없는 사설 주소는? 위장을 꿰뚫어 봐.;
+choose:11.2.3.4:q4_wrong|172.40.1.1:q4_wrong|192.169.0.9:q4_wrong|172.20.8.8:q4_right;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c055/sd_happy.webp -right -next;
+야란:눈썰미가 좋은걸. 172.16부터 172.31까지가 사설이야. 172.20은 그 안에 있지.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c055/sd_flustered.webp -right -next;
+야란:비슷한 얼굴에 속았네. 사설은 10으로 시작하거나, 172.16~172.31, 또는 192.168이야.;
+label:q4_end;
+
+; ===== 퀴즈 5 =====
+changeFigure:c052/sd_explain.webp -left -next;
+연비:최종 변론! 호스트가 네트워크에 연결될 때 IP 주소를 자동으로 빌려주는 프로토콜의 약어는?;
+getUserInput:q5_ans -title=영어 네 글자 -answer=DHCP|dhcp|Dhcp|동적 호스트 구성 프로토콜 -right=q5_right -wrong=q5_wrong -hint=Dynamic으로 시작해요;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c052/sd_happy.webp -left -next;
+연비:승소! 발견, 제안, 요청, 확인! 이 순서까지 외웠다면 항소심도 걱정 없어.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c052/sd_flustered.webp -left -next;
+연비:DHCP! 동적 호스트 구성 프로토콜이야. 주소를 「동적으로」 준다고 기억해.;
+label:q5_end;
+
+; ===== 마무리 =====
+studyBoard:주제^열쇠말|패킷 교환^데이터그램 = 목적지 주소, 가상 회선 = 레이블|지연^전송, 전파, 처리, 대기|CIDR^N = 2\^(32 − n), AND 마스크|서브넷^2의 거듭제곱, 큰 것부터|DHCP와 NAT^자동 임대, 주소 변환 -title=오늘의 정리 -kind=table -note=계산은 마지막 바이트를 이진수로 쓰면 풀린다;
+changeFigure:c055/sd_explain.webp -right -next;
+야란:5문제 중 {score}문제. 반쯤 보여 준 패로도 이기는 게 실력이지만, 다 외워 두면 더 확실하지.;
+changeFigure:c052/sd_explain.webp -left -next;
+연비:다음은 데이터그램 속을 뜯어볼 차례야. 필드 하나하나가 증거니까 놓치지 마!;
+studyBoard:close;
+setVar:lesson_network_w09=score -global;
+end;

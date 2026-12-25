@@ -1,0 +1,175 @@
+; 컴퓨터네트워크 19주차 네트워크 보안 2 서명과 인증, IPSec, SSL, 방화벽 (13장) (교재와 대조함)
+; 지역: r07 리월항 / 수업 id: network_w19
+; 등장인물: c021 종려, c001 호두, c002 향릉
+setVar:score=0;
+changeBg:r07.webp -next;
+
+; ===== 도입 =====
+changeFigure:c021/explain.webp -left -next;
+종려:어느덧 마지막 수업이군. 첫 수업의 두 사람과 함께 마무리하는 것도 좋은 인연이라 볼 수 있지.;
+changeFigure:c001/happy.webp -center -next;
+호두:신입생~ 기억나? 우리가 맨 처음 만난 가게! 오늘은 무사히 졸업시켜 주려고 당주가 직접 왔다고~;
+changeFigure:c002/explain.webp -right -next;
+향릉:호두가 「보낸다」고 하면 무서워! 누룽지랑 도시락 백 개 싸 왔으니까 배고프면 말해!;
+
+; ===== 무결성과 인증 =====
+종려:지난번에는 남이 읽지 못하게 했네. 오늘은 바뀌지 않았음을, 그리고 누가 썼는지를 밝히는 법이네.;
+studyBoard:아무리 긴 메시지도 정해진 길이의 요약이 된다|한 글자만 바뀌어도 요약이 크게 달라진다|요약에서 메시지를 되찾을 수 없다|같은 요약을 가진 다른 메시지를 찾기 어렵다|예: SHA-256은 256비트 -title=메시지 요약 (다이제스트) -kind=note -note=암호 해시 함수가 만드는 고정 길이의 지문;
+changeFigure:c002/sd_explain.webp -right -next;
+향릉:국물 한 방울만 달라도 맛이 확 바뀌는 비법 요리구나! 맛을 보면 누가 손댔는지 바로 알겠어!;
+studyBoard:방법^쓰는 키^무결성^메시지 인증^부인 방지|요약^없음^○ (요약을 안전하게 전할 때)^×^×|MAC^함께 나눈 비밀 키^○^○^×|디지털 서명^보내는 사람의 개인 키^○^○^○ -title=요약, MAC, 디지털 서명 -kind=table -note=아래로 갈수록 더 많은 것을 지켜 준다;
+changeFigure:c001/sd_explain.webp -center -next;
+호두:MAC은 둘 다 같은 키를 가졌으니까, 나중에 「네가 만들었지?」 하고 싸우면 가릴 수가 없구나~;
+studyBoard:보내는 사람: 메시지 → 요약 → 자기 개인 키로 서명|메시지와 서명을 함께 보낸다|받는 사람: 메시지를 직접 요약한다|서명을 보내는 사람의 공개 키로 풀어 비교한다|같으면 → 바뀌지 않았고, 그 사람이 보낸 것 -title=디지털 서명의 과정 -kind=note -note=메시지 전체가 아니라 요약에 서명한다;
+changeFigure:c021/sd_explain.webp -left -next;
+종려:서명은 자기 개인 키로, 검증은 그 사람의 공개 키로. 암호화와는 열쇠의 주인이 반대라는 것을 새겨 두게.;
+studyBoard:목적^보내는 쪽이 쓰는 키^받는 쪽이 쓰는 키|기밀성^받는 사람의 공개 키^받는 사람의 개인 키|디지털 서명^보내는 사람의 개인 키^보내는 사람의 공개 키 -title=열쇠의 주인을 구별하자 -kind=table -note=기밀성은 받는 사람의 키, 서명은 보내는 사람의 키;
+향릉:받는 사람 열쇠로 잠그고, 보내는 사람 열쇠로 도장 찍고! 도시락 뚜껑에 써 둬야지!;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+종려:앨리스가 밥에게 서명한 문서를 보냈네. 밥이 서명을 검증할 때 쓰는 열쇠는 무엇인가?;
+choose:밥의 개인 키:q1_wrong|밥의 공개 키:q1_wrong|앨리스의 공개 키:q1_right|앨리스의 개인 키:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c021/sd_happy.webp -left -next;
+종려:옳네. 앨리스만이 할 수 있는 서명을, 누구나 확인할 수 있지. 그것이 계약의 증거가 되네.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c021/sd_flustered.webp -left -next;
+종려:앨리스의 공개 키라네. 개인 키로 서명한 것은 그 짝인 공개 키로만 맞춰 볼 수 있지.;
+label:q1_end;
+studyBoard:방법^특징|비밀번호^간단하지만 훔쳐서 다시 쓸 수 있음|시도-응답^비밀을 보내지 않고 알고 있음을 증명|생체 인식^지문, 얼굴처럼 타고난 것 -title=개체 인증 -kind=table -note=지금 통신하는 상대가 본인인지 확인한다;
+changeFigure:c001/sd_explain.webp -center -next;
+호두:시도-응답은 이런 거야. 내가 아무 숫자나 부르면, 너는 우리 둘만의 암호로 바꿔서 답하는 거지!;
+studyBoard:① 앨리스: 「나는 앨리스요」|② 밥: 난스 R을 보낸다 (매번 다른 수)|③ 앨리스: R을 둘만의 비밀 키로 암호화해 보낸다|④ 밥: 풀어서 R이면 진짜 앨리스|어제의 응답을 다시 보내도 오늘의 R과 다르다 -title=난스: 한 번만 쓰는 수 -kind=note -note=재연 공격을 막는다;
+changeFigure:c002/sd_explain.webp -right -next;
+향릉:매일 바뀌는 오늘의 메뉴 같은 거네! 어제 메뉴를 외쳐 봤자 안 통하지!;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+호두:시도-응답 인증에서 밥이 보내는 난스가 매번 달라야 하는 이유는 뭘까~?;
+choose:가로챈 옛 응답을 다시 쓰지 못하게 하려고:q2_right|암호화 속도를 높이려고:q2_wrong|메시지를 압축하려고:q2_wrong|공개 키를 숨기려고:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c001/sd_happy.webp -center -next;
+호두:정답~! 지나간 인연은 곱게 보내 주고, 새 만남에는 새 숫자를!;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c001/sd_flustered.webp -center -next;
+호두:같은 숫자를 또 쓰면, 엿들은 사람이 옛날 답을 그대로 흉내 낼 수 있거든. 재연 공격 말이야~;
+label:q2_end;
+studyBoard:기관^다루는 키^하는 일|KDC (키 분배 센터)^대칭 키^두 사람에게 세션 키를 나눠 줌 (커버로스)|CA (인증 기관)^공개 키^공개 키의 주인을 보증하는 인증서에 서명 -title=키를 나누어 주는 기관 -kind=table -note=믿을 수 있는 제3자가 필요하다;
+changeFigure:c021/sd_explain.webp -left -next;
+종려:공개 키라 해도 그것이 정말 그 사람의 것인지 보증이 있어야 하네. 관청의 도장이 찍힌 증서, 그것이 인증서지.;
+studyBoard:close;
+
+; ===== 계층별 보안 =====
+changeFigure:c002/explain.webp -right -next;
+향릉:이제 양념을 어느 층에 치는지 볼 차례야! 층마다 이름난 요리가 하나씩 있어.;
+studyBoard:계층^프로토콜^지키는 것|응용층^PGP, S/MIME^전자우편|전송층^SSL, TLS^웹 등 TCP 위의 응용 (HTTPS)|네트워크층^IPSec^IP 패킷 전체, VPN -title=계층과 보안 프로토콜 -kind=table -note=어느 층에서 지키는가;
+changeFigure:c001/sd_explain.webp -center -next;
+호두:아래층에서 감쌀수록 위층은 아무것도 몰라도 되고, 위층에서 감쌀수록 딱 맞춤이 되는 거네~;
+studyBoard:구분^전송 모드^터널 모드|보호하는 것^IP의 데이터 (위 계층에서 온 것)^원래 IP 패킷 전체|IP 헤더^원래의 헤더 그대로^새 헤더를 붙임|쓰는 곳^호스트에서 호스트까지^라우터 사이, VPN -title=IPSec의 두 모드 -kind=table -note=무엇을 감싸는가;
+changeFigure:c002/sd_explain.webp -right -next;
+향릉:전송 모드는 속만 랩으로 싸고, 터널 모드는 도시락 통째로 보자기에 싸서 새 이름표를 붙이는 거야!;
+studyBoard:서비스^AH^ESP|무결성과 메시지 인증^○^○|발신지 인증^○^○|기밀성 (암호화)^×^○|재연 공격 방지^○^○ -title=IPSec의 두 프로토콜 -kind=table -note=연결마다 보안 연관(SA)을 맺고, 키는 IKE로 나눈다;
+종려:ESP가 뒤에 나와 AH의 일을 모두 하고 암호화까지 하네. 내용을 감추려면 반드시 ESP를 골라야 하지.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+향릉:지점 두 곳을 인터넷으로 잇는 VPN을 만들 거야. 원래 패킷의 주소까지 숨기고 내용도 암호화하려면 뭘 골라?;
+choose:AH, 전송 모드:q3_wrong|AH, 터널 모드:q3_wrong|ESP, 전송 모드:q3_wrong|ESP, 터널 모드:q3_right;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c002/sd_happy.webp -right -next;
+향릉:완벽한 조합이야! 비법 레시피가 옆 가게에 새어 나갈 일은 없겠어!;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c002/sd_flustered.webp -right -next;
+향릉:숨기려면 암호화가 되는 ESP, 주소까지 감싸려면 터널 모드! 둘을 같이 써야 해.;
+label:q3_end;
+studyBoard:프로토콜^하는 일|핸드셰이크^암호 방식을 정하고, 서버를 인증하고, 키를 만듦|암호 명세 변경^이제부터 새 암호를 쓰자고 알림|경고^오류와 비정상을 알림|레코드^위의 셋과 응용 데이터를 실어 나름 -title=SSL의 네 프로토콜 -kind=table -note=오늘날에는 이를 이은 TLS를 쓴다;
+changeFigure:c001/sd_explain.webp -center -next;
+호두:자물쇠 그림이 뜬 웹사이트가 바로 이거야~ 서버가 인증서를 보여 주면, 브라우저가 CA의 도장을 확인하는 거지.;
+studyBoard:① 인사: 쓸 수 있는 암호 방식과 난수를 교환|② 서버 인증: 인증서와 공개 키를 보냄|③ 클라이언트: 키의 재료를 서버의 공개 키로 암호화해 보냄|④ 마무리: 암호 명세를 바꾸고 확인 -title=SSL 핸드셰이크의 네 단계 -kind=note -note=끝나면 양쪽이 같은 세션 키를 가진다;
+changeFigure:c021/sd_explain.webp -left -next;
+종려:비대칭 키로 약속을 맺고, 대칭 키로 말을 나누네. 지난 수업의 이치가 그대로 담겨 있군.;
+studyBoard:서로 약속할 시간이 없으므로 쓴 방식을 메시지에 함께 적는다|서명: 보내는 사람의 개인 키|본문: 한 번만 쓰는 세션 키로 암호화|세션 키: 받는 사람의 공개 키로 암호화해 동봉|믿음: PGP는 사용자끼리 보증, S/MIME은 CA의 인증서 -title=전자우편 보안: PGP와 S/MIME -kind=note -note=받는 사람이 자리에 없어도 되는 한 방향 보안;
+종려:상대가 자리에 없어도 약속의 방법까지 적어 보내니, 잘 쓰인 유언장과도 같네.;
+studyBoard:close;
+
+; ===== 방화벽 =====
+changeFigure:c001/explain.webp -center -next;
+호두:자, 마지막은 문지기! 우리 왕생당도 아무나 들이진 않는다고~ 음, 웬만하면 들이지만!;
+studyBoard:구분^패킷 필터 방화벽^프록시 방화벽|보는 것^IP 주소, 포트, 프로토콜^메시지의 내용|계층^네트워크층, 전송층^응용층|할 수 있는 일^「23번 포트로 오는 패킷은 버려라」^「허락된 회원의 글만 통과」 -title=두 가지 방화벽 -kind=table -note=내부 네트워크와 인터넷 사이에 둔다;
+종려:규칙은 위에서부터 읽고, 처음 맞는 줄을 따르네. 순서도 계약의 일부라는 뜻이지.;
+studyBoard:방향^발신지^목적지 포트^처리|들어옴^198.51.100.0/24^모두^버림|들어옴^모두^23 (TELNET)^버림|나감^모두^80 (HTTP)^버림|그 밖^모두^모두^통과 -title=패킷 필터의 예 -kind=table -note=위에서부터 차례로 맞춰 본다;
+changeFigure:c002/sd_explain.webp -right -next;
+향릉:패킷 필터는 손님 이름표만 보고, 프록시는 가방 속까지 열어 보는구나. 꼼꼼한 만큼 시간은 더 걸리겠다!;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+향릉:웹으로 들어오는 글의 「내용」을 보고 막을지 말지 정하고 싶어. 어떤 방화벽이 필요할까?;
+choose:패킷 필터 방화벽:q4_wrong|프록시 방화벽:q4_right|스위치:q4_wrong|NAT 라우터:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c002/sd_happy.webp -right -next;
+향릉:맞았어! 뚜껑을 열고 맛을 봐야 아는 일은 응용층의 요리사, 프록시가 맡는 거야!;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c002/sd_flustered.webp -right -next;
+향릉:내용은 응용층까지 올라가야 보이니까 프록시 방화벽이야. 패킷 필터는 주소랑 포트만 봐!;
+label:q4_end;
+
+; ===== 퀴즈 5 =====
+changeFigure:c021/sd_explain.webp -left -next;
+종려:리월에서의 마지막 물음이네. 공개 키의 주인이 누구인지 보증하여 서명한 증서를 무엇이라 하는가?;
+getUserInput:q5_ans -title=세 글자 -answer=인증서|공개 키 인증서|공개키 인증서|certificate|디지털 인증서 -right=q5_right -wrong=q5_wrong -hint=CA가 발급해요;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c021/sd_happy.webp -left -next;
+종려:훌륭하네. 이제 그대의 배움에도 리월이 보증의 인장을 찍을 때가 되었군.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c021/sd_flustered.webp -left -next;
+종려:인증서라 하네. 믿을 수 있는 기관이 찍은 도장이 있기에, 처음 보는 상대도 믿을 수 있는 것이지.;
+label:q5_end;
+
+; ===== 마무리 & 리월항 인장 수여 (마지막 수업) =====
+studyBoard:주제^열쇠말|무결성과 인증^요약, MAC, 디지털 서명(부인 방지)|개체 인증^시도-응답, 난스|키 관리^KDC(대칭), CA와 인증서(공개)|계층^PGP와 S/MIME, SSL과 TLS, IPSec|IPSec^전송과 터널, AH와 ESP|방화벽^패킷 필터, 프록시 -title=오늘의 정리 -kind=table -note=서명은 보내는 사람의 개인 키, 암호화는 받는 사람의 공개 키;
+changeFigure:c002/sd_explain.webp -right -next;
+향릉:5문제 중 {score}문제 맞혔어! 자, 이제 인장첩 꺼낼 준비 됐지?;
+studyBoard:close;
+jumpLabel:seal_ok -when=score>=3;
+changeFigure:c001/thinking.webp -center -next;
+호두:음, 이번엔 {score}개구나. 인장은 다섯 문제 중에 셋 이상 맞혀야 찍어 줄 수 있어.;
+changeFigure:c002/happy.webp -right -next;
+향릉:요리도 한 번에 완성되는 건 없어! 복습 카드 보고 다시 와. 맛있는 거 해 놓고 기다릴게!;
+changeFigure:c021/basic.webp -left -next;
+종려:한 번 찍힌 인장은 사라지지 않네. 서두르지 말고, 차 한 잔 들며 다시 익혀 오게나.;
+jumpLabel:lesson_end;
+label:seal_ok;
+jumpLabel:seal_all -when=best_network_w01>=3&&best_network_w02>=3&&best_network_w03>=3&&best_network_w04>=3&&best_network_w05>=3&&best_network_w06>=3&&best_network_w07>=3&&best_network_w08>=3&&best_network_w09>=3&&best_network_w10>=3&&best_network_w11>=3&&best_network_w12>=3&&best_network_w13>=3&&best_network_w14>=3&&best_network_w15>=3&&best_network_w16>=3&&best_network_w17>=3&&best_network_w18>=3;
+changeFigure:c021/basic.webp -left -next;
+종려:이 수업은 통과일세. 허나 앞선 수업 중에 아직 통과하지 못한 것이 있군.;
+changeFigure:c001/explain.webp -center -next;
+호두:지도에서 「통과」 표시가 없는 수업을 골라 다시 들어 봐. 전부 통과하면 인장을 쾅! 찍어 줄게~;
+jumpLabel:lesson_end;
+label:seal_all;
+changeFigure:c021/basic.webp -left -next;
+종려:신호 하나에서 시작해 서명과 방화벽에 이르기까지, 열아홉 번의 수업을 빠짐없이 걸어왔군.;
+changeFigure:c002/happy.webp -right -next;
+향릉:리월항 친구들이 전부 네 얘기를 하더라! 이렇게 끝까지 온 신입생은 처음이래!;
+changeFigure:c001/happy.webp -center -next;
+호두:자, 인장첩 꺼내 봐. 하나, 둘, 쾅! 리월항 인장이야.;
+:인장첩의 첫 번째 칸에 리월항 인장이 찍혔다.;
+changeFigure:c002/explain.webp -right -next;
+향릉:다음 행선지는 번개의 나라 이나즈마! 거기선 컴퓨터의 몸, 컴퓨터 구조를 배운대.;
+changeFigure:c001/thinking.webp -center -next;
+호두:번개 치는 섬이라... 머리카락이 쭈뼛 서겠네. 잘 다녀와, 신입생. 리월항은 언제든 다시 들러도 돼~;
+changeFigure:c021/happy.webp -left -next;
+종려:이별 또한 계약의 일부. 다시 만날 약속을 맺은 것으로 하세. 여비는... 호두 당주가 내어 줄 걸세.;
+label:lesson_end;
+setVar:lesson_network_w19=score -global;
+end;

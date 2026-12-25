@@ -56,6 +56,205 @@
             "c001",
             "c002"
           ]
+        },
+        {
+          "id": "network_w02",
+          "title": "2주차 프로토콜 계층화와 TCP/IP, OSI 모델 (1장)",
+          "scene": "network_w02.txt",
+          "study": "network_w02.json",
+          "quizzes": 5,
+          "characters": [
+            "c021",
+            "c001"
+          ]
+        },
+        {
+          "id": "network_w03",
+          "title": "3주차 물리층 1 신호와 전송 장애, 데이터율, 성능 (2장)",
+          "scene": "network_w03.txt",
+          "study": "network_w03.json",
+          "quizzes": 5,
+          "characters": [
+            "c051",
+            "c054"
+          ]
+        },
+        {
+          "id": "network_w04",
+          "title": "4주차 물리층 2 디지털·아날로그 전송, 다중화, 전송 매체 (2장)",
+          "scene": "network_w04.txt",
+          "study": "network_w04.json",
+          "quizzes": 5,
+          "characters": [
+            "c059",
+            "c053"
+          ]
+        },
+        {
+          "id": "network_w05",
+          "title": "5주차 데이터 링크층 1 프레임 짜기와 오류 검출·정정 (3장)",
+          "scene": "network_w05.txt",
+          "study": "network_w05.json",
+          "quizzes": 5,
+          "characters": [
+            "c057",
+            "c050"
+          ]
+        },
+        {
+          "id": "network_w06",
+          "title": "6주차 데이터 링크층 2 HDLC와 PPP, 매체 접근 제어, 링크 주소와 ARP (3장)",
+          "scene": "network_w06.txt",
+          "study": "network_w06.json",
+          "quizzes": 5,
+          "characters": [
+            "c056",
+            "c045"
+          ]
+        },
+        {
+          "id": "network_w07",
+          "title": "7주차 LAN 이더넷, WiFi, 블루투스와 연결 장치, VLAN (4·6장)",
+          "scene": "network_w07.txt",
+          "study": "network_w07.json",
+          "quizzes": 5,
+          "characters": [
+            "c043",
+            "c044"
+          ]
+        },
+        {
+          "id": "network_w08",
+          "title": "8주차 WAN 전화망, DSL, 케이블망, 이동전화, 위성망 (5장)",
+          "scene": "network_w08.txt",
+          "study": "network_w08.json",
+          "quizzes": 5,
+          "characters": [
+            "c049",
+            "c060"
+          ]
+        },
+        {
+          "id": "network_w09",
+          "title": "9주차 네트워크층 1 패킷 교환, 지연, IPv4 주소와 서브넷 (7장)",
+          "scene": "network_w09.txt",
+          "study": "network_w09.json",
+          "quizzes": 5,
+          "characters": [
+            "c052",
+            "c055"
+          ]
+        },
+        {
+          "id": "network_w10",
+          "title": "10주차 네트워크층 2 IPv4 데이터그램, 포워딩, ICMP, IPv6 (7장)",
+          "scene": "network_w10.txt",
+          "study": "network_w10.json",
+          "quizzes": 5,
+          "characters": [
+            "c061",
+            "c046"
+          ]
+        },
+        {
+          "id": "network_w11",
+          "title": "11주차 라우팅 알고리즘과 RIP, OSPF, BGP, 멀티캐스트 (8장)",
+          "scene": "network_w11.txt",
+          "study": "network_w11.json",
+          "quizzes": 5,
+          "characters": [
+            "c058",
+            "c060"
+          ]
+        },
+        {
+          "id": "network_w12",
+          "title": "12주차 전송층 1 포트, 신뢰성 있는 전송의 원리, UDP (9장)",
+          "scene": "network_w12.txt",
+          "study": "network_w12.json",
+          "quizzes": 5,
+          "characters": [
+            "c047",
+            "c048"
+          ]
+        },
+        {
+          "id": "network_w13",
+          "title": "13주차 전송층 2 TCP의 세그먼트, 연결, 흐름 제어와 오류 제어 (9장)",
+          "scene": "network_w13.txt",
+          "study": "network_w13.json",
+          "quizzes": 5,
+          "characters": [
+            "c052",
+            "c001"
+          ]
+        },
+        {
+          "id": "network_w14",
+          "title": "14주차 전송층 3 TCP 혼잡 제어와 타이머, SCTP (9장)",
+          "scene": "network_w14.txt",
+          "study": "network_w14.json",
+          "quizzes": 5,
+          "characters": [
+            "c044",
+            "c045"
+          ]
+        },
+        {
+          "id": "network_w15",
+          "title": "15주차 응용층 1 클라이언트-서버, HTTP, FTP, 전자우편 (10장)",
+          "scene": "network_w15.txt",
+          "study": "network_w15.json",
+          "quizzes": 5,
+          "characters": [
+            "c002",
+            "c051"
+          ]
+        },
+        {
+          "id": "network_w16",
+          "title": "16주차 응용층 2 TELNET과 SSH, DNS, P2P, 소켓 (10장)",
+          "scene": "network_w16.txt",
+          "study": "network_w16.json",
+          "quizzes": 5,
+          "characters": [
+            "c055",
+            "c047"
+          ]
+        },
+        {
+          "id": "network_w17",
+          "title": "17주차 멀티미디어와 네트워크 관리 (11·12장)",
+          "scene": "network_w17.txt",
+          "study": "network_w17.json",
+          "quizzes": 5,
+          "characters": [
+            "c054",
+            "c043"
+          ]
+        },
+        {
+          "id": "network_w18",
+          "title": "18주차 네트워크 보안 1 보안의 목표와 대칭·비대칭 키 암호 (13장)",
+          "scene": "network_w18.txt",
+          "study": "network_w18.json",
+          "quizzes": 5,
+          "characters": [
+            "c055",
+            "c021"
+          ]
+        },
+        {
+          "id": "network_w19",
+          "title": "19주차 네트워크 보안 2 서명과 인증, IPSec, SSL, 방화벽 (13장)",
+          "scene": "network_w19.txt",
+          "study": "network_w19.json",
+          "quizzes": 5,
+          "characters": [
+            "c021",
+            "c001",
+            "c002"
+          ]
         }
       ],
       "chapter": 1,

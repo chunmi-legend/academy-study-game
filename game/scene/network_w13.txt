@@ -1,0 +1,144 @@
+; 컴퓨터네트워크 13주차 전송층 2 TCP의 세그먼트, 연결, 흐름 제어와 오류 제어 (9장) (교재와 대조함)
+; 지역: r07 리월항 / 수업 id: network_w13
+; 등장인물: c052 연비, c001 호두
+setVar:score=0;
+changeBg:r07.webp -next;
+
+; ===== 도입 =====
+changeFigure:c052/explain.webp -left -next;
+연비:연비 법률사무소, 두 번째 의뢰! 오늘 계약서의 이름은 TCP야. 조항이 많으니 집중해!;
+changeFigure:c001/explain.webp -right -next;
+호두:안녕~ 왕생당 77대 당주 호두야! 연결의 시작과 끝이라니, 시작은 잘 몰라도 끝맺음이라면 우리가 전문이지~;
+연비:호두, 영업은 수업이 끝난 뒤에. 먼저 TCP가 약속하는 서비스부터 읽을게.;
+studyBoard:서비스^뜻|스트림 전달^데이터를 바이트의 흐름으로 다룸|전이중 통신^양쪽이 동시에 주고받음|연결 지향^설정 → 데이터 전송 → 해제|신뢰성^확인응답과 재전송 -title=TCP가 제공하는 것 -kind=table -note=연결 지향, 신뢰성, 바이트 스트림;
+changeFigure:c001/sd_explain.webp -right -next;
+호두:UDP가 쪽지라면 TCP는 물이 흐르는 관이구나~ 관... 어머, 이 단어 마음에 든다!;
+studyBoard:close;
+
+; ===== 세그먼트 =====
+studyBoard:필드^비트^뜻|발신지, 목적지 포트^16, 16^프로세스를 구별|순서 번호^32^이 세그먼트의 첫 데이터 바이트의 번호|확인응답 번호^32^다음에 받기를 기대하는 바이트의 번호|헤더 길이^4^값 × 4바이트|제어 플래그^6^URG, ACK, PSH, RST, SYN, FIN|창 크기^16^받을 수 있는 바이트 수|검사합^16^반드시 사용 (UDP는 선택) -title=TCP 헤더의 필드 -kind=table -note=20~60바이트, 패킷을 세그먼트라 부른다;
+changeFigure:c052/sd_explain.webp -left -next;
+연비:제일 중요한 조항! 번호는 세그먼트마다가 아니라 바이트마다 매긴다. 첫 번호는 0이 아니라 임의의 수로 시작해.;
+studyBoard:세그먼트 1: 순서 번호 10,001 (10,001~11,000)|세그먼트 2: 순서 번호 11,001 (11,001~12,000)|세그먼트 3: 순서 번호 12,001|세그먼트 4: 순서 번호 13,001|세그먼트 5: 순서 번호 14,001 (14,001~15,000) -title=순서 번호 매기기 -kind=formula -note=5,000바이트를 1,000바이트씩, 첫 바이트가 10,001번;
+호두:그럼 세그먼트 2까지 잘 받은 사람은 「12,001번을 주세요~」 하고 답하는 거네!;
+studyBoard:플래그^뜻|SYN^순서 번호를 맞추며 연결을 시작|ACK^확인응답 번호가 유효함|FIN^보낼 데이터가 끝났음|RST^연결을 거절하거나 갑자기 끊음|PSH^모아 두지 말고 바로 응용에 올림|URG^긴급 데이터가 있음 -title=제어 플래그 -kind=table -note=한 세그먼트에 여럿을 함께 켤 수 있다;
+호두:SYN으로 문을 열고, FIN으로 문을 닫고, RST는 문을 쾅! 이 셋만 알아도 반은 온 거야~;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+연비:순서 번호가 5,001이고 데이터가 500바이트인 세그먼트를 순서대로 잘 받았어. 돌려보낼 확인응답 번호는?;
+choose:5,002:q1_wrong|5,500:q1_wrong|5,501:q1_right|501:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c052/sd_happy.webp -left -next;
+연비:명쾌해! 5,001부터 5,500까지 받았으니 다음은 5,501. 계약 조항 그대로야.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c052/sd_flustered.webp -left -next;
+연비:받은 마지막 바이트가 5,500이야. 확인응답 번호는 「다음에 기대하는」 바이트니까 5,501!;
+label:q1_end;
+
+; ===== 연결의 시작과 끝 =====
+changeFigure:c001/explain.webp -right -next;
+호두:자자, 이제 첫 만남부터 마지막 인사까지 한 번에 살펴보자~;
+studyBoard:① 클라이언트 → 서버: SYN, 순서 번호 8000|② 서버 → 클라이언트: SYN + ACK, 순서 번호 15000, 확인응답 8001|③ 클라이언트 → 서버: ACK, 순서 번호 8001, 확인응답 15001 -title=연결 설정: 3방향 핸드셰이크 -kind=note -note=SYN은 데이터가 없어도 번호 하나를 쓴다;
+changeFigure:c052/sd_explain.webp -left -next;
+연비:청약, 승낙, 승낙의 확인. 양쪽의 시작 번호를 서로 확인해야 계약이 성립하지!;
+changeFigure:c001/sd_explain.webp -right -next;
+호두:두 번으로 끝내면 안 돼? 급한 손님도 있을 텐데~;
+연비:안 돼. 길에서 헤매던 옛 SYN이 뒤늦게 도착하면, 서버 혼자 연결된 줄 알고 자원을 잡아 두게 되거든.;
+studyBoard:공격자가 가짜 발신지 주소로 SYN을 잔뜩 보낸다|서버는 하나하나 자원을 마련하고 SYN + ACK를 보낸다|마지막 ACK가 오지 않아 자원이 바닥난다|대책: 요청 수 제한, 쿠키로 확인될 때까지 자원 배정을 미룸 -title=SYN 플러딩 공격 -kind=note -note=연결 설정의 빈틈을 노리는 서비스 거부 공격;
+changeFigure:c001/sd_flustered.webp -right -next;
+호두:예약만 잔뜩 해 놓고 안 나타나는 손님이라니, 장사하는 사람한테는 최악이야!;
+studyBoard:① 클라이언트: FIN 「나는 더 보낼 것이 없다」|② 서버: ACK → 반닫기, 서버는 아직 보낼 수 있다|③ 서버: 남은 데이터를 다 보낸 뒤 FIN|④ 클라이언트: ACK → TIME-WAIT 상태로 2MSL 동안 기다림 -title=연결 해제: 4방향 핸드셰이크 -kind=note -note=방향마다 따로 닫는다, FIN도 번호 하나를 쓴다;
+changeFigure:c001/sd_explain.webp -right -next;
+호두:자, 내 전문 분야! 한쪽이 먼저 인사를 마쳤어도, 다른 쪽이 할 말을 다 할 때까지 기다려 주는 게 예의야~;
+연비:서버가 더 보낼 게 없다면 ②와 ③을 합쳐 FIN + ACK 하나로 보내는 3방향 해제도 가능해.;
+studyBoard:마지막 ACK가 사라지면 상대가 FIN을 다시 보낸다|→ 다시 ACK를 보내 주려면 남아 있어야 한다|옛 연결의 세그먼트가 새 연결에 섞이지 않게|모두 사라질 때까지 기다린다 -title=TIME-WAIT에서 기다리는 까닭 -kind=formula -note=MSL: 세그먼트가 살아 있을 수 있는 최대 시간;
+호두:마지막 배웅이 잘 닿았는지 확인하고 나서야 자리를 뜨는 거지. 왕생당의 마음가짐이랑 똑같아!;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+호두:문제~! 클라이언트가 순서 번호 300으로 SYN을 보냈고, 서버가 순서 번호 900의 SYN + ACK로 답했어. 클라이언트의 마지막 ACK에 적힐 확인응답 번호는?;
+choose:301:q2_wrong|901:q2_right|900:q2_wrong|302:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c001/sd_happy.webp -right -next;
+호두:딩동댕! 서버의 SYN이 900번 하나를 썼으니까 다음은 901! 할인 쿠폰 한 장 줄까?;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c001/sd_flustered.webp -right -next;
+호두:상대의 번호를 확인해 주는 거라 900에 하나를 더해 901이야. 301은 자기 순서 번호고~;
+label:q2_end;
+
+; ===== 흐름 제어 =====
+studyBoard:수신 측이 세그먼트마다 창 크기 필드로 rwnd를 알린다|송신 측은 확인되지 않은 데이터가 rwnd를 넘지 않게 보낸다|rwnd = 전체 버퍼 − 아직 읽지 않은 바이트|rwnd = 0이면 보내기를 멈춘다 -title=흐름 제어: 받는 쪽의 속도에 맞추기 -kind=note -note=받는 창 rwnd = 버퍼의 빈 공간;
+changeFigure:c052/sd_explain.webp -left -next;
+연비:받는 쪽의 책상이 꽉 찼는데 서류를 더 쌓으면 어떻게 돼? 바닥에 떨어져 분실이지. 그래서 빈자리를 매번 알려 주는 거야.;
+studyBoard:확인응답 번호 = 2,001, rwnd = 3,000|이미 4,000번 바이트까지 보냈다|확인되지 않은 바이트 = 4,000 − 2,000 = 2,000|더 보낼 수 있는 양 = 3,000 − 2,000 = 1,000바이트 -title=얼마나 더 보낼 수 있나 -kind=formula -note=보낼 수 있는 양 = 창 − 확인되지 않은 바이트;
+changeFigure:c001/sd_explain.webp -right -next;
+호두:식탁에 자리가 셋인데 둘이 벌써 오는 중이면, 새로 부를 손님은 한 명뿐이라는 거네~;
+studyBoard:원인^해결책|보내는 쪽 응용이 1바이트씩 만듦^네이글 알고리즘: ACK가 오거나 최대 크기가 찰 때까지 모음|받는 쪽 응용이 1바이트씩 읽음^클라크의 해결책: 공간이 충분해질 때까지 rwnd = 0|받는 쪽^지연 확인응답: ACK를 잠깐 미룸 -title=어리석은 창 증후군 -kind=table -note=아주 작은 세그먼트만 오가는 비효율;
+연비:1바이트를 보내려고 TCP 헤더 20, IP 헤더 20을 붙이면 41바이트. 도장 하나 찍으려고 서류 가방 마흔 개를 드는 격이야.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+연비:확인응답 번호가 1,001, 창 크기가 5,000이야. 송신 측이 이미 3,000번 바이트까지 보냈다면 더 보낼 수 있는 양은?;
+choose:2,000바이트:q3_wrong|5,000바이트:q3_wrong|4,000바이트:q3_wrong|3,000바이트:q3_right;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c052/sd_happy.webp -left -next;
+연비:승소! 확인 안 된 게 2,000바이트니까 5,000에서 빼서 3,000.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c052/sd_flustered.webp -left -next;
+연비:확인된 건 1,000번까지, 보낸 건 3,000번까지. 떠 있는 2,000을 창 5,000에서 빼면 3,000이야.;
+label:q3_end;
+
+; ===== 오류 제어 =====
+studyBoard:신호^행동|재전송 타이머(RTO) 만료^맨 앞의 확인 안 된 세그먼트를 다시 보냄|같은 ACK가 추가로 3번 (3 중복 ACK)^타이머를 기다리지 않고 바로 재전송 (빠른 재전송) -title=언제 다시 보내는가 -kind=table -note=검사합, 확인응답, 타임아웃이 도구;
+changeFigure:c052/sd_explain.webp -left -next;
+연비:중복 ACK는 원래 ACK 뒤에 똑같은 게 셋 더 왔다는 뜻이야. 모두 네 번째에서 재전송! 이 숫자, 다툼이 잦으니 정확히 해 둬.;
+studyBoard:보냄: 101, 201, 301(잃음), 401, 501, 601|받는 쪽의 ACK: 201, 301|401 도착 → ACK 301 (중복 1)|501 도착 → ACK 301 (중복 2)|601 도착 → ACK 301 (중복 3) → 301을 바로 재전송|301 도착 → ACK 701 (401~700은 이미 저장됨) -title=세그먼트 하나가 사라졌을 때 -kind=formula -note=100바이트씩, 301번 세그먼트를 잃음;
+changeFigure:c001/sd_explain.webp -right -next;
+호두:「301번 아직이요~, 301번 아직이요~」 세 번이나 재촉하면 누구라도 알아채지!;
+studyBoard:성질^닮은 쪽|누적 확인응답 (기본)^GBN|순서가 어긋난 세그먼트를 저장^SR|선택적 확인응답 SACK (옵션)^SR -title=TCP의 확인응답 -kind=table -note=GBN과 SR의 성질을 함께 가졌다;
+연비:순서가 어긋난 데이터는 저장은 하되 응용에는 순서대로만 넘겨줘. 약속은 지켜야 하니까.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+호두:201번 세그먼트까지 100바이트씩 잘 받았는데 301번이 안 오고 401번이 먼저 왔어. 받는 쪽이 보낼 ACK 번호는?;
+choose:301:q4_right|401:q4_wrong|501:q4_wrong|201:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c001/sd_happy.webp -right -next;
+호두:정답~! 빠진 손님의 이름을 계속 부르는 거야. 401번은 옆방에 모셔 두고~;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c001/sd_flustered.webp -right -next;
+호두:순서대로 받은 건 300번까지니까 아직도 301번을 달라고 해야 해. 누적 확인응답이거든!;
+label:q4_end;
+
+; ===== 퀴즈 5 =====
+changeFigure:c052/sd_explain.webp -left -next;
+연비:최종 판결! 빠른 재전송은 같은 확인응답이 「추가로」 몇 번 왔을 때 일어나지?;
+getUserInput:q5_ans -title=숫자만 쓰기 -answer=3|세|3번|세 번|3개 -right=q5_right -wrong=q5_wrong -hint=원래의 ACK는 빼고 세어요;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c001/sd_happy.webp -right -next;
+호두:3번! 완벽해~ 이제 어떤 연결이든 고이 보내 드릴 수 있겠어!;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c001/sd_flustered.webp -right -next;
+호두:3번이야~ 한두 번은 순서만 바뀐 걸 수도 있어서, 세 번은 확인하고 움직이는 거지!;
+label:q5_end;
+
+; ===== 마무리 =====
+studyBoard:주제^열쇠말|세그먼트^순서 번호, 확인응답 번호, 창 크기, 플래그|연결^3방향 설정, 4방향 해제, 반닫기, TIME-WAIT|흐름 제어^rwnd, 네이글, 클라크, 지연 ACK|오류 제어^RTO, 3 중복 ACK, SACK -title=오늘의 정리 -kind=table -note=번호는 바이트 단위, SYN과 FIN도 번호 하나;
+changeFigure:c052/sd_explain.webp -left -next;
+연비:5문제 중 {score}문제! 틀린 조항은 형광펜으로 표시해 둬. 다음 재판에 꼭 나오니까.;
+changeFigure:c001/sd_explain.webp -right -next;
+호두:다음은 길이 막혔을 때 어떻게 하느냐래. 칠성의 옥형이 직접 온다니까 지각은 금물이야~;
+studyBoard:close;
+setVar:lesson_network_w13=score -global;
+end;

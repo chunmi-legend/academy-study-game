@@ -1,0 +1,142 @@
+; 컴퓨터네트워크 3주차 물리층 1 신호와 전송 장애, 데이터율, 성능 (2장) (교재와 대조함)
+; 지역: r07 리월항 / 수업 id: network_w03
+; 등장인물: c051 신염, c054 운근
+setVar:score=0;
+changeBg:r07.webp -next;
+
+; ===== 도입 =====
+changeFigure:c051/happy.webp -left -next;
+신염:자, 열기를 올려 보자고! 나는 신염, 리월 최고의 로큰롤 뮤지션이야. 오늘 주제는 신호, 내 전문이지!;
+changeFigure:c054/explain.webp -right -next;
+운근:운근이라고 합니다. 소리의 높낮이와 박자라면 저희 극단도 지지 않는답니다. 함께 들어 보시지요.;
+changeFigure:c051/explain.webp -left -next;
+신염:오늘은 계산이 좀 나와. 하지만 겁먹지 마! 박자만 타면 다 풀려!;
+
+; ===== 아날로그 신호와 디지털 신호 =====
+studyBoard:구분^아날로그 신호^디지털 신호|값^무수히 많은 값 (연속)^정해진 수의 값 (준위)|예^기타 줄의 떨림^켜짐과 꺼짐|자주 쓰는 형태^주기 신호^비주기 신호|빠르기의 단위^주파수 (Hz)^비트율 (bps) -title=두 가지 신호 -kind=table -note=데이터는 신호로 바뀌어야 매체를 건널 수 있다;
+changeFigure:c054/sd_explain.webp -right -next;
+운근:목소리가 미끄러지듯 올라가는 것이 아날로그, 북을 치거나 치지 않는 것이 디지털이랍니다.;
+studyBoard:최대 진폭: 신호의 가장 큰 세기 (소리의 크기)|주파수 f: 1초 동안의 사이클 수, 단위 Hz (소리의 높이)|위상: 시각 0에서 파형의 상대적 위치, 단위 도 또는 라디안|주기 T: 한 사이클에 걸리는 시간, f = 1/T -title=정현파의 세 가지 특성 -kind=note -note=이 셋이면 정현파 하나가 완전히 정해진다;
+changeFigure:c051/sd_explain.webp -left -next;
+신염:앰프를 키우면 진폭, 줄을 조이면 주파수, 반 박자 늦게 들어오면 위상! 몸으로 외워!;
+운근:주파수를 따로 하나 더 세지는 않는답니다. 주기의 역수이니 같은 성질의 두 가지 이름이지요.;
+studyBoard:파장 = 전파 속도 ÷ 주파수 = 전파 속도 × 주기|예: 속도 3 × 10^8 m/s, 주파수 100 MHz → 파장 3 m|대역폭 = 최고 주파수 − 최저 주파수|예: 1,000 Hz ~ 5,000 Hz의 복합 신호 → 4,000 Hz -title=파장과 대역폭 -kind=formula -note=주파수는 매체와 무관하지만 파장은 매체에 따라 달라진다;
+신염:정현파 하나만 틀면 그냥 「삐」 소리야. 여러 개가 섞인 복합 신호라야 음악이 되고 데이터가 돼!;
+studyBoard:준위 2개 → 1비트, 준위 4개 → 2비트, 준위 8개 → 3비트|비트율 = 1초 동안 보낸 비트 수|비트 길이 = 전파 속도 × 비트 하나의 지속 시간|비트 하나의 지속 시간 = 1 ÷ 비트율 -title=준위와 비트율 -kind=formula -note=준위가 L개면 한 번에 log2 L 비트;
+운근:북을 치는 세기를 네 단계로 나누면, 한 번 치고도 비트 두 개를 전할 수 있답니다. 참 알뜰하지요.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+신염:첫 곡! 신호 준위가 8개인 디지털 신호를 1초에 2,000번 바꿔 보내면 비트율은 얼마?;
+choose:2,000 bps:q1_wrong|16,000 bps:q1_wrong|6,000 bps:q1_right|8,000 bps:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c051/sd_happy.webp -left -next;
+신염:그거야! 8은 2의 세제곱이니까 한 번에 3비트, 2,000 곱하기 3!;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c051/sd_flustered.webp -left -next;
+신염:준위 8개는 한 번에 3비트야. 2,000 곱하기 3이니까 6,000 bps!;
+label:q1_end;
+studyBoard:방법^뜻^필요한 채널|기저대역 전송^아날로그로 바꾸지 않고 그대로 보냄^저대역 통과 (0부터 시작)|광대역 전송 (변조)^아날로그 신호로 바꾸어 보냄^대역 통과 (0에서 시작하지 않음) -title=디지털 신호를 보내는 두 방법 -kind=table -note=어떤 채널을 쓰느냐에 따라 갈린다;
+changeFigure:c054/sd_explain.webp -right -next;
+운근:맨얼굴 그대로 무대에 오르느냐, 분장을 하고 오르느냐의 차이랄까요.;
+studyBoard:close;
+
+; ===== 전송 장애 =====
+studyBoard:장애^뜻^대책이나 원인|감쇠^에너지를 잃어 약해짐^증폭기로 키움|일그러짐^모양이 변함^주파수마다 전파 속도가 달라 위상이 어긋남|잡음^바깥의 신호가 끼어듦^열 잡음, 유도 잡음, 혼선, 충격 잡음 -title=신호를 괴롭히는 세 가지 -kind=table -note=보낸 것과 받은 것이 달라지는 까닭;
+changeFigure:c051/sd_explain.webp -left -next;
+신염:멀리서 들으면 소리가 작지? 그게 감쇠. 고음이랑 저음이 따로 도착하면 일그러짐. 옆에서 냄비 떨어지면 잡음!;
+studyBoard:전력이 반으로 줄면 → 10 log10 0.5 ≒ −3 dB|전력이 10배로 늘면 → 10 log10 10 = +10 dB|구간이 이어지면 더하기만 하면 된다|−3 dB → +7 dB → −3 dB = 합계 +1 dB -title=데시벨 dB = 10 log10 (P2/P1) -kind=formula -note=음수면 감쇠, 양수면 증폭;
+운근:곱하기를 더하기로 바꾸어 주는 것이 데시벨의 매력이랍니다. 굽이굽이 이어진 길도 덧셈으로 헤아리지요.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+운근:선로에서 −3 dB, 증폭기에서 +10 dB, 다시 선로에서 −4 dB를 겪었습니다. 신호 전력은 처음과 비교해 어떻게 되었을까요?;
+choose:약 2배로 커짐:q2_right|약 절반으로 줄어듦:q2_wrong|처음과 같음:q2_wrong|3배로 커짐:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c054/sd_happy.webp -right -next;
+운근:참 멋진 답이네요! 합이 +3 dB이니 전력은 두 배가 되었답니다.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c054/sd_flustered.webp -right -next;
+운근:모두 더하면 +3 dB. −3 dB가 절반이니 +3 dB는 두 배로 커진 것이랍니다.;
+label:q2_end;
+
+; ===== 데이터율의 한계 =====
+studyBoard:비트율 = 2 × 대역폭 × log2 L|대역폭 3,000 Hz, 준위 2개 → 2 × 3,000 × 1 = 6,000 bps|대역폭 3,000 Hz, 준위 4개 → 2 × 3,000 × 2 = 12,000 bps -title=잡음 없는 채널: 나이퀴스트 -kind=formula -note=준위를 늘리면 빨라지지만 구별하기가 어려워진다;
+changeFigure:c051/sd_explain.webp -left -next;
+신염:기타 소리 크기를 백 단계로 나눠 봐. 관객이 37이랑 38을 구별하겠어? 준위도 너무 많으면 그렇게 돼.;
+studyBoard:용량 C = 대역폭 × log2 (1 + SNR)|SNR = 신호 전력 ÷ 잡음 전력|SNR(dB) = 10 log10 SNR|대역폭 3,000 Hz, SNR 1,023 → 3,000 × log2 1,024 = 30,000 bps -title=잡음 있는 채널: 섀넌 용량 -kind=formula -note=준위가 식에 없다: 아무리 늘려도 이 한계를 넘지 못한다;
+changeFigure:c054/sd_explain.webp -right -next;
+운근:신호가 잡음에 묻혀 SNR이 0이 되면 log2 1은 0. 용량도 0이 된답니다. 객석이 시끄러우면 노래가 닿지 않듯이요.;
+studyBoard:① 섀넌으로 상한을 구한다: 1 MHz, SNR 63 → 1 × log2 64 = 6 Mbps|② 여유를 두어 더 낮은 값을 고른다: 4 Mbps|③ 나이퀴스트로 준위를 구한다: 4 = 2 × 1 × log2 L|④ log2 L = 2, 그래서 L = 4 -title=두 공식을 함께 쓰는 순서 -kind=note -note=섀넌은 상한, 나이퀴스트는 필요한 준위;
+신염:섀넌은 「이 이상은 절대 안 돼」, 나이퀴스트는 「그럼 북을 몇 단계로 칠까」. 순서가 딱 보이지?;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+신염:간다! 대역폭 2 MHz, SNR이 15인 채널의 섀넌 용량은?;
+choose:4 Mbps:q3_wrong|30 Mbps:q3_wrong|16 Mbps:q3_wrong|8 Mbps:q3_right;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c051/sd_happy.webp -left -next;
+신염:완벽한 박자야! log2 16은 4, 거기에 2를 곱해서 8 Mbps!;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c051/sd_flustered.webp -left -next;
+신염:1을 더하는 걸 잊지 마! log2 16이 4니까, 2 MHz 곱하기 4로 8 Mbps야.;
+label:q3_end;
+
+; ===== 성능 =====
+studyBoard:용어^뜻|대역폭 (Hz)^신호가 차지하거나 채널이 통과시키는 주파수 범위|대역폭 (bps)^링크가 낼 수 있는 최대 비트율|처리율^실제로 지나간 데이터의 빠르기|지연^메시지 전체가 목적지에 닿기까지의 시간|파형 난조 (지터)^패킷마다 지연이 달라 생기는 문제 -title=네트워크 성능의 말들 -kind=table -note=대역폭은 잠재 능력, 처리율은 실제 속도;
+changeFigure:c051/sd_explain.webp -left -next;
+신염:대역폭은 「이 기타는 이만큼 빨리 칠 수 있다」, 처리율은 「오늘 공연에서 실제로 친 속도」야!;
+studyBoard:전파 시간 = 거리 ÷ 전파 속도|전송 시간 = 메시지 크기 ÷ 대역폭|큐 시간 = 장치 안에서 차례를 기다린 시간|처리 시간 = 헤더를 보고 갈 곳을 정하는 시간 -title=지연의 네 가지 -kind=formula -note=지연 = 전파 + 전송 + 큐 + 처리;
+changeFigure:c054/sd_explain.webp -right -next;
+운근:전파 시간은 배우 한 사람이 무대를 건너는 시간, 전송 시간은 행렬이 모두 입장하는 데 걸리는 시간이랍니다.;
+studyBoard:전파 시간 = 12,000,000 ÷ 240,000,000 = 0.05초 = 50 ms|메시지 2,500바이트, 대역폭 1 Gbps의 전송 시간|= 2,500 × 8 ÷ 1,000,000,000 = 0.00002초 = 0.02 ms|메시지 5 MB, 대역폭 1 Mbps의 전송 시간|= 40,000,000 ÷ 1,000,000 = 40초 -title=계산해 보기 -kind=formula -note=거리 12,000 km, 속도 2.4 × 10^8 m/s;
+신염:작은 메시지를 빠른 길로 보내면 전파 시간이 주인공! 큰 파일을 느린 길로 보내면 전송 시간이 주인공!;
+studyBoard:파이프의 부피 = 단면(대역폭) × 길이(지연)|대역폭 5 Mbps, 지연 20 ms|→ 5,000,000 × 0.02 = 100,000비트 -title=대역폭과 지연의 곱 -kind=formula -note=링크라는 파이프를 가득 채우는 비트 수;
+운근:응답을 기다리지 않고 이만큼은 흘려보내야 길이 비지 않는답니다. 전송층의 창 크기를 정할 때 다시 만나게 되지요.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+운근:대역폭 10 Mbps, 지연 30 ms인 링크를 가득 채우는 비트의 수는 얼마일까요?;
+choose:30,000비트:q4_wrong|300,000비트:q4_right|3,000,000비트:q4_wrong|333,000비트:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c054/sd_happy.webp -right -next;
+운근:얼쑤! 10,000,000에 0.03을 곱해 300,000비트. 호흡이 딱 맞았습니다.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c054/sd_flustered.webp -right -next;
+운근:30 ms는 0.03초랍니다. 10,000,000에 0.03을 곱하면 300,000비트이지요.;
+label:q4_end;
+studyBoard:패킷 1의 지연 20 ms|패킷 2의 지연 45 ms|패킷 3의 지연 40 ms|→ 간격이 들쭉날쭉해 소리와 화면이 끊긴다 -title=파형 난조가 거슬리는 순간 -kind=note -note=글은 견디지만 음성과 영상은 견디지 못한다;
+changeFigure:c051/sd_explain.webp -left -next;
+신염:드럼이 박자를 밀었다 당겼다 하면 노래를 못 하잖아! 늦는 것보다 들쭉날쭉한 게 더 괴로울 때가 있어.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+신염:앙코르! 패킷마다 지연이 제각각이라 소리가 끊기는 현상, 파형 난조를 영어 발음대로 부르면?;
+getUserInput:q5_ans -title=두 글자로 쓰기 -answer=지터|jitter|Jitter|파형 난조|파형난조 -right=q5_right -wrong=q5_wrong -hint=지로 시작하고 터로 끝나요;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c051/sd_happy.webp -left -next;
+신염:최고야! 지터! 이제 화상 수업이 끊기면 뭐라고 불러야 할지 알겠지?;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c051/sd_flustered.webp -left -next;
+신염:지터, jitter야! 지연이 큰 게 문제가 아니라 들쭉날쭉한 게 문제라고!;
+label:q5_end;
+
+; ===== 마무리 =====
+studyBoard:주제^열쇠말|신호^진폭, 주파수, 위상, 대역폭|전송 장애^감쇠, 일그러짐, 잡음, dB|데이터율^나이퀴스트(잡음 없음), 섀넌(잡음 있음)|성능^전파, 전송, 큐, 처리 지연, 지터 -title=오늘의 정리 -kind=table -note=단위 바꾸기만 조심하면 계산은 반이 끝난다;
+changeFigure:c051/sd_explain.webp -left -next;
+신염:5문제 중에 {score}문제! 틀린 문제는 계산 과정을 손으로 한 번 더 써 봐. 손이 박자를 기억하거든!;
+changeFigure:c054/sd_happy.webp -right -next;
+운근:다음 막은 류운차풍진군께서 여신답니다. 신호를 실어 나르는 갖가지 장치를 보여 주신다지요.;
+studyBoard:close;
+setVar:lesson_network_w03=score -global;
+end;

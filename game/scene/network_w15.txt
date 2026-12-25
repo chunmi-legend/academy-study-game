@@ -1,0 +1,140 @@
+; 컴퓨터네트워크 15주차 응용층 1 클라이언트-서버, HTTP, FTP, 전자우편 (10장) (교재와 대조함)
+; 지역: r07 리월항 / 수업 id: network_w15
+; 등장인물: c002 향릉, c051 신염
+setVar:score=0;
+changeBg:r07.webp -next;
+
+; ===== 도입 =====
+changeFigure:c002/happy.webp -left -next;
+향릉:만민당에 어서 와! 오늘은 드디어 손님이 직접 만나는 층, 응용층이야! 누룽지도 앞치마 둘렀어!;
+changeFigure:c051/explain.webp -right -next;
+신염:신염이다! 무대 뒤가 아무리 완벽해도 관객이 듣는 건 결국 노래잖아. 응용층이 바로 그 노래야!;
+changeFigure:c002/explain.webp -left -next;
+향릉:먼저 손님과 가게가 만나는 방식부터 볼까? 크게 두 가지가 있어!;
+studyBoard:구분^클라이언트-서버^피어-투-피어 (P2P)|역할^서버는 제공, 클라이언트는 요청^모두가 주고받음|서버^항상 켜져 있어야 함^항상 켜진 서버가 필요 없음|장점^관리가 쉬움^사용자가 늘면 자원도 늘어남|약점^서버에 부담이 몰림^보안과 관리가 어려움|예^웹, 전자우편, FTP^비트토렌트, 인터넷 전화 -title=응용층의 두 패러다임 -kind=table -note=둘을 섞은 혼합형도 있다;
+changeFigure:c051/sd_explain.webp -right -next;
+신염:만민당에 손님이 몰리는 게 클라이언트-서버, 각자 요리를 싸 와서 나눠 먹는 게 P2P! 둘 다 신나지!;
+studyBoard:응용^전송 프로토콜^잘 알려진 포트|HTTP^TCP^80|FTP^TCP^21 (제어), 20 (데이터)|SMTP^TCP^25|POP3, IMAP4^TCP^110, 143|DNS^UDP, TCP^53 -title=어떤 전송 서비스를 고를까 -kind=table -note=응용마다 필요한 것이 다르다;
+신염:포트 번호는 무대 입구 번호야. 공연마다 들어가는 문이 정해져 있는 거지!;
+studyBoard:close;
+
+; ===== 웹과 HTTP =====
+향릉:포트는 가게 자리 번호! 80번 가면 웹, 25번 가면 우체국. 자, 이제 웹 요리를 시작한다!;
+studyBoard:http://www.example.com:80/menu/noodle.html|프로토콜 = http|호스트 = www.example.com|포트 = 80 (보통 생략)|경로 = /menu/noodle.html -title=URL의 네 부분 -kind=formula -note=프로토콜://호스트:포트/경로;
+신염:악보처럼 읽으면 돼. 어떤 장르로, 어느 공연장에서, 몇 번 문으로 들어가, 무슨 곡을!;
+studyBoard:종류^만들어지는 때와 곳|정적 문서^미리 만들어 서버에 저장한 그대로|동적 문서^요청이 올 때 서버가 프로그램을 돌려 만듦|액티브 문서^프로그램을 받아 클라이언트에서 실행 -title=웹 문서의 세 종류 -kind=table -note=누가, 언제 만드는가;
+changeFigure:c002/sd_explain.webp -left -next;
+향릉:정적은 만들어 둔 반찬, 동적은 주문받고 볶는 요리, 액티브는 손님이 식탁에서 직접 구워 먹는 고기야!;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+향릉:접속할 때마다 서버가 지금 시각을 계산해 넣어 주는 웹 페이지는 어떤 문서일까?;
+choose:정적 문서:q1_wrong|액티브 문서:q1_wrong|동적 문서:q1_right|하이브리드 문서:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c002/sd_happy.webp -left -next;
+향릉:정답! 주문받고 바로 볶아 낸 따끈따끈한 문서지!;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c002/sd_flustered.webp -left -next;
+향릉:요청이 올 때마다 「서버에서」 만드니까 동적 문서야. 손님 쪽에서 실행하면 액티브고!;
+label:q1_end;
+studyBoard:구분^비영속^영속|TCP 연결^객체 하나마다 새로^하나로 여러 객체|문서 + 그림 N개^연결 N + 1번^연결 1번|부담^설정과 해제를 되풀이^왕복 시간과 자원을 아낌 -title=비영속 연결과 영속 연결 -kind=table -note=HTTP 1.1은 영속 연결이 기본;
+changeFigure:c051/sd_explain.webp -right -next;
+신염:한 곡 끝날 때마다 관객을 내보내고 다시 입장시키면 공연이 되겠냐! 문은 한 번만 열면 돼!;
+studyBoard:비영속: 객체마다 연결 설정 1 RTT + 요청과 응답 1 RTT|= 5 × 2 RTT = 10 RTT|영속: 연결 설정 1 RTT + 객체마다 1 RTT|= 1 + 5 = 6 RTT|(하나씩 차례로 요청할 때) -title=걸리는 시간 비교 -kind=formula -note=그림 4개가 든 문서, 왕복 시간 RTT, 전송 시간은 무시;
+changeFigure:c002/sd_explain.webp -left -next;
+향릉:재료 하나 살 때마다 시장에 왔다 갔다 하면 국물이 다 식어! 한 번 갔을 때 차례로 사 와야지.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+신염:그림 7개가 들어 있는 웹 문서 하나를 비영속 연결로 받으려면 TCP 연결을 몇 번 열어야 하지?;
+choose:1번:q2_wrong|7번:q2_wrong|14번:q2_wrong|8번:q2_right;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c051/sd_happy.webp -right -next;
+신염:로큰롤! 문서 자신까지 여덟 번. 문지기가 지쳐 쓰러지겠는걸!;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c051/sd_flustered.webp -right -next;
+신염:문서 자신을 빼먹었어! 문서 1 + 그림 7 = 8번이야.;
+label:q2_end;
+studyBoard:GET /menu/noodle.html HTTP/1.1|Host: www.example.com|If-Modified-Since: Mon, 01 Dec 2025 09:00:00 GMT -title=HTTP 요청과 응답의 모양 -kind=code -note=첫 줄, 헤더, 빈 줄, 본문;
+changeFigure:c002/sd_explain.webp -left -next;
+향릉:요청의 첫 줄은 메소드, URL, 버전. 응답의 첫 줄은 버전, 상태 코드, 설명 문구야.;
+studyBoard:메소드^하는 일|GET^문서를 요청|HEAD^헤더만 요청 (본문 없음)|POST^서버에 정보를 보냄 (글쓰기, 양식)|PUT^서버에 문서를 올림|DELETE^서버의 문서를 지움 -title=HTTP 메소드 -kind=table -note=요청의 첫 낱말;
+changeFigure:c051/sd_explain.webp -right -next;
+신염:GET은 「그 곡 들려줘!」, HEAD는 「그 곡 몇 분짜리야?」, POST는 「내 사연 읽어 줘!」;
+studyBoard:코드^뜻^예|200번대^성공^200 OK|300번대^다른 곳으로, 또는 바뀌지 않음^301 이동, 304 수정 안 됨|400번대^클라이언트의 잘못^404 찾을 수 없음|500번대^서버의 잘못^500 내부 오류 -title=상태 코드 -kind=table -note=첫 자리만 봐도 뜻이 보인다;
+향릉:400번대는 손님이 메뉴에 없는 걸 시킨 거고, 500번대는 우리 주방에 불이 난 거야! ...안 났어, 진짜로!;
+studyBoard:close;
+
+; ===== 쿠키와 프록시 =====
+studyBoard:① 서버가 응답에 쿠키를 넣어 보낸다 (Set-Cookie)|② 브라우저가 저장한다|③ 다음 요청마다 브라우저가 쿠키를 함께 보낸다 (Cookie)|④ 서버는 쿠키를 보고 누구인지 안다|쓰임: 장바구니, 로그인 유지, 맞춤 화면, 광고 -title=쿠키: 상태가 없는 HTTP의 기억 -kind=note -note=HTTP 서버는 원래 클라이언트를 기억하지 않는다;
+향릉:먹는 쿠키가 아니라 도장 찍는 카드야! 카드는 손님이 들고 다니고, 가게는 그걸 보고 「아, 매운맛 손님!」 하지.;
+studyBoard:프록시는 클라이언트에게는 서버, 원래 서버에게는 클라이언트|효과: 응답 시간이 줄고, 바깥 링크와 서버의 부담이 줄어듦|복사본이 낡았는지 조건부 GET으로 확인한다|바뀌지 않았으면 304와 함께 빈 본문이 온다 -title=프록시 서버와 조건부 요청 -kind=note -note=가까운 곳에 복사본을 둔다 (웹 캐시);
+신염:앙코르 녹음본을 옆 가게에 맡겨 두는 거네. 본인이 매번 안 달려가도 되고!;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+향릉:조건부 GET을 보냈더니 그 시각 이후로 문서가 바뀌지 않았대. 서버의 응답은?;
+choose:304, 본문 없음:q3_right|200, 본문 있음:q3_wrong|404, 본문 없음:q3_wrong|301, 새 주소:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c002/sd_happy.webp -left -next;
+향릉:딱 맞아! 「네가 가진 게 아직 신선해!」라는 뜻이지. 다시 배달 안 해도 되니 가볍고 빨라!;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c002/sd_flustered.webp -left -next;
+향릉:바뀌지 않았으면 304 Not Modified, 본문은 비어 있어. 냉장고에 있는 걸 그냥 쓰면 되니까!;
+label:q3_end;
+
+; ===== FTP와 전자우편 =====
+studyBoard:구분^제어 연결^데이터 연결|포트^21^20|나르는 것^명령과 응답^파일, 목록|이어지는 동안^세션이 끝날 때까지^파일 하나마다 열고 닫음 -title=FTP의 두 연결 -kind=table -note=제어와 데이터를 나눈다;
+changeFigure:c051/sd_explain.webp -right -next;
+신염:지휘자랑은 내내 눈을 맞추고, 악기는 곡마다 들여왔다 내보내는 거야!;
+studyBoard:① 클라이언트가 임시 포트를 하나 열고 기다린다|② PORT 명령으로 그 번호를 서버에 알린다|③ 서버가 20번 포트에서 그 포트로 연결한다|방화벽이 막는 경우가 있어 수동 모드(PASV)도 쓴다 -title=능동 모드의 데이터 연결 -kind=note -note=제어 연결은 클라이언트가, 데이터 연결은 서버가 연다;
+changeFigure:c002/sd_explain.webp -left -next;
+향릉:배달 받을 뒷문 번호를 먼저 알려 주는 거지! 다음은 전자우편. 편지는 받는 사람이 자고 있어도 도착해야 해.;
+studyBoard:구성 요소^하는 일^프로토콜|사용자 에이전트 UA^쓰고, 읽고, 답장^−|MTA (전송)^메일 서버로 밀어 보냄^SMTP (밀기)|MAA (접근)^메일함에서 가져옴^POP3, IMAP4 (끌기)|MIME^한글, 그림, 첨부를 7비트 ASCII로 바꿈^SMTP를 보조 -title=전자우편의 구성 요소 -kind=table -note=밀기와 끌기를 구별한다;
+신염:보내는 쪽에서 서버로, 서버에서 서버로는 SMTP! 마지막에 내 메일함에서 꺼낼 때만 POP이나 IMAP!;
+studyBoard:구분^POP3^IMAP4|방식^내려받는 단순한 방식^서버에서 관리|메일함^서버에서 폴더를 만들 수 없음^폴더를 만들고 정리|미리 보기^받아야 볼 수 있음^헤더만 확인, 일부만 받기 가능 -title=POP3와 IMAP4 -kind=table -note=메일을 어디에 두고 관리하는가;
+향릉:폰이랑 컴퓨터에서 같은 편지함을 보고 싶다면 IMAP! 냄비는 부엌에 두고 어디서든 떠먹는 거야.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+신염:내가 쓴 메일이 보내는 메일 서버에서 받는 사람의 메일 서버로 갈 때 쓰이는 프로토콜은?;
+choose:POP3:q4_wrong|SMTP:q4_right|IMAP4:q4_wrong|MIME:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c051/sd_happy.webp -right -next;
+신염:그거야! 밀어붙이는 비트, SMTP! 이 구간에 끌어오기는 없어!;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c051/sd_flustered.webp -right -next;
+신염:서버끼리는 밀어 보내는 SMTP야. POP3랑 IMAP4는 마지막에 꺼내 읽을 때만 나와!;
+label:q4_end;
+
+; ===== 퀴즈 5 =====
+changeFigure:c002/sd_explain.webp -left -next;
+향릉:마지막 주문! 상태를 기억하지 못하는 HTTP에서, 서버가 브라우저에 저장해 두는 작은 정보는?;
+getUserInput:q5_ans -title=두 글자 -answer=쿠키|cookie|Cookie|cookies -right=q5_right -wrong=q5_wrong -hint=바삭바삭한 간식과 이름이 같아요;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c002/sd_happy.webp -left -next;
+향릉:정답이야! 상으로 진짜 쿠키도 구워 줄게. 절운고추 맛이랑 슬라임 맛 중에 골라!;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c002/sd_flustered.webp -left -next;
+향릉:쿠키야! 도장 카드처럼 다음에 올 때 보여 주는 거. 이름이 맛있어서 안 잊어버리겠지?;
+label:q5_end;
+
+; ===== 마무리 =====
+studyBoard:주제^열쇠말|HTTP^80번, 상태 없음, 비영속 N + 1번, 영속 1번|조건부 GET^If-Modified-Since, 304|FTP^제어 21, 데이터 20|전자우편^SMTP 밀기, POP3와 IMAP4 끌기, MIME -title=오늘의 정리 -kind=table -note=요청과 응답, 밀기와 끌기;
+changeFigure:c051/sd_happy.webp -right -next;
+신염:5문제 중 {score}문제! 앙코르가 필요하면 언제든 불러! 연습은 배신 안 하니까!;
+changeFigure:c002/sd_explain.webp -left -next;
+향릉:다음엔 이름을 주소로 바꾸는 비밀 전화번호부 이야기래! 도시락 싸 줄 테니까 챙겨 가!;
+studyBoard:close;
+setVar:lesson_network_w15=score -global;
+end;

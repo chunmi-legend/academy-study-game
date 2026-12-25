@@ -1,0 +1,144 @@
+; 컴퓨터네트워크 10주차 네트워크층 2 IPv4 데이터그램, 포워딩, ICMP, IPv6 (7장) (교재와 대조함)
+; 지역: r07 리월항 / 수업 id: network_w10
+; 등장인물: c061 자백, c046 소
+setVar:score=0;
+changeBg:r07.webp -next;
+
+; ===== 도입 =====
+changeFigure:c061/explain.webp -left -next;
+자백:적화주의 봄은 짧으니, 배움도 때를 놓치지 말아야 하오. 자백이라 하오. 반갑소.;
+changeFigure:c046/explain.webp -right -next;
+소:…소다. 필요한 것만 말하겠다. 오늘은 데이터그램. 겉봉을 읽는 법이다.;
+자백:편지는 봉투에 적힌 글로 길을 찾는 법. 스무 바이트의 겉봉에 무엇이 적혔는지 하나씩 펼쳐 보겠소.;
+
+; ===== IPv4 데이터그램 =====
+studyBoard:필드^비트^뜻|버전^4^값은 4|헤더 길이 HLEN^4^실제 길이 = 값 × 4바이트|서비스 유형^8^차별화된 서비스|전체 길이^16^헤더 + 데이터, 최대 65,535바이트|식별자, 플래그, 오프셋^16, 3, 13^단편화에 사용 -title=IPv4 헤더의 필드 (1) -kind=table -note=헤더는 20~60바이트, 4바이트 단위로 센다;
+changeFigure:c046/sd_explain.webp -right -next;
+소:HLEN이 5면 20바이트. 옵션이 없다는 뜻이다. 데이터의 길이는 전체 길이에서 헤더를 빼면 나온다.;
+studyBoard:필드^비트^뜻|TTL (수명)^8^라우터마다 1씩 줄고, 0이 되면 버림|프로토콜^8^1 ICMP, 2 IGMP, 6 TCP, 17 UDP, 89 OSPF|헤더 검사합^16^헤더만 검사|발신지, 목적지 주소^32, 32^끝까지 바뀌지 않음|옵션^최대 40바이트^시험과 디버깅 -title=IPv4 헤더의 필드 (2) -kind=table -note=TTL과 검사합은 라우터를 지날 때마다 바뀐다;
+changeFigure:c061/sd_explain.webp -left -next;
+자백:수명이 없으면 길 잃은 편지가 영원히 떠돌 터. 라우터를 하나 지날 때마다 한 살씩 줄여 언젠가는 쉬게 하는 것이오.;
+소:데이터가 상했는지는 IP가 살피지 않는다. 헤더만 본다. 나머지는 위 계층의 몫이다.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+소:HLEN 값이 8, 전체 길이가 200바이트인 데이터그램. 데이터는 몇 바이트인가.;
+choose:192바이트:q1_wrong|180바이트:q1_wrong|168바이트:q1_right|232바이트:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c046/sd_happy.webp -right -next;
+소:…맞다. 8 × 4 = 32를 뺀 것이다. 나쁘지 않군.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c046/sd_flustered.webp -right -next;
+소:HLEN은 4바이트 단위다. 8 × 4 = 32. 200에서 32를 빼면 168.;
+label:q1_end;
+
+; ===== 단편화 =====
+studyBoard:이더넷의 MTU = 1,500바이트|데이터그램이 MTU보다 크면 데이터를 나누어 보낸다|IPv4에서는 발신지와 라우터가 단편화할 수 있다|재조립은 목적지 호스트에서만 한다 -title=MTU와 단편화 -kind=note -note=링크가 한 번에 실을 수 있는 최대 크기를 MTU라 한다;
+changeFigure:c061/sd_explain.webp -left -next;
+자백:좁은 문을 지나려면 병풍을 접어야 하는 법. 다만 다시 펴는 일은 마지막 방에 이르러서야 하오.;
+studyBoard:필드^뜻|식별자^같은 데이터그램에서 나온 단편은 값이 같음|D 비트^1이면 단편화 금지 (필요하면 버리고 ICMP로 알림)|M 비트^1이면 뒤에 단편이 더 있음, 0이면 마지막|오프셋^원래 데이터에서의 위치 ÷ 8 -title=단편화에 쓰는 세 필드 -kind=table -note=단편마다 온전한 IP 헤더를 가진다;
+changeFigure:c046/sd_explain.webp -right -next;
+소:오프셋은 13비트뿐이다. 그래서 8바이트 단위로 잰다. 마지막을 뺀 단편의 데이터는 8의 배수여야 한다.;
+studyBoard:단편^데이터의 바이트 번호^오프셋^M^전체 길이|1^0~1,399^0^1^1,420|2^1,400~2,799^175^1^1,420|3^2,800~3,999^350^0^1,220 -title=4,020바이트 데이터그램을 MTU 1,420으로 -kind=table -note=헤더 20 + 데이터 4,000, 단편마다 데이터 최대 1,400;
+자백:순서가 뒤섞여 도착해도 오프셋을 보면 제자리를 찾고, M이 0인 조각을 보면 끝을 알 수 있으니 참으로 정연하오.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+자백:오프셋이 100, HLEN이 5, 전체 길이가 100바이트인 단편을 받았소. 이 단편에 든 마지막 바이트의 번호는 얼마이겠소?;
+choose:899:q2_wrong|879:q2_right|199:q2_wrong|880:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c061/sd_happy.webp -left -next;
+자백:옳소. 첫 바이트가 800, 데이터가 80바이트이니 879에서 끝나오. 매화 가지처럼 군더더기가 없구려.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c061/sd_flustered.webp -left -next;
+자백:첫 바이트는 100 × 8 = 800이오. 데이터는 100 − 20 = 80바이트이니, 800부터 세어 879가 끝이오.;
+label:q2_end;
+
+; ===== 포워딩 =====
+studyBoard:① 목적지 주소에 테이블의 마스크를 긴 것부터 적용한다|② 결과가 네트워크 주소와 같으면 그 줄의 인터페이스로 보낸다|③ 맞는 줄이 없으면 기본 경로(0.0.0.0/0)로 보낸다 -title=라우터의 포워딩 -kind=note -note=클래스 없는 주소에서는 가장 긴 마스크 매칭;
+changeFigure:c046/sd_explain.webp -right -next;
+소:여러 줄에 맞을 때는 가장 긴 접두사를 따른다. 더 자세히 아는 쪽을 믿는 것이다.;
+studyBoard:접두사^인터페이스|140.24.7.192/26^m1|140.24.7.0/24^m0|180.70.0.0/16^m2|0.0.0.0/0^m3 -title=포워딩 테이블의 예 -kind=table -note=긴 마스크부터 정렬해 둔다;
+changeFigure:c061/sd_explain.webp -left -next;
+자백:목적지가 140.24.7.200이라면 두 줄에 다 맞소. 허나 /26이 더 길고 자세하니 m1로 가는 것이 옳소.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+소:같은 테이블이다. 목적지 140.24.7.42는 어디로 나가는가.;
+choose:m0:q3_right|m1:q3_wrong|m2:q3_wrong|m3:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c046/sd_happy.webp -right -next;
+소:그렇다. /26은 .192부터니 맞지 않는다. /24에 걸린다.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c046/sd_flustered.webp -right -next;
+소:42는 .192부터 .255 사이가 아니다. 그다음 줄 /24에 맞으니 m0다.;
+label:q3_end;
+studyBoard:IPv4 패킷 앞에 MPLS 헤더(레이블 20비트)를 붙인다|라우터는 레이블로 테이블을 바로 찾고 새 레이블로 바꾼다|접두사를 하나씩 비교하는 것보다 빠르다 -title=MPLS: 레이블을 보고 넘기기 -kind=note -note=목적지 주소를 찾는 대신 레이블을 색인으로 쓴다;
+changeFigure:c046/sd_explain.webp -right -next;
+소:이름을 부르며 찾는 대신 번호표를 보는 것이다. 빠르다.;
+studyBoard:close;
+
+; ===== ICMP와 이동 IP =====
+changeFigure:c061/explain.webp -left -next;
+자백:IP는 편지를 잃어도 말이 없소. 그래서 소식을 전하는 전령이 따로 있으니, ICMP라 하오.;
+studyBoard:메시지^유형^언제|목적지 도달 불가^3^호스트나 포트에 닿지 못함, 단편화 금지|재지정^5^더 나은 라우터가 있음|시간 초과^11^TTL이 0, 단편이 다 오지 않음|매개변수 문제^12^헤더에 잘못이 있음|에코 요청과 응답^8, 0^살아 있는지 확인 -title=ICMPv4 메시지 -kind=table -note=보고만 하고 고치지는 않는다, IP 데이터그램에 실려 간다;
+소:ping은 에코 요청과 응답을 쓴다. 살아 있으면 대답한다. 왕복 시간은 도착한 시각에서 출발한 시각을 뺀 것이다.;
+studyBoard:① TTL을 1로 보내면 첫 라우터에서 0이 되어 버려진다|② 그 라우터가 시간 초과 메시지를 보낸다 → 주소를 앎|③ TTL을 2, 3, …으로 늘리며 되풀이한다|④ 목적지는 도달 불가(쓰지 않는 포트)나 에코 응답을 보낸다 -title=traceroute의 꾀 -kind=note -note=일부러 죽게 하여 길을 알아낸다;
+changeFigure:c061/sd_explain.webp -left -next;
+자백:한 걸음 가서 쓰러지고, 두 걸음 가서 쓰러지며 길을 그리다니. 애틋하고도 슬기로운 방법이오.;
+studyBoard:용어^뜻|홈 주소^바뀌지 않는 원래의 주소|의탁 주소^외지 네트워크에서 받은 임시 주소|홈 에이전트^홈으로 온 패킷을 가로채 외지로 보냄|외지 에이전트^받은 패킷을 이동 호스트에게 전달|세 단계^에이전트 발견 → 등록 → 데이터 전송 -title=이동 IP -kind=table -note=이동 호스트는 주소를 둘 가진다;
+소:떠돌아도 이름은 하나다. 고향으로 온 편지는 누군가 대신 받아 전해 준다. …그런 것이 있어도 나쁘지 않지.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+자백:traceroute가 경로에 있는 라우터의 주소를 알아낼 때, 중간 라우터가 돌려보내는 ICMP 메시지는 무엇이겠소?;
+choose:에코 응답:q4_wrong|재지정:q4_wrong|발신지 억제:q4_wrong|시간 초과:q4_right;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c061/sd_happy.webp -left -next;
+자백:바로 보았소. 수명이 다한 자리에서 이름을 남기니, 그 이름을 모으면 길이 되오.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c061/sd_flustered.webp -left -next;
+자백:시간 초과요. TTL이 0이 된 라우터가 보내는 것이니, 그 발신지 주소가 곧 라우터의 주소라오.;
+label:q4_end;
+
+; ===== IPv6 =====
+studyBoard:구분^IPv4^IPv6|주소^32비트^128비트, 16진 콜론 표기|헤더^20~60바이트^40바이트 고정 + 확장 헤더|수명^TTL^홉 제한|단편화^발신지와 라우터^발신지만|헤더 검사합^있음^없음|브로드캐스트^있음^없음 (멀티캐스트로 대신) -title=IPv4와 IPv6 -kind=table -note=IPv6의 기본 헤더는 40바이트로 고정;
+changeFigure:c046/sd_explain.webp -right -next;
+소:라우터가 하는 일을 덜어 냈다. 검사합도, 단편화도 없다. 그래서 빠르다.;
+studyBoard:2001:0DB8:0000:0000:0000:00A3:0000:0015|① 묶음의 앞쪽 0을 지움 → 2001:DB8:0:0:0:A3:0:15|② 이어진 0 묶음을 줄임 → 2001:DB8::A3:0:15|::을 두 번 쓰면 0이 몇 묶음인지 알 수 없다 -title=IPv6 주소 줄여 쓰기 -kind=formula -note=연속된 0의 묶음은 한 번만 :: 로 줄인다;
+changeFigure:c061/sd_explain.webp -left -next;
+자백:여백은 한 폭에 한 곳이면 족하오. 두 곳을 비우면 어느 쪽이 얼마나 넓은지 알 길이 없소.;
+studyBoard:이름^뜻|유니캐스트^하나의 인터페이스|애니캐스트^무리 중 가장 가까운 하나|멀티캐스트^무리의 모두|이중 스택^두 버전을 함께 실행, DNS의 답에 따라 고름|터널링^IPv6 패킷을 IPv4 패킷에 담아 통과|헤더 변환^IPv6 헤더를 IPv4 헤더로 바꿈 -title=IPv6의 주소 유형과 전환 전략 -kind=table -note=애니캐스트: 같은 주소를 가진 무리 가운데 가장 가까운 하나에게;
+소:터널링은 양쪽이 모두 IPv6일 때. 헤더 변환은 받는 쪽이 IPv4만 알 때. 구별해라.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+자백:마지막 한 수요. IPv6 패킷을 IPv4 패킷에 담아 IPv4 지역을 지나가게 하는 전환 전략의 이름은?;
+getUserInput:q5_ans -title=세 글자로 쓰기 -answer=터널링|tunneling|Tunneling|터널 -right=q5_right -wrong=q5_wrong -hint=산을 뚫어 지나가는 길을 떠올려 보세요;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c061/sd_happy.webp -left -next;
+자백:훌륭하오. 산 너머의 꽃을 보러 굴을 지나는 격이니, 이름마저 그림 같소.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c061/sd_flustered.webp -left -next;
+자백:터널링이라 하오. 들어갈 때 감싸고 나올 때 벗기니, 안의 편지는 조금도 달라지지 않소.;
+label:q5_end;
+
+; ===== 마무리 =====
+studyBoard:주제^열쇠말|헤더^HLEN × 4, TTL, 프로토콜, 헤더 검사합|단편화^식별자, D와 M, 오프셋 ÷ 8, 목적지 재조립|포워딩^가장 긴 마스크 매칭|ICMP^오류 보고와 조회, ping, traceroute|IPv6^128비트, 40바이트 고정, 이중 스택·터널링·헤더 변환 -title=오늘의 정리 -kind=table -note=8바이트 단위 오프셋, 4바이트 단위 HLEN;
+changeFigure:c046/sd_explain.webp -right -next;
+소:5문제 중 {score}문제. …틀린 것은 부끄러운 일이 아니다. 그대로 두는 것이 문제다.;
+changeFigure:c061/sd_explain.webp -left -next;
+자백:다음에는 침옥 협곡의 벗들이 길 찾는 법을 이야기해 줄 것이오. 차 한 잔 식기 전에 다녀오시오.;
+studyBoard:close;
+setVar:lesson_network_w10=score -global;
+end;

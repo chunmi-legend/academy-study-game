@@ -355,28 +355,11 @@ changeFigure:c001/sd_happy.webp -left -next;
 호두:아, 그리고 왕생당 명함은 몰래 가방에 넣어 뒀어. 쓸 일은 없길 바라지만~;
 changeFigure:c002/sd_surprised.webp -right -next;
 향릉:또 언제 넣었어?! ...그럼 나도. 만민당 쿠폰은 네 주머니에 넣어 뒀어!;
-; ===== 리월항 인장 (이 지역의 마지막 수업. 수업이 추가되면 새 마지막 수업으로 옮긴다) =====
-; 인장 기준: 퀴즈 5개 중 3개 이상 (academy.json passRate 0.6, 올림). 못 넘기면 다시 도전 안내.
-jumpLabel:seal_ok -when=score>=3;
-changeFigure:c001/thinking.webp -left -next;
-changeFigure:c002/basic.webp -right -next;
-호두:음, 이번엔 {score}개구나. 리월항 인장은 다섯 문제 중에 셋 이상 맞혀야 찍어 줄 수 있어. 한 번 찍힌 인장은 안 지워지니까 걱정은 말고~;
-changeFigure:c002/happy.webp -right -next;
-향릉:요리도 한 번에 완성되는 건 없어! 지난 대사로 복습하고 다시 들으러 와. 맛있는 거 해 놓고 기다릴게!;
-changeFigure:c001/happy.webp -left -next;
-호두:서두를 것 없어. 실패는 성공의 어머니, 그럼 나는 성공의 이모쯤 되려나~ 다시 보자!;
-jumpLabel:lesson_end;
-label:seal_ok;
+; ===== 다음 수업으로 (리월항 인장은 마지막 수업 network_w19에서 찍는다) =====
 changeFigure:c001/basic.webp -left -next;
 changeFigure:c002/basic.webp -right -next;
-호두:자, 인장첩 꺼내 봐. 리월항 수업을 무사히 마친 기념으로...;
-changeFigure:c001/happy.webp -left -next;
-호두:쾅! 리월항 인장이야.;
-:인장첩의 첫 번째 칸에 리월항 인장이 찍혔다.;
-changeFigure:c002/explain.webp -right -next;
-향릉:다음 행선지는 번개의 나라 이나즈마! 거기선 컴퓨터의 몸, 컴퓨터 구조를 배운대.;
-changeFigure:c001/thinking.webp -left -next;
-호두:번개 치는 섬이라... 머리카락이 쭈뼛 서겠네. 잘 다녀와, 신입생. 리월항은 언제든 다시 들러도 돼~;
-label:lesson_end;
+호두:다음 시간에는 우리 왕생당의 객경 선생을 소개해 줄게. 프로토콜과 계층을 옛날이야기처럼 풀어 주실 거야~;
+changeFigure:c002/happy.webp -right -next;
+향릉:리월항에는 가르쳐 줄 친구가 아주 많아! 다 만나고 나면 여기로 돌아와. 우리가 인장 찍어 줄게!;
 setVar:lesson_network_w01=score -global;
 end;

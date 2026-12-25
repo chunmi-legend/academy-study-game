@@ -1,0 +1,136 @@
+; 컴퓨터네트워크 12주차 전송층 1 포트, 신뢰성 있는 전송의 원리, UDP (9장) (교재와 대조함)
+; 지역: r07 리월항 / 수업 id: network_w12
+; 등장인물: c047 행추, c048 중운
+setVar:score=0;
+changeBg:r07.webp -next;
+
+; ===== 도입 =====
+changeFigure:c047/happy.webp -left -next;
+행추:비운 상회의 행추라 하오. 오늘은 강호의 협객처럼, 약속한 것은 반드시 전하는 이치를 논해 보겠소!;
+changeFigure:c048/explain.webp -right -next;
+중운:방사 가문의 중운이야. 순양지체라 뜨겁고 매운 것만 아니면 괜찮아. 행추, 설마 또 이상한 간식을 준비한 건 아니지?;
+changeFigure:c047/explain.webp -left -next;
+행추:하하, 그럴 리가 있겠소. 자, 어서 시작합시다. 간식은... 끝나고 드리겠소.;
+studyBoard:계층^어디에서 어디로^주소|데이터 링크층^노드 → 노드^링크층 주소|네트워크층^호스트 → 호스트^IP 주소|전송층^프로세스 → 프로세스^포트 번호 -title=세 계층의 배달 범위 -kind=table -note=전송층은 프로세스에서 프로세스로;
+changeFigure:c048/sd_explain.webp -right -next;
+중운:IP는 집 앞까지만 데려다줘. 집 안의 누구를 찾아왔는지는 포트 번호가 알려 주는 거고.;
+studyBoard:close;
+
+; ===== 포트와 다중화 =====
+studyBoard:범위^이름^쓰임|0~1,023^잘 알려진 포트^서버 (HTTP 80, DNS 53 등)|1,024~49,151^등록 포트^등록하여 사용|49,152~65,535^동적 포트^클라이언트의 임시 포트 -title=포트 번호의 범위 -kind=table -note=16비트, 0~65,535;
+changeFigure:c047/sd_explain.webp -left -next;
+행추:이름난 객잔은 간판이 늘 같은 자리에 있어야 손이 찾아오고, 나그네는 그때그때 방 번호를 받으면 그만이오.;
+studyBoard:클라이언트 192.168.0.7 : 52100|서버 203.0.113.10 : 80|다중화 (여럿 → 하나): 보내는 쪽 전송층이 모아서 내려보냄|역다중화 (하나 → 여럿): 받는 쪽 전송층이 포트로 나누어 줌 -title=소켓 주소 = IP 주소 + 포트 번호 -kind=formula -note=연결 하나는 소켓 주소 한 쌍으로 구별한다;
+중운:여러 창을 띄워도 안 섞이는 게 포트 덕분이구나. 방사의 부적도 하나하나 이름이 달라야 효험이 있지.;
+studyBoard:구분^비연결형 (UDP)^연결 지향 (TCP)|순서^패킷 사이에 관계가 없음^번호를 매겨 순서를 지킴|제어^흐름, 오류, 혼잡 제어를 할 수 없음^모두 할 수 있음|준비^바로 전송^연결 설정과 해제 -title=전송층의 두 서비스 -kind=table -note=네트워크층이 비연결형이어도 전송층은 연결형일 수 있다;
+행추:UDP는 던지는 비수, TCP는 악수부터 나누는 약조. 때에 따라 쓰임이 다르니 어느 쪽도 얕볼 수 없소.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+행추:같은 컴퓨터에서 두 웹 브라우저 창이 같은 서버의 80번 포트에 접속하였소. 서버가 둘을 구별하는 근거는 무엇이겠소?;
+choose:서버의 포트 번호:q1_wrong|클라이언트의 IP 주소:q1_wrong|서버의 IP 주소:q1_wrong|클라이언트의 포트 번호:q1_right;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c047/sd_happy.webp -left -next;
+행추:훌륭하오! 나머지 셋은 모두 같으니, 오직 임시 포트만이 둘을 가르는 표식이오.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c047/sd_flustered.webp -left -next;
+행추:IP 주소도, 서버의 포트도 같소이다. 다른 것은 창마다 받은 클라이언트의 임시 포트 번호뿐이오.;
+label:q1_end;
+
+; ===== 신뢰성 있는 전송의 원리 =====
+studyBoard:순서 번호: 잃은 것과 겹친 것을 알아낸다 (m비트면 0~2^m − 1)|확인응답 (ACK): 잘 받았다고 알린다|타이머: 답이 없으면 다시 보낸다|미닫이 창: 답을 받기 전에 보낼 수 있는 범위 -title=믿을 수 있게 보내는 네 가지 도구 -kind=note -note=흐름 제어와 오류 제어를 함께 한다;
+changeFigure:c048/sd_explain.webp -right -next;
+중운:부적을 보내고, 받았다는 답을 기다리고, 안 오면 다시 보내고. 퇴마 의뢰 절차와 비슷하네.;
+studyBoard:① 패킷 하나를 보내고 타이머를 켠다|② ACK가 오면 다음 패킷을 보낸다|③ 시간이 다 되면 같은 패킷을 다시 보낸다|순서 번호는 0과 1만 있으면 충분하다 (1비트)|ACK 번호 = 다음에 받기를 기대하는 번호 -title=정지-후-대기 (Stop-and-Wait) -kind=note -note=창의 크기가 양쪽 모두 1;
+changeFigure:c047/sd_explain.webp -left -next;
+행추:한 수 두고 상대의 응수를 기다리는 바둑이오. 틀림은 없으나, 길이 멀수록 기다림이 길어지는구려.;
+studyBoard:대역폭 1 Mbps, 왕복 시간 20 ms, 패킷 1,000비트|한 번 왕복하는 동안 보낼 수 있는 양 = 20,000비트|정지-후-대기는 그동안 1,000비트만 보냄|이용률 = 1,000 ÷ 20,000 = 5%|창의 크기가 15라면 15,000 ÷ 20,000 = 75% -title=링크 이용률 -kind=formula -note=대역폭 지연 곱 = 대역폭 × 왕복 시간;
+중운:5%라니! 나머지 95%는 멍하니 기다리는 거잖아. 그래서 여러 개를 연달아 보내는구나.;
+studyBoard:구분^N 복귀 (GBN)^선택 반복 (SR)|송신 창^최대 2\^m − 1^최대 2\^(m−1)|수신 창^1^최대 2\^(m−1)|순서가 어긋난 패킷^버림^저장해 둠|ACK^누적 확인응답^받은 패킷마다 개별|시간이 다 되면^확인 안 된 것 전부 재전송^그 패킷만 재전송 -title=창을 넓히는 두 방법 -kind=table -note=m은 순서 번호의 비트 수;
+행추:하나를 잃었다고 뒤의 것까지 모두 다시 보내는 것이 GBN. 우직하나 받는 쪽이 간단하오.;
+중운:SR은 잃은 것만 다시 보내고. 대신 받는 쪽도 보관함이 필요하네.;
+studyBoard:GBN: 0, 1 받음 / 3, 4는 버림 → ACK 2를 되풀이|시간 만료 → 2, 3, 4를 모두 다시 보냄|SR: 0, 1, 3, 4 받아 저장 / 2만 비어 있음|시간 만료 → 2만 다시 보냄 → 2, 3, 4를 차례로 올려 줌 -title=패킷 0~4를 보냈는데 2가 사라졌다 -kind=formula -note=GBN과 SR의 재전송 비교;
+행추:ACK 2란 「1까지 잘 받았으니 2를 달라」는 뜻이오. 2를 받았다는 말로 읽으면 큰 낭패를 보오.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+중운:순서 번호가 3비트야. GBN에서 송신 창의 최대 크기는 얼마지?;
+choose:7:q2_right|8:q2_wrong|4:q2_wrong|3:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c048/sd_happy.webp -right -next;
+중운:맞아. 2의 3제곱에서 1을 뺀 7. 하나를 비워 둬야 옛 패킷과 새 패킷이 안 헷갈리거든.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c048/sd_flustered.webp -right -next;
+중운:7이야. 8로 하면 ACK가 모두 사라졌을 때, 다시 온 0번을 새 0번으로 착각하게 돼.;
+label:q2_end;
+
+; ===== 퀴즈 3 =====
+changeFigure:c047/sd_explain.webp -left -next;
+행추:그렇다면 순서 번호가 똑같이 3비트일 때, 선택 반복에서 송신 창의 최대 크기는 얼마이겠소?;
+choose:7:q3_wrong|8:q3_wrong|4:q3_right|2:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c047/sd_happy.webp -left -next;
+행추:옳소! 2의 2제곱, 곧 4요. 양쪽 창이 모두 넓으니 절반씩 나누어 써야 겹치지 않는 것이오.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c047/sd_flustered.webp -left -next;
+행추:4라오. 받는 창도 함께 앞서 나가므로, 전체 번호의 절반을 넘으면 옛것과 새것이 겹치게 되오.;
+label:q3_end;
+studyBoard:보내는 데이터 패킷에 상대에 대한 ACK를 함께 싣는다|따로 ACK 패킷을 보내지 않아 효율이 좋다 -title=피기배킹 -kind=note -note=양쪽이 모두 데이터를 보낼 때;
+changeFigure:c048/sd_explain.webp -right -next;
+중운:돌아가는 길에 답장도 같이 들려 보내는 거네. 두 번 걸음 할 필요 없고 좋다.;
+studyBoard:close;
+
+; ===== UDP =====
+studyBoard:필드^뜻|발신지 포트^보낸 프로세스|목적지 포트^받을 프로세스|전체 길이^헤더 + 데이터 (바이트)|검사합^의사 헤더, UDP 헤더, 데이터를 검사 (선택) -title=UDP 헤더: 8바이트 고정 -kind=table -note=필드 넷이 각각 16비트;
+changeFigure:c047/sd_explain.webp -left -next;
+행추:짐이 이리도 가벼우니 발이 빠른 것이오. 허나 잃어도 모르고, 순서가 바뀌어도 말이 없소.;
+studyBoard:CB84 0035 002C E217|발신지 포트 = CB84 = 52,100 (임시 포트)|목적지 포트 = 0035 = 53 (DNS)|전체 길이 = 002C = 44바이트 → 데이터 36바이트 -title=헤더 읽기 연습 -kind=formula -note=16진수 네 자리씩 끊는다;
+중운:목적지가 잘 알려진 포트니까 클라이언트가 서버에 보내는 거네. 숫자만 봐도 방향이 보여.;
+studyBoard:응용^이유|DNS^짧은 물음과 짧은 답, 연결 설정이 아까움|실시간 음성과 화상^늦게 온 재전송보다 빠른 전달이 중요|SNMP^간단한 관리 메시지|멀티캐스트, RIP^여럿에게 보내거나 주기적으로 되풀이 -title=UDP가 어울리는 곳 -kind=table -note=흐름 제어와 오류 제어가 없는 것이 장점이 될 때;
+행추:이야기를 듣는데 놓친 한 마디를 되돌려 듣자고 온 자리를 멈출 수는 없지 않겠소. 흘려보내는 것도 이치라오.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+중운:UDP 데이터그램의 전체 길이 필드가 100이야. 데이터는 몇 바이트일까?;
+choose:80바이트:q4_wrong|92바이트:q4_right|100바이트:q4_wrong|108바이트:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c048/sd_happy.webp -right -next;
+중운:정답. 헤더는 늘 8바이트니까 빼면 92. 시원하게 풀었네!;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c048/sd_flustered.webp -right -next;
+중운:UDP 헤더는 8바이트야. 20바이트는 IP나 TCP의 기본 헤더고. 100 − 8 = 92.;
+label:q4_end;
+
+; ===== 퀴즈 5 =====
+changeFigure:c047/sd_explain.webp -left -next;
+행추:마지막 일검이오! IP 주소와 포트 번호를 합쳐 프로세스를 온 인터넷에서 유일하게 가리키는 주소를 무엇이라 하오?;
+getUserInput:q5_ans -title=띄어쓰기 포함 다섯 글자 -answer=소켓 주소|소켓주소|소켓|socket address|socket -right=q5_right -wrong=q5_wrong -hint=전구를 끼우는 곳을 뜻하는 말이 들어가요;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c047/sd_happy.webp -left -next;
+행추:과연 협객이로다! 이제 그대는 온 천하의 어느 방이든 찾아갈 수 있소!;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c047/sd_flustered.webp -left -next;
+행추:소켓 주소라 하오. 집의 주소에 방 번호를 더한 것이라 여기시오.;
+label:q5_end;
+
+; ===== 마무리 =====
+studyBoard:주제^열쇠말|포트^잘 알려진, 등록, 동적 / 소켓 주소|정지-후-대기^창 1, 번호 0과 1|GBN^누적 ACK, 수신 창 1, 모두 재전송|SR^개별 ACK, 저장, 하나만 재전송|UDP^8바이트 헤더, 비연결형, 검사합은 선택 -title=오늘의 정리 -kind=table -note=GBN 2^m − 1, SR 2^(m−1);
+changeFigure:c048/sd_explain.webp -right -next;
+중운:5문제 중 {score}문제. 틀린 것만 다시 풀면 돼. SR처럼.;
+changeFigure:c047/sd_explain.webp -left -next;
+행추:하하, 명언이오! 자, 약속한 간식이오. 아이스크림인데... 고추를 아주 조금 넣어 보았소.;
+changeFigure:c048/sd_surprised.webp -right -next;
+중운:행추!!;
+studyBoard:close;
+setVar:lesson_network_w12=score -global;
+end;
