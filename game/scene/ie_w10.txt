@@ -35,7 +35,7 @@ changeFigure:c129/sd_flustered.webp -left -next;
 label:q1_end;
 
 ; ===== Dick & Carey =====
-studyBoard:묶음^단계|분석^교수목적 확인 → 교수 분석, 학습자 및 맥락 분석|설계^수행 목표 기술 → 평가 도구 개발 → 수업 전략 개발|개발^수업 자료 개발 및 선택|평가^형성평가 실시 → 교수 수정 → 총괄평가 -title=Dick & Carey 모형 -kind=table -note=특징: 수업 자료를 만들기 전에 평가 도구부터 만든다;
+studyBoard:묶음^단계|분석^교수목적 확인 → 교수 분석, 학습자 및 맥락 분석|설계^수행 목표 기술 → 평가 도구 개발 → 수업 전략 개발|개발^수업 자료 개발 및 선택|평가^형성평가 실시 → 교수 수정 → 총괄평가 -title=Dick & Carey 모형 -kind=table -note=특징: 수업 자료를 만들기 전에 평가 도구부터 만든다 -visual=ie_w10/dick_carey;
 changeFigure:c130/sd_explain.webp -right -next;
 보댜니차:형성평가로 음정을 다듬고, 고쳐 부르고, 마지막에 총괄평가로 무대의 값어치를 가늠하는 거네!;
 changeFigure:c129/sd_explain.webp -left -next;
@@ -45,7 +45,7 @@ studyBoard:close;
 ; ===== 백워드 설계 =====
 changeFigure:c130/explain.webp -right -next;
 보댜니차:이번엔 거꾸로 걷는 설계야! 마지막 장면부터 정하고 처음으로 돌아오거든.;
-studyBoard:단계^하는 일^열쇠말|1 바라는 결과 확인^목표 설정^영속적 이해, 본질적 질문|2 수용할 만한 증거 결정^평가 계획^수행과제 (GRASPS)|3 학습 경험과 수업 계획^수업 설계^WHERETO -title=백워드 설계 (Wiggins & McTighe, 1998) -kind=table -note=일반 모형과 다른 점: 수업 활동보다 평가를 먼저 계획;
+studyBoard:단계^하는 일^열쇠말|1 바라는 결과 확인^목표 설정^영속적 이해, 본질적 질문|2 수용할 만한 증거 결정^평가 계획^수행과제 (GRASPS)|3 학습 경험과 수업 계획^수업 설계^WHERETO -title=백워드 설계 (Wiggins & McTighe, 1998) -kind=table -note=일반 모형과 다른 점: 수업 활동보다 평가를 먼저 계획 -visual=ie_w10/backward;
 changeFigure:c130/sd_explain.webp -right -next;
 보댜니차:영속적 이해는 세세한 가사를 잊어도 마음에 남는 선율이야. 학생에게 평생 남기고 싶은 큰 생각이거든.;
 studyBoard:요소^예|G 목표^신입생이 학교를 쉽게 찾아다니게 돕는다|R 역할^당신은 챗봇 설계자다|A 청중^이번에 입학한 신입생|S 상황^안내 선생님이 없는 쉬는 시간에도 써야 한다|P 수행^질문과 답의 흐름도를 만든다|S 기준^장소 다섯 곳 이상, 틀린 정보가 없을 것 -title=수행과제의 GRASPS -kind=table -note=예: 신입생에게 학교를 소개하는 챗봇 설계하기;
@@ -91,7 +91,7 @@ changeFigure:c129/sd_flustered.webp -left -next;
 label:q3_end;
 
 ; ===== Reigeluth =====
-studyBoard:전략^뜻|정교화된 계열^단순하고 기본적인 것에서 복잡한 것으로|선수학습 요소의 계열^먼저 알아야 할 것을 먼저|요약자^배운 내용을 짧은 정리와 예로 복습|종합자^내용들의 관계를 맺어 통합|비유^이미 아는 것에 빗댐|인지 전략 활성자^그림, 표로 학습 전략을 일깨움|학습자 통제^내용, 속도, 전략을 학습자가 선택 -title=Reigeluth의 정교화이론: 일곱 전략 -kind=table -note=거시적 수준: 여러 내용을 선택, 계열화, 종합, 요약하는 방법;
+studyBoard:전략^뜻|정교화된 계열^단순하고 기본적인 것에서 복잡한 것으로|선수학습 요소의 계열^먼저 알아야 할 것을 먼저|요약자^배운 내용을 짧은 정리와 예로 복습|종합자^내용들의 관계를 맺어 통합|비유^이미 아는 것에 빗댐|인지 전략 활성자^그림, 표로 학습 전략을 일깨움|학습자 통제^내용, 속도, 전략을 학습자가 선택 -title=Reigeluth의 정교화이론: 일곱 전략 -kind=table -note=거시적 수준: 여러 내용을 선택, 계열화, 종합, 요약하는 방법 -visual=ie_w10/zoom;
 changeFigure:c129/sd_explain.webp -left -next;
 오데트:카메라의 줌과 같아. 먼저 전체를 넓게 보여 주고, 한 부분을 확대했다가, 다시 전체로 돌아와 관계를 확인해.;
 changeFigure:c130/sd_explain.webp -right -next;

@@ -21,7 +21,7 @@ studyBoard:close;
 studyBoard:① 처음에는 이웃까지의 비용만 안다 (나머지는 무한대)|② 자기 벡터(목적지와 비용의 목록)를 이웃에게 보낸다|③ 받은 벡터로 더 싼 길이 있으면 고친다|④ 고쳤으면 다시 이웃에게 알린다 -title=거리 벡터(DV): 이웃의 소문 듣기 -kind=note -note=아는 것 전부를 이웃에게만 알린다;
 changeFigure:c058/sd_explain.webp -left -next;
 가명:「나는 저 마을까지 이틀이면 가」 하는 이웃 말에, 이웃집까지 가는 하루를 더해 보는 거지. 간단하잖아!;
-studyBoard:Dxy = min { Dxy, cxz + Dzy }|지금 아는 x → y의 비용 = 9|이웃 z까지의 비용 2, z → y의 비용 5|Dxy = min { 9, 2 + 5 } = 7, 다음 홉은 z -title=벨만-포드 방정식 -kind=formula -note=c는 이웃까지의 비용, D는 이웃이 알려 준 거리;
+studyBoard:Dxy = min { Dxy, cxz + Dzy }|지금 아는 x → y의 비용 = 9|이웃 z까지의 비용 2, z → y의 비용 5|Dxy = min { 9, 2 + 5 } = 7, 다음 홉은 z -title=벨만-포드 방정식 -kind=formula -note=c는 이웃까지의 비용, D는 이웃이 알려 준 거리 -visual=network_w11/bellman;
 남연:지금 쥔 등나무 줄기랑 새로 이은 줄기, 둘을 나란히 대 보고 짧은 걸 고르면 끝이야!;
 studyBoard:close;
 
@@ -37,10 +37,10 @@ label:q1_wrong;
 changeFigure:c058/sd_flustered.webp -left -next;
 가명:아차, 괜찮아! 이웃까지 가는 비용을 꼭 더해야 하거든. a로는 11, b로는 10이니까 새 비용은 10이고 다음 홉은 b야!;
 label:q1_end;
-studyBoard:A와 X 사이의 링크가 끊어졌다|B는 아직 「X까지 2」라는 옛 정보를 가지고 있다|A가 B의 말을 믿고 「B를 거치면 3」이라고 고친다|B는 A를 거치면 4, A는 다시 5, … 무한대까지 오른다|그동안 X로 가는 패킷은 A와 B 사이를 맴돈다 -title=무한대 카운트 문제 -kind=note -note=좋은 소식은 빠르게, 나쁜 소식은 느리게 퍼진다;
+studyBoard:A와 X 사이의 링크가 끊어졌다|B는 아직 「X까지 2」라는 옛 정보를 가지고 있다|A가 B의 말을 믿고 「B를 거치면 3」이라고 고친다|B는 A를 거치면 4, A는 다시 5, … 무한대까지 오른다|그동안 X로 가는 패킷은 A와 B 사이를 맴돈다 -title=무한대 카운트 문제 -kind=note -note=좋은 소식은 빠르게, 나쁜 소식은 느리게 퍼진다 -visual=network_w11/count_inf;
 changeFigure:c058/sd_explain.webp -left -next;
 가명:다리가 끊겼는데 둘이 서로 「쟤가 길을 안대」 하고 미루는 꼴이지. 화기청 호송 중에 이랬다간 큰일 나!;
-studyBoard:방법^내용|수평 분할^이웃에게서 배운 경로는 그 이웃에게 알리지 않음|포이즌 리버스^알리되 비용을 무한대로 적어 「쓰지 마」라고 경고 -title=두 노드 루프의 해결책 -kind=table -note=세 노드 이상의 루프까지 보장하지는 못한다;
+studyBoard:방법^내용|수평 분할^이웃에게서 배운 경로는 그 이웃에게 알리지 않음|포이즌 리버스^알리되 비용을 무한대로 적어 「쓰지 마」라고 경고 -title=두 노드 루프의 해결책 -kind=table -note=세 노드 이상의 루프까지 보장하지는 못한다 -visual=network_w11/split_horizon;
 changeFigure:c060/sd_explain.webp -right -next;
 남연:네가 알려 준 길을 너한테 다시 알려 주지 말 것! 말하더라도 「이건 못 쓰는 길」이라고 꼬리표를 꼭 달아 둬야 해!;
 studyBoard:close;
@@ -48,7 +48,7 @@ studyBoard:close;
 ; ===== 링크 상태와 경로 벡터 =====
 studyBoard:① 이웃을 확인하고 링크의 비용을 LSP에 적는다|② LSP를 모든 라우터에게 퍼뜨린다 (플러딩)|③ 모두 똑같은 링크 상태 데이터베이스(LSDB)를 갖는다|④ 다익스트라 알고리즘으로 자기 최소 비용 트리를 만든다 -title=링크 상태(LS): 지도를 통째로 그리기 -kind=note -note=이웃에 관한 것만 모두에게 알린다;
 가명:DV는 소문을 이웃에게만, LS는 우리 집 앞길 이야기를 교영 마을 전체에! 정반대라서 비교하면 머리에 쏙쏙 들어오지!;
-studyBoard:단계^트리에 넣음^B^C^D|시작^A^2^5^∞|1^B (2)^2^3^8|2^C (3)^2^3^6|3^D (6)^2^3^6 -title=다익스트라 따라가기 -kind=table -note=A-B 2, A-C 5, B-C 1, B-D 6, C-D 3;
+studyBoard:단계^트리에 넣음^B^C^D|시작^A^2^5^∞|1^B (2)^2^3^8|2^C (3)^2^3^6|3^D (6)^2^3^6 -title=다익스트라 따라가기 -kind=table -note=A-B 2, A-C 5, B-C 1, B-D 6, C-D 3 -visual=network_w11/dijkstra;
 남연:아직 안 엮은 것 중에 제일 가까운 걸 하나 엮고, 그걸 거치면 더 짧아지는지 다시 재 보는 거야. 공예랑 똑같지?;
 가명:C는 바로 가면 5인데 B를 거치면 3이야. 눈앞의 길이 늘 빠른 건 아니거든!;
 studyBoard:구분^거리 벡터 DV^링크 상태 LS|알리는 내용^아는 네트워크 전체^자기 이웃의 상태|받는 이^이웃 라우터^모든 라우터 (플러딩)|계산^벨만-포드^다익스트라|수렴^느림, 무한대 카운트^빠름|프로토콜^RIP^OSPF -title=거리 벡터와 링크 상태의 비교 -kind=table -note=누구에게, 무엇을 알리는가;
@@ -98,10 +98,10 @@ changeFigure:c058/sd_flustered.webp -left -next;
 label:q3_end;
 
 ; ===== 멀티캐스트 =====
-studyBoard:방식^받는 이^발신지가 보내는 수|유니캐스트^하나^하나|멀티캐스트^그룹의 구성원^하나, 라우터가 복사|여러 번 유니캐스트^여럿^받는 사람 수만큼|브로드캐스트^모두^하나 -title=하나에서 여럿으로 -kind=table -note=멀티캐스트는 갈라지는 곳에서만 복사한다;
+studyBoard:방식^받는 이^발신지가 보내는 수|유니캐스트^하나^하나|멀티캐스트^그룹의 구성원^하나, 라우터가 복사|여러 번 유니캐스트^여럿^받는 사람 수만큼|브로드캐스트^모두^하나 -title=하나에서 여럿으로 -kind=table -note=멀티캐스트는 갈라지는 곳에서만 복사한다 -visual=network_w11/multicast;
 changeFigure:c060/sd_explain.webp -right -next;
 남연:줄기는 하나로 가다가 가지가 갈라지는 마디에서만 나뉘는 거야. 은깃 옥 현조도 길목마다 딱 맞춰 꺾거든. 처음부터 백 줄기로 가면 너무 낭비잖아!;
-studyBoard:이름^내용|DVMRP^RIP의 확장, RPF → RPB → RPM으로 가지치기|MOSPF^OSPF의 확장, 발신지 기반 트리|PIM-DM^구성원이 많을 때, 퍼뜨린 뒤 가지치기|PIM-SM^구성원이 적을 때, 랑데부점을 뿌리로 하는 그룹 공유 트리|IGMP^라우터가 네트워크 안의 그룹 구성원을 알아냄 -title=멀티캐스트 라우팅 -kind=table -note=역경로 포워딩 RPF: 발신지로 가는 최단 경로로 들어온 것만 전달;
+studyBoard:이름^내용|DVMRP^RIP의 확장, RPF → RPB → RPM으로 가지치기|MOSPF^OSPF의 확장, 발신지 기반 트리|PIM-DM^구성원이 많을 때, 퍼뜨린 뒤 가지치기|PIM-SM^구성원이 적을 때, 랑데부점을 뿌리로 하는 그룹 공유 트리|IGMP^라우터가 네트워크 안의 그룹 구성원을 알아냄 -title=멀티캐스트 라우팅 -kind=table -note=역경로 포워딩 RPF: 발신지로 가는 최단 경로로 들어온 것만 전달 -visual=network_w11/rpf;
 changeFigure:c058/sd_explain.webp -left -next;
 가명:IGMP는 길을 찾는 게 아니라 「이 마을에 받을 사람 있어?」 하고 물어보는 일이야! 절대 헷갈리지 마, 야!;
 studyBoard:close;

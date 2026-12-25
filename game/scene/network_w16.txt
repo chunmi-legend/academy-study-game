@@ -21,7 +21,7 @@ studyBoard:close;
 ; ===== DNS =====
 studyBoard:사람은 이름을, 네트워크는 IP 주소를 쓴다|한 대에 모두 두지 않는 까닭:|고장 나면 모두 멈춤, 트래픽이 몰림, 너무 멀고 큼|→ 많은 서버에 계층적으로 나누어 맡긴다 -title=DNS가 하는 일 -kind=note -note=이름과 IP 주소를 이어 주는 분산 데이터베이스;
 야란:우인단 집행관도 판을 숨기려고 연막을 치지. 모든 비밀을 한 사람이 쥐고 있으면 그 사람만 잡으면 끝이잖아? 위험은 나눠 두는 게 정보망의 기본이야.;
-studyBoard:용어^뜻|레이블^노드의 이름, 최대 63자, 뿌리는 빈 문자열|FQDN^뿌리까지 다 쓴 이름, 끝에 점: www.school.kr.|PQDN^뿌리까지 쓰지 않은 이름: www|도메인^이름 나무의 한 부분 나무|영역 (zone)^한 서버가 책임지는 범위 -title=도메인 이름 공간 -kind=table -note=뿌리가 위에 있는 나무, 오른쪽 끝이 뿌리에 가깝다;
+studyBoard:용어^뜻|레이블^노드의 이름, 최대 63자, 뿌리는 빈 문자열|FQDN^뿌리까지 다 쓴 이름, 끝에 점: www.school.kr.|PQDN^뿌리까지 쓰지 않은 이름: www|도메인^이름 나무의 한 부분 나무|영역 (zone)^한 서버가 책임지는 범위 -title=도메인 이름 공간 -kind=table -note=뿌리가 위에 있는 나무, 오른쪽 끝이 뿌리에 가깝다 -visual=network_w16/dns_tree;
 행추:마치 가문의 족보 같아. 이름 뒤에 집안, 그 뒤에 나라를 붙이니까 동명이인이 있어도 헷갈릴 일이 없지.;
 studyBoard:서버^하는 일|루트 서버^최상위 도메인 서버의 위치를 앎|최상위 도메인 서버^.com, .kr 등의 아래 서버를 앎|책임 서버^그 도메인의 실제 주소를 가짐|로컬 서버^호스트의 물음을 받아 대신 알아봄|일차, 이차 서버^영역 파일을 관리, 이차는 일차에서 복사 -title=DNS 서버의 종류 -kind=table -note=아래로 갈수록 자세히 안다;
 행추:우두머리가 모든 걸 다 아는 게 아니라, 누구에게 물어야 할지 아는 게 진짜 우두머리거든. 문파를 운영하는 것도 똑같아.;
@@ -42,7 +42,7 @@ label:q1_end;
 studyBoard:구분^재귀 변환^반복 변환|묻는 이^물음을 받은 서버가 다음 서버에게 대신 물음^로컬 서버가 직접 하나씩 물음|돌아오는 것^최종 답^다음에 물어볼 서버의 주소|부담^위쪽 서버가 큼^로컬 서버가 큼 -title=이름을 알아내는 두 방법 -kind=table -note=로컬 서버가 답을 모를 때;
 changeFigure:c055/sd_explain.webp -left -next;
 야란:재귀는 부하에게 「알아 와」 하고 맡기는 거고, 반복은 「저 사람한테 물어봐」 하는 말을 따라 내가 직접 도는 거야.;
-studyBoard:① 호스트 → 로컬 서버에 묻는다|② 로컬 → 루트: 「.kr 서버에게 물어보시오」|③ 로컬 → .kr 서버: 「school.kr의 서버에게 물어보시오」|④ 로컬 → 책임 서버: 「주소는 203.0.113.80이오」|⑤ 로컬 → 호스트에 답하고, 캐시에 저장한다 -title=반복 변환의 차례 -kind=note -note=www.school.kr의 주소를 찾는다;
+studyBoard:① 호스트 → 로컬 서버에 묻는다|② 로컬 → 루트: 「.kr 서버에게 물어보시오」|③ 로컬 → .kr 서버: 「school.kr의 서버에게 물어보시오」|④ 로컬 → 책임 서버: 「주소는 203.0.113.80이오」|⑤ 로컬 → 호스트에 답하고, 캐시에 저장한다 -title=반복 변환의 차례 -kind=note -note=www.school.kr의 주소를 찾는다 -visual=network_w16/dns_iter;
 changeFigure:c047/sd_explain.webp -right -next;
 행추:하하, 협객 소설에서 강호의 고수를 찾아 이 마을 저 마을 수소문하는 대목 같지 않아? 한번 알아낸 건 적어 두니까 다음엔 단숨에 찾을 수 있어!;
 studyBoard:유형^담은 정보|A^이름 → IPv4 주소|AAAA^이름 → IPv6 주소|NS^그 영역의 책임 서버|CNAME^별명 → 정식 이름|MX^메일 서버의 이름 -title=캐시와 자원 레코드 -kind=table -note=캐시에는 TTL(유효 시간)이 있어 낡으면 버린다;
@@ -71,9 +71,9 @@ changeFigure:c047/explain.webp -right -next;
 행추:이번엔 우두머리 없는 무리의 이야기야. 모두가 자료를 나눠 맡는다면, 내가 원하는 걸 누가 가졌는지 어떻게 알 수 있을까?;
 studyBoard:종류^찾는 방법^문제점|중앙집중형^목록만 서버에 둠 (냅스터)^서버가 멈추면 끝|비구조화 분산형^이웃에게 퍼뜨려 물음 (누텔라)^트래픽이 많음|구조화 분산형^분산 해시 테이블 DHT^정해진 규칙으로 빠르게 찾음 -title=P2P 네트워크의 종류 -kind=table -note=자료가 어디 있는지 찾는 방법이 다르다;
 야란:서버 하나만 노리면 끝나는 첫 번째, 온 동네가 시끄러운 두 번째. 조용하고 빠른 건 역시 세 번째군.;
-studyBoard:노드 번호 = hash(노드의 IP 주소)|자료의 키 = hash(자료의 이름)|주소 공간은 0부터 2^m − 1까지의 원|자료의 위치는 키와 가까운 노드가 맡는다 -title=분산 해시 테이블 DHT -kind=note -note=노드와 자료를 같은 주소 공간에 놓는다;
+studyBoard:노드 번호 = hash(노드의 IP 주소)|자료의 키 = hash(자료의 이름)|주소 공간은 0부터 2^m − 1까지의 원|자료의 위치는 키와 가까운 노드가 맡는다 -title=분산 해시 테이블 DHT -kind=note -note=노드와 자료를 같은 주소 공간에 놓는다 -visual=network_w16/dht;
 야란:사람도 물건도 같은 암호표로 번호를 매기는 거야. 번호만 알면 누가 맡았는지 바로 계산되거든.;
-studyBoard:i^목표 8 + 2\^(i−1)^맡은 노드|1^9^14|2^10^14|3^12^14|4^16^20|5^24^27 -title=코드(Chord): 노드 8의 핑거 테이블 -kind=table -note=m = 5, 노드는 3, 8, 14, 20, 27;
+studyBoard:i^목표 8 + 2\^(i−1)^맡은 노드|1^9^14|2^10^14|3^12^14|4^16^20|5^24^27 -title=코드(Chord): 노드 8의 핑거 테이블 -kind=table -note=m = 5, 노드는 3, 8, 14, 20, 27 -visual=network_w16/finger;
 changeFigure:c047/sd_explain.webp -right -next;
 행추:키 k는 k와 같거나 그다음에 오는 첫 노드가 맡는데, 이걸 후임자라고 불러. 키 22라면 27번이 맡는 셈이지.;
 야란:표가 두 배씩 멀리 뛰니까 노드가 백만 개라도 스무 번쯤이면 닿아. 꽤 효율적인 정보망이지, 행추?;
@@ -97,7 +97,7 @@ changeFigure:c047/sd_explain.webp -right -next;
 studyBoard:close;
 
 ; ===== 소켓 프로그래밍 =====
-studyBoard:차례^서버^클라이언트|1^socket (만들기)^socket (만들기)|2^bind (주소 붙이기)^−|3^listen (대기)^−|4^accept (받아들이기)^connect (연결 요청)|5^recv, send^send, recv|6^close^close -title=TCP 소켓의 함수 -kind=table -note=서버는 기다리고, 클라이언트는 찾아간다;
+studyBoard:차례^서버^클라이언트|1^socket (만들기)^socket (만들기)|2^bind (주소 붙이기)^−|3^listen (대기)^−|4^accept (받아들이기)^connect (연결 요청)|5^recv, send^send, recv|6^close^close -title=TCP 소켓의 함수 -kind=table -note=서버는 기다리고, 클라이언트는 찾아간다 -visual=network_w16/socket;
 changeFigure:c055/sd_explain.webp -left -next;
 야란:서버는 찻집을 열고, 간판을 달고, 문을 열어 손님을 기다려. 클라이언트는 주소만 알면 찾아가면 되고.;
 행추:accept가 새 소켓을 하나 더 만드는 게 정말 기발해. 문지기는 계속 문을 지키고, 손님마다 따로 응대하는 사람이 붙는 거거든.;
