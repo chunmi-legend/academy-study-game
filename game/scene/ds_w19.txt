@@ -1,0 +1,154 @@
+; 자료구조 및 알고리즘 19주차 - 효율적인 이원 탐색 트리 (10장) (Horowitz C로 쓴 자료구조론 2판 10.1~10.4, 교재 503~552쪽)
+; 지역: r03 몬드 (자료구조 및 알고리즘) / 수업 id: ds_w19
+; 등장인물: c097 알베도, c093 설탕
+setVar:score=0;
+changeBg:r03.webp -next;
+:드래곤 스파인의 연구 캠프. 이젤 위에 나무 그림 여러 장이 나란히 놓여 있고, 어떤 나무는 심하게 기울어 있다.;
+changeFigure:c097/happy.webp -left -next;
+알베도:왔군요. 마침 나무를 그리고 있었습니다. 같은 열매를 달고도 이렇게 다른 모양이 될 수 있지요.;
+changeFigure:c093/basic.webp -right -next;
+설탕:아, 안녕하세요… 저, 10주차에 배운 이원 탐색 트리는, 한쪽으로 기울면 탐색이 O(n)이 되어 버리잖아요.;
+changeFigure:c097/explain.webp -left -next;
+알베도:그렇습니다. 오늘의 실험 주제는 하나입니다. 나무를 어떻게 하면 낮게 유지할 수 있을까.;
+
+; ===== 10.1 최적 이원 탐색 트리 =====
+studyBoard:pᵢ: 키 aᵢ를 탐색할 확률,   qᵢ: aᵢ와 aᵢ₊₁ 사이에서 실패할 확률|비용 = Σ pᵢ × level(aᵢ) + Σ qᵢ × (level(실패 노드 i) − 1)|wᵢⱼ = wᵢ,ⱼ₋₁ + pⱼ + qⱼ                     (wᵢᵢ = qᵢ)|cᵢⱼ = wᵢⱼ + min( cᵢ,ₖ₋₁ + cₖⱼ )   i < k ≤ j       (cᵢᵢ = 0)|rᵢⱼ = 최솟값을 준 k  (뿌리) -title=최적 이원 탐색 트리 (10.1) -kind=formula -note=키의 집합이 변하지 않고 탐색 확률을 알 때. 모두 구하는 데 O(n²);
+changeFigure:c097/sd_explain.webp -left -next;
+알베도:자주 찾는 열매는 가지 끝이 아니라 뿌리 가까이에 두는 편이 좋습니다. 균형만이 최선은 아니라는 뜻이지요.;
+changeFigure:c093/sd_explain.webp -right -next;
+설탕:작은 구간의 답을 먼저 구해 두고, 그걸로 큰 구간의 답을 만들어요. 뿌리 후보 k를 하나씩 바꿔 보면서요…;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+changeFigure:c097/sd_basic.webp -left -next;
+알베도:키가 a₁ < a₂ < a₃이고 탐색 가중치는 p₁ = 4, p₂ = 2, p₃ = 6입니다. 실패는 없다고 합시다.;
+getUserInput:q1_ans -title=최적 이원 탐색 트리의 비용은? (숫자만) -answer=20 -right=q1_right -wrong=q1_wrong -hint=뿌리의 레벨은 1입니다. 뿌리 후보 셋을 비교하세요;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c097/sd_happy.webp -left -next;
+알베도:정확합니다. 실험이 깔끔하게 재현되었군요.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c093/sd_basic.webp -right -next;
+설탕:저, 저도 세 가지를 다 그려 봤어요. 가운데를 뿌리로 하는 게 늘 가장 좋은 건 아니에요…;
+label:q1_end;
+changeFigure:c097/sd_explain.webp -left -next;
+알베도:뿌리가 a₃이면 6 × 1 + 4 × 2 + 2 × 3 = 20. a₂가 뿌리면 2 + 8 + 12 = 22, a₁이면 4 + 12 + 6 = 22입니다.;
+
+; ===== 10.2 AVL 트리 =====
+studyBoard:균형 인수 BF(T) = h_L − h_R     (왼쪽 서브트리의 높이 − 오른쪽 서브트리의 높이)|AVL 트리: 모든 노드의 BF가 −1, 0, 1 중 하나|높이 h인 AVL 트리의 최소 노드 수   Nₕ = Nₕ₋₁ + Nₕ₋₂ + 1,   N₀ = 0,  N₁ = 1|노드가 n개일 때 높이 ≤ 약 1.44 log₂(n + 2) -title=AVL 트리 (10.2) -kind=formula -note=탐색, 삽입, 삭제가 최악에도 O(log n) -visual=ds_w19/ll;
+알베도:어느 노드에서든 양쪽 높이의 차이를 1까지만 허락합니다. 이보다 기울면, 그 자리에서 돌려세웁니다.;
+changeFigure:c093/sd_happy.webp -right -next;
+설탕:회전을 해도 왼쪽부터 읽은 순서는 그대로예요! 나무의 모양만 바뀌고 탐색 규칙은 안 깨지는 거죠.;
+studyBoard:close;
+studyBoard:LL: A의 왼쪽 서브트리의 왼쪽에 삽입     → 단일 회전|RR: A의 오른쪽 서브트리의 오른쪽에 삽입 → 단일 회전|LR: A의 왼쪽 서브트리의 오른쪽에 삽입   → 이중 회전|RL: A의 오른쪽 서브트리의 왼쪽에 삽입   → 이중 회전|삽입 때는 한 번 고치면 그 위의 노드는 볼 필요가 없음 (높이가 원래대로 돌아옴) -title=네 가지 회전 (10.2) -kind=note -note=새 노드에서 가장 가까운, BF가 ±2인 조상 A에서 회전 -visual=ds_w19/lr;
+알베도:이름은 A에서 새 노드로 내려간 두 걸음입니다. 곧게 뻗었으면 단일 회전, 꺾였으면 이중 회전이지요.;
+changeFigure:c093/sd_explain.webp -right -next;
+설탕:꺾인 경우는 세 노드 중에서 가운데 값이 맨 위로 간다고 외우면… 저, 저는 그렇게 외웠어요.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+changeFigure:c093/sd_basic.webp -right -next;
+설탕:빈 AVL 트리에 5, 3, 8, 7, 9, 6을 차례로 넣어요. 6을 넣을 때 균형이 깨져요.;
+설탕:어떤 회전이 일어나고 새 뿌리는 무엇일까요?;
+choose:RR 회전, 뿌리 8:q2_wrong|LR 회전, 뿌리 6:q2_wrong|RL 회전, 뿌리 8:q2_wrong|RL 회전, 뿌리 7:q2_right;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c093/sd_happy.webp -right -next;
+설탕:와, 맞았어요! 실험 노트에 적어 둘게요!;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c097/sd_basic.webp -left -next;
+알베도:뿌리 5에서 새 노드 6까지, 처음 두 걸음의 방향을 말해 보세요.;
+label:q2_end;
+changeFigure:c097/sd_explain.webp -left -next;
+알베도:5의 오른쪽 8, 8의 왼쪽 7의 아래에 6이 들어갑니다. RL이므로 가운데 값 7이 올라오고, 5는 왼쪽, 8은 오른쪽입니다.;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+changeFigure:c097/sd_basic.webp -left -next;
+알베도:노드 하나짜리 트리의 높이를 1이라 합시다.;
+getUserInput:q3_ans -title=높이가 5인 AVL 트리의 최소 노드 수는? (숫자만) -answer=12 -right=q3_right -wrong=q3_wrong -hint=N₃ = 4, N₄ = 7;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c097/sd_happy.webp -left -next;
+알베도:좋습니다. 가장 야윈 나무의 모습까지 본 셈이군요.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c093/sd_basic.webp -right -next;
+설탕:높이 4짜리와 3짜리를 양쪽에 매달고, 뿌리 하나를 더하는 거예요…!;
+label:q3_end;
+changeFigure:c093/sd_explain.webp -right -next;
+설탕:N₁ = 1, N₂ = 2, N₃ = 4, N₄ = 7이니까 N₅ = 7 + 4 + 1 = 12예요. 피보나치 수와 닮았죠.;
+
+; ===== 10.3 레드-블랙 트리 =====
+studyBoard:RB1: 뿌리와 모든 외부 노드는 블랙|RB2: 뿌리에서 외부 노드까지의 경로에 레드가 연달아 둘 나오지 않는다|RB3: 뿌리에서 외부 노드까지의 모든 경로에서 블랙 노드의 수가 같다|새 노드는 레드로 삽입 → RB2가 깨지면|   부모의 형제가 레드: 색을 바꾸고 두 단계 위에서 다시 검사 (XYr)|   부모의 형제가 블랙: 회전하고 끝 (XYb) -title=레드-블랙 트리 (10.3) -kind=note -note=높이 ≤ 2 log₂(n + 1). 삽입 때 회전은 많아야 한 번 -visual=ds_w19/rb;
+changeFigure:c097/sd_explain.webp -left -next;
+알베도:높이를 재는 대신 색을 칠합니다. 블랙의 수가 모든 길에서 같고 레드는 이어질 수 없으니, 가장 긴 길도 가장 짧은 길의 두 배를 넘지 못하지요.;
+changeFigure:c093/sd_basic.webp -right -next;
+설탕:왜 새 노드를 레드로 넣는지 궁금했는데… 블랙으로 넣으면 그 길만 블랙이 하나 많아져서 RB3이 바로 깨지는 거였어요!;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+설탕:레드-블랙 트리에 대한 설명이에요. 틀린 걸 하나 찾아 주세요.;
+설탕:틀린 설명은 무엇일까요?;
+choose:뿌리는 언제나 블랙이다:q4_wrong|모든 노드의 균형 인수는 −1, 0, 1이다:q4_right|레드 노드의 자식은 블랙이다:q4_wrong|모든 경로의 블랙 노드 수가 같다:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c093/sd_happy.webp -right -next;
+설탕:네, 그건 AVL 트리의 조건이에요!;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c097/sd_basic.webp -left -next;
+알베도:하나는 오늘 먼저 배운 다른 나무의 성질입니다. 무엇의 이름이었는지 떠올려 보세요.;
+label:q4_end;
+changeFigure:c097/sd_explain.webp -left -next;
+알베도:균형 인수는 AVL 트리의 것입니다. 레드-블랙 트리는 높이의 균형이 조금 느슨한 대신, 고치는 일이 적습니다.;
+
+; ===== 10.4 스플레이 트리 =====
+studyBoard:탐색이나 삽입을 할 때마다 그 노드를 회전으로 뿌리까지 끌어올린다 (스플레이)|   부모만 있으면: 단일 회전 한 번|   조부모까지 있으면: LL, RR, LR, RL 회전으로 두 단계씩 위로|균형 인수나 색 같은 추가 정보를 저장하지 않는다|최근에 찾은 노드가 뿌리 가까이에 있어 다시 찾기 쉽다 -title=스플레이 트리 (10.4) -kind=note -note=연산 하나는 최악 O(n), 여러 번의 상환 시간은 O(log n);
+changeFigure:c093/sd_explain.webp -right -next;
+설탕:방금 찾은 걸 뿌리로 올려 두는 나무예요. 저도 자주 쓰는 시약은 책상 위에 올려 두거든요…;
+알베도:한 번의 연산은 오래 걸릴 수 있지만, 여러 번을 모으면 평균은 O(log n)입니다. 지난 시간에 들은 상환 시간의 개념이지요.;
+studyBoard:close;
+studyBoard:^AVL 트리^레드-블랙 트리^스플레이 트리|저장하는 정보^균형 인수^색 한 비트^없음|최악의 연산 하나^O(log n)^O(log n)^O(n)|알맞은 때^탐색이 대부분일 때^삽입과 삭제도 많을 때^같은 키를 거듭 찾을 때 -title=세 가지 트리의 비교 -kind=table;
+알베도:높이가 가장 낮은 것은 AVL이라, 탐색이 대부분이면 AVL이 유리합니다. 목적에 따라 나무를 고르면 됩니다.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c097/sd_basic.webp -left -next;
+알베도:마지막 질문입니다.;
+알베도:스플레이 트리에서 키 x를 찾는 데 성공한 직후의 상태로 옳은 것은?;
+choose:트리의 모양이 그대로이다:q5_wrong|x가 삭제된다:q5_wrong|x가 뿌리에 있다:q5_right|모든 리프의 레벨이 같다:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c097/sd_happy.webp -left -next;
+알베도:훌륭합니다. 오늘의 관찰은 이것으로 완성이군요.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c093/sd_basic.webp -right -next;
+설탕:찾은 노드를 회전으로 어디까지 끌어올린다고 했는지, 다시 한번 떠올려 봐요…!;
+label:q5_end;
+changeFigure:c093/sd_explain.webp -right -next;
+설탕:탐색만 해도 모양이 바뀐다는 게 스플레이 트리의 특징이에요. 리프의 레벨이 모두 같은 나무는 다음 시간에 나와요.;
+
+; ===== 마무리 =====
+changeFigure:c097/explain.webp -left -next;
+알베도:확률을 알고 키가 변하지 않으면 최적 이원 탐색 트리. 변하면 AVL, 레드-블랙, 스플레이 가운데 고릅니다.;
+changeFigure:c093/explain.webp -right -next;
+설탕:AVL은 균형 인수와 네 가지 회전, 레드-블랙은 색 바꾸기와 회전, 스플레이는 뿌리로 끌어올리기예요.;
+changeFigure:c097/happy.webp -left -next;
+알베도:퀴즈는 5문제 중에 {score}문제 맞혔습니다. 당신의 나무도 균형 있게 자라고 있군요.;
+changeFigure:c093/happy.webp -right -next;
+설탕:저, 다음이 몬드의 마지막 수업이에요. 사서님께서 도서관 가장 깊은 책장을 여신대요. 꼭 가 보세요!;
+setVar:lesson_ds_w19=score -global;
+end;

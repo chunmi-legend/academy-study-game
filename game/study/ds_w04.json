@@ -1,0 +1,175 @@
+{
+  "lessonId": "ds_w04",
+  "regionId": "r03",
+  "title": "4주차 희소 행렬과 스트링 (2장)",
+  "summary": [
+    {
+      "id": "ds04-note-1",
+      "topic": "다차원 배열의 주소",
+      "points": [
+        "행 우선에서 a[i][j]의 주소는 {{α + (i × cols + j) × s}}이다.",
+        "열 우선에서 a[i][j]의 주소는 {{α + (j × rows + i) × s}}이다.",
+        "C 언어의 배열은 {{행 우선}}으로 저장된다."
+      ],
+      "examKeywords": [
+        "행 우선 (i × cols + j)",
+        "열 우선 (j × rows + i)",
+        "C는 행 우선"
+      ]
+    },
+    {
+      "id": "ds04-note-2",
+      "topic": "희소 행렬",
+      "points": [
+        "희소 행렬은 0이 아닌 원소만 {{<행, 열, 값>}}으로 저장하고 {{행}} 순서로 정렬한다.",
+        "단순 전치는 {{O(columns × elements)}}, 빠른 전치는 {{O(columns + elements)}}이다.",
+        "빠른 전치의 시작 위치: startingPos[i] = {{startingPos[i − 1] + rowTerms[i − 1]}}."
+      ],
+      "examKeywords": [
+        "<행, 열, 값>",
+        "O(columns + elements)",
+        "시작 위치"
+      ]
+    },
+    {
+      "id": "ds04-note-3",
+      "topic": "스트링과 KMP",
+      "points": [
+        "C의 스트링 끝에는 {{널 문자}}가 있고 strlen은 이를 {{세지 않는다}}.",
+        "단순한 패턴 매칭의 최악은 {{O(n × m)}}, KMP는 {{O(n + m)}}이다.",
+        "실패 함수 f(j): p[0..i]와 p[j − i..j]가 같은 {{가장 큰 i}} (i < j), 없으면 {{−1}}.",
+        "j에서 어긋나면(j ≠ 0) 글의 위치는 그대로 두고 j를 {{f(j − 1) + 1}}로 옮긴다."
+      ],
+      "examKeywords": [
+        "실패 함수",
+        "f(j − 1) + 1",
+        "i는 후퇴하지 않음",
+        "O(n + m)"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "ds04-q01",
+      "type": "short",
+      "topic": "행 우선 주소",
+      "prompt": "[기입형] 시작 주소가 200이고 원소의 크기가 2바이트인 배열 a[10][12]가 행 우선으로 저장될 때 a[4][7]의 주소를 쓰시오. (숫자만)",
+      "canonicalAnswer": "310",
+      "acceptedAnswers": [
+        "310"
+      ],
+      "hint": "(4 × 12 + 7) × 2를 더하세요.",
+      "explanation": "200 + (48 + 7) × 2 = 310입니다.",
+      "keywords": [
+        "i × cols + j"
+      ],
+      "calc": true
+    },
+    {
+      "id": "ds04-q02",
+      "type": "short",
+      "topic": "열 우선 주소",
+      "prompt": "[기입형] 위와 같은 조건(시작 주소 200, 2바이트, a[10][12])에서 열 우선으로 저장될 때 a[4][7]의 주소를 쓰시오. (숫자만)",
+      "canonicalAnswer": "348",
+      "acceptedAnswers": [
+        "348"
+      ],
+      "hint": "이번에는 행의 개수를 곱합니다.",
+      "explanation": "200 + (7 × 10 + 4) × 2 = 348입니다.",
+      "keywords": [
+        "j × rows + i"
+      ],
+      "calc": true
+    },
+    {
+      "id": "ds04-q03",
+      "type": "short",
+      "topic": "실패 함수",
+      "prompt": "[기입형] 패턴 ababaca의 실패 함수(없으면 −1, 같은 부분의 마지막 인덱스)의 값을 모두 더하시오.",
+      "canonicalAnswer": "0",
+      "acceptedAnswers": [
+        "0"
+      ],
+      "hint": "j = 0부터 6까지 일곱 개의 값을 차례로 구하세요.",
+      "explanation": "−1 − 1 + 0 + 1 + 2 − 1 + 0 = 0입니다.",
+      "keywords": [
+        "실패 함수"
+      ],
+      "calc": true
+    },
+    {
+      "id": "ds04-q04",
+      "type": "short",
+      "topic": "패턴 매칭",
+      "prompt": "[기입형] 어긋났을 때 이미 맞은 부분의 정보를 이용하여 글의 위치를 되돌리지 않고 탐색하는 패턴 매칭 알고리즘의 이름을 쓰시오.",
+      "canonicalAnswer": "KMP",
+      "acceptedAnswers": [
+        "KMP",
+        "KMP 알고리즘",
+        "Knuth-Morris-Pratt",
+        "크누스-모리스-프랫"
+      ],
+      "hint": "세 사람 이름의 첫 글자입니다.",
+      "explanation": "실패 함수를 미리 계산하여 O(n + m)에 동작합니다.",
+      "keywords": [
+        "KMP",
+        "실패 함수"
+      ]
+    },
+    {
+      "id": "ds04-q05",
+      "type": "choice",
+      "topic": "빠른 전치",
+      "prompt": "빠른 전치가 원소를 한 번만 훑고도 정렬된 결과를 얻는 까닭은?",
+      "options": [
+        "전치한 뒤에 퀵 정렬을 하므로",
+        "원소가 모두 다르므로",
+        "열마다 개수를 세어 시작 위치를 미리 정해 두므로",
+        "2차원 배열에 옮겨 담으므로"
+      ],
+      "answerIndex": 2,
+      "explanation": "각 열의 시작 위치를 알면 원소를 곧바로 제자리에 넣을 수 있습니다.",
+      "keywords": [
+        "시작 위치의 예약"
+      ]
+    },
+    {
+      "id": "ds04-q06",
+      "type": "essay",
+      "topic": "희소 행렬의 전치",
+      "prompt": "[서술형] 희소 행렬이 (0,2,8), (1,0,3), (1,2,5), (3,1,7), (3,2,1)로 저장되어 있다(열은 3개). 빠른 전치에서 (1) rowTerms (2) startingPos (위치는 1부터) (3) 전치 결과를 구하시오.",
+      "modelAnswer": "(1) rowTerms = 1, 1, 3\n(2) startingPos = 1, 2, 3\n(3) (0,1,3), (1,3,7), (2,0,8), (2,1,5), (2,3,1)",
+      "rubric": [
+        "rowTerms 1, 1, 3",
+        "startingPos 1, 2, 3",
+        "행과 열이 바뀐 다섯 원소",
+        "행 순서로 정렬됨"
+      ],
+      "passCount": 3,
+      "explanation": "결과가 행 번호 순서인지 확인하세요.",
+      "keywords": [
+        "rowTerms",
+        "startingPos"
+      ],
+      "calc": true
+    },
+    {
+      "id": "ds04-q07",
+      "type": "essay",
+      "topic": "KMP의 효율",
+      "prompt": "[서술형] 글의 길이가 n, 패턴의 길이가 m일 때 단순한 방법의 최악이 O(n × m)인 까닭과 KMP가 O(n + m)인 까닭을 쓰시오.",
+      "modelAnswer": "단순한 방법은 어긋날 때마다 글의 다음 시작 위치로 되돌아가 패턴의 처음부터 다시 비교하므로 n개의 위치마다 최대 m번 비교한다.\nKMP는 글의 위치 i가 뒤로 가지 않고, j가 줄어드는 횟수는 늘어난 횟수를 넘을 수 없으므로 탐색이 O(n)이다. 실패 함수의 계산 O(m)을 더해 O(n + m)이다.",
+      "rubric": [
+        "위치마다 최대 m번 비교",
+        "i가 후퇴하지 않음",
+        "실패 함수의 계산 O(m)"
+      ],
+      "passCount": 3,
+      "explanation": "실패 함수가 하는 일을 한 문장 덧붙이면 좋습니다.",
+      "keywords": [
+        "i는 후퇴하지 않음",
+        "실패 함수 O(m)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+; 자료구조 및 알고리즘 20주차 - 다원 탐색 트리와 디지털 탐색, 몬드 인장 (11~12장) (Horowitz C로 쓴 자료구조론 2판 11~12장, 교재 555~633쪽)
+; 지역: r03 몬드 (자료구조 및 알고리즘) / 수업 id: ds_w20
+; 등장인물: c086 리사, c010 진, c009 벤티
+setVar:score=0;
+changeBg:r03.webp -next;
+:기사단 도서관의 가장 깊은 곳. 평소에는 잠겨 있던 책장 앞에 사서와 단장 대행, 그리고 하프를 안은 시인이 모여 있다.;
+changeFigure:c086/happy.webp -left -next;
+리사:어서 와, 귀염둥이. 몬드에서의 마지막 수업이야. 오늘은 이 도서관에서 가장 큰 책장의 비밀을 알려 줄게.;
+changeFigure:c010/explain.webp -right -next;
+진:여기까지 잘 따라와 주었습니다. 오늘 수업을 마치면, 제가 기사단을 대표해 인장을 찍어 드리겠습니다.;
+changeFigure:c009/happy.webp -right -next;
+벤티:에헤~ 그럼 축배는 내가 맡을게! …사과주스로 할게, 그렇게 보지 마, 단장 대행.;
+
+; ===== 11.1~11.2 m-원 탐색 트리와 B-트리 =====
+studyBoard:디스크 한 번 읽기는 메모리 연산보다 훨씬 느리다 → 읽는 횟수 = 트리의 높이|m-원 탐색 트리: 노드마다 키 최대 m − 1개, 서브트리 최대 m개|   K₁ < K₂ < … < Kₙ,  서브트리 Aᵢ의 키는 Kᵢ와 Kᵢ₊₁ 사이|키가 100만 개일 때: AVL 트리는 높이 최대 약 28, m = 200인 B-트리는 높이 3 안팎 -title=왜 여러 갈래인가 (11.1) -kind=note -note=한 번 읽을 때 한 블록씩 오므로, 노드를 블록만큼 크게 만든다;
+changeFigure:c086/sd_explain.webp -left -next;
+리사:책장을 한 번 여는 데 시간이 오래 걸린다면, 한 번 열 때 책을 많이 꺼내는 편이 낫잖아? 그래서 노드 하나에 키를 잔뜩 넣는 거야.;
+changeFigure:c009/sd_explain.webp -right -next;
+벤티:가지가 두 개가 아니라 이백 개인 나무! 옆으로 넓고 키는 아주 작지. 바람 맞기엔 좀 답답하겠지만~;
+studyBoard:close;
+studyBoard:1. 뿌리는 자식을 적어도 2개 가진다 (비어 있지 않고 리프도 아닐 때)|2. 뿌리와 외부 노드가 아닌 노드는 자식을 적어도 ⌈m/2⌉개 가진다 → 키는 ⌈m/2⌉ − 1개 이상|3. 모든 외부 노드는 같은 레벨에 있다|삽입: 리프에 넣고, 키가 m개가 되면 가운데 키를 부모로 올리며 분할|삭제: 모자라면 형제에게서 빌려 오고(회전), 형제도 여유가 없으면 부모의 키와 함께 합친다(결합) -title=차수 m인 B-트리 (11.2) -kind=note -note=탐색, 삽입, 삭제 모두 높이만큼 접근 -visual=ds_w20/split;
+리사:넘치면 둘로 나누고 가운데 책을 위 책장으로 올려. 위 책장도 넘치면 또 나누고. 그래서 이 나무는 뿌리 쪽으로 자라지.;
+changeFigure:c010/sd_explain.webp -right -next;
+진:반대로 책이 빠져 모자라면, 먼저 옆 책장에서 빌립니다. 옆도 빠듯하면 부모의 키 하나를 내려 둘을 합칩니다.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+changeFigure:c086/sd_basic.webp -left -next;
+리사:차수가 3인 B-트리가 비어 있어. 40, 80, 20, 60, 70을 차례로 넣어 볼래?;
+리사:다 넣은 뒤 뿌리의 키는?;
+choose:40:q1_wrong|60:q1_wrong|40과 70:q1_right|60과 80:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c086/sd_happy.webp -left -next;
+리사:어머, 정말 잘했어. 책장 정리를 맡겨도 되겠는걸.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c009/sd_basic.webp -right -next;
+벤티:키가 셋이 되는 순간 가운데가 위로 올라가! 그 순간이 두 번 있었어, 에헤~;
+label:q1_end;
+changeFigure:c086/sd_explain.webp -left -next;
+리사:20을 넣으면 40이 올라가고, 70을 넣으면 60, 70, 80이 되어 70이 올라가. 잎은 20, 60, 80이야.;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+changeFigure:c010/sd_basic.webp -right -next;
+진:차수가 5인 B-트리의 높이가 3입니다. 외부 노드의 층은 세지 않고, 뿌리만 있는 트리의 높이가 1입니다.;
+getUserInput:q2_ans -title=들어 있을 수 있는 키의 최소 개수는? (숫자만) -answer=17|17개 -right=q2_right -wrong=q2_wrong -hint=뿌리는 키 1개, 나머지 노드는 ⌈5/2⌉ − 1 = 2개씩;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c010/sd_happy.webp -right -next;
+진:정확합니다. 최소의 병력으로 진형을 짜는 법을 아시는군요.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c086/sd_basic.webp -left -next;
+리사:뿌리 아래에 자식 둘, 그 아래엔 셋씩. 층마다 노드의 수를 먼저 세어 보렴.;
+label:q2_end;
+changeFigure:c010/sd_explain.webp -right -next;
+진:노드는 1개, 2개, 6개입니다. 키는 1 + 2 × 2 + 6 × 2 = 17개. 공식으로는 2⌈m/2⌉ʰ⁻¹ − 1이지요.;
+
+; ===== 11.3 B+-트리 =====
+studyBoard:인덱스 노드: 키와 포인터만 저장 (원소는 없음). 차수 m인 B-트리를 이룸|데이타 노드: 키와 원소를 저장. 모두 같은 레벨의 리프|데이타 노드끼리 순서대로 이중 연결 리스트로 이어져 있음|탐색은 언제나 데이타 노드까지 내려간다 -title=B+-트리 (11.3) -kind=note -note=데이터베이스의 인덱스에 널리 쓰임. 범위 검색에 강함 -visual=ds_w20/bplus;
+changeFigure:c086/sd_explain.webp -left -next;
+리사:위쪽 책장에는 안내 표만 붙이고, 진짜 책은 모두 맨 아래 책장에 두는 거야. 안내 표는 얇으니 한 책장에 더 많이 붙일 수 있지.;
+changeFigure:c009/sd_happy.webp -right -next;
+벤티:게다가 아래 책장끼리 손을 잡고 있어! 「20번부터 60번까지」 같은 노래는 그냥 옆으로 쭉 부르면 돼~;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+changeFigure:c086/sd_basic.webp -left -next;
+리사:B-트리와 B+-트리를 비교해 볼까?;
+리사:B+-트리에만 해당하는 설명은?;
+choose:모든 리프가 같은 레벨에 있다:q3_wrong|넘친 노드를 둘로 나눈다:q3_wrong|노드 하나에 여러 개의 키가 들어간다:q3_wrong|데이타 노드가 순서대로 연결되어 있다:q3_right;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c086/sd_happy.webp -left -next;
+리사:완벽해. 다음 지역에서도 이 나무를 다시 만나게 될 거야.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c010/sd_basic.webp -right -next;
+진:앞의 세 가지는 B-트리에도 그대로 해당합니다. 범위 검색이 왜 빠른지를 떠올려 보십시오.;
+label:q3_end;
+changeFigure:c086/sd_explain.webp -left -next;
+리사:B-트리는 원소가 모든 노드에 흩어져 있어서, 범위를 읽으려면 위아래로 오르내려야 해.;
+
+; ===== 12.1~12.2 디지털 탐색 트리와 이진 트라이 =====
+changeFigure:c009/explain.webp -right -next;
+벤티:이번엔 키의 크기를 비교하지 않고, 키의 글자를 한 자씩 따라가는 나무들이야. 노래 가사를 한 소절씩 따라가듯이!;
+studyBoard:^키가 있는 곳^특징|디지털 탐색 트리^모든 노드^노드마다 키를 비교. 높이는 최대 비트 수 + 1|이진 트라이^원소 노드(리프)만^분기 노드는 비트만 봄. 키 비교는 마지막에 한 번|압축 이진 트라이^원소 노드만^자식이 하나뿐인 분기 노드를 없애고 비트 번호를 적음|패트리샤^분기 노드^노드가 한 종류뿐. 압축 트라이의 원소를 분기 노드로 옮김 -title=비트로 갈라지는 트리들 (12.1, 12.2) -kind=table -note=비트는 왼쪽부터 1번. 0이면 왼쪽, 1이면 오른쪽 -visual=ds_w20/trie;
+리사:키가 아주 길면 비교 한 번도 비싸잖니. 트라이는 비트를 따라 내려간 뒤 마지막에 딱 한 번만 비교해.;
+changeFigure:c010/sd_explain.webp -right -next;
+진:「패트리샤」는 노드의 종류를 하나로 통일해 공간을 아낀 구조입니다. 이름과 특징을 짝지어 기억하시면 됩니다.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+changeFigure:c009/sd_basic.webp -right -next;
+벤티:디지털 탐색 트리에 1010, 0110, 0011, 0100을 차례로 넣었어. 이번엔 0111을 넣을게!;
+벤티:0111은 어디에 들어갈까?;
+choose:0110의 오른쪽 자식:q4_wrong|0100의 오른쪽 자식:q4_right|0100의 왼쪽 자식:q4_wrong|0011의 오른쪽 자식:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c009/sd_happy.webp -right -next;
+벤티:에헤~ 바람이 이끄는 대로 잘 찾아갔네!;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c086/sd_basic.webp -left -next;
+리사:뿌리에서는 첫째 비트, 그 아래에서는 둘째 비트, 또 그 아래에서는 셋째 비트를 보는 거야.;
+label:q4_end;
+changeFigure:c009/sd_explain.webp -right -next;
+벤티:첫 비트 0이라 왼쪽의 0110, 둘째 비트 1이라 오른쪽의 0100, 셋째 비트 1이라 그 오른쪽이 빈자리야!;
+
+; ===== 12.3~12.5 다원 트라이와 접미 트리 =====
+studyBoard:다원 트라이: 글자 하나마다 갈라짐. 접두 탐색(자동 완성)에 알맞음|접미 트리: 스트링 S의 모든 접미사를 담은 압축 트라이|   만드는 데 O(\|S\|), 패턴 P를 찾는 데 O(\|P\|)|IP 라우팅: 주소와 일치하는 가장 긴 접두사(최장 접두사)의 경로로 패킷을 보냄|   1-비트 트라이, 여러 비트를 한 번에 보는 고정, 가변 스트라이드 트라이 -title=트라이의 쓰임 (12.3~12.5) -kind=note -note=탐색 시간은 키의 수가 아니라 키의 길이로 정해짐;
+changeFigure:c010/sd_explain.webp -right -next;
+진:4주차의 패턴 매칭을 기억하십니까? 본문이 정해져 있고 찾을 패턴이 많다면, 본문의 접미 트리를 한 번 만들어 두는 편이 빠릅니다.;
+changeFigure:c009/sd_explain.webp -right -next;
+벤티:인터넷의 길잡이도 트라이를 써! 리월항에서 배운 라우터 이야기가 여기로 이어지는 거지~;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c010/sd_basic.webp -right -next;
+진:마지막 문제입니다. 라우터에 접두사 0, 011, 01, 1이 등록되어 있습니다.;
+진:주소 0101…인 패킷은 어느 접두사의 경로로 갑니까?;
+choose:0:q5_wrong|01:q5_right|011:q5_wrong|1:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c010/sd_happy.webp -right -next;
+진:훌륭합니다. 몬드의 모든 문제를 풀어내셨습니다.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c009/sd_basic.webp -right -next;
+벤티:주소의 앞부분과 똑같은 것 중에서, 가장 긴 걸 고르는 거야!;
+label:q5_end;
+changeFigure:c010/sd_explain.webp -right -next;
+진:0과 01이 주소의 앞부분과 일치하고, 011은 셋째 비트가 다릅니다. 더 긴 01을 고릅니다.;
+
+; ===== 마무리 =====
+changeFigure:c086/explain.webp -left -next;
+리사:디스크 앞에서는 B-트리와 B+-트리, 긴 키 앞에서는 트라이. 상황을 보고 나무를 고르면 돼.;
+changeFigure:c010/explain.webp -right -next;
+진:배열에서 시작해 스택과 큐, 연결 리스트, 트리와 그래프, 정렬과 해싱까지. 자료구조의 여정을 모두 마쳤습니다.;
+changeFigure:c086/happy.webp -left -next;
+리사:퀴즈는 5문제 중에 {score}문제 맞혔네. 후후, 어디 볼까?;
+jumpLabel:seal_ok -when=score>=3;
+changeFigure:c086/basic.webp -left -next;
+리사:인장을 받으려면 세 문제는 맞혀야 해. 괜찮아, 책장은 늘 열려 있으니까 차 한 잔 하고 다시 오렴.;
+changeFigure:c009/basic.webp -right -next;
+벤티:바람은 도망가지 않아~ 노래 한 곡 듣고 다시 해 보자!;
+jumpLabel:lesson_end;
+label:seal_ok;
+changeFigure:c010/happy.webp -right -next;
+진:페보니우스 기사단을 대표하여, 그대가 몬드의 배움을 마쳤음을 인정합니다. 바람의 신이 그대를 인도하시길.;
+:인장첩의 네 번째 칸에 몬드 인장이 찍혔다.;
+changeFigure:c009/happy.webp -right -next;
+벤티:축하해! 순서를 지키되, 어디로든 갈 수 있는 것. 그게 자유고, 그게 네가 배운 구조야. 에헤~ 방금 좀 멋있었지?;
+changeFigure:c086/explain.webp -left -next;
+리사:다음은 지혜의 나라 수메르야. 세상의 기억을 통째로 담아 둔 세계수가 있대. 데이터베이스를 배우기에 딱 맞는 곳이지.;
+changeFigure:c010/explain.webp -right -next;
+진:오늘 배운 B+-트리가 그곳에서 다시 쓰일 겁니다. 부디 건강히 다녀오십시오.;
+label:lesson_end;
+setVar:lesson_ds_w20=score -global;
+end;

@@ -1,0 +1,157 @@
+; 자료구조 및 알고리즘 12주차 - 그래프의 표현과 탐색 (6장) (Horowitz C로 쓴 자료구조론 2판 6.1~6.2, 교재 281~307쪽)
+; 지역: r03 몬드 (자료구조 및 알고리즘) / 수업 id: ds_w12
+; 등장인물: c087 엠버, c009 벤티
+setVar:score=0;
+changeBg:r03.webp -next;
+:별을 품은 절벽. 발아래로 몬드의 언덕과 마을, 그 사이를 잇는 길이 한눈에 펼쳐진다.;
+changeFigure:c087/happy.webp -left -next;
+엠버:여기가 내가 제일 좋아하는 정찰 지점이야! 오늘은 저 길들을 전부 돌아볼 거야. 내게 맡겨!;
+changeFigure:c009/happy.webp -right -next;
+벤티:에헤~ 마을은 점, 길은 선. 점과 선을 이으면 그래프라는 노래가 되지~;
+changeFigure:c009/explain.webp -right -next;
+벤티:쾨니히스베르크라는 도시의 다리 일곱 개를 한 번씩만 건널 수 있을까? 오일러라는 사람이 이 질문에 답하면서 그래프가 태어났대.;
+
+; ===== 6.1 그래프의 용어 =====
+studyBoard:용어^뜻|그래프 G = (V, E)^정점의 집합 V와 간선의 집합 E|무방향 / 방향^(u, v)는 순서가 없음 / <u, v>는 u에서 v로 가는 간선|완전 그래프^가능한 간선이 모두 있는 그래프|차수^정점에 부속한 간선의 수. 방향이면 진입 차수와 진출 차수|경로와 사이클^이어진 정점들의 순서 / 처음과 끝이 같은 단순 경로|연결 요소^서로 이어진 최대의 부분 그래프 (방향이면 강력 연결 요소) -title=그래프의 용어 (6.1) -kind=table -note=정점 n개의 최대 간선 수: 무방향 n(n−1)/2, 방향 n(n−1);
+changeFigure:c087/sd_explain.webp -left -next;
+엠버:한 마을에 닿은 길의 수가 차수야. 모든 마을의 차수를 더하면 길의 수의 두 배! 길 하나를 양쪽 마을에서 한 번씩 세니까!;
+changeFigure:c009/sd_explain.webp -right -next;
+벤티:오일러의 답도 차수에 있어. 모든 간선을 한 번씩만 지나 제자리로 오려면, 연결되어 있고 모든 정점의 차수가 짝수여야 해.;
+studyBoard:close;
+studyBoard:^인접 행렬^인접 리스트|모양^n × n 표, 간선이 있으면 1^정점마다 이웃을 이은 체인|공간^O(n²)^O(n + e). 무방향이면 노드 2e개|간선 (i, j)가 있는지^O(1)^O(i의 차수)|모든 간선 살피기^O(n²)^O(n + e)|알맞은 때^간선이 빽빽할 때^간선이 드문드문할 때(희소) -title=그래프를 저장하는 방법 (6.1.3) -kind=table -note=n: 정점의 수, e: 간선의 수;
+엠버:무방향 그래프의 행렬은 대각선을 따라 접으면 똑같아. 그래서 위쪽 삼각형만 저장해도 돼!;
+changeFigure:c009/sd_basic.webp -right -next;
+벤티:방향 그래프에서 「나에게 오는 길」을 빨리 찾고 싶으면, 화살표를 거꾸로 적은 역인접 리스트를 하나 더 두면 되고~;
+changeFigure:c087/sd_thinking.webp -left -next;
+엠버:무방향 간선은 리스트에 두 번 적히잖아. 한 노드로 함께 쓰는 방법도 있는데, 그건 인접 다중 리스트라고 해.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+changeFigure:c087/sd_basic.webp -left -next;
+엠버:정점이 10개, 간선이 15개인 무방향 그래프를 인접 리스트로 만들었어.;
+getUserInput:q1_ans -title=헤더 배열을 뺀 리스트의 노드는 모두 몇 개? (숫자만) -answer=30|30개 -right=q1_right -wrong=q1_wrong -hint=간선 하나가 두 정점의 리스트에 모두 들어갑니다;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c087/sd_happy.webp -left -next;
+엠버:맞았어! 정찰 보고도 이렇게 정확하면 좋겠다!;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c087/sd_basic.webp -left -next;
+엠버:길 하나는 양쪽 마을의 안내판에 모두 적혀 있어. 힘내자!;
+label:q1_end;
+changeFigure:c009/sd_explain.webp -right -next;
+벤티:15 × 2 = 30개. 인접 행렬이라면 10 × 10으로 100칸이고. 듬성듬성한 그래프일수록 리스트가 유리해.;
+
+; ===== 6.2 깊이 우선 탐색 =====
+changeFigure:c087/happy.webp -left -next;
+엠버:자, 이제 탐험이야! 첫 번째 방법은 갈 수 있는 데까지 쭉 가 보는 거야!;
+studyBoard:void dfs(int v) {|  nodePointer w\;|  visited[v] = TRUE\;|  printf("%5d", v)\;|  for (w = graph[v]\; w\; w = w->link)|    if (!visited[w->vertex])|      dfs(w->vertex)\;|} -title=깊이 우선 탐색 DFS (프로그램 6.1) -kind=code -note=인접 리스트 O(n + e), 인접 행렬 O(n²). 스택(순환)을 사용 -visual=ds_w12/dfs;
+changeFigure:c087/sd_explain.webp -left -next;
+엠버:이웃 중에 안 가 본 곳이 있으면 바로 뛰어들어! 막히면 온 길로 되돌아와서 다른 이웃을 찾고. 미로 때랑 똑같지?;
+벤티:이건 트리의 전위 순회를 닮았어. 다만 그래프는 빙 돌아 제자리로 올 수 있으니 visited라는 표시가 꼭 필요해.;
+studyBoard:close;
+studyBoard:1. 시작 정점을 방문하고 큐에 넣는다|2. 큐에서 하나를 꺼내, 방문하지 않은 이웃을 모두 방문하고 큐에 넣는다|3. 큐가 빌 때까지 되풀이한다|가까운 정점부터 방문하므로, 간선의 수가 가장 적은 경로를 알 수 있다 -title=너비 우선 탐색 BFS (프로그램 6.2) -kind=note -note=인접 리스트 O(n + e), 인접 행렬 O(n²). 큐를 사용 -visual=ds_w12/bfs;
+벤티:너비 우선은 바람이 퍼지는 모양이야. 한 걸음 거리를 모두 스치고, 그다음 두 걸음 거리로. 급할 것 없잖아?;
+changeFigure:c087/sd_basic.webp -left -next;
+엠버:난 달리는 DFS, 벤티는 퍼지는 BFS! 그런데 둘 다 모든 길을 보니까 걸리는 시간은 똑같네!;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+엠버:간선이 0−1, 0−2, 1−3, 2−3, 3−4인 무방향 그래프야. 이웃은 번호가 작은 순서로 봐.;
+엠버:0에서 시작한 깊이 우선 탐색의 순서는?;
+choose:0 1 2 3 4:q2_wrong|0 1 3 4 2:q2_wrong|0 1 3 2 4:q2_right|0 2 3 1 4:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c087/sd_happy.webp -left -next;
+엠버:비행 시험보다 쉬웠지? 완벽해!;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c087/sd_basic.webp -left -next;
+엠버:3에 도착했을 때 안 가 본 이웃은 2와 4야. 작은 번호부터!;
+label:q2_end;
+changeFigure:c009/sd_explain.webp -right -next;
+벤티:0, 1, 3까지 간 다음 3의 이웃 2를 먼저, 돌아와서 4를 봐. 첫 보기는 너비 우선 탐색의 순서야.;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+changeFigure:c009/sd_basic.webp -right -next;
+벤티:이번엔 바람처럼 퍼져 볼까? 간선이 0−1, 0−4, 1−2, 4−3, 2−5, 3−5야. 0에서 너비 우선 탐색을 해.;
+getUserInput:q3_ans -title=마지막에 방문하는 정점은? (숫자만) -answer=5 -right=q3_right -wrong=q3_wrong -hint=0에서 가장 먼 정점을 찾아 보세요;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c009/sd_happy.webp -right -next;
+벤티:바람이 길을 알려 줬구나~ 정답이야!;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c009/sd_basic.webp -right -next;
+벤티:한 걸음 거리는 1과 4, 두 걸음 거리는 2와 3. 그럼 남은 하나는?;
+label:q3_end;
+changeFigure:c087/sd_explain.webp -left -next;
+엠버:순서는 0, 1, 4, 2, 3, 5야. 5는 0에서 세 걸음 떨어져 있어서 맨 나중이지.;
+
+; ===== 연결 요소와 신장 트리 =====
+studyBoard:연결 요소 찾기: 방문하지 않은 정점마다 dfs나 bfs를 다시 부른다. O(n + e)|신장 트리: 모든 정점을 잇는 트리. 간선은 정확히 n − 1개|탐색에 쓰인 간선(트리 간선)을 모으면 신장 트리가 된다|   → 깊이 우선 신장 트리, 너비 우선 신장 트리 -title=연결 요소와 신장 트리 (6.2.3, 6.2.4) -kind=note -note=신장 트리에 다른 간선을 하나 더하면 사이클이 정확히 하나 생김;
+엠버:마을 n개를 모두 잇는 데 필요한 길은 최소 n − 1개! 탐험하면서 처음 지나간 길만 남기면 딱 그만큼이야.;
+changeFigure:c009/sd_thinking.webp -right -next;
+벤티:dfs를 한 번 불렀는데 안 가 본 정점이 남았다면? 바다 건너 섬이 있다는 뜻이지. 섬마다 한 번씩 더 부르면 돼.;
+studyBoard:close;
+
+; ===== 이중결합 요소 =====
+studyBoard:단절점: 그 정점과 부속 간선을 없애면 그래프가 둘 이상으로 끊어지는 정점|이중결합 그래프: 단절점이 없는 연결 그래프|low(u) = u와 그 자손에서 역간선을 많아야 하나 써서 닿을 수 있는 가장 작은 dfn|u가 단절점인 조건|  u가 루트이면: 깊이 우선 신장 트리에서 자식이 둘 이상|  루트가 아니면: low(w) ≥ dfn(u)인 자식 w가 있음 -title=단절점과 이중결합 요소 (6.2.5) -kind=note -note=dfn: 깊이 우선 번호(방문 순서). 역간선: 방문했던 조상으로 가는 간선 -visual=ds_w12/artic;
+엠버:통신탑 하나가 고장 났을 때 연락이 끊기는 마을이 생기면, 그 탑이 단절점이야. 정찰 기사가 꼭 지켜야 하는 곳이지!;
+changeFigure:c009/sd_explain.webp -right -next;
+벤티:low는 「내 자손들이 나를 안 거치고 얼마나 위까지 올라갈 수 있나」야. 나보다 위로 못 가면, 내가 없을 때 끊기는 거고.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+엠버:정점이 12개이고 연결 요소가 3개인 그래프야. 연결 요소마다 신장 트리를 하나씩 만들었어.;
+getUserInput:q4_ans -title=신장 트리들의 간선은 모두 몇 개? (숫자만) -answer=9|9개 -right=q4_right -wrong=q4_wrong -hint=정점이 k개인 신장 트리의 간선은 k − 1개입니다;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c087/sd_happy.webp -left -next;
+엠버:대단해! 우리라면 금방 해낼 줄 알았어!;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c087/sd_basic.webp -left -next;
+엠버:섬마다 하나씩 줄어들어. 섬은 세 개!;
+label:q4_end;
+changeFigure:c009/sd_explain.webp -right -next;
+벤티:요소마다 정점보다 하나 적으니까 12 − 3 = 9개. 이 값이 「정점의 수 − 연결 요소의 수」야.;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c009/sd_basic.webp -right -next;
+벤티:마지막 노래야. 깊이 우선 신장 트리에서 루트가 아닌 u의 dfn이 4이고, u의 두 자식의 low가 4와 1이래.;
+벤티:u는 단절점일까?;
+choose:아니다, 자식이 둘이므로:q5_wrong|그렇다, low가 dfn(u) 이상인 자식이 있으므로:q5_right|아니다, low가 1인 자식이 있으므로:q5_wrong|알 수 없다, 역간선의 수를 모르므로:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c009/sd_happy.webp -right -next;
+벤티:에헤~ 노래 한 곡 값으로 충분한 답이야!;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c009/sd_basic.webp -right -next;
+벤티:자식 하나라도 나를 거쳐야만 위로 갈 수 있다면, 내가 없을 때 그 아이는 끊기겠지?;
+label:q5_end;
+changeFigure:c087/sd_explain.webp -left -next;
+엠버:low가 4인 자식 쪽은 u보다 위로 갈 길이 없어. 그래서 u가 사라지면 그 자식의 마을이 통째로 고립돼.;
+
+; ===== 마무리 =====
+changeFigure:c087/explain.webp -left -next;
+엠버:정리! 인접 행렬은 O(n²) 공간에 간선 확인 O(1), 인접 리스트는 O(n + e). 희소 그래프는 리스트!;
+changeFigure:c009/explain.webp -right -next;
+벤티:깊이 우선은 스택, 너비 우선은 큐. 신장 트리는 간선 n − 1개. 단절점은 low와 dfn으로 찾기~;
+changeFigure:c087/happy.webp -left -next;
+엠버:퀴즈는 5문제 중에 {score}문제 맞혔어! 오늘 정찰은 대성공이야!;
+changeFigure:c009/basic.webp -right -next;
+벤티:다음엔 측량사와 유격대장이 길에 「거리」를 매겨 줄 거야. 바람은 거리를 안 재지만, 사람은 재야 하니까~;
+setVar:lesson_ds_w12=score -global;
+end;

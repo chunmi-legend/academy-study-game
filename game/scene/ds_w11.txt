@@ -1,0 +1,157 @@
+; 자료구조 및 알고리즘 11주차 - 선택 트리, 포리스트, 분리 집합 (5장) (Horowitz C로 쓴 자료구조론 2판 5.8~5.11, 교재 255~279쪽)
+; 지역: r03 몬드 (자료구조 및 알고리즘) / 수업 id: ds_w11
+; 등장인물: c094 모나, c090 피슬
+setVar:score=0;
+changeBg:r03.webp -next;
+:몬드성 뒤편의 별 관측대. 망원경 옆에 빈 샐러드 접시가 놓여 있고, 까마귀 한 마리가 난간에 앉아 있다.;
+changeFigure:c094/happy.webp -left -next;
+모나:네가 올 것은 이미 별이 알려 줬어. 위대한 점성술사 모나 님께서 직접 짚어 주지!;
+changeFigure:c090/happy.webp -right -next;
+피슬:짐은 단죄의 황녀 피슬이니라! 심연의 나뭇가지들이 오늘 밤 그대를 시험하리라!;
+:까마귀 오즈가 헛기침을 한다. 「아가씨께서는 『만나서 반갑고 오늘은 트리를 더 배운다』는 말씀이십니다.」;
+
+; ===== 5.8 선택 트리 =====
+changeFigure:c094/explain.webp -left -next;
+모나:정렬된 줄이 여덟 개 있고, 하나로 합쳐야 한다고 해 봐. 맨 앞 여덟 개 중 제일 작은 걸 매번 고르면 되지. 비교 일곱 번씩.;
+changeFigure:c094/basic.webp -left -next;
+모나:하지만 일곱 번씩은 비효율적이야. 별점 값도 아껴 써야 하는데… 아니, 아무것도 아니야! 토너먼트를 쓰면 돼.;
+studyBoard:완전 이진 트리의 리프에 각 런의 맨 앞 키를 놓는다|부모에는 두 자식 중 더 작은 키(승자)를 적는다 → 루트가 전체의 최솟값|승자를 내보내고 그 런의 다음 키를 리프에 넣은 뒤, 그 길만 다시 겨룬다 → O(log k)|처음 트리를 만드는 시간 O(k) -title=승자 트리 (5.8.2) -kind=note -note=런: 정렬된 순서열. 런이 k개, 전체 레코드가 n개면 합병 시간 O(n log k) -visual=ds_w11/winner;
+changeFigure:c090/sd_explain.webp -right -next;
+피슬:여덟 군단의 선봉이 결투하여, 가장 작은 숙명을 지닌 자만이 왕좌에 오르느니라!;
+:「작은 키가 이겨서 위로 올라간다는 뜻입니다. 승자가 나온 줄만 다시 겨루면 되고요.」;
+studyBoard:^승자 트리^패자 트리|노드에 적는 것^이긴 쪽^진 쪽 (전체 승자는 루트 위의 0번 노드에)|다시 겨룰 상대^형제 노드를 찾아가 비교^부모에 적힌 패자와 비교|좋은 점^이해하기 쉬움^형제를 볼 필요가 없어 더 간단하고 빠름 -title=승자 트리와 패자 트리 (5.8.3) -kind=table -note=8개의 런이면 다시 겨루는 비교는 둘 다 3번;
+changeFigure:c094/sd_explain.webp -left -next;
+모나:올라가는 승자가 만날 상대는 「지난번에 그 자리에서 진 쪽」이잖아. 그러니 진 쪽을 적어 두면 부모만 보면서 올라갈 수 있어.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+changeFigure:c094/sd_basic.webp -left -next;
+모나:런이 16개인 승자 트리야. 승자 하나를 내보내고 트리를 고치려면 몇 번 비교해야 할까?;
+getUserInput:q1_ans -title=비교 횟수는? (숫자만) -answer=4|4번 -right=q1_right -wrong=q1_wrong -hint=리프에서 루트까지의 길이만큼입니다;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c090/sd_happy.webp -right -next;
+피슬:훌륭하도다! 그대의 눈에도 숙명의 계단이 보였구나!;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c094/sd_basic.webp -left -next;
+모나:16개를 둘씩 겨뤄 하나가 남을 때까지, 몇 라운드인지 세어 봐.;
+label:q1_end;
+changeFigure:c094/sd_explain.webp -left -next;
+모나:log₂16은 4. 하나하나 다 비교하는 15번과 견주면 차이가 크지. 전체 n개면 O(n log k)가 되고.;
+
+; ===== 5.9 포리스트 =====
+studyBoard:포리스트: 서로 겹치지 않는 트리들의 집합. 트리에서 루트를 떼면 포리스트가 됨|이진 트리로 바꾸기: 트리마다 왼쪽 자식 − 오른쪽 형제로 바꾸고|   루트들을 오른쪽 링크로 차례로 잇는다|전위 순회와 중위 순회의 결과는 바꾼 이진 트리와 서로 같다 -title=포리스트 (5.9) -kind=note -note=이진 트리의 후위, 레벨 순서 순회는 포리스트의 것과 다를 수 있음;
+changeFigure:c090/sd_explain.webp -right -next;
+피슬:숲이란 왕을 잃은 나무들의 연합! 허나 왕들이 형제의 맹세를 맺으면 하나의 거대한 나무가 되리니!;
+:「루트들을 형제로 여기고 오른쪽으로 이으면 이진 트리 하나가 된다는 말씀입니다.」;
+모나:9주차에 루트의 오른쪽이 늘 비어 있다고 했지? 바로 그 빈자리에 다음 트리를 다는 거야. 낭비가 없어. 아주 마음에 들어.;
+studyBoard:close;
+
+; ===== 5.10 분리 집합 =====
+studyBoard:int simpleFind(int i) {|  for (\; parent[i] >= 0\; i = parent[i]) \;|  return i\;|}|void simpleUnion(int i, int j) {   /* i와 j는 루트 */|  parent[i] = j\;|} -title=합집합과 탐색, 단순한 방법 (프로그램 5.19) -kind=code -note=parent가 음수면 루트. 집합의 이름은 루트의 번호로 대신함 -visual=ds_w11/union;
+모나:서로 겹치지 않는 집합을 트리로 나타내. 특이한 점은 자식이 부모를 가리킨다는 것. 누구 편인지 물으면 위로만 가면 되니까.;
+피슬:두 왕국의 통합은 한 왕이 다른 왕 앞에 무릎을 꿇는 것으로 족하니라!;
+:「루트의 부모만 바꾸면 합집합이 끝난다는 뜻입니다. 백성은 그대로 두고요.」;
+studyBoard:close;
+studyBoard:단순한 방법의 약점: union(0,1), union(1,2), … 이면 한 줄로 늘어선 변질 트리|   → find(0)을 n번 하면 모두 O(n²)|가중 규칙: 노드가 적은 트리를 많은 트리 아래에 붙인다|   루트의 parent에 −(노드의 수)를 적어 둠|붕괴 규칙: find가 지나온 노드를 모두 루트의 자식으로 바꾼다 -title=가중 규칙과 붕괴 규칙 (5.10.2) -kind=note -note=가중 규칙만 써도 레벨은 ⌊log₂ m⌋ + 1을 넘지 않음 (m: 노드 수) -visual=ds_w11/collapse;
+모나:작은 집을 큰 집 밑에 넣으면 대부분의 식구는 그대로고, 작은 집 식구만 한 층 내려가. 한 층 내려갈 때마다 집이 두 배 이상이 되니 log n이야.;
+모나:붕괴 규칙은 한 번 찾아간 김에 지름길을 내 두는 거야. 둘을 함께 쓰면 한 번의 연산이 거의 상수 시간이 돼.;
+changeFigure:c090/sd_basic.webp -right -next;
+피슬:8주차의 동치 부류도 이 술법으로 처리할 수 있느니라. 쌍 (i, j)마다 find를 두 번, 뿌리가 다르면 union!;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+changeFigure:c094/sd_basic.webp -left -next;
+모나:0부터 7까지 혼자인 집합 여덟 개야. 가중 규칙으로 union을 되풀이해 하나로 만들었어.;
+getUserInput:q2_ans -title=만들어진 트리의 높이는 최대 얼마일까? 루트의 레벨은 1. (숫자만) -answer=4 -right=q2_right -wrong=q2_wrong -hint=⌊log₂ 8⌋ + 1;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c094/sd_happy.webp -left -next;
+모나:맞아! 별도 네 편이고, 나도 네 편이야!;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c094/sd_basic.webp -left -next;
+모나:같은 크기끼리 합칠 때만 높이가 하나 늘어. 1, 2, 4, 8로 커지는 걸 그려 봐.;
+label:q2_end;
+changeFigure:c094/sd_explain.webp -left -next;
+모나:1개짜리 둘을 합치면 높이 2, 2개짜리 둘이면 3, 4개짜리 둘이면 4. 이게 가장 나쁜 경우야.;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+changeFigure:c090/sd_basic.webp -right -next;
+피슬:들으라! parent 배열이 0번부터 −5, 0, 1, 2, 0, −2, 5이니라. 붕괴 규칙으로 find(3)을 행하였다!;
+:「parent[0]은 −5, parent[1]은 0, parent[2]는 1, parent[3]은 2, parent[4]는 0이라는 말씀입니다.」;
+changeFigure:c094/sd_basic.webp -left -next;
+모나:그 뒤 parent[2]와 parent[3]의 값은?;
+choose:1과 2:q3_wrong|1과 0:q3_wrong|−1과 0:q3_wrong|0과 0:q3_right;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c090/sd_happy.webp -right -next;
+피슬:오오, 진실을 꿰뚫는 자여! 짐의 이름으로 그대를 칭송하노라!;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c090/sd_basic.webp -right -next;
+피슬:지나온 자는 모두 왕의 직속이 되느니라. 하나도 빠짐없이!;
+label:q3_end;
+changeFigure:c094/sd_explain.webp -left -next;
+모나:3에서 2, 1, 0으로 올라갔으니 길에 있던 3, 2, 1이 모두 루트 0의 자식이 돼. 1은 원래 0의 자식이라 그대로고.;
+
+; ===== 5.11 이진 트리의 개수 =====
+studyBoard:b₀ = 1,   bₙ = b₀bₙ₋₁ + b₁bₙ₋₂ + … + bₙ₋₁b₀|bₙ = C(2n, n) / (n + 1)|n = 1, 2, 3, 4, 5 → 1, 2, 5, 14, 42 -title=서로 다른 이진 트리의 수 (5.11) -kind=formula -note=스택 순열의 수, n + 1개 행렬의 곱셈 순서의 수와 같은 카탈란 수;
+모나:노드 n개로 만들 수 있는 이진 트리의 모양은 몇 가지일까? 루트를 빼고 왼쪽에 i개, 오른쪽에 나머지를 나누는 모든 경우를 더하면 돼.;
+changeFigure:c090/sd_explain.webp -right -next;
+피슬:전위를 1, 2, 3으로 고정하면 중위의 순서마다 하나의 나무가 태어나고, 그것은 곧 스택이 토해 내는 순서와 같으니라!;
+:「5주차의 스택 순열이 1, 2, 5, 14였던 것과 같은 수라는 뜻입니다. 5주차 노트를 다시 보시면 좋습니다.」;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+changeFigure:c094/sd_basic.webp -left -next;
+모나:노드가 4개일 때 서로 다른 이진 트리의 수를 점화식으로 구해 봐.;
+getUserInput:q4_ans -title=몇 개? (숫자만) -answer=14|14개 -right=q4_right -wrong=q4_wrong -hint=b₀b₃ + b₁b₂ + b₂b₁ + b₃b₀;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c094/sd_happy.webp -left -next;
+모나:훌륭해! 이 정도면 점성술에도 소질이 있겠어. 수강료는… 샐러드 한 접시면 돼.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c094/sd_basic.webp -left -next;
+모나:b₀은 1, b₁은 1, b₂는 2, b₃은 5야. 넷을 순서대로 짝지어 더해 봐.;
+label:q4_end;
+changeFigure:c094/sd_explain.webp -left -next;
+모나:5 + 2 + 2 + 5 = 14. 공식으로는 C(8, 4) / 5 = 70 / 5 = 14고.;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c090/sd_basic.webp -right -next;
+피슬:최후의 심판이니라! 합집합과 탐색에 대한 진술 중 거짓을 고하는 것을 골라라!;
+choose:가중 규칙은 노드가 적은 트리를 많은 트리 아래에 붙인다:q5_wrong|붕괴 규칙은 union을 할 때 두 트리를 모두 펼친다:q5_right|루트의 parent에는 음수를 저장한다:q5_wrong|단순한 합집합만 쓰면 트리가 한 줄로 늘어날 수 있다:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c090/sd_happy.webp -right -next;
+피슬:거짓은 단죄되었도다! 오즈, 축포를!;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c094/sd_basic.webp -left -next;
+모나:두 규칙이 각각 어느 연산에 쓰이는지 떠올려 봐. 하나는 합칠 때, 하나는 찾을 때.;
+label:q5_end;
+:「붕괴 규칙은 find에서 지나온 길의 노드만 루트에 붙입니다. 가중 규칙이 union의 규칙이고요.」;
+
+; ===== 마무리 =====
+changeFigure:c094/explain.webp -left -next;
+모나:승자 트리는 k개의 런을 O(n log k)로 합쳐. 분리 집합은 가중 규칙과 붕괴 규칙. 이진 트리의 수는 카탈란 수!;
+changeFigure:c090/explain.webp -right -next;
+피슬:포리스트는 왕들을 오른쪽으로 이으면 이진 트리가 되고, 전위와 중위의 순서는 변치 않느니라!;
+changeFigure:c094/happy.webp -left -next;
+모나:퀴즈는 5문제 중에 {score}문제 맞혔어. 별이 말한 그대로네. 진짜야!;
+:오즈가 날개를 편다. 「다음 수업은 바람을 타고 그래프를 여행하신다고 합니다. 아가씨도 응원하고 계십니다.」;
+setVar:lesson_ds_w11=score -global;
+end;

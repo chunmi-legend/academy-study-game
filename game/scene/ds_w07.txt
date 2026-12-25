@@ -1,0 +1,165 @@
+; 자료구조 및 알고리즘 7주차 - 연결 리스트 1, 체인과 원형 리스트 (4장) (Horowitz C로 쓴 자료구조론 2판 4.1~4.5, 교재 155~184쪽)
+; 지역: r03 몬드 (자료구조 및 알고리즘) / 수업 id: ds_w07
+; 등장인물: c088 바바라, c098 로자리아
+setVar:score=0;
+changeBg:r03.webp -next;
+:페보니우스 대성당. 성가대가 손에 손을 잡고 한 줄로 서서 노래를 연습하고 있다.;
+changeFigure:c088/happy.webp -left -next;
+바바라:어서 오세요! 치유사 바바라예요. 오늘도 힘내서 공부해요!;
+changeFigure:c098/basic.webp -right -next;
+로자리아:로자리아. 야근은 사양이니까 빨리 끝내자고. 시험에 나오는 것만 말할게.;
+changeFigure:c088/explain.webp -left -next;
+바바라:저기 성가대를 보세요. 자리가 정해진 게 아니라 옆 사람의 손만 잡고 있죠? 오늘 배울 연결 리스트가 바로 저 모습이에요!;
+
+; ===== 4.1 단순 연결 리스트 =====
+studyBoard:^배열 (순차 표현)^연결 리스트 (연결 표현)|메모리 위치^순서대로 붙어 있음^아무 데나 흩어져 있음|다음 항목 찾기^번호로 계산^링크를 따라감|i번째 읽기^O(1)^O(i), 처음부터 따라가야 함|알려진 위치에 삽입, 삭제^O(n), 뒤를 모두 이동^O(1), 링크만 바꿈|공간^미리 정한 만큼^필요할 때마다, 링크 공간이 더 듦 -title=배열과 연결 리스트 (4.1) -kind=table -note=노드(node) = 데이터 필드 + 링크 필드. 링크는 다음 노드의 주소;
+changeFigure:c098/sd_explain.webp -right -next;
+로자리아:이 표가 오늘의 절반이야. 배열은 찾기가 빠르고, 리스트는 끼우고 빼기가 빠르다. 이유까지 외워.;
+changeFigure:c088/sd_basic.webp -left -next;
+바바라:손만 놓았다가 새 친구의 손을 잡으면 되니까, 뒤에 선 사람들은 움직이지 않아도 되는 거예요!;
+changeFigure:c098/sd_thinking.webp -right -next;
+로자리아:단, 조건이 있어. 끼울 자리를 이미 알고 있을 때 O(1)이야. 자리를 찾는 시간까지 넣으면 O(n)이고. 여기서 많이 틀리지.;
+studyBoard:close;
+
+; ===== 4.2 C에서의 체인 =====
+studyBoard:typedef struct listNode *listPointer\;|typedef struct listNode { char data[4]\; listPointer link\; } listNode\;||/* x 뒤에 새 노드 temp를 삽입 */|temp = malloc(sizeof(*temp))\;|strcpy(temp->data, "DOG")\;|temp->link = x->link\;      /* 1. 새 노드가 뒷사람의 손을 잡고 */|x->link = temp\;            /* 2. 앞사람이 새 노드의 손을 잡음 */ -title=노드의 선언과 삽입 (4.2) -kind=code -note=체인: 마지막 노드의 링크가 NULL인 단순 연결 리스트 -visual=ds_w07/insert;
+changeFigure:c088/sd_explain.webp -left -next;
+바바라:자기 참조 구조로 노드를 만들어요. 새 친구가 먼저 뒷사람 손을 잡고, 그다음에 앞사람이 새 친구 손을 잡아요.;
+changeFigure:c098/sd_explain.webp -right -next;
+로자리아:두 줄의 순서를 바꾸면 안 돼. 앞사람이 손을 먼저 놓으면 뒷줄 전체를 잃어버리니까. 순서 문제, 단골이야.;
+studyBoard:close;
+studyBoard:void delete(listPointer *first, listPointer trail, listPointer x) {|  if (trail) trail->link = x->link\;|  else *first = (*first)->link\;     /* 첫 노드를 지울 때 */|  free(x)\;|} -title=노드의 삭제 (프로그램 4.3) -kind=code -note=trail은 x의 바로 앞 노드. x가 첫 노드이면 trail은 NULL -visual=ds_w07/delete;
+바바라:뺄 때는 앞사람이 한 명을 건너뛰어 그다음 사람의 손을 잡아요. 그래서 바로 앞 노드를 꼭 알아야 해요.;
+changeFigure:c098/sd_basic.webp -right -next;
+로자리아:first를 이중 포인터로 받는 까닭, 물어볼 만하지. 첫 노드가 지워지면 first의 값 자체를 바꿔야 하거든.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+changeFigure:c098/sd_explain.webp -right -next;
+로자리아:x가 가리키는 노드 뒤에 temp를 끼우는 코드야. 올바른 순서를 골라.;
+choose:x->link = temp 다음에 temp->link = x->link:q1_wrong|temp = x->link 다음에 x = temp:q1_wrong|temp->link = x->link 다음에 x->link = temp:q1_right|x->link = temp->link 다음에 temp->link = x:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c098/sd_happy.webp -right -next;
+로자리아:흠, 제법이네. 이대로면 야근은 없겠어.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c088/sd_basic.webp -left -next;
+바바라:괜찮아요! 새 친구가 먼저 손을 잡는 장면을 떠올려 봐요!;
+label:q1_end;
+changeFigure:c098/sd_explain.webp -right -next;
+로자리아:첫 번째 보기대로 하면 temp가 자기 자신을 가리켜. 뒤쪽은 영영 잃어버리고, 끝없이 도는 고리가 생기지.;
+
+; ===== 4.3 연결 스택과 큐 =====
+studyBoard:^넣기^빼기^공백|연결 스택^새 노드의 link = top, top = 새 노드^top = top의 link^top == NULL|연결 큐^rear의 link = 새 노드, rear = 새 노드^front = front의 link^front == NULL -title=연결 스택과 연결 큐 (4.3) -kind=table -note=배열과 달리 가득 찰 일이 없고, 여러 개가 있어도 원소를 옮기지 않음;
+changeFigure:c088/sd_explain.webp -left -next;
+바바라:스택과 큐도 손잡기로 만들 수 있어요. 스택의 톱은 리스트의 맨 앞, 큐의 front도 맨 앞, rear는 맨 뒤예요!;
+changeFigure:c098/sd_thinking.webp -right -next;
+로자리아:큐의 front를 맨 뒤에 두면 안 되냐고? 안 돼. 뒤에서 빼려면 바로 앞 노드가 필요한데, 뒤로 가는 링크가 없잖아.;
+changeFigure:c088/sd_basic.webp -left -next;
+바바라:큐가 비어 있을 때는 넣기 전에 한 가지를 더 살펴야 해요. rear가 없으니까 front가 새 노드를 가리키게 해야 하거든요.;
+studyBoard:close;
+
+; ===== 4.4 다항식과 원형 리스트 =====
+changeFigure:c088/explain.webp -left -next;
+바바라:3주차의 다항식도 노드에 계수, 지수, 링크를 담아 이을 수 있어요. 더하는 방법은 그때와 똑같은 두 줄 훑기고요.;
+studyBoard:계수 덧셈의 횟수: 0 이상 min(m, n) 이하|지수 비교의 횟수: m + n − 1 이하   (비교할 때마다 적어도 한 항이 지나감)|새 노드의 수: m + n 이하 -title=다항식 덧셈의 비용 (4.4.2) -kind=note -note=항이 m개, n개일 때 전체 O(m + n);
+changeFigure:c098/sd_explain.webp -right -next;
+로자리아:다 쓴 다항식은 노드를 돌려줘야 해. 그런데 하나씩 free하면 길이만큼 걸리지. 그래서 원형 리스트를 쓰는 거야.;
+studyBoard:원형 리스트: 마지막 노드의 링크가 NULL이 아니라 첫 노드를 가리킴|가용 공간 리스트(avail): 쓰고 난 노드를 모아 둔 체인, 다시 쓸 때 여기서 꺼냄|헤더 노드: 데이터가 없는 맨 앞의 노드. 빈 리스트를 따로 처리하지 않아도 됨|last를 기억하면: 맨 앞에 삽입 O(1), 맨 뒤에 삽입 O(1) -title=원형 리스트와 가용 공간 리스트 (4.4.3) -kind=note -note=원형으로 만들면 리스트 전체를 avail에 돌려주는 일이 O(1) -visual=ds_w07/circ;
+changeFigure:c088/sd_happy.webp -left -next;
+바바라:동그랗게 손을 잡으면 마지막 사람 옆이 바로 첫 번째 사람이에요! 그래서 last 하나만 알면 앞뒤를 모두 알 수 있어요.;
+로자리아:first를 기억하면 마지막 노드를 찾느라 한 바퀴를 돌아야 해. 원형에서는 last를 기억한다. 서술형으로 나올 만한 대목이지.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+changeFigure:c088/sd_explain.webp -left -next;
+바바라:원형 리스트에서 첫 노드만 가리키는 포인터가 있어요. 맨 앞에 새 노드를 넣으면 시간이 얼마나 걸릴까요?;
+choose:O(1), 첫 노드를 알고 있으므로:q2_wrong|O(n), 마지막 노드의 링크를 고치려고 끝까지 가야 하므로:q2_right|O(log n), 반씩 줄여 찾으므로:q2_wrong|O(n²), 모든 노드를 비교하므로:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c088/sd_happy.webp -left -next;
+바바라:정답이에요! 바바라가 응원한 보람이 있네요!;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c088/sd_basic.webp -left -next;
+바바라:어라, 조금 지치셨나요? 마지막 사람도 새 첫 번째 사람의 손을 다시 잡아야 한다는 걸 떠올려요!;
+label:q2_end;
+changeFigure:c098/sd_explain.webp -right -next;
+로자리아:그래서 last를 기억하는 거야. last의 다음이 첫 노드니까, 두 링크만 바꾸면 끝나.;
+
+; ===== 4.5 리스트의 뒤집기 =====
+studyBoard:listPointer invert(listPointer lead) {|  listPointer middle = NULL, trail\;|  while (lead) {|    trail = middle\;          /* 지나온 노드 */|    middle = lead\;           /* 이번에 돌릴 노드 */|    lead = lead->link\;       /* 다음 노드를 미리 잡아 둠 */|    middle->link = trail\;    /* 링크를 거꾸로 */|  }|  return middle\;|} -title=체인을 거꾸로 만들기 (프로그램 4.16) -kind=code -note=포인터 3개로 제자리에서 뒤집음. O(length) -visual=ds_w07/invert;
+로자리아:이건 코드째로 외워. 빈칸 문제로 나오기 딱 좋으니까. lead를 먼저 옮기고 나서 링크를 돌리는 순서가 핵심이야.;
+changeFigure:c088/sd_basic.webp -left -next;
+바바라:세 사람이 나란히 걸으면서, 가운데 사람이 뒤를 돌아보는 거예요. 앞사람을 미리 잡아 두지 않으면 길을 잃고요!;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+changeFigure:c098/sd_basic.webp -right -next;
+로자리아:체인이 A, B, C, D 순서야. invert의 while 반복을 정확히 두 번 마쳤어. lead는 어디를 가리킬까?;
+getUserInput:q3_ans -title=노드의 이름을 쓰세요. -answer=C|c -right=q3_right -wrong=q3_wrong -hint=반복할 때마다 lead는 다음 노드로 한 칸 갑니다;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c098/sd_happy.webp -right -next;
+로자리아:맞아. 군더더기 없는 답이네.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c088/sd_basic.webp -left -next;
+바바라:처음에 lead는 A였어요. 한 번 돌면 B, 또 한 번 돌면?;
+label:q3_end;
+changeFigure:c098/sd_explain.webp -right -next;
+로자리아:이때 middle은 B, trail은 A야. B의 링크는 A로, A의 링크는 NULL로 이미 돌아가 있고.;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+changeFigure:c088/sd_explain.webp -left -next;
+바바라:항이 5개인 다항식과 3개인 다항식을 더해요. 지수가 같은 항은 하나도 없고요.;
+getUserInput:q4_ans -title=결과를 담을 새 노드는 몇 개 필요할까요? 헤더는 빼고요. (숫자만) -answer=8|8개 -right=q4_right -wrong=q4_wrong -hint=합쳐지는 항이 없습니다;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c088/sd_happy.webp -left -next;
+바바라:맞았어요! 짝이 없으니까 여덟 항이 모두 그대로 나와요!;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c088/sd_basic.webp -left -next;
+바바라:괜찮아요. 합쳐지는 항이 하나도 없다는 것부터 다시 생각해 봐요!;
+label:q4_end;
+changeFigure:c098/sd_explain.webp -right -next;
+로자리아:그래서 새 노드는 최대 m + n개. 반대로 한쪽의 지수가 모두 다른 쪽에도 있으면 계수 덧셈이 min(m, n)번 일어나고.;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+로자리아:마지막. 단순 연결 리스트에 대한 설명으로 틀린 것 하나만 골라.;
+choose:노드가 메모리에 붙어 있지 않아도 된다:q5_wrong|i번째 노드를 찾으려면 처음부터 따라가야 한다:q5_wrong|삭제하려면 앞 노드를 알아야 한다:q5_wrong|연결 큐는 rear에서 빼고 front에 넣는 것이 가장 효율적이다:q5_right;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c098/sd_happy.webp -right -next;
+로자리아:좋아. 오늘은 정시 퇴근이다.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c098/sd_basic.webp -right -next;
+로자리아:뒤로 가는 링크가 없다는 걸 생각해. 다시.;
+label:q5_end;
+changeFigure:c088/sd_explain.webp -left -next;
+바바라:rear에서 빼려면 그 앞 노드를 찾아 끝까지 가야 해서 O(n)이에요. 그래서 넣기는 rear, 빼기는 front!;
+
+; ===== 마무리 =====
+changeFigure:c098/explain.webp -right -next;
+로자리아:핵심만. 끼울 자리를 알면 삽입과 삭제는 O(1), i번째 접근은 O(n). 삽입은 새 노드의 링크부터. 원형은 last를 기억.;
+changeFigure:c088/explain.webp -left -next;
+바바라:뒤집기는 포인터 세 개로 O(n), 다 쓴 노드는 가용 공간 리스트로! 헤더 노드가 있으면 빈 리스트도 똑같이 처리할 수 있어요.;
+changeFigure:c088/happy.webp -left -next;
+바바라:퀴즈는 5문제 중에 {score}문제 맞혔어요! 정말 잘하셨어요!;
+changeFigure:c098/basic.webp -right -next;
+로자리아:다음 시간은 성당의 조제가 맡는대. 양손을 다 잡는 이중 연결 리스트야. 그 사람 농담에 휘말리지 않게 조심하고.;
+setVar:lesson_ds_w07=score -global;
+end;

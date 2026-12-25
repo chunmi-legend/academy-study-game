@@ -1,0 +1,175 @@
+{
+  "lessonId": "ds_w07",
+  "regionId": "r03",
+  "title": "7주차 연결 리스트 1, 체인과 원형 리스트 (4장)",
+  "summary": [
+    {
+      "id": "ds07-note-1",
+      "topic": "체인의 삽입과 삭제",
+      "points": [
+        "연결 리스트의 노드는 {{데이터}} 필드와 {{링크}} 필드로 이루어진다.",
+        "x 뒤의 삽입: temp->link = {{x->link}}; 다음에 x->link = {{temp}};",
+        "삭제에는 {{바로 앞 노드}}가 필요하며 trail->link = {{x->link}}로 건너뛴다.",
+        "위치를 알 때 삽입과 삭제는 {{O(1)}}, i번째 노드를 찾는 일은 {{O(n)}}이다."
+      ],
+      "examKeywords": [
+        "노드 = 데이터 + 링크",
+        "링크만 변경 O(1)",
+        "i번째 접근 O(n)"
+      ]
+    },
+    {
+      "id": "ds07-note-2",
+      "topic": "연결 스택과 큐, 원형 리스트",
+      "points": [
+        "연결 큐에서 빼는 쪽 front는 리스트의 {{맨 앞}}에 두어야 O(1)이다.",
+        "원형 리스트는 마지막 노드의 링크가 {{첫 노드}}를 가리킨다.",
+        "원형 리스트에서 {{last}}를 기억하면 맨 앞과 맨 뒤의 삽입이 모두 {{O(1)}}이다.",
+        "쓰고 난 노드를 모아 둔 체인을 {{가용 공간 리스트(avail)}}라 하고, 원형 리스트 전체를 돌려주는 시간은 {{O(1)}}이다."
+      ],
+      "examKeywords": [
+        "top은 맨 앞",
+        "빼기는 front",
+        "last를 기억",
+        "avail"
+      ]
+    },
+    {
+      "id": "ds07-note-3",
+      "topic": "뒤집기와 다항식",
+      "points": [
+        "invert의 반복: trail = middle; middle = {{lead}}; lead = {{lead->link}}; middle->link = {{trail}};",
+        "다항식 덧셈의 계수 덧셈은 최대 {{min(m, n)}}번, 새 노드는 최대 {{m + n}}개이다."
+      ],
+      "examKeywords": [
+        "lead, middle, trail",
+        "제자리",
+        "O(m + n)"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "ds07-q01",
+      "type": "short",
+      "topic": "삽입 코드의 빈칸",
+      "prompt": "[기입형] 포인터 x가 가리키는 노드 뒤에 temp를 삽입하는 코드가 「temp->link = ( ㉠ ); x->link = temp;」일 때 ㉠을 쓰시오.",
+      "canonicalAnswer": "x->link",
+      "acceptedAnswers": [
+        "x->link",
+        "x->link;"
+      ],
+      "hint": "새 노드가 x의 다음 노드를 먼저 가리켜야 합니다.",
+      "explanation": "이 줄을 나중에 실행하면 x의 다음 노드를 잃어버립니다.",
+      "keywords": [
+        "링크 변경의 순서"
+      ]
+    },
+    {
+      "id": "ds07-q02",
+      "type": "short",
+      "topic": "뒤집기의 빈칸",
+      "prompt": "[기입형] invert의 반복문이 「trail = middle; middle = lead; ( ㉠ ); middle->link = trail;」일 때 ㉠을 쓰시오.",
+      "canonicalAnswer": "lead = lead->link",
+      "acceptedAnswers": [
+        "lead = lead->link",
+        "lead=lead->link",
+        "lead = lead->link;"
+      ],
+      "hint": "링크를 돌리기 전에 다음 노드를 잡아 두어야 합니다.",
+      "explanation": "middle->link를 바꾸면 다음 노드로 가는 길이 사라지므로 그 전에 lead를 옮깁니다.",
+      "keywords": [
+        "lead = lead->link"
+      ]
+    },
+    {
+      "id": "ds07-q03",
+      "type": "short",
+      "topic": "가용 공간 리스트",
+      "prompt": "[기입형] 사용이 끝난 노드를 모아 두었다가 새 노드가 필요할 때 malloc 대신 꺼내 쓰는 체인의 이름을 쓰시오.",
+      "canonicalAnswer": "가용 공간 리스트",
+      "acceptedAnswers": [
+        "가용 공간 리스트",
+        "avail 리스트",
+        "avail",
+        "가용 리스트"
+      ],
+      "hint": "교재에서는 avail이라는 포인터로 가리킵니다.",
+      "explanation": "getNode가 꺼내고 retNode가 돌려줍니다.",
+      "keywords": [
+        "avail"
+      ]
+    },
+    {
+      "id": "ds07-q04",
+      "type": "choice",
+      "topic": "배열과 연결 리스트의 선택",
+      "prompt": "연결 리스트보다 배열이 알맞은 경우는?",
+      "options": [
+        "중간 삽입이 잦은 경우",
+        "크기를 미리 알 수 없는 경우",
+        "k번째 원소를 자주 읽는 경우",
+        "두 리스트를 이어 붙이는 일이 잦은 경우"
+      ],
+      "answerIndex": 2,
+      "explanation": "배열은 주소 계산으로 O(1)에 읽지만 연결 리스트는 처음부터 k번 따라가야 합니다.",
+      "keywords": [
+        "임의 접근 O(1)"
+      ]
+    },
+    {
+      "id": "ds07-q05",
+      "type": "choice",
+      "topic": "연결 스택",
+      "prompt": "연결 스택의 push에서 새 노드 temp에 대해 해야 할 일은?",
+      "options": [
+        "temp->link = NULL; top->link = temp;",
+        "temp->link = top; top = temp;",
+        "top = temp; temp->link = top;",
+        "top = top->link; temp = top;"
+      ],
+      "answerIndex": 1,
+      "explanation": "새 노드가 지금의 톱을 가리킨 다음 top을 새 노드로 바꿉니다. 셋째는 temp가 자기 자신을 가리키게 됩니다.",
+      "keywords": [
+        "top의 갱신"
+      ]
+    },
+    {
+      "id": "ds07-q06",
+      "type": "essay",
+      "topic": "원형 리스트에서 last를 기억하는 까닭",
+      "prompt": "[서술형] 원형 연결 리스트에서 첫 노드가 아니라 마지막 노드를 가리키는 포인터를 유지하는 까닭을 맨 앞 삽입의 과정을 들어 설명하시오.",
+      "modelAnswer": "맨 앞에 노드를 삽입하려면 새 노드가 원래의 첫 노드를 가리키고, 마지막 노드의 링크가 새 노드를 가리키도록 바꾸어야 한다.\n첫 노드만 알면 마지막 노드를 찾느라 리스트 전체를 따라가야 하므로 O(n)이다. 마지막 노드 last를 알면 첫 노드는 last->link로 곧바로 알 수 있어 링크 두 개만 바꾸면 되므로 O(1)이다.",
+      "rubric": [
+        "마지막 노드의 링크도 바꾸어야 함",
+        "first만 알면 O(n)",
+        "last를 알면 first는 last->link",
+        "O(1)"
+      ],
+      "passCount": 3,
+      "explanation": "맨 뒤 삽입도 last만 옮기면 되므로 O(1)이라는 점을 덧붙이면 좋습니다.",
+      "keywords": [
+        "last->link = 첫 노드",
+        "O(1)"
+      ]
+    },
+    {
+      "id": "ds07-q07",
+      "type": "essay",
+      "topic": "코드의 추적",
+      "prompt": "[서술형] 체인 3 → 1 → 4 → 1 → 5에 대해 p가 첫 노드를 가리킬 때 「while (p->link) { if (p->link->data == 1) p->link = p->link->link; else p = p->link; }」를 실행한다. (1) 남은 체인을 쓰고 (2) 이 코드가 하는 일과 시간 복잡도를 쓰시오.",
+      "modelAnswer": "(1) 3 → 4 → 5\n(2) 첫 노드를 뺀 나머지에서 값이 1인 노드를 모두 리스트에서 떼어 낸다. 반복할 때마다 검사하지 않은 노드가 하나씩 줄어 O(n)이다.",
+      "rubric": [
+        "3, 4, 5",
+        "값이 1인 노드를 떼어 냄",
+        "O(n)"
+      ],
+      "passCount": 3,
+      "explanation": "첫 노드의 값은 검사하지 않는다는 점도 눈여겨보세요. free가 없어 떼어 낸 노드의 공간은 돌려주지 않습니다.",
+      "keywords": [
+        "p->link = p->link->link"
+      ],
+      "calc": true
+    }
+  ]
+}

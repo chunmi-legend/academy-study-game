@@ -1,0 +1,162 @@
+; 자료구조 및 알고리즘 15주차 - 정렬 1, 삽입과 퀵과 합병 (7장) (Horowitz C로 쓴 자료구조론 2판 7.1~7.5, 교재 351~370쪽)
+; 지역: r03 몬드 (자료구조 및 알고리즘) / 수업 id: ds_w15
+; 등장인물: c091 노엘, c089 베넷
+setVar:score=0;
+changeBg:r03.webp -next;
+:기사단 본부의 도서 창고. 어젯밤 지진으로 책장이 통째로 쓰러져, 번호표 붙은 책들이 바닥에 산처럼 쌓여 있다.;
+changeFigure:c091/happy.webp -left -next;
+노엘:어서 오세요! 메이드 노엘, 오늘은 정렬을 맡았습니다. 무슨 일이든 맡겨만 주세요!;
+changeFigure:c089/basic.webp -right -next;
+베넷:하하, 사실 책장이 쓰러진 거… 내가 문을 열자마자 그랬어. 운이 없었지! 그래도 다친 사람은 없으니까 다행이야!;
+changeFigure:c091/explain.webp -left -next;
+노엘:괜찮습니다. 책을 번호 순서로 정리하면서, 정리하는 방법마다 얼마나 걸리는지 함께 배우면 됩니다.;
+
+; ===== 7.1 정렬의 기본 용어 =====
+studyBoard:정렬: 레코드들을 키의 순서대로 늘어놓는 것|안정적(stable): 키가 같은 레코드들의 처음 순서가 정렬 뒤에도 그대로 유지됨|내부 정렬: 전부 메인 메모리에 두고 정렬|외부 정렬: 너무 커서 디스크를 오가며 정렬|정렬해 두면 이원 탐색 O(log n), 두 목록의 비교 O(n + m)이 가능 -title=정렬의 용어 (7.1) -kind=note -note=키 = 순서를 정하는 데 쓰는 필드;
+changeFigure:c091/sd_explain.webp -left -next;
+노엘:번호가 같은 책이 두 권 있을 때, 원래 앞에 있던 책이 정리한 뒤에도 앞에 있으면 안정적인 정렬입니다.;
+changeFigure:c089/sd_explain.webp -right -next;
+베넷:같은 번호인데 순서가 왜 중요해? 아, 먼저 접수한 의뢰가 뒤로 밀리면 곤란하구나! 그건 나도 겪어 봤어…;
+studyBoard:close;
+
+; ===== 7.2 삽입 정렬 =====
+studyBoard:for (j = 2\; j <= n\; j++) {|    temp = a[j]\;|    a[0] = temp\;                       /* 끝 검사를 줄이는 보초 */|    for (i = j − 1\; temp.key < a[i].key\; i--)|        a[i+1] = a[i]\;                 /* 큰 것을 한 칸씩 뒤로 */|    a[i+1] = temp\;|} -title=삽입 정렬 (프로그램 7.4, 7.5를 합친 모습) -kind=code -note=최악 O(n²), 거의 정렬되어 있으면 O(n). 안정적 -visual=ds_w15/insert;
+노엘:손에 든 카드를 정리하는 방법과 같습니다. 새 책을 들고, 정리된 부분을 뒤에서부터 보며 큰 책을 한 칸씩 밀고 끼워 넣어요.;
+changeFigure:c089/sd_happy.webp -right -next;
+베넷:이미 거의 정리되어 있으면 밀 게 없으니 빠르겠네! 책이 몇 권 안 될 때도 이게 제일 간단하고!;
+changeFigure:c091/sd_happy.webp -left -next;
+노엘:맞습니다. 부등호가 「작다」라서 같은 번호를 만나면 멈추지요. 그래서 앞뒤 순서가 지켜져 안정적입니다.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+changeFigure:c091/sd_basic.webp -left -next;
+노엘:책 7, 3, 9, 2, 5를 삽입 정렬합니다. 3을 끼우고, 9를 끼우고, 이제 2까지 끼웠습니다.;
+노엘:이때 책의 순서는?;
+choose:2, 7, 3, 9, 5:q1_wrong|2, 3, 7, 9, 5:q1_right|2, 3, 5, 7, 9:q1_wrong|3, 7, 2, 9, 5:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c091/sd_happy.webp -left -next;
+노엘:완벽한 정리입니다! 먼지 한 톨 없네요!;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c089/sd_basic.webp -right -next;
+베넷:괜찮아, 나도 열 번은 틀렸어! 앞의 네 권만 정리된 상태야. 다섯 번째는 아직 손대지 않았어.;
+label:q1_end;
+changeFigure:c091/sd_explain.webp -left -next;
+노엘:앞에서부터 네 권 2, 3, 7, 9가 정리되고, 마지막 5는 아직 제자리입니다.;
+
+; ===== 7.3 퀵 정렬 =====
+studyBoard:i = left\; j = right + 1\; pivot = a[left].key\;|do {|    do i++\; while (a[i].key < pivot)\;     /* 왼쪽에서 큰 것을 찾음 */|    do j--\; while (a[j].key > pivot)\;     /* 오른쪽에서 작은 것을 찾음 */|    if (i < j) SWAP(a[i], a[j], temp)\;|} while (i < j)\;|SWAP(a[left], a[j], temp)\;                /* 피벗을 제자리로 */|quickSort(a, left, j-1)\;  quickSort(a, j+1, right)\; -title=퀵 정렬 (프로그램 7.6) -kind=code -note=평균 O(n log n), 최악 O(n²). 안정적이지 않음 -visual=ds_w15/quick;
+changeFigure:c089/sd_explain.webp -right -next;
+베넷:책 한 권을 기준, 그러니까 피벗으로 골라. 그보다 작은 건 왼쪽, 큰 건 오른쪽으로 보내는 거야. 그러면 기준 책은 자리가 확정!;
+노엘:양쪽에서 잘못 놓인 책을 한 권씩 찾아 맞바꿉니다. 두 손이 엇갈리면 피벗을 j 자리로 옮기고, 양쪽을 따로 정리해요.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+changeFigure:c089/sd_basic.webp -right -next;
+베넷:책 30, 12, 45, 8, 50, 22, 35야. 피벗은 맨 앞의 30!;
+베넷:첫 분할이 끝난 뒤의 순서는?;
+choose:12, 8, 22, 30, 45, 50, 35:q2_wrong|22, 12, 8, 30, 50, 45, 35:q2_wrong|8, 12, 22, 30, 35, 45, 50:q2_wrong|8, 12, 22, 30, 50, 45, 35:q2_right;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c089/sd_happy.webp -right -next;
+베넷:맞았어! 오늘 나한테도 좋은 일이 생기는구나!;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c091/sd_basic.webp -left -next;
+노엘:제가 천천히 보여 드리겠습니다! 45와 22를 먼저 맞바꾸고, 엇갈리면 30과 8을 바꿉니다.;
+label:q2_end;
+changeFigure:c091/sd_explain.webp -left -next;
+노엘:45와 22를 바꾸면 30, 12, 22, 8, 50, 45, 35. 다음에 i는 50, j는 8에서 엇갈리니 30과 8을 맞바꿉니다.;
+studyBoard:고르게 반으로 나뉠 때: T(n) = cn + 2T(n/2) → O(n log n)|한쪽으로 치우칠 때: T(n) = cn + T(n − 1) → O(n²)|피벗이 맨 앞이면 이미 정렬된 입력이 최악의 경우|세 값의 중간값(median of three): 처음, 가운데, 마지막 값 중 중간을 피벗으로 -title=퀵 정렬의 시간과 피벗 (7.3) -kind=note -note=스택 공간: 고르게 나뉘면 O(log n), 최악 O(n);
+changeFigure:c089/sd_thinking.webp -right -next;
+베넷:이미 정리된 책이 최악이라고?! 하나씩만 떨어져 나가니까 그렇구나… 이 불운, 왠지 남 얘기 같지 않아.;
+노엘:그래서 처음, 가운데, 마지막 책을 보고 중간 번호를 피벗으로 고르기도 합니다. 평균으로는 내부 정렬 중 가장 빠른 방법이에요.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+changeFigure:c091/sd_basic.webp -left -next;
+노엘:피벗을 언제나 맨 앞의 책으로 고르는 퀵 정렬입니다.;
+노엘:서로 다른 키 n개를 정렬할 때 최악의 시간이 걸리는 입력은?;
+choose:이미 오름차순으로 정렬된 입력:q3_right|순서가 무작위로 섞인 입력:q3_wrong|항상 반으로 나뉘는 입력:q3_wrong|키가 모두 짝수인 입력:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c091/sd_happy.webp -left -next;
+노엘:정답입니다! 이제 피벗은 안심하고 맡길 수 있겠네요!;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c089/sd_basic.webp -right -next;
+베넷:피벗보다 작은 게 하나도 없으면 어떻게 나뉠까? 0개와 n − 1개야!;
+label:q3_end;
+changeFigure:c091/sd_explain.webp -left -next;
+노엘:매번 한 권만 자리가 정해지니 n + (n − 1) + … 로 O(n²)입니다. 반으로 나뉘면 오히려 최선이에요.;
+
+; ===== 7.4 얼마나 빠를 수 있을까 =====
+studyBoard:결정 트리: 내부 노드 = 키 비교 한 번, 리프 = 정렬 결과(순열) 하나|n개의 순열은 n!가지 → 리프가 n!개 이상 필요|높이가 k인 이진 트리의 리프는 최대 2ᵏ⁻¹개|따라서 높이 ≥ log₂(n!) + 1  → 최악의 비교 횟수는 Ω(n log n) -title=비교 정렬의 하한 (7.4) -kind=formula -note=비교만으로 정렬하면 최악의 경우 이보다 빠를 수 없음;
+노엘:비교 한 번의 답은 둘 중 하나입니다. n!가지 순서를 모두 구별하려면 적어도 log₂(n!)번은 물어봐야 하지요.;
+changeFigure:c089/sd_explain.webp -right -next;
+베넷:스무고개랑 같네! 질문 하나에 후보가 반으로 주니까. 그래서 아무리 똑똑한 방법도 n log n보다 빨라질 수는 없구나.;
+studyBoard:close;
+
+; ===== 7.5 합병 정렬 =====
+studyBoard:합병: 정렬된 두 조각의 맨 앞끼리 비교해 작은 것을 차례로 옮김. O(두 길이의 합)|반복 합병 정렬: 길이 1, 2, 4, …로 이웃한 조각을 합침 → 패스 ⌈log₂ n⌉번|순환 합병 정렬: 반으로 나누어 각각 정렬한 뒤 합침|자연 합병 정렬: 입력에 이미 있는 정렬된 구간(런)부터 합침 -title=합병 정렬 (7.5) -kind=note -note=최선, 평균, 최악 모두 O(n log n). 안정적. 추가 공간 O(n) -visual=ds_w15/merge;
+노엘:이미 정리된 두 줄이 있으면, 맨 앞의 두 권만 비교하면서 한 줄로 만들 수 있습니다. 이 일을 반복하는 거예요.;
+노엘:패스마다 모든 책을 한 번씩 옮기니 O(n), 패스는 ⌈log₂ n⌉번. 어떤 입력이든 O(n log n)입니다.;
+changeFigure:c089/sd_basic.webp -right -next;
+베넷:운에 안 휘둘리는 정렬이라니, 멋지다! 대신 합칠 때 빈 책장이 하나 더 필요하구나.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+베넷:책 9, 4, 7, 1, 8, 3을 반복 합병 정렬로 정리해. 패스를 두 번 끝냈어!;
+베넷:이때의 순서는?;
+choose:4, 9, 1, 7, 3, 8:q4_wrong|1, 3, 4, 7, 8, 9:q4_wrong|1, 4, 7, 9, 3, 8:q4_right|1, 4, 9, 7, 3, 8:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c089/sd_happy.webp -right -next;
+베넷:좋았어! 우리 모험단에 들어오지 않을래?;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c091/sd_basic.webp -left -next;
+노엘:첫 패스는 두 권씩, 둘째 패스는 네 권씩입니다. 남는 두 권은 짝이 없으니 그대로 둡니다.;
+label:q4_end;
+changeFigure:c091/sd_explain.webp -left -next;
+노엘:첫 패스가 4 9, 1 7, 3 8. 둘째 패스에서 앞의 네 권이 1 4 7 9가 되고 3 8은 그대로입니다.;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c091/sd_basic.webp -left -next;
+노엘:책 n권이 있습니다. 어떤 순서로 쌓여 있든 O(n log n)을 보장하고, 안정적이어야 합니다.;
+노엘:고를 정렬 방법은?;
+choose:삽입 정렬:q5_wrong|합병 정렬:q5_right|퀵 정렬:q5_wrong|이원 탐색:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c091/sd_happy.webp -left -next;
+노엘:훌륭하십니다! 이 창고의 책도 그 방법으로 정리하겠습니다!;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c089/sd_basic.webp -right -next;
+베넷:최악에도 느려지지 않고, 같은 번호의 순서도 지키는 방법이야. 하나하나 떠올려 봐!;
+label:q5_end;
+changeFigure:c091/sd_explain.webp -left -next;
+노엘:삽입과 퀵 정렬은 최악이 O(n²)이고, 이원 탐색은 정렬이 아니라 찾는 방법입니다.;
+
+; ===== 마무리 =====
+changeFigure:c091/explain.webp -left -next;
+노엘:삽입 정렬은 적은 양이나 거의 정리된 책에, 퀵 정렬은 평균에서 가장 빠르게, 합병 정렬은 언제나 꾸준하게.;
+changeFigure:c089/explain.webp -right -next;
+베넷:안정적인 건 삽입이랑 합병! 퀵은 아니야. 멀리 있는 책끼리 맞바꾸다가 순서가 뒤집힐 수 있거든.;
+changeFigure:c091/happy.webp -left -next;
+노엘:퀴즈는 5문제 중에 {score}문제 맞히셨습니다! 다음 시간엔 꼬마… 아니, 마녀 사냥꾼님이 히프와 기수 정렬을 돕겠다고 하셨어요.;
+changeFigure:c089/thinking.webp -right -next;
+베넷:그럼 난 이 책을 꽂고… 으악, 옆 책장이! 하하, 괜찮아! 합병 정렬 한 번 더 하면 돼!;
+setVar:lesson_ds_w15=score -global;
+end;

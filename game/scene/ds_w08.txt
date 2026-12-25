@@ -1,0 +1,163 @@
+; 자료구조 및 알고리즘 8주차 - 연결 리스트 2, 동치 부류와 이중 연결 리스트 (4장) (Horowitz C로 쓴 자료구조론 2판 4.6~4.8, 교재 185~203쪽)
+; 지역: r03 몬드 (자료구조 및 알고리즘) / 수업 id: ds_w08
+; 등장인물: c101 달리아, c009 벤티
+setVar:score=0;
+changeBg:r03.webp -next;
+:바람 드높은 광장의 커다란 신상 아래. 단정한 차림의 성직자가 먼저 와 있고, 신상의 손바닥에는 누군가 누워 있다.;
+changeFigure:c101/happy.webp -left -next;
+달리아:어서 오시지요, 신입생님. 페보니우스 성당의 조제, 달리아라고 합니다. 바람 신의 말씀을 전하는 일을 하고 있지요.;
+changeFigure:c009/happy.webp -right -next;
+벤티:에헤~ 나도 왔어! 오늘 말씀은 「숙제는 적당히 하고 사과주를 마셔라」 아니었어?;
+changeFigure:c101/basic.webp -left -next;
+달리아:후후, 기억력이 조금 흐리시군요? 오늘의 계시는 「연결 리스트를 응용하라」였답니다.;
+
+; ===== 4.6 동치 부류 =====
+changeFigure:c101/explain.webp -left -next;
+달리아:몬드의 분쟁을 중재하다 보면 이런 일이 있습니다. 갑은 을의 친척, 을은 병의 친척. 그러면 갑과 병도 한집안이시지요.;
+studyBoard:반사적: x ≡ x|대칭적: x ≡ y 이면 y ≡ x|이행적: x ≡ y 이고 y ≡ z 이면 x ≡ z|예: 0≡4, 3≡1, 6≡10, 8≡9, 7≡4, 6≡8, 3≡5, 2≡11, 11≡0|부류: {0, 2, 4, 7, 11},  {1, 3, 5},  {6, 8, 9, 10} -title=동치 관계 (4.6) -kind=note -note=세 성질을 모두 만족해야 동치 관계. 집합은 서로 겹치지 않는 동치 부류로 나뉨;
+changeFigure:c009/sd_explain.webp -right -next;
+벤티:자기는 자기 편이고, 네가 내 편이면 나도 네 편. 친구의 친구도 내 친구! 이 노래만 부르면 외워진다니까~;
+changeFigure:c101/sd_explain.webp -left -next;
+달리아:예를 보실까요. 0과 4, 4와 7, 0과 11, 11과 2가 이어져 다섯이 한집안입니다. 쌍으로 직접 나오지 않은 7과 2도 같은 부류이지요.;
+studyBoard:close;
+studyBoard:1단계: 쌍 (i, j)를 읽을 때마다 seq[i]의 리스트에 j, seq[j]의 리스트에 i를 넣는다|2단계: 아직 출력하지 않은 가장 작은 i를 고른다|   seq[i]의 리스트를 따라가며 새로 만난 j를 출력하고 스택에 넣는다|   스택에서 하나씩 꺼내 그 리스트도 똑같이 따라간다. 스택이 비면 한 부류가 끝 -title=동치 부류를 찾는 알고리즘 (4.6) -kind=note -note=n: 객체의 수, m: 쌍의 수. 시간과 공간 모두 O(m + n) -visual=ds_w08/equiv;
+달리아:객체마다 「나와 직접 쌍인 이들」의 명단을 연결 리스트로 만들고, 명단에서 명단으로 따라가면 한집안이 모두 드러납니다.;
+changeFigure:c009/sd_thinking.webp -right -next;
+벤티:표로 만들면 안 돼? n명이면 n × n 칸을 그리고 동그라미 치면 되잖아.;
+달리아:친척이 몇 안 되는데 큰 표를 그리면 빈칸투성이가 되시지요. 쌍이 m개면 노드는 2m개면 충분합니다.;
+changeFigure:c009/sd_happy.webp -right -next;
+벤티:이 「따라가며 모으기」는 나중에 그래프에서 연결된 땅을 찾을 때 또 나와. 에헤, 미리 듣는 다음 노래지~;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+changeFigure:c101/sd_basic.webp -left -next;
+달리아:0부터 6까지 일곱 명이 있습니다. 쌍은 0≡1, 2≡3, 4≡5, 1≡2, 이렇게 넷이고요.;
+getUserInput:q1_ans -title=동치 부류는 모두 몇 개일까요? (숫자만) -answer=3|3개 -right=q1_right -wrong=q1_wrong -hint=쌍이 없는 사람도 혼자서 한 부류입니다;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c101/sd_happy.webp -left -next;
+달리아:정확하십니다. 바람 신께서도 흡족해하시겠군요. 그렇지 않습니까, 음유시인님?;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c009/sd_basic.webp -right -next;
+벤티:어라라? 아무하고도 손을 안 잡은 사람도 잊지 말아 줘~;
+label:q1_end;
+changeFigure:c101/sd_explain.webp -left -next;
+달리아:0, 1, 2, 3이 이어져 하나, 4와 5가 하나, 그리고 혼자 남은 6이 하나. 모두 세 부류이시지요.;
+
+; ===== 4.7 희소 행렬의 연결 표현 =====
+changeFigure:c101/explain.webp -left -next;
+달리아:4주차의 희소 행렬은 배열에 차례로 담았습니다. 그런데 계산하다 보면 0이 아닌 값이 생기고 사라지니, 배열로는 번거롭지요.;
+studyBoard:값 노드: row, col, value + right(같은 행의 다음) + down(같은 열의 다음)|행마다, 열마다 헤더 노드가 있는 원형 리스트를 만든다|행 i의 헤더와 열 i의 헤더는 한 노드를 함께 쓴다 → 헤더 max(r, c)개|전체의 헤더 하나에는 행의 수, 열의 수, 값의 수를 담는다 -title=희소 행렬의 연결 표현 (4.7) -kind=note -note=r × c 행렬에 값이 t개면 노드는 max(r, c) + t + 1개 -visual=ds_w08/cross;
+changeFigure:c009/sd_explain.webp -right -next;
+벤티:노드 하나가 오른쪽 친구, 아래쪽 친구 둘의 손을 잡고 있네! 바둑판 위에서 추는 춤 같아~;
+changeFigure:c101/sd_explain.webp -left -next;
+달리아:행을 따라가면 right, 열을 따라가면 down입니다. 0인 칸은 아예 노드가 없으니 공간이 아껴지지요.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+달리아:5행 8열의 희소 행렬에 0이 아닌 값이 12개 있습니다.;
+getUserInput:q2_ans -title=이 표현에 필요한 노드는 모두 몇 개? 전체 헤더도 넣어서요. (숫자만) -answer=21|21개 -right=q2_right -wrong=q2_wrong -hint=max(행, 열) + 값의 수 + 1;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c101/sd_happy.webp -left -next;
+달리아:훌륭하십니다. 행과 열의 헤더를 따로 세지 않으셨군요.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c101/sd_basic.webp -left -next;
+달리아:행의 헤더와 열의 헤더는 한 노드를 함께 쓴다고 말씀드렸지요?;
+label:q2_end;
+changeFigure:c009/sd_explain.webp -right -next;
+벤티:큰 쪽인 8에 값 12개, 전체를 대표하는 하나까지. 8 + 12 + 1 = 21!;
+
+; ===== 4.8 이중 연결 리스트 =====
+changeFigure:c009/thinking.webp -right -next;
+벤티:그런데 있잖아, 지나온 길을 되돌아가고 싶으면? 단순 연결 리스트는 바람처럼 앞으로만 가잖아.;
+changeFigure:c101/explain.webp -left -next;
+달리아:그래서 양손을 모두 쓰는 이중 연결 리스트가 있습니다. 왼손은 앞사람, 오른손은 뒷사람의 손을 잡지요.;
+studyBoard:typedef struct node *nodePointer\;|typedef struct node {|  nodePointer llink\;     /* 왼쪽(앞) 노드 */|  element data\;|  nodePointer rlink\;     /* 오른쪽(뒤) 노드 */|} node\;|/* 헤더 노드를 둔 원형으로 만들면, 빈 리스트는 */|/* header->llink == header  이고  header->rlink == header */ -title=이중 연결 리스트 (4.8) -kind=code -note=어느 노드에서나: ptr == ptr->llink->rlink == ptr->rlink->llink;
+changeFigure:c009/sd_explain.webp -right -next;
+벤티:왼쪽으로 갔다가 오른쪽으로 오면 제자리! 이 식이 이중 연결 리스트의 주제가야~;
+changeFigure:c101/sd_basic.webp -left -next;
+달리아:빈 리스트에서는 헤더가 자기 손을 스스로 잡고 있답니다. 쓸쓸해 보이지만, 덕분에 특별한 경우를 따로 다루지 않아도 되지요.;
+studyBoard:close;
+studyBoard:void dinsert(nodePointer node, nodePointer newnode) {   /* node의 오른쪽에 */|  newnode->llink = node\;|  newnode->rlink = node->rlink\;|  node->rlink->llink = newnode\;      /* 이 줄이 마지막 줄보다 먼저 */|  node->rlink = newnode\;|}|void ddelete(nodePointer node, nodePointer deleted) {|  if (node == deleted) return\;       /* 헤더는 지울 수 없음 */|  deleted->llink->rlink = deleted->rlink\;|  deleted->rlink->llink = deleted->llink\;|  free(deleted)\;|} -title=삽입과 삭제 (프로그램 4.26, 4.27) -kind=code -note=삽입은 링크 4개, 삭제는 링크 2개를 바꿈. 모두 O(1) -visual=ds_w08/dins;
+changeFigure:c101/sd_explain.webp -left -next;
+달리아:새 노드가 양손을 먼저 잡고, 오른쪽 이웃, 왼쪽 이웃의 차례로 손을 바꿉니다. node의 rlink를 먼저 바꾸면 오른쪽 이웃을 잃으시지요.;
+벤티:지울 때는 두 이웃이 서로 손을 잡으면 끝! 앞사람을 찾으러 처음부터 다시 갈 필요가 없어.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+달리아:node의 오른쪽에 newnode를 넣는 코드에서, node->rlink = newnode를 맨 먼저 실행했습니다. 무슨 일이 생길까요?;
+choose:아무 문제 없이 삽입된다:q3_wrong|node가 해제된다:q3_wrong|원래 오른쪽에 있던 노드의 주소를 node로부터 알 수 없게 된다:q3_right|헤더 노드가 사라진다:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c101/sd_happy.webp -left -next;
+달리아:그렇습니다. 순서란 참으로 중요하지요. 예배 시간을 지키는 것처럼요, 음유시인님.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c009/sd_basic.webp -right -next;
+벤티:손을 바꿔 잡기 전에, 원래 누구 손을 잡고 있었는지 기억해야 해~;
+label:q3_end;
+changeFigure:c101/sd_explain.webp -left -next;
+달리아:그 뒤의 node->rlink는 이미 newnode이니, newnode의 rlink가 자기 자신을 가리키게 됩니다.;
+
+; ===== 단순 연결과 이중 연결 =====
+studyBoard:^단순 연결^단순 원형^이중 연결|움직이는 방향^한쪽^한쪽, 돌아올 수 있음^양쪽|p의 앞 노드 찾기^O(n), 처음부터^O(n), 한 바퀴^O(1)|p의 삭제^O(n)^O(n)^O(1)|노드의 링크 수^1개^1개^2개 -title=세 리스트의 비교 -kind=table -note=노드 p의 주소만 주어졌을 때의 삭제;
+달리아:이중 연결의 값은 링크 하나만큼의 공간입니다. 그 대신 어느 노드든 주소만 알면 바로 지울 수 있지요.;
+changeFigure:c009/sd_happy.webp -right -next;
+벤티:그래서 양쪽에서 넣고 빼는 데크나, 앞뒤로 넘기는 노래 목록에 딱이야! 이전 곡, 다음 곡, 에헤~;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+changeFigure:c009/sd_explain.webp -right -next;
+벤티:헤더 노드를 둔 이중 연결 원형 리스트가 비어 있는지 알아보려면?;
+choose:header == NULL:q4_wrong|header->rlink == header:q4_right|header->llink == NULL:q4_wrong|header->data == 0:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c009/sd_happy.webp -right -next;
+벤티:정답! 바람이 네 편이네!;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c009/sd_basic.webp -right -next;
+벤티:헤더는 빈 리스트에도 늘 있어. 그럼 혼자 남은 헤더는 누구 손을 잡고 있을까?;
+label:q4_end;
+changeFigure:c101/sd_explain.webp -left -next;
+달리아:원형이라 NULL이 나타나지 않습니다. 헤더의 양쪽 링크가 자기 자신을 가리키면 비어 있는 것이지요.;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c101/sd_basic.webp -left -next;
+달리아:마지막 질문입니다. 이중 연결 리스트에서 노드 하나를 끼워 넣을 때 새로 값을 넣거나 바꾸는 링크는 몇 개이고, 지울 때 바꾸는 링크는 몇 개일까요?;
+getUserInput:q5_ans -title=두 수를 더해 쓰세요. (숫자만) -answer=6|6개 -right=q5_right -wrong=q5_wrong -hint=삽입은 새 노드의 것까지 셉니다. free하는 노드의 링크는 세지 않습니다;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c101/sd_happy.webp -left -next;
+달리아:훌륭하십니다. 오늘의 헌금은 면제해 드리지요. 농담입니다.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c101/sd_basic.webp -left -next;
+달리아:새 노드의 양손, 그리고 두 이웃의 한 손씩을 헤아려 보시지요.;
+label:q5_end;
+changeFigure:c009/sd_explain.webp -right -next;
+벤티:넣을 때는 새 노드 2개에 이웃 2개라서 4개, 지울 때는 이웃 2개뿐. 4 + 2 = 6!;
+
+; ===== 마무리 =====
+changeFigure:c101/explain.webp -left -next;
+달리아:정리하겠습니다. 동치 관계는 반사, 대칭, 이행. 명단을 따라가며 스택으로 모으면 O(m + n)에 부류를 찾습니다.;
+달리아:희소 행렬은 right와 down으로 엮고, 이중 연결 리스트는 어느 노드든 O(1)에 지웁니다. 대신 링크가 하나 더 들지요.;
+changeFigure:c009/happy.webp -right -next;
+벤티:퀴즈는 5문제 중에 {score}문제 맞혔어! 이 정도면 노래 한 곡 지어 줘야겠는걸~;
+changeFigure:c101/basic.webp -left -next;
+달리아:다음 수업은 설산의 연금술사께서 맡으십니다. 줄이 아니라 가지를 뻗는 구조, 트리라고 하시더군요. 따뜻하게 입고 가시지요.;
+setVar:lesson_ds_w08=score -global;
+end;

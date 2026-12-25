@@ -1,0 +1,164 @@
+; 자료구조 및 알고리즘 17주차 - 해싱 (8장) (Horowitz C로 쓴 자료구조론 2판 8.1~8.4, 교재 415~441쪽)
+; 지역: r03 몬드 (자료구조 및 알고리즘) / 수업 id: ds_w17
+; 등장인물: c086 리사, c105 프루네
+setVar:score=0;
+changeBg:r03.webp -next;
+:기사단 도서관. 오후 햇살 사이로 찻잔의 김이 오르고, 사서의 책상 앞에 커다란 모자가 하나 삐죽 솟아 있다.;
+changeFigure:c086/happy.webp -left -next;
+리사:어머, 귀염둥이가 둘이나 왔네? 거기 모자 쓴 꼬마 아가씨도 이리 와서 차 한 잔 해.;
+changeFigure:c105/thinking.webp -right -next;
+프루네:꼬마라고 부르지 마! 이 몸은 위대한 마녀 사냥꾼 프루네… 과, 과자는 받아 두겠다!;
+changeFigure:c086/explain.webp -left -next;
+리사:후후, 오늘은 책을 「찾지 않고」 꺼내는 법이야. 번호를 계산하면 바로 그 책장이 나오지. 해싱이라고 해.;
+
+; ===== 8.1~8.2 해시 테이블 =====
+studyBoard:버킷 b개, 버킷마다 슬롯 s개. 키 k의 홈 버킷 = h(k)|충돌(collision): 서로 다른 두 키의 홈 버킷이 같음|오버플로(overflow): 새 키의 홈 버킷이 가득 차 있음 (s = 1이면 충돌과 동시에 일어남)|적재 밀도 α = n / (s × b)       (n: 저장된 키의 수)|키 밀도 = n / T                (T: 가능한 키의 총수) -title=해시 테이블 (8.2.1) -kind=note -note=오버플로가 없으면 탐색, 삽입, 삭제 모두 O(1);
+changeFigure:c086/sd_explain.webp -left -next;
+리사:책장 하나가 버킷, 책장의 칸이 슬롯이야. 두 책이 같은 책장으로 가면 충돌, 책장에 빈칸이 없으면 오버플로란다.;
+changeFigure:c105/sd_basic.webp -right -next;
+프루네:칸이 두 개면 충돌해도 아직 자리가 있으니 오버플로는 아니라는 말이지? 그런 말장난엔 속지 않는다!;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+changeFigure:c086/sd_basic.webp -left -next;
+리사:버킷 26개에 슬롯이 2개씩 있는 해시 테이블이야. 키를 39개 넣어 두었어.;
+getUserInput:q1_ans -title=적재 밀도 α는? (소수로) -answer=0.75|.75|3/4 -right=q1_right -wrong=q1_wrong -hint=n ÷ (s × b);
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c086/sd_happy.webp -left -next;
+리사:맞았어. 상으로 과자 하나 더 줄게, 귀염둥이.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c105/sd_basic.webp -right -next;
+프루네:슬롯의 총수부터 세어라! 26개가 아니다!;
+label:q1_end;
+changeFigure:c086/sd_explain.webp -left -next;
+리사:39 ÷ (2 × 26) = 39 ÷ 52 = 0.75야. 버킷의 수로만 나누면 안 돼.;
+
+; ===== 8.2.2 해시 함수 =====
+studyBoard:^방법^주의할 점|제산(division)^h(k) = k % D^D는 소수가 좋고, 적어도 작은 소인수가 없어야 함|중간 제곱(mid-square)^k²의 가운데 비트를 사용^테이블 크기는 2의 제곱|접지(folding)^키를 나누어 더함^이동 접지, 경계 접지|숫자 분석(digit analysis)^치우친 자리를 버리고 남은 자리를 사용^키를 미리 다 알 때 -title=해시 함수 (8.2.2) -kind=table -note=계산이 쉽고, 버킷을 고르게 써야 함(균일 해시 함수);
+리사:가장 많이 쓰는 건 나머지를 쓰는 제산법이야. D가 짝수면 홀수 키는 홀수 책장으로만 가 버리니, 소수를 쓰는 게 좋아.;
+리사:접지는 종이를 접듯이 키를 잘라 더하는 거야. 그대로 더하면 이동 접지, 한 조각 걸러 뒤집어서 더하면 경계 접지지.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+changeFigure:c105/sd_basic.webp -right -next;
+프루네:키는 215348126! 세 자리씩 215, 348, 126으로 자른다! 경계 접지로, 둘째 조각을 뒤집어 더해라!;
+getUserInput:q2_ans -title=더한 값은? (숫자만) -answer=1184 -right=q2_right -wrong=q2_wrong -hint=348을 뒤집으면 843;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c105/sd_happy.webp -right -next;
+프루네:흥, 접는 솜씨가 쓸 만하군!;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c086/sd_basic.webp -left -next;
+리사:급하게 하지 말고, 천천히. 가운데 조각만 거꾸로 읽어 보렴.;
+label:q2_end;
+changeFigure:c086/sd_explain.webp -left -next;
+리사:215 + 843 + 126 = 1184. 뒤집지 않는 이동 접지라면 215 + 348 + 126 = 689가 되지.;
+
+; ===== 8.2.3 오버플로 처리 =====
+studyBoard:선형 조사:  (h(k) + i) % b              i = 0, 1, 2, …|이차 조사:  h(k),  (h(k) ± i²) % b      1 ≤ i ≤ (b − 1)/2|재해싱:     해시 함수를 여러 개 두고 h₁, h₂, …를 차례로 사용|탐색: 같은 순서로 따라가다 키를 만나면 성공, 빈 버킷을 만나면 실패 -title=선형 조사법과 그 친척들 (8.2.3.1) -kind=note -note=개방 주소법: 빈 버킷이 나올 때까지 차례로 조사 -visual=ds_w17/linear;
+리사:자리가 찼으면 바로 옆 칸, 또 찼으면 그 옆. 그게 선형 조사야. 간단하지만 찬 칸들이 덩어리로 뭉쳐. 클러스터링이라고 하지.;
+changeFigure:c105/sd_basic.webp -right -next;
+프루네:덩어리가 커질수록 새로 온 놈이 또 거기 붙는다! 그래서 이차 조사는 1, 4, 9칸씩 성큼성큼 건너뛰는 거다!;
+changeFigure:c086/sd_basic.webp -left -next;
+리사:하나 조심할 것. 책을 뺄 때 칸을 그냥 비우면 안 돼. 그 뒤로 밀려난 책을 찾다가 빈칸을 만나 「없다」고 착각하거든.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+리사:버킷 11개, 슬롯 하나, h(k) = k % 11에 선형 조사를 쓸게. 키 18, 29, 40, 7을 차례로 넣어.;
+getUserInput:q3_ans -title=마지막 7은 몇 번 버킷에 들어갈까? (숫자만) -answer=10|10번 -right=q3_right -wrong=q3_wrong -hint=네 키의 홈 버킷이 모두 같습니다;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c086/sd_happy.webp -left -next;
+리사:정답이야. 집중하는 모습이 귀엽네.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c105/sd_basic.webp -right -next;
+프루네:넷 다 나머지가 7이다! 밀리고 밀린 끝에 어디로 가느냐!;
+label:q3_end;
+changeFigure:c086/sd_explain.webp -left -next;
+리사:18은 7번, 29는 8번, 40은 9번, 7은 10번이야. 7을 넣는 데 버킷을 네 번 조사했지.;
+studyBoard:버킷마다 연결 리스트를 두고, 그 버킷이 홈인 키를 모두 매단다|탐색할 때 홈 버킷이 다른 키와는 비교하지 않는다|적재 밀도가 1을 넘어도 된다|최악은 모든 키가 한 체인에 모이는 O(n) -title=체인법 (8.2.3.2) -kind=note -note=체인에는 홈 버킷이 같은 키만 있음 -visual=ds_w17/chain;
+리사:책장마다 끈을 매달고 거기에 줄줄이 거는 방법이야. 옆 책장을 넘보지 않으니 다른 키와 섞이지 않아.;
+changeFigure:c105/sd_explain.webp -right -next;
+프루네:끈만 길면 책장 수보다 책이 많아도 된다! 대신 전부 한 끈에 걸리면 끝장이고!;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+changeFigure:c086/sd_basic.webp -left -next;
+리사:오버플로 처리 방법을 비교해 볼까?;
+리사:옳은 설명은 무엇일까?;
+choose:선형 조사는 클러스터가 생기지 않는다:q4_wrong|체인법은 적재 밀도가 1보다 클 수 없다:q4_wrong|체인법은 홈 버킷이 다른 키와는 비교하지 않는다:q4_right|개방 주소법에서 삭제한 칸은 그냥 비워 두면 된다:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c086/sd_happy.webp -left -next;
+리사:똑똑하네. 이 도서관을 물려줘도 되겠어.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c105/sd_basic.webp -right -next;
+프루네:옆 책장을 넘보는 방법과 끈을 매다는 방법, 둘의 차이를 떠올려라!;
+label:q4_end;
+changeFigure:c086/sd_explain.webp -left -next;
+리사:덩어리가 생기는 건 선형 조사고, 체인은 길어질 수 있으니 밀도가 1을 넘어도 돼. 삭제한 칸은 「삭제됨」 표시를 남겨야 하고.;
+
+; ===== 8.2.4 이론적 평가 =====
+studyBoard:선형 조사:      U ≈ ½ (1 + 1/(1 − α)²),     S ≈ ½ (1 + 1/(1 − α))|이차 조사, 재해싱:  U ≈ 1/(1 − α),          S ≈ −(1/α) logₑ(1 − α)|체인법:         U ≈ α,                     S ≈ 1 + α/2 -title=예상 비교 횟수 (정리 8.1) -kind=formula -note=균일 해시 함수일 때. U: 없는 키의 탐색, S: 있는 키의 탐색;
+리사:외우기보다 모양을 보렴. 선형 조사는 α가 1에 가까워지면 제곱으로 폭발해. α가 0.5면 U는 2.5번, 0.9면 50.5번이야.;
+changeFigure:c105/sd_thinking.webp -right -next;
+프루네:체인은 0.9여도 겨우 0.9번?! 이건 불공평하잖아!;
+리사:전부 저장된 키의 수 n이 아니라 밀도 α로만 정해지는 것도 봐 두렴. 책이 백만 권이어도 밀도만 같으면 같은 속도야.;
+studyBoard:close;
+
+; ===== 8.3 동적 해싱 =====
+studyBoard:정적 해싱: 테이블을 키우면 모든 키를 다시 넣어야 함 → 그동안 멈춤|디렉터리를 사용하는 방법: 해시값의 끝 t비트로 디렉터리를 찾아 버킷으로 감|   오버플로된 버킷 하나만 나누고 그 버킷의 키만 다시 배치|   끝 비트가 더 필요하면 디렉터리만 2배로 늘림 (여러 칸이 같은 버킷을 가리킬 수 있음)|디렉터리가 없는 방법: 버킷을 0번부터 차례로 하나씩 늘림. 오버플로 버킷 체인 사용 -title=동적 해싱 (8.3) -kind=note -note=확장성 해싱이라고도 함. 디렉터리 깊이 t이면 디렉터리 크기 2ᵗ -visual=ds_w17/dyn;
+리사:도서관을 닫지 않고 책장을 늘리는 방법이야. 넘친 책장 하나만 둘로 나누고, 나머지는 손대지 않아.;
+changeFigure:c105/sd_explain.webp -right -next;
+프루네:끝 두 비트로 안 갈리면 끝 세 비트까지 본다! 안내판만 두 배로 늘리면 된다는 말씀!;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c105/sd_basic.webp -right -next;
+프루네:버킷마다 두 개까지! 지금 디렉터리 깊이는 2다! 끝 두 비트가 01인 버킷에 …001과 …101이 있다!;
+프루네:여기에 끝 네 비트가 1101인 키를 넣으려 한다! 이미 있는 두 키의 끝 네 비트는 0001과 0101이다!;
+프루네:디렉터리의 깊이는 얼마가 되어야 할까?;
+choose:2 그대로:q5_wrong|3:q5_right|4:q5_wrong|5:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c105/sd_happy.webp -right -next;
+프루네:옳거니! 마녀의 눈속임에도 안 넘어가겠구나!;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c086/sd_basic.webp -left -next;
+리사:세 키가 모두 한 버킷에 모이지만 않으면 돼. 끝 세 비트로는 어떻게 나뉘지?;
+label:q5_end;
+changeFigure:c086/sd_explain.webp -left -next;
+리사:끝 세 비트는 001, 101, 101이야. 버킷에 두 개까지 들어가니 101에 둘이 함께 있어도 괜찮아. 그래서 깊이 3이면 충분하지.;
+
+; ===== 8.4 블룸 필터 =====
+studyBoard:m개의 비트와 해시 함수 h개. 처음에는 모두 0|키를 넣을 때: 해시 함수들이 가리키는 비트를 모두 1로|물어볼 때: 그 비트가 하나라도 0이면 확실히 없다, 모두 1이면 있을지도 모른다|필터 오류: 있을지도 모른다고 했는데 실제로는 없는 경우 -title=블룸 필터 (8.4) -kind=note -note=답은 「없다」 또는 「있을지도 모른다」;
+리사:디스크까지 가 보기 전에 메모리에서 먼저 물어보는 문지기야. 「없다」는 대답은 언제나 믿어도 된단다.;
+studyBoard:close;
+
+; ===== 마무리 =====
+changeFigure:c086/explain.webp -left -next;
+리사:해시 함수로 홈 버킷을 정하고, 넘치면 조사하거나 매달고. 밀도가 높아지면 테이블을 키우고. 이게 오늘의 전부야.;
+changeFigure:c086/happy.webp -left -next;
+리사:퀴즈는 5문제 중에 {score}문제 맞혔네. 후후, 차가 식기 전에 다 끝냈구나.;
+changeFigure:c105/happy.webp -right -next;
+프루네:이 과자… 아니, 이 지식은 가져가겠다! 다음은 우선순위 큐다! 누가 가르치느냐? 뭐, 마녀라고?!;
+changeFigure:c086/explain.webp -left -next;
+리사:머릿속에 직접 말을 걸어오는 분이니까 놀라지 말렴, 귀염둥이.;
+setVar:lesson_ds_w17=score -global;
+end;

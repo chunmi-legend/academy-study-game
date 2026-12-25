@@ -1,0 +1,153 @@
+; 자료구조 및 알고리즘 14주차 - 작업 네트워크, AOV와 AOE (6장) (Horowitz C로 쓴 자료구조론 2판 6.5, 교재 331~344쪽)
+; 지역: r03 몬드 (자료구조 및 알고리즘) / 수업 id: ds_w14
+; 등장인물: c010 진, c084 바르카
+setVar:score=0;
+changeBg:r03.webp -next;
+:기사단 본부 회의실. 책상 위에 다음 원정 계획표가 펼쳐져 있고, 커다란 손이 그 위에 술잔을 내려놓으려다 멈춘다.;
+changeFigure:c010/flustered.webp -left -next;
+진:대단장님, 계획표 위에 잔을 올리지 마십시오. …신입생, 어서 오십시오. 마침 필요한 수업입니다.;
+changeFigure:c084/happy.webp -right -next;
+바르카:하하하! 계획 같은 건 일단 출발하고 나서 세우면 되는 거 아니었나?;
+changeFigure:c010/explain.webp -left -next;
+진:그래서 지난 원정에서 천막보다 천막 기둥이 사흘 늦게 도착했지요. 오늘은 일의 순서를 그래프로 정하는 법을 배웁니다.;
+
+; ===== 6.5.1 AOV 네트워크 =====
+studyBoard:간선 <i, j>: 작업 i가 끝나야 작업 j를 시작할 수 있다|i는 j의 직속 선행자, j는 i의 직속 후속자|부분 순서: 이행적이고 비반사적인 선행 관계|   비반사적 = 자기 자신이 자기보다 먼저일 수 없음 → 방향 사이클이 없어야 함|위상 순서: i가 j의 선행자이면 i가 j보다 앞에 오는 정점의 한 줄 순서 -title=AOV 네트워크 (6.5.1) -kind=note -note=AOV = activity on vertex. 정점이 작업, 간선이 선후 관계;
+changeFigure:c010/sd_explain.webp -left -next;
+진:대학의 선수 과목을 떠올리면 됩니다. 「자료구조」를 들으려면 「프로그래밍」을 먼저 마쳐야 하지요. 과목이 정점, 선수 관계가 간선입니다.;
+changeFigure:c084/sd_explain.webp -right -next;
+바르카:기둥이 와야 천막을 치고, 천막을 쳐야 잔치를 하지! 그런데 잔치를 해야 기둥이 온다고 하면? 영원히 출발 못 한다!;
+changeFigure:c010/sd_happy.webp -left -next;
+진:정확합니다. 그것이 사이클입니다. 사이클이 있는 계획은 실행할 수 없습니다. 비유가 술자리인 것은 넘어가겠습니다.;
+studyBoard:close;
+studyBoard:1. 정점마다 진입 차수(count)를 세어 둔다|2. count가 0인 정점을 모두 스택(또는 큐)에 넣는다|3. 하나를 꺼내 출력하고, 그 정점의 이웃들의 count를 1씩 줄인다|   0이 된 이웃은 스택에 넣는다|4. n개를 다 출력하기 전에 스택이 비면 → 사이클이 있음 -title=위상 정렬 (프로그램 6.13, 6.14) -kind=note -note=인접 리스트로 O(n + e). 위상 순서는 여러 개일 수 있음 -visual=ds_w14/topo;
+changeFigure:c010/sd_explain.webp -left -next;
+진:먼저 끝나야 할 일이 없는 작업을 꺼내고, 그 작업이 끝났으니 뒤의 작업들의 대기 수를 줄입니다. 이것을 되풀이하면 순서가 나옵니다.;
+changeFigure:c084/sd_basic.webp -right -next;
+바르카:0이 여럿이면 아무거나 골라도 되나? 그럼 답이 여러 개겠구만!;
+진:그렇습니다. 그래서 시험에서는 「가능한 순서를 고르시오」 또는 「번호가 작은 것부터」처럼 조건을 주는 경우가 많습니다.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+changeFigure:c010/sd_basic.webp -left -next;
+진:간선이 A→C, B→C, B→D, C→E, D→E인 AOV 네트워크입니다.;
+진:다음 중 위상 순서가 아닌 것을 고르십시오.;
+choose:A, B, C, D, E:q1_wrong|B, A, D, C, E:q1_wrong|A, C, B, D, E:q1_right|B, D, A, C, E:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c010/sd_happy.webp -left -next;
+진:훌륭합니다. 간선마다 앞뒤를 확인하는 습관이 보입니다.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c084/sd_basic.webp -right -next;
+바르카:C를 하려면 누가 먼저 끝나야 하지? 둘이다, 둘!;
+label:q1_end;
+changeFigure:c010/sd_explain.webp -left -next;
+진:C는 A와 B가 모두 끝나야 시작할 수 있는데, 셋째 보기는 B보다 C가 먼저 나옵니다.;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+changeFigure:c084/sd_basic.webp -right -next;
+바르카:작업이 A, B, C, D 넷! 간선은 A→B와 C→D 둘뿐이다!;
+getUserInput:q2_ans -title=위상 순서는 모두 몇 가지일까? (숫자만) -answer=6|6가지 -right=q2_right -wrong=q2_wrong -hint=네 자리 중 A와 B가 앉을 두 자리를 고르는 방법의 수;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c084/sd_happy.webp -right -next;
+바르카:하하하! 계획 짜는 솜씨가 나보다 낫군!;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c010/sd_basic.webp -left -next;
+진:A는 B보다 앞, C는 D보다 앞이기만 하면 됩니다. 두 줄을 섞는 방법을 세어 보십시오.;
+label:q2_end;
+changeFigure:c010/sd_explain.webp -left -next;
+진:네 자리 중 A와 B의 자리 둘을 고르면 순서는 저절로 정해집니다. C(4, 2) = 6가지이지요.;
+
+; ===== 6.5.2 AOE 네트워크 =====
+changeFigure:c084/explain.webp -right -next;
+바르카:순서는 알겠어! 그럼 원정은 며칠이나 걸리지? 병사들 먹을 고기를 준비해야 하는데!;
+studyBoard:간선이 작업(가중치 = 걸리는 시간), 정점은 사건|사건: 그 정점으로 들어오는 작업이 모두 끝난 시점. 나가는 작업은 그 뒤에 시작|작업들은 동시에 진행할 수 있다|전체 기간 = 시작 정점에서 끝 정점까지 가장 긴 경로의 길이|가장 긴 경로 = 임계 경로(critical path) -title=AOE 네트워크 (6.5.2) -kind=note -note=AOE = activity on edge. AOV와 정점, 간선의 역할이 반대 -visual=ds_w14/aoe;
+진:이번에는 간선이 작업입니다. 여러 작업을 동시에 하더라도, 모이는 지점에서는 가장 늦게 끝나는 작업을 기다려야 하지요.;
+changeFigure:c084/sd_thinking.webp -right -next;
+바르카:가장 짧은 길이 아니라 가장 긴 길이라고? …아하, 제일 느린 부대가 도착해야 출발하니까!;
+studyBoard:close;
+studyBoard:ee[j]: 사건 j가 일어날 수 있는 가장 이른 시간|  ee[j] = max( ee[i] + <i, j>의 시간 )        위상 순서로|le[j]: 전체를 늦추지 않는 사건 j의 가장 늦은 시간|  le[j] = min( le[k] − <j, k>의 시간 )        역위상 순서로,  le[끝] = ee[끝]|작업 a = <k, l>:  e(a) = ee[k],   l(a) = le[l] − a의 시간|임계 작업: e(a) = l(a)    (여유가 없는 작업) -title=가장 이른 시간과 가장 늦은 시간 (6.5.2) -kind=formula -note=앞에서부터 최댓값, 뒤에서부터 최솟값;
+진:앞에서부터는 「가장 이르게 언제」를 구하니, 들어오는 작업이 모두 끝나도록 최댓값을 씁니다.;
+진:뒤에서부터는 「늦어도 언제까지」를 구하니, 나가는 작업 어느 것도 늦지 않도록 최솟값을 씁니다. 두 값의 차이가 여유입니다.;
+changeFigure:c084/sd_explain.webp -right -next;
+바르카:여유가 0인 일만 붙잡고 있으면 된다는 거군! 나머지는 부하들을 믿고 맡기면 되고!;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+changeFigure:c010/sd_basic.webp -left -next;
+진:간선이 0→1 3일, 0→2 5일, 1→3 6일, 2→3 2일, 3→4 4일인 AOE 네트워크입니다.;
+getUserInput:q3_ans -title=전체 기간은 며칠입니까? (숫자만) -answer=13|13일 -right=q3_right -wrong=q3_wrong -hint=3번 사건은 3 + 6과 5 + 2 중 늦은 쪽입니다;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c010/sd_happy.webp -left -next;
+진:맞습니다. 바람의 신이 그대의 계획을 인도하시길.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c084/sd_basic.webp -right -next;
+바르카:3번에서 만나는 두 부대 중 누가 늦게 오나? 그쪽을 기다려야지!;
+label:q3_end;
+changeFigure:c010/sd_explain.webp -left -next;
+진:ee는 0, 3, 5, 9, 13입니다. 임계 경로는 0, 1, 3, 4이고요.;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+changeFigure:c084/sd_basic.webp -right -next;
+바르카:같은 원정이다! 0→1 3일, 0→2 5일, 1→3 6일, 2→3 2일, 3→4 4일!;
+getUserInput:q4_ans -title=작업 2→3은 며칠까지 늦게 시작해도 괜찮을까? 여유 l(a) − e(a)를 구하라! (숫자만) -answer=2|2일 -right=q4_right -wrong=q4_wrong -hint=l = le[3] − 2, e = ee[2];
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c084/sd_happy.webp -right -next;
+바르카:좋아! 그 이틀 동안 사냥이나 가자고!;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c010/sd_basic.webp -left -next;
+진:3번 사건은 9일째에 일어나면 됩니다. 이 작업은 이틀이 걸리고, 5일째부터 시작할 수 있습니다.;
+label:q4_end;
+changeFigure:c010/sd_explain.webp -left -next;
+진:l = 9 − 2 = 7, e = 5, 여유는 2일입니다. 여유가 있으니 임계 작업이 아니지요.;
+
+; ===== 임계 경로의 단축 =====
+studyBoard:임계가 아닌 작업을 빨리 끝내도 전체 기간은 줄지 않는다|임계 경로가 여러 개면 모든 임계 경로에 들어 있는 작업을 줄여야 한다|   a1이나 a4를 줄이면 줄어들지만, a7만 줄이면 a8 쪽이 그대로 18일|한 작업을 많이 줄이면 다른 경로가 새로운 임계 경로가 될 수 있다 -title=임계 작업을 다룰 때 주의할 점 -kind=note -note=그림의 예: 임계 작업 a1, a4, a7, a8, a10, a11, 전체 18일;
+진:그림의 네트워크에는 임계 경로가 둘입니다. a7을 하루 줄여도 a8과 a11을 지나는 길이 여전히 18일이라 소용이 없습니다.;
+changeFigure:c084/sd_explain.webp -right -next;
+바르카:두 길이 겹치는 a1이나 a4를 줄여야 한다! 힘은 써야 할 곳에 써야지. 단장 대행, 설명이 좋군!;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c010/sd_basic.webp -left -next;
+진:마지막입니다. AOE 네트워크에 대한 설명으로 옳은 것을 고르십시오.;
+choose:전체 기간은 가장 짧은 경로의 길이이다:q5_wrong|임계가 아닌 작업도 하루 늦으면 전체가 하루 늦는다:q5_wrong|정점이 작업을, 간선이 선후 관계를 나타낸다:q5_wrong|임계 경로가 둘 이상일 수 있다:q5_right;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c010/sd_happy.webp -left -next;
+진:그렇습니다. 덕분에 이번 원정은 기둥이 먼저 도착하겠군요.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c010/sd_basic.webp -left -next;
+진:셋째 보기는 AOV의 설명입니다. 두 이름의 마지막 글자를 다시 떠올려 보십시오.;
+label:q5_end;
+changeFigure:c084/sd_explain.webp -right -next;
+바르카:전체는 가장 긴 길이고, 여유가 있는 일은 그만큼 늦어도 된다! 긴 길이 똑같이 둘이면 임계 경로도 둘이지!;
+
+; ===== 마무리 =====
+changeFigure:c010/explain.webp -left -next;
+진:AOV는 정점이 작업, 위상 정렬로 순서를 정하고 사이클을 찾아냅니다. 진입 차수 0부터 꺼내며 O(n + e)입니다.;
+진:AOE는 간선이 작업, ee는 앞에서부터 최댓값, le는 뒤에서부터 최솟값. 둘이 같은 작업이 임계 작업입니다.;
+changeFigure:c010/happy.webp -left -next;
+진:퀴즈는 5문제 중에 {score}문제 맞히셨습니다. 기사단의 명예를 걸고, 훌륭한 성적이었습니다.;
+changeFigure:c084/happy.webp -right -next;
+바르카:다음은 정렬이다! 정리라면 우리 기사단에 끝내주는 메이드가 있지. 하하하!;
+setVar:lesson_ds_w14=score -global;
+end;

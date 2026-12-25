@@ -1,0 +1,194 @@
+; 자료구조 및 알고리즘 2주차 - 성능 분석과 점근 표기법 (1장) (Horowitz C로 쓴 자료구조론 2판 1.5~1.6, 교재 23~54쪽)
+; 지역: r03 몬드 (자료구조 및 알고리즘) / 수업 id: ds_w02
+; 등장인물: c011 다이루크, c085 케이아
+setVar:score=0;
+changeBg:r03.webp -next;
+:해가 진 다운 와이너리. 오크 통이 늘어선 탁자 위에 포도 주스 세 잔이 놓인다.;
+changeFigure:c011/basic.webp -left -next;
+다이루크:앉아. 포도 주스 한 잔 주지. 오늘은 프로그램이 얼마나 낭비하는지 재는 법이다.;
+changeFigure:c085/happy.webp -right -next;
+케이아:어라, 신입생. 이 친구 얼굴 보고 긴장하지는 마. 낭비라는 말만 나오면 원래 저래.;
+changeFigure:c011/explain.webp -left -next;
+다이루크:기사단이 비효율적인 건 재는 법을 몰라서지. 쓸데없는 과정은 줄여라. 그러려면 먼저 셀 줄 알아야 한다.;
+
+; ===== 1.5 성능 분석과 성능 측정 =====
+studyBoard:^성능 분석^성능 측정|무엇을^시간과 공간을 추산^실제 실행 시간을 잼|컴퓨터^상관없음^의존함|쓰임^알고리즘끼리 비교^느린 코드 부분 찾기 -title=성능을 보는 두 가지 방법 (1.5) -kind=table -note=분석은 종이 위에서, 측정은 컴퓨터 위에서;
+changeFigure:c011/sd_explain.webp -left -next;
+다이루크:성능 분석은 컴퓨터와 상관없이 추산하는 것. 성능 측정은 실제로 돌려서 시계로 재는 것이다.;
+changeFigure:c085/sd_explain.webp -right -next;
+케이아:같은 프로그램도 좋은 컴퓨터에서는 빨라지잖아? 그러니 알고리즘끼리 겨루게 하려면 분석 쪽이 공평하지.;
+다이루크:재는 것은 둘이다. 완료하는 데 필요한 공간의 양이 공간 복잡도, 필요한 시간의 양이 시간 복잡도.;
+studyBoard:close;
+
+; ===== 1.5.1 공간 복잡도 =====
+studyBoard:c: 고정 공간. 코드, 단순 변수, 상수처럼 입력과 관계없는 공간|Sp(I): 가변 공간. 인스턴스 I의 크기에 따라 달라지는 공간|예) 배열의 합을 반복문으로: C는 배열의 시작 주소만 넘기므로 Ssum(n) = 0|예) 배열의 합을 순환으로: 호출마다 매개변수 2개와 복귀 주소 = 4 + 4 + 4 = 12바이트|     n = 1000이면 12 × 1000 = 12000바이트 -title=공간 복잡도 S(P) = c + Sp(I) -kind=formula -note=비교할 때는 가변 공간 Sp(I)만 따짐;
+다이루크:공간은 고정된 것과 변하는 것의 합이다. 어차피 드는 고정 공간은 접어 두고, 입력에 따라 불어나는 쪽만 본다.;
+changeFigure:c085/sd_surprised.webp -right -next;
+케이아:어라, 같은 합을 구하는데 순환 쪽은 12000바이트나 써? 반복은 0인데?;
+다이루크:호출할 때마다 매개변수와 돌아갈 주소를 쌓아 두기 때문이다. 순환은 읽기 쉽지만 공짜가 아니야.;
+studyBoard:close;
+
+; ===== 1.5.2 시간 복잡도와 단계 수 =====
+changeFigure:c011/explain.webp -left -next;
+다이루크:시간은 단계 수로 센다. 입력의 크기와 상관없는 시간에 끝나는 한 토막이 프로그램 단계다.;
+studyBoard:문장^s/e^빈도^합계|float tempsum = 0\;^1^1^1|for (i = 0\; i < n\; i++)^1^n + 1^n + 1|tempsum += list[i]\;^1^n^n|return tempsum\;^1^1^1|합계^^^2n + 3 -title=단계 수 테이블: 배열의 합 -kind=table -note=s/e: 그 줄을 한 번 실행할 때의 단계 수 · 빈도: 실행된 횟수;
+changeFigure:c085/sd_thinking.webp -right -next;
+케이아:잠깐, for 줄은 왜 n이 아니라 n + 1이지? 이런 데서 다들 하나씩 틀리거든.;
+changeFigure:c011/sd_explain.webp -left -next;
+다이루크:마지막에 조건이 거짓인지 확인하고 빠져나오는 한 번이 더 있다. 본문은 n번, 검사는 n + 1번이다.;
+studyBoard:문장^빈도|for (i = 0\; i < rows\; i++)^rows + 1|for (j = 0\; j < cols\; j++)^rows × (cols + 1)|c[i][j] = a[i][j] + b[i][j]\;^rows × cols|합계^2 × rows × cols + 2 × rows + 1 -title=단계 수 테이블: 행렬의 덧셈 -kind=table -note=rows가 cols보다 훨씬 크면 두 루프를 바꾸는 편이 이득;
+다이루크:겹친 루프도 같다. 안쪽 검사는 cols + 1번이고, 그걸 rows번 되풀이하지.;
+changeFigure:c085/sd_happy.webp -right -next;
+케이아:식에 2 × rows가 남네? 행이 많을수록 손해니까, 바깥 루프를 짧은 쪽으로 두라는 뜻이군.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+changeFigure:c085/sd_explain.webp -right -next;
+케이아:자, 함정 하나 놔 볼까? for (i = 0부터 n 미만까지) 안에 for (j = 0부터 n 미만까지), 그 안에 문장 하나.;
+changeFigure:c085/sd_basic.webp -right -next;
+케이아:n이 10일 때, 안쪽 for 줄의 조건 검사는 모두 몇 번 일어날까?;
+getUserInput:q1_ans -title=n = 10일 때 안쪽 for 문의 조건 검사 횟수는? (숫자만) -answer=110|110번 -right=q1_right -wrong=q1_wrong -hint=안쪽 루프 한 바퀴에 검사는 n + 1번입니다;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c085/sd_happy.webp -right -next;
+케이아:어라, 생각보다 빠른데? 11번씩 열 바퀴, 110번. 함정을 그냥 지나가네.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c085/sd_happy.webp -right -next;
+케이아:후후, 100이라고 했지? 걸릴 줄 알았어.;
+label:q1_end;
+changeFigure:c011/sd_explain.webp -left -next;
+다이루크:본문은 100번이지만 검사는 바퀴마다 한 번씩 더 한다. 10 × (10 + 1), 110번이다.;
+
+; ===== 1.5.3 점근 표기법 =====
+changeFigure:c011/explain.webp -left -next;
+다이루크:그런데 단계 수를 정확히 세는 것 자체가 낭비다. 한 단계의 무게가 저마다 다르니까. 커질 때의 모양만 보면 된다.;
+studyBoard:f(n) = O(g(n))|⇔ 모든 n ≥ n₀에 대해 f(n) ≤ c × g(n)인|   두 양의 상수 c와 n₀가 존재한다|예) 3n + 2 ≤ 4n (n ≥ 2)  →  3n + 2 = O(n),  c = 4, n₀ = 2 -title=빅오의 정의 (1.5.3) -kind=formula -note=서술형 필수: 「두 양의 상수 c와 n₀가 존재」 -visual=ds_w02/bigo;
+changeFigure:c011/sd_explain.webp -left -next;
+다이루크:빅오는 상한이다. 어느 지점부터는 g의 몇 배 아래에 언제까지나 머문다는 약속이지.;
+changeFigure:c085/sd_thinking.webp -right -next;
+케이아:약속치고는 헐렁한걸? 3n + 2가 n² 아래에 있는 것도 맞잖아. 그럼 O(n²)이라고 해도 돼?;
+다이루크:틀린 말은 아니다. 하지만 쓸모가 없어. g는 되도록 작게 잡아야 한다. 그래서 O(n)이라고 쓴다.;
+studyBoard:표기^뜻^조건 (n ≥ n₀)|O(g(n)) 빅오^상한^f(n) ≤ c × g(n)|Ω(g(n)) 오메가^하한^f(n) ≥ c × g(n)|Θ(g(n)) 세타^상한이면서 하한^c₁ × g(n) ≤ f(n) ≤ c₂ × g(n) -title=세 가지 점근 표기 -kind=table -note=다항식이면 최고차항만 남기고 계수를 버림: 10n² + 4n + 2 = Θ(n²);
+다이루크:오메가는 하한, 세타는 위아래를 모두 잡은 것이다. 셋 중 세타가 가장 정확하지.;
+changeFigure:c085/sd_explain.webp -right -next;
+케이아:그러니까 3n + 2는 O(n²)은 되지만 Θ(n²)은 안 돼. 아래에서 받쳐 줄 수가 없거든. 참 거짓 문제의 단골 함정이야.;
+다이루크:다항식이라면 가장 높은 차수만 남기고 계수는 버려라. 쓸데없는 건 전부 쳐내는 거다.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+케이아:이건 비밀인데 말이야, 이 문제 틀리는 사람이 꽤 많아. 다음 중 거짓인 걸 골라 봐.;
+choose:10n² + 4n + 2 = O(n²):q2_wrong|3n + 2 = O(n²):q2_wrong|6 × 2ⁿ + n² = O(2ⁿ):q2_wrong|3n + 3 = Θ(n²):q2_right;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c085/sd_happy.webp -right -next;
+케이아:정답. 3n + 3은 n²의 어떤 상수배로도 아래에서 받칠 수 없지. 눈이 좋네.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c085/sd_basic.webp -right -next;
+케이아:너무 긴장하지 말라고. 빅오는 넉넉해도 참이야. 세타는 그렇지 않고.;
+label:q2_end;
+changeFigure:c011/sd_explain.webp -left -next;
+다이루크:3n + 3 = O(n²)은 참, Ω(n²)은 거짓. 그래서 Θ(n²)도 거짓이다. Θ는 O와 Ω가 모두 참일 때만 쓴다.;
+
+; ===== 자주 나오는 복잡도 =====
+studyBoard:O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2ⁿ)|n = 32일 때: log n = 5, n log n = 160, n² = 1024, n³ = 32768|              2ⁿ = 4294967296|1초에 10억 단계인 컴퓨터로 2ⁿ 단계: n = 40이면 약 18.3분, n = 50이면 약 13일 -title=증가하는 빠르기의 순서 -kind=note -note=다항식 시간과 지수 시간의 차이는 컴퓨터를 바꿔도 메울 수 없음 -visual=ds_w02/grow;
+다이루크:순서를 외워라. 상수, 로그, 선형, n log n, 제곱, 세제곱, 지수. O(n²)을 O(n log n)으로 줄이는 것이 이 과목의 절반이다.;
+changeFigure:c085/sd_surprised.webp -right -next;
+케이아:n이 40에서 50으로 열 개 늘었을 뿐인데 18분이 13일이 된다고? 2ⁿ은 술값보다 무섭네.;
+changeFigure:c011/sd_basic.webp -left -next;
+다이루크:물론 n이 작으면 뒤집힐 수도 있다. 100n과 n²은 n이 100이 되기 전까지 n² 쪽이 빠르지.;
+studyBoard:close;
+
+; ===== 코드에서 복잡도 읽기 =====
+changeFigure:c011/explain.webp -left -next;
+다이루크:이제 코드를 보고 바로 읽어 내는 훈련이다. 임용에서 가장 자주 나오는 모양이지.;
+studyBoard:코드의 모양^도는 횟수^복잡도|for (i = 0\; i < n\; i++)^n^O(n)|for (i = 1\; i < n\; i = i * 2)^약 log₂ n^O(log n)|이중 루프, 둘 다 n까지^n × n^O(n²)|이중 루프, 안쪽이 j < i^n(n − 1) / 2^O(n²)|바깥 n, 안쪽은 두 배씩^n × log n^O(n log n) -title=루프의 모양과 복잡도 -kind=table -note=이어진 부분은 더하고(큰 것만 남김), 겹친 부분은 곱함;
+changeFigure:c085/sd_explain.webp -right -next;
+케이아:i가 두 배씩 뛰거나 n이 절반씩 줄면 로그. 이것만 알아도 절반은 먹고 들어가.;
+changeFigure:c011/sd_explain.webp -left -next;
+다이루크:안쪽이 i까지만 도는 이중 루프를 조심해라. 0 + 1 + 2 + … + (n − 1)이라 절반이지만, 계수를 버리면 여전히 O(n²)이다.;
+studyBoard:알고리즘^최선^최악|순차 탐색^O(1) 첫 칸에서 찾음^O(n) 끝에 있거나 없음|이원 탐색^O(1) 가운데에서 찾음^O(log n)|선택 정렬^O(n²)^O(n²) -title=최선, 최악, 평균 -kind=table -note=따로 말이 없으면 보통 최악의 경우로 분석;
+다이루크:같은 크기의 입력도 놓인 모양에 따라 시간이 다르다. 그래서 최선, 최악, 평균을 나누어 말한다.;
+changeFigure:c085/sd_thinking.webp -right -next;
+케이아:선택 정렬은 이미 정렬된 배열을 줘도 끝까지 비교하더라. 참 융통성이 없어. 누구처럼.;
+changeFigure:c011/sd_basic.webp -left -next;
+다이루크:…이원 탐색은 한 번에 절반씩 버리니 최악이 O(log n)이다. 계속하지.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+다이루크:i가 n에서 시작해, 0보다 큰 동안 돌고, 돌 때마다 i를 2로 나눈다. 그 안에 0부터 n 미만까지 도는 j 루프가 있다.;
+changeFigure:c085/sd_explain.webp -right -next;
+케이아:전체 시간 복잡도는?;
+choose:O(n log n):q3_right|O(n²):q3_wrong|O(log n):q3_wrong|O(n):q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c011/sd_happy.webp -left -next;
+다이루크:군더더기 없는 답이군. 바깥이 로그, 안쪽이 n이다.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c011/sd_basic.webp -left -next;
+다이루크:바깥 루프를 다시 봐. 하나씩 줄어드나, 절반씩 줄어드나?;
+label:q3_end;
+changeFigure:c011/sd_explain.webp -left -next;
+다이루크:바깥은 절반씩 줄어드니 약 log n번, 안쪽은 언제나 n번. 겹쳤으니 곱해서 O(n log n)이다.;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+changeFigure:c085/sd_explain.webp -right -next;
+케이아:그럼 안쪽이 바깥 변수를 따라가면? i는 1부터 n까지 하나씩, j는 1부터 i까지 하나씩. 안의 문장은 몇 번 실행될까?;
+getUserInput:q4_ans -title=n = 20일 때 가장 안쪽 문장의 실행 횟수는? (숫자만) -answer=210|210번 -right=q4_right -wrong=q4_wrong -hint=1 + 2 + 3 + … + n입니다;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c085/sd_happy.webp -right -next;
+케이아:1부터 20까지의 합, 210. 계산도 빠르네. 술집 장부를 맡겨도 되겠어.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c085/sd_basic.webp -right -next;
+케이아:400은 아니야. i가 1일 때는 안쪽이 한 번만 돌거든.;
+label:q4_end;
+changeFigure:c011/sd_explain.webp -left -next;
+다이루크:n(n + 1) / 2이니 20 × 21 / 2, 210번이다. 복잡도로 적으면 절반이라는 계수는 버리고 O(n²).;
+
+; ===== 1.6 성능 측정 =====
+studyBoard:시작과 끝에서 clock()을 부르고, 차이를 CLOCKS_PER_SEC로 나눔|너무 빨리 끝나면 시계가 못 재므로, 여러 번 되풀이한 시간을 횟수로 나눔|최악의 데이터를 만들기 어려우면 무작위 데이터를 여러 개 만들어 그중 최대를 씀 -title=실행 시간을 재는 법 (1.6) -kind=note -note=clock(): 프로세서가 쓴 시간 / time(): 초 단위의 벽시계 시간;
+다이루크:실제로 잴 때는 clock 함수를 쓴다. 한 번이 너무 짧으면 천 번 돌려서 나누면 된다.;
+changeFigure:c085/sd_explain.webp -right -next;
+케이아:분석이 이론이라면 측정은 증거지. 둘을 맞춰 보면 상수 c까지 짐작할 수 있고.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+케이아:마지막이야. 시간이 정확히 n²에 비례하는 프로그램이 있어. n이 1000일 때 2초 걸렸지. n이 3000이면?;
+choose:6초:q5_wrong|18초:q5_right|9초:q5_wrong|54초:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c011/sd_happy.webp -left -next;
+다이루크:맞다. n이 3배면 n²은 9배, 2초의 9배다.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c011/sd_basic.webp -left -next;
+다이루크:n이 늘어난 만큼만 늘어나는 게 아니다. 제곱에 비례한다는 말을 다시 생각해 봐.;
+label:q5_end;
+changeFigure:c011/sd_explain.webp -left -next;
+다이루크:3000은 1000의 3배, 제곱하면 9배. 그래서 18초다. 이것이 복잡도로 앞날을 내다보는 법이지.;
+
+; ===== 마무리 =====
+changeFigure:c011/explain.webp -left -next;
+다이루크:정리한다. 빅오는 「n ≥ n₀인 모든 n에 대해 f(n) ≤ c × g(n)을 만족하는 두 양의 상수 c와 n₀가 존재한다」. 그대로 써라.;
+다이루크:이어진 코드는 더하고, 겹친 코드는 곱한다. 절반씩 줄면 로그. 불필요한 항과 계수는 버린다.;
+changeFigure:c085/happy.webp -right -next;
+케이아:퀴즈는 5문제 중에 {score}문제 맞혔어! 내 함정을 이만큼 피하다니, 기병대로 올 생각 없어?;
+changeFigure:c011/basic.webp -left -next;
+다이루크:다음은 배열과 구조체다. 기사단의 메이드와 연금술 연구원이 가르치지. 둘 다 정리만큼은 확실하다.;
+케이아:그럼 난 2차나 갈까. 아, 신입생은 주스로!;
+setVar:lesson_ds_w02=score -global;
+end;

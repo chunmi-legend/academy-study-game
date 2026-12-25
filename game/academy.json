@@ -390,7 +390,231 @@
         "정렬·탐색, 해싱",
         "시간복잡도"
       ],
-      "lessons": [],
+      "lessons": [
+        {
+          "id": "ds_w01",
+          "title": "1주차 알고리즘과 데이터 추상화 (1장)",
+          "scene": "ds_w01.txt",
+          "study": "ds_w01.json",
+          "quizzes": 5,
+          "characters": [
+            "c010",
+            "c087",
+            "c009"
+          ]
+        },
+        {
+          "id": "ds_w02",
+          "title": "2주차 성능 분석과 점근 표기법 (1장)",
+          "scene": "ds_w02.txt",
+          "study": "ds_w02.json",
+          "quizzes": 5,
+          "characters": [
+            "c011",
+            "c085"
+          ]
+        },
+        {
+          "id": "ds_w03",
+          "title": "3주차 배열, 구조체, 다항식 (2장)",
+          "scene": "ds_w03.txt",
+          "study": "ds_w03.json",
+          "quizzes": 5,
+          "characters": [
+            "c093",
+            "c091"
+          ]
+        },
+        {
+          "id": "ds_w04",
+          "title": "4주차 희소 행렬과 스트링 (2장)",
+          "scene": "ds_w04.txt",
+          "study": "ds_w04.json",
+          "quizzes": 5,
+          "characters": [
+            "c086",
+            "c092"
+          ]
+        },
+        {
+          "id": "ds_w05",
+          "title": "5주차 스택과 큐 (3장)",
+          "scene": "ds_w05.txt",
+          "study": "ds_w05.json",
+          "quizzes": 5,
+          "characters": [
+            "c010",
+            "c095"
+          ]
+        },
+        {
+          "id": "ds_w06",
+          "title": "6주차 수식의 계산과 다중 스택 (3장)",
+          "scene": "ds_w06.txt",
+          "study": "ds_w06.json",
+          "quizzes": 5,
+          "characters": [
+            "c096",
+            "c089"
+          ]
+        },
+        {
+          "id": "ds_w07",
+          "title": "7주차 연결 리스트 1, 체인과 원형 리스트 (4장)",
+          "scene": "ds_w07.txt",
+          "study": "ds_w07.json",
+          "quizzes": 5,
+          "characters": [
+            "c088",
+            "c098"
+          ]
+        },
+        {
+          "id": "ds_w08",
+          "title": "8주차 연결 리스트 2, 동치 부류와 이중 연결 리스트 (4장)",
+          "scene": "ds_w08.txt",
+          "study": "ds_w08.json",
+          "quizzes": 5,
+          "characters": [
+            "c101",
+            "c009"
+          ]
+        },
+        {
+          "id": "ds_w09",
+          "title": "9주차 트리와 이진 트리의 순회 (5장)",
+          "scene": "ds_w09.txt",
+          "study": "ds_w09.json",
+          "quizzes": 5,
+          "characters": [
+            "c097",
+            "c095",
+            "c102"
+          ]
+        },
+        {
+          "id": "ds_w10",
+          "title": "10주차 히프와 이원 탐색 트리 (5장)",
+          "scene": "ds_w10.txt",
+          "study": "ds_w10.json",
+          "quizzes": 5,
+          "characters": [
+            "c084",
+            "c104"
+          ]
+        },
+        {
+          "id": "ds_w11",
+          "title": "11주차 선택 트리, 포리스트, 분리 집합 (5장)",
+          "scene": "ds_w11.txt",
+          "study": "ds_w11.json",
+          "quizzes": 5,
+          "characters": [
+            "c094",
+            "c090"
+          ]
+        },
+        {
+          "id": "ds_w12",
+          "title": "12주차 그래프의 표현과 탐색 (6장)",
+          "scene": "ds_w12.txt",
+          "study": "ds_w12.json",
+          "quizzes": 5,
+          "characters": [
+            "c087",
+            "c009"
+          ]
+        },
+        {
+          "id": "ds_w13",
+          "title": "13주차 최소 신장 트리와 최단 경로 (6장)",
+          "scene": "ds_w13.txt",
+          "study": "ds_w13.json",
+          "quizzes": 5,
+          "characters": [
+            "c100",
+            "c099"
+          ]
+        },
+        {
+          "id": "ds_w14",
+          "title": "14주차 작업 네트워크, AOV와 AOE (6장)",
+          "scene": "ds_w14.txt",
+          "study": "ds_w14.json",
+          "quizzes": 5,
+          "characters": [
+            "c010",
+            "c084"
+          ]
+        },
+        {
+          "id": "ds_w15",
+          "title": "15주차 정렬 1, 삽입과 퀵과 합병 (7장)",
+          "scene": "ds_w15.txt",
+          "study": "ds_w15.json",
+          "quizzes": 5,
+          "characters": [
+            "c091",
+            "c089"
+          ]
+        },
+        {
+          "id": "ds_w16",
+          "title": "16주차 정렬 2, 히프와 기수와 외부 정렬 (7장)",
+          "scene": "ds_w16.txt",
+          "study": "ds_w16.json",
+          "quizzes": 5,
+          "characters": [
+            "c091",
+            "c105"
+          ]
+        },
+        {
+          "id": "ds_w17",
+          "title": "17주차 해싱 (8장)",
+          "scene": "ds_w17.txt",
+          "study": "ds_w17.json",
+          "quizzes": 5,
+          "characters": [
+            "c086",
+            "c105"
+          ]
+        },
+        {
+          "id": "ds_w18",
+          "title": "18주차 우선순위 큐의 확장 (9장)",
+          "scene": "ds_w18.txt",
+          "study": "ds_w18.json",
+          "quizzes": 5,
+          "characters": [
+            "c103",
+            "c102"
+          ]
+        },
+        {
+          "id": "ds_w19",
+          "title": "19주차 효율적인 이원 탐색 트리 (10장)",
+          "scene": "ds_w19.txt",
+          "study": "ds_w19.json",
+          "quizzes": 5,
+          "characters": [
+            "c097",
+            "c093"
+          ]
+        },
+        {
+          "id": "ds_w20",
+          "title": "20주차 다원 탐색 트리와 디지털 탐색, 몬드 인장 (11~12장)",
+          "scene": "ds_w20.txt",
+          "study": "ds_w20.json",
+          "quizzes": 5,
+          "characters": [
+            "c086",
+            "c010",
+            "c009"
+          ]
+        }
+      ],
       "chapter": 4,
       "story": "바람과 자유의 도시. 바람이 길을 찾듯 데이터를 담는 그릇과 문제를 푸는 길을 찾는다."
     },
