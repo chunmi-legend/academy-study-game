@@ -76,6 +76,19 @@ changeFigure:c127/sd_explain.webp -left -next;
 아를레키노:인지주의는 탐구와 발견을 중시하고, 학습 결과만이 아니라 과정까지 평가해. 동기도 바깥의 상보다 안의 흥미를 보지.;
 studyBoard:close;
 
+; ===== 더하기: Ausubel의 유의미 수용학습 =====
+changeFigure:c127/explain.webp -left -next;
+아를레키노:인지주의에서 한 사람 더 보지. Ausubel, 오수벨이야. 새 지식은 이미 아는 것과 이어질 때 뜻을 가진다고 했어.;
+studyBoard:단계^교사가 하는 일|1. 선행 조직자 제시^새 내용보다 넓고 일반적인 설명을 먼저 보여 준다|2. 학습 과제 제시^일반적인 것에서 자세한 것으로 나누어 가르친다|3. 인지 구조의 강화^아는 것과 새것을 견주고 이어 굳힌다 -title=선행 조직자를 쓰는 수업의 세 단계 -kind=table -note=선행 조직자(advance organizer): 본 수업 전에 놓는 생각의 뼈대 -exam=2011학년도 2차에 세 단계를 쓰게 했어요;
+changeFigure:c129/sd_thinking.webp -right -next;
+오데트:막이 오르기 전에 줄거리를 먼저 알려 주는 것과 같네. 해싱의 충돌 처리를 가르친다면 무엇이 줄거리가 돼?;
+changeFigure:c127/sd_explain.webp -left -next;
+아를레키노:「자리가 찼을 때 다른 빈자리를 찾는 규칙」이라는 큰 그림이지. 그걸 먼저 준 다음, 규칙을 하나씩 가르치는 거야.;
+studyBoard:종류^언제 쓰나^예|설명 조직자^배울 내용이 아주 낯설 때^새 내용을 품는 큰 개념을 설명|비교 조직자^이미 아는 것과 비슷할 때^배열과 연결 리스트의 같은 점과 다른 점 -title=선행 조직자의 두 종류 -kind=table;
+changeFigure:c129/sd_explain.webp -right -next;
+오데트:처음 보는 춤이면 전체를 설명하고, 아는 춤과 닮았으면 둘을 견준다. 그렇게 고르면 되겠어.;
+studyBoard:close;
+
 ; ===== 구성주의 =====
 changeFigure:c127/thinking.webp -left -next;
 아를레키노:하지만 두 학파 모두 지식이 바깥에 있다고 봤지. 구성주의는 달라. 지식은 아이가 스스로 짓는 거야.;

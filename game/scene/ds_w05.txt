@@ -137,6 +137,16 @@ label:q4_end;
 changeFigure:c010/sd_explain.webp -left -next;
 진:다섯 번 넣었으니 rear는 1, 2, 3, 4, 0으로 움직입니다. front는 두 번 빼서 2이고, 남은 원소는 C, D, E의 3개입니다.;
 
+; ===== 더하기: 덱 =====
+changeFigure:c010/explain.webp -left -next;
+진:스택과 큐를 하나로 합친 그릇도 있습니다. 양쪽 끝에서 모두 넣고 뺄 수 있는 덱입니다.;
+studyBoard:만들 것^넣기^빼기|스택^뒤에 넣기^뒤에서 빼기|큐^뒤에 넣기^앞에서 빼기 -title=덱(deque)으로 스택과 큐 만들기 -kind=table -note=덱의 연산: 앞에 넣기, 뒤에 넣기, 앞에서 빼기, 뒤에서 빼기;
+changeFigure:c095/sd_happy.webp -right -next;
+클레:문이 두 개 달린 기차야! 같은 문으로 타고 내리면 스택, 뒷문으로 타서 앞문으로 내리면 큐!;
+changeFigure:c010/sd_explain.webp -left -next;
+진:정확합니다. 스택은 넣고 빼는 끝이 같고, 큐는 서로 반대입니다. 앞에 넣고 뒤에서 빼도 큐가 되지요.;
+studyBoard:close;
+
 ; ===== 3.5 미로 문제 =====
 changeFigure:c010/explain.webp -left -next;
 진:스택의 쓰임을 하나 보겠습니다. 미로에서 길을 찾는 방법입니다. 0은 길, 1은 벽이고 여덟 방향으로 움직입니다.;
