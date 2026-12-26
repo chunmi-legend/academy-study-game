@@ -24,7 +24,7 @@ studyBoard:^같은 클래스^같은 패키지^다른 패키지의 자식^어디�
 실로닌:집으로 치면 쉬워. private은 내 방, 생략은 같은 집 식구까지. protected는 거기에 따로 나가 사는 자식까지.;
 실로닌:public은 길 가는 아무나. 하나씩 범위가 넓어질 뿐이야. 순서만 잡으면 표는 저절로 나와.;
 changeFigure:c077/sd_basic.webp -right -next;
-실로닌:보통 필드는 private, 밖에서 쓸 메서드는 public. 이 표는 그대로 시험에 나와.;
+실로닌:보통 필드는 private, 밖에서 쓸 메서드는 public. 이 표는 통째로 외워 둬.;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====

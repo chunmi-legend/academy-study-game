@@ -36,7 +36,7 @@ label:q1_end;
 studyBoard:용어^뜻|평문^원래의 메시지 P|암호문^바꾼 메시지 C|암호화^C = E(키, P)|복호화^P = D(키, C)|스테가노그래피^메시지가 있다는 사실 자체를 숨김 -title=암호의 기본 용어 -kind=table -note=알고리즘은 공개하고, 키만 감춘다;
 changeFigure:c021/sd_explain.webp -right -next;
 종려:방법이 알려져도 열쇠가 없으면 열 수 없어야 좋은 자물쇠지. 감출 것은 단 하나, 열쇠뿐이네.;
-studyBoard:종류^방법^특징|단일문자 치환^같은 글자는 늘 같은 글자로^빈도 분석에 약함|다중문자 치환^자리마다 다른 글자로 (자동키)^빈도가 감춰짐|전치^글자는 그대로, 순서만 바꿈^열의 순서가 키 -title=고전 암호 -kind=table -note=글자를 바꾸거나, 자리를 바꾸거나;
+studyBoard:종류^방법^특징|단일문자 치환^같은 글자는 늘 같은 글자로^빈도 분석에 약함|다중문자 치환^자리마다 다른 글자로 (자동키)^빈도가 감춰짐|전치^글자는 그대로, 순서만 바꿈^열의 순서가 키 -title=고전 암호 -kind=table -note=글자를 바꾸거나, 자리를 바꾸거나 -exam=2020학년도에 치환 암호가 나왔어요;
 종려:자주 쓰이는 글자가 암호문에도 그대로 자주 나타나니, 단일문자 치환은 발자국을 남기는 셈이지.;
 studyBoard:암호화: C = (P + 5) mod 26|n(13) → 18 → S|e(4) → 9 → J|t(19) → 24 → Y|net → SJY, 복호화는 P = (C − 5) mod 26 -title=덧셈 암호 (키 5) -kind=formula -note=a = 0, b = 1, …, z = 25 -visual=network_w18/shift;
 changeFigure:c055/sd_explain.webp -left -next;

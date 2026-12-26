@@ -45,7 +45,7 @@ changeFigure:c084/sd_explain.webp -left -next;
 바르카:나머지는 모든 부모가 자식보다 크거나 같다. 넷째 보기처럼 부모와 자식이 7로 같아도 괜찮아.;
 
 ; ===== 히프의 삽입과 삭제 =====
-studyBoard:void push(element item, int *n) {|  int i = ++(*n)\;                          /* 마지막 다음 자리 */|  while ((i != 1) && (item.key > heap[i/2].key)) {|    heap[i] = heap[i/2]\;                   /* 부모를 아래로 */|    i /= 2\;|  }|  heap[i] = item\;|} -title=최대 히프에 넣기 (프로그램 5.13) -kind=code -note=새 자리에서 루트 쪽으로 올라감. O(log n) -visual=ds_w10/hins;
+studyBoard:void push(element item, int *n) {|  int i = ++(*n)\;                          /* 마지막 다음 자리 */|  while ((i != 1) && (item.key > heap[i/2].key)) {|    heap[i] = heap[i/2]\;                   /* 부모를 아래로 */|    i /= 2\;|  }|  heap[i] = item\;|} -title=최대 히프에 넣기 (프로그램 5.13) -kind=code -note=새 자리에서 루트 쪽으로 올라감. O(log n) -visual=ds_w10/hins -exam=삽입 코드가 2020학년도에 나왔어요;
 바르카:신병은 맨 끝자리에 선다. 그리고 윗사람보다 세면 자리를 바꾸며 올라가지! 실력대로 가는 거야!;
 바르카:작은 부대로 보여 주마! 20, 15, 18이 1번부터 서 있는데 17이 왔다. 일단 맨 끝, 4번 칸이다!;
 바르카:4의 절반은 2, 윗사람은 15다. 17이 세니까 바꿔! 다음 윗사람은 1번의 20, 거기선 멈춘다. 결과는 20, 17, 18, 15!;

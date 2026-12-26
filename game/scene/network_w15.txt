@@ -62,7 +62,7 @@ label:q2_wrong;
 changeFigure:c051/sd_flustered.webp -right -next;
 신염:문서 자신을 빼먹었어! 문서 1 + 그림 7 = 8번이야.;
 label:q2_end;
-studyBoard:GET /menu/noodle.html HTTP/1.1|Host: www.example.com|If-Modified-Since: Mon, 01 Dec 2025 09:00:00 GMT -title=HTTP 요청과 응답의 모양 -kind=code -note=첫 줄, 헤더, 빈 줄, 본문;
+studyBoard:GET /menu/noodle.html HTTP/1.1|Host: www.example.com|If-Modified-Since: Mon, 01 Dec 2025 09:00:00 GMT -title=HTTP 요청과 응답의 모양 -kind=code -note=첫 줄, 헤더, 빈 줄, 본문 -exam=2020학년도에 메시지를 읽게 했어요;
 changeFigure:c002/sd_explain.webp -left -next;
 향릉:요청의 첫 줄은 메소드, URL, 버전. 응답의 첫 줄은 버전, 상태 코드, 설명 문구야.;
 studyBoard:메소드^하는 일|GET^문서를 요청|HEAD^헤더만 요청 (본문 없음)|POST^서버에 정보를 보냄 (글쓰기, 양식)|PUT^서버에 문서를 올림|DELETE^서버의 문서를 지움 -title=HTTP 메소드 -kind=table -note=요청의 첫 낱말;

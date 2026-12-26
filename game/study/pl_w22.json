@@ -54,7 +54,8 @@
       "throw는 던지는 문장, throws는 던질 수 있다는 선언이에요",
       "RuntimeException의 자손은 처리하지 않아도 컴파일돼요"
     ],
-    "trap": "맞는 catch가 없어도 finally는 실행돼요. 그다음에 부른 쪽으로 넘어가요"
+    "trap": "맞는 catch가 없어도 finally는 실행돼요. 그다음에 부른 쪽으로 넘어가요",
+    "history": []
   },
   "terms": [
     {

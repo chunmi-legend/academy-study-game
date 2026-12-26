@@ -103,7 +103,7 @@ changeFigure:c057/sd_flustered.webp -left -next;
 label:q3_end;
 
 ; ===== 검사합과 해밍 코드 =====
-studyBoard:데이터 5, 9, 12, 3 → 합 29 = 1 1101|넘친 자리를 접어 더함: 1101 + 1 = 1110 (14)|1의 보수: 0001 → 검사합 1|받는 쪽: 29 + 1 = 30 = 1 1110 → 1111 → 보수 0000 → 통과 -title=검사합 (4비트로 연습) -kind=formula -note=인터넷은 16비트씩, 네트워크층과 전송층에서 쓴다 -visual=network_w05/checksum;
+studyBoard:데이터 5, 9, 12, 3 → 합 29 = 1 1101|넘친 자리를 접어 더함: 1101 + 1 = 1110 (14)|1의 보수: 0001 → 검사합 1|받는 쪽: 29 + 1 = 30 = 1 1110 → 1111 → 보수 0000 → 통과 -title=검사합 (4비트로 연습) -kind=formula -note=인터넷은 16비트씩, 네트워크층과 전송층에서 쓴다 -visual=network_w05/checksum -exam=2024학년도에 계산이 나왔어요;
 changeFigure:c057/sd_explain.webp -left -next;
 백출:모두 더하고, 넘친 자리는 끌어와 더하고, 뒤집는다. 받는 쪽은 검사합까지 더해 뒤집은 값이 0이면 안심입니다.;
 changeFigure:c050/sd_explain.webp -right -next;

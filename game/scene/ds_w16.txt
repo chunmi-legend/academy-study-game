@@ -61,7 +61,7 @@ changeFigure:c091/sd_explain.webp -left -next;
 노엘:2의 자식은 7과 8이니 큰 쪽인 8과 바뀝니다. 6번 칸은 이제 히프가 아니므로 2는 거기서 멈춥니다.;
 
 ; ===== 7.7 기수 정렬 =====
-studyBoard:MSD(most significant digit first): 가장 중요한 자리부터. 통마다 따로 정렬해야 함|LSD(least significant digit first): 가장 덜 중요한 자리부터. 통을 이어 붙이기만 하면 됨|   각 자리의 정렬은 안정적이어야 한다|LSD 기수 정렬의 시간: 패스 d번 × O(n + r) = O(d(n + r)) -title=여러 키에 의한 정렬과 기수 정렬 (7.7) -kind=note -note=d: 자릿수, r: 기수(통의 수). 비교 정렬이 아님 -visual=ds_w16/radix;
+studyBoard:MSD(most significant digit first): 가장 중요한 자리부터. 통마다 따로 정렬해야 함|LSD(least significant digit first): 가장 덜 중요한 자리부터. 통을 이어 붙이기만 하면 됨|   각 자리의 정렬은 안정적이어야 한다|LSD 기수 정렬의 시간: 패스 d번 × O(n + r) = O(d(n + r)) -title=여러 키에 의한 정렬과 기수 정렬 (7.7) -kind=note -note=d: 자릿수, r: 기수(통의 수). 비교 정렬이 아님 -visual=ds_w16/radix -exam=기수 정렬이 세 번 나왔어요;
 changeFigure:c105/sd_thinking.webp -right -next;
 프루네:비교를 한 번도 안 한다고? 그런 마법이… 아니, 마녀의 술법이냐?!;
 changeFigure:c091/sd_happy.webp -left -next;

@@ -89,7 +89,7 @@ changeFigure:c083/sd_basic.webp -left -next;
 바레사:get은 없으면 0을 줘요. 그래서 처음에는 1이 돼요.;
 label:q2_end;
 changeFigure:c079/sd_explain.webp -right -next;
-올로룬:a가 3, b와 c가 2. b를 3 − 2로 바꾸니 1. 그래서 30 + 1은 31이에요. 이 방법은 시험에 정말 자주 나와요.;
+올로룬:a가 3, b와 c가 2. b를 3 − 2로 바꾸니 1. 그래서 30 + 1은 31이에요. 개수를 셀 때 꼭 쓰는 방법이에요.;
 studyBoard:close;
 
 ; ===== 참과 거짓 =====
