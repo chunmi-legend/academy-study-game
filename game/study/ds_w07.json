@@ -170,6 +170,125 @@
         "p->link = p->link->link"
       ],
       "calc": true
+    },
+    {
+      "id": "ds07-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "체인의 링크 바꾸기",
+      "prompt": "다음은 노드가 네 개인 연결 리스트의 링크를 바꾸는 C 프로그램의 일부이다. <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "struct node { int data; struct node *link; };\n\n/* first : 10 -> 20 -> 30 -> 40 -> NULL */\nstruct node *p = first->link;\nstruct node *q = p->link;\np->link = q->link;\nq->link = first;\nfirst = q;"
+        }
+      ],
+      "todo": [
+        "실행이 끝난 뒤 first부터 링크를 따라가며 만나는 data의 값을 순서대로 쓸 것.",
+        "실행이 끝난 뒤 p가 가리키는 노드의 다음 노드(p->link)의 data를 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "순서",
+              "a": [
+                "30 10 20 40",
+                "30, 10, 20, 40",
+                "30 → 10 → 20 → 40",
+                "30->10->20->40"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "p->link의 data",
+              "a": [
+                "40"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "p는 20, q는 30입니다. 20의 링크를 40으로 옮겨 30을 떼어 내고, 30을 맨 앞에 붙입니다.",
+      "like": "2026학년도 전공B 4번",
+      "keywords": [
+        "떼어 내기",
+        "맨 앞에 넣기"
+      ]
+    },
+    {
+      "id": "ds07-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "리스트 뒤집기와 원형 리스트",
+      "prompt": "다음은 연결 리스트를 다루는 C 함수들이다. <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "typedef struct node *listPointer;\nstruct node { int data; listPointer link; };\n\nlistPointer invert(listPointer lead) {\n    listPointer middle = NULL, trail;\n    while (lead) {\n        trail = middle;\n        middle = lead;\n        ( ㉠ );\n        middle->link = trail;\n    }\n    return ( ㉡ );\n}\n\n/* last는 원형 리스트의 마지막 노드를 가리킨다. */\nvoid insertFront(listPointer *last, listPointer node) {\n    if (*last == NULL) {\n        *last = node;\n        node->link = node;\n    } else {\n        node->link = ( ㉢ );\n        (*last)->link = node;\n    }\n}"
+        }
+      ],
+      "todo": [
+        "괄호 안의 ㉠에 들어갈 문장과 ㉡에 들어갈 변수를 순서대로 쓸 것.",
+        "괄호 안의 ㉢에 들어갈 식을 쓸 것.",
+        "invert에서 ‘lead를 다음 노드로 옮기는 문장’을 ‘middle->link = trail;’의 뒤로 옮기면 생기는 문제를 서술할 것.",
+        "원형 리스트에서 첫 노드가 아니라 마지막 노드를 기억하면 유리한 이유를 시간 복잡도를 들어 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "lead = lead->link"
+              ]
+            },
+            {
+              "label": "㉡",
+              "a": [
+                "middle"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉢",
+              "a": [
+                "(*last)->link"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "문장의 순서를 바꿀 때의 문제",
+          "model": "middle과 lead가 같은 노드를 가리키므로, 링크를 먼저 바꾸면 다음 노드로 가는 길을 잃는다. lead는 원래의 다음 노드가 아니라 앞쪽(trail)으로 가게 되어 나머지 노드를 뒤집지 못한다.",
+          "rubric": [
+            "다음 노드로 가는 링크를 잃는다고 썼다"
+          ]
+        },
+        {
+          "label": "마지막 노드를 기억하는 이유",
+          "model": "마지막 노드의 링크가 첫 노드를 가리키므로 맨 앞과 맨 뒤에 넣는 일이 모두 O(1)이다. 첫 노드만 기억하면 마지막 노드를 찾으려고 끝까지 가야 하므로 O(n)이 든다.",
+          "rubric": [
+            "맨 앞과 맨 뒤의 삽입이 모두 O(1)임을 썼다"
+          ]
+        }
+      ],
+      "explanation": "invert는 세 포인터가 한 칸씩 나아가며 링크를 거꾸로 돌립니다. 끝나면 lead는 NULL이고 middle이 새로운 첫 노드입니다.",
+      "like": "2026학년도 전공B 4번",
+      "keywords": [
+        "O(1)",
+        "링크를 잃음"
+      ]
     }
   ]
 }

@@ -167,6 +167,132 @@
         "O(m + n)",
         "2m개의 노드"
       ]
+    },
+    {
+      "id": "ds08-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "동치 부류",
+      "prompt": "다음은 0부터 9까지의 객체에 대해 차례로 입력된 동치 쌍이다. <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "text",
+          "text": "0 ≡ 4,  3 ≡ 1,  6 ≡ 9,  8 ≡ 4,  7 ≡ 5,  1 ≡ 6,  2 ≡ 7"
+        }
+      ],
+      "todo": [
+        "만들어지는 동치 부류의 개수를 쓸 것.",
+        "객체 3이 속한 동치 부류의 원소를 작은 것부터 모두 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "동치 부류의 개수",
+              "a": [
+                "3",
+                "3개"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "원소",
+              "a": [
+                "1, 3, 6, 9",
+                "1369",
+                "{1, 3, 6, 9}"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "{0, 4, 8}, {1, 3, 6, 9}, {2, 5, 7}입니다. 3 ≡ 1, 1 ≡ 6, 6 ≡ 9가 이행적 성질로 이어집니다.",
+      "keywords": [
+        "이행적 성질"
+      ]
+    },
+    {
+      "id": "ds08-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "이중 연결 리스트의 삽입과 삭제",
+      "prompt": "(가)는 헤더가 있는 원형 이중 연결 리스트를 다루는 C 함수이고, (나)는 빈 리스트에서 차례로 실행한 연산이다. <조건>을 고려하여 <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "label": "(가)",
+          "kind": "code",
+          "code": "typedef struct node *nodePointer;\nstruct node { nodePointer llink; int data; nodePointer rlink; };\n\n/* node의 오른쪽에 newnode를 넣는다. */\nvoid dinsert(nodePointer node, nodePointer newnode) {\n    newnode->llink = node;\n    newnode->rlink = ( ㉠ );\n    node->rlink->llink = newnode;\n    node->rlink = newnode;\n}\n\n/* header는 지우지 않는다. */\nvoid ddelete(nodePointer header, nodePointer deleted) {\n    if (header == deleted) return;\n    ( ㉡ ) = deleted->rlink;\n    deleted->rlink->llink = deleted->llink;\n}"
+        },
+        {
+          "label": "(나)",
+          "kind": "code",
+          "code": "dinsert(h, a);\ndinsert(h, b);\ndinsert(a, c);\ndinsert(b, d);\nddelete(h, a);"
+        }
+      ],
+      "given": [
+        "h는 헤더 노드이며, 처음에는 h의 llink와 rlink가 모두 h를 가리킨다."
+      ],
+      "todo": [
+        "괄호 안의 ㉠에 들어갈 식을 쓸 것.",
+        "괄호 안의 ㉡에 들어갈 식을 쓸 것.",
+        "(나)를 모두 실행한 뒤 h의 rlink를 따라가며 만나는 노드의 이름을 순서대로 쓸 것. (단, h는 쓰지 않는다.)",
+        "지울 노드의 주소만 알 때, 이중 연결 리스트가 단순 연결 리스트보다 빨리 지울 수 있는 이유를 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "node->rlink"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉡",
+              "a": [
+                "deleted->llink->rlink"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "노드의 순서",
+              "a": [
+                "b, d, c",
+                "b d c",
+                "bdc",
+                "b → d → c"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "빨리 지울 수 있는 이유",
+          "model": "삭제하려면 앞 노드의 링크를 고쳐야 한다. 이중 연결 리스트는 llink로 앞 노드를 바로 알 수 있어 O(1)이고, 단순 연결 리스트는 처음부터 앞 노드를 찾아야 하므로 O(n)이다.",
+          "rubric": [
+            "앞 노드를 llink로 바로 찾는다는 점을 썼다"
+          ]
+        }
+      ],
+      "explanation": "h a, h b a, h b a c, h b d a c가 되고 a를 지우면 b, d, c가 남습니다.",
+      "like": "2026학년도 전공B 4번",
+      "keywords": [
+        "llink와 rlink"
+      ]
     }
   ]
 }

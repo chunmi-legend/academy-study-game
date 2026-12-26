@@ -171,6 +171,164 @@
         "연속된 탐색"
       ],
       "calc": true
+    },
+    {
+      "id": "ds11-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "승자 트리와 합병",
+      "prompt": "다음은 정렬된 런 네 개를 승자 트리로 합병하는 상황이다. <조건>을 고려하여 <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "table",
+          "rows": [
+            [
+              "런",
+              "키"
+            ],
+            [
+              "R1",
+              "10, 25, 40"
+            ],
+            [
+              "R2",
+              "9, 30, 38"
+            ],
+            [
+              "R3",
+              "20, 22, 50"
+            ],
+            [
+              "R4",
+              "6, 15, 28"
+            ]
+          ]
+        }
+      ],
+      "given": [
+        "승자 트리의 각 노드에는 두 자식 가운데 작은 키를 적는다."
+      ],
+      "todo": [
+        "첫 번째 승자를 내보내고 그 런의 다음 키로 트리를 고친 뒤, 루트에 적히는 키를 쓸 것.",
+        "네 번째로 내보내는 키를 쓰고, 키 하나를 내보낸 뒤 트리를 고칠 때 비교하는 횟수를 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "루트의 키",
+              "a": [
+                "9"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "네 번째 키",
+              "a": [
+                "15"
+              ]
+            },
+            {
+              "label": "비교 횟수",
+              "a": [
+                "2",
+                "2번",
+                "2회"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "6, 9, 10, 15의 순서로 나옵니다. 런이 네 개이면 리프에서 루트까지 log₂4 = 2번 비교합니다.",
+      "keywords": [
+        "O(log k)"
+      ]
+    },
+    {
+      "id": "ds11-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "분리 집합의 합집합과 탐색",
+      "prompt": "(가)는 분리 집합을 다루는 C 함수이고, (나)는 차례로 실행한 연산이다. <조건>을 고려하여 <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "label": "(가)",
+          "kind": "code",
+          "code": "int parent[10];   /* 루트의 값은 -(노드의 수) */\n\nint find(int i) {\n    int root, trail, lead;\n    for (root = i; parent[root] >= 0; root = parent[root]);\n    for (trail = i; trail != root; trail = lead) {\n        lead = parent[trail];\n        ( ㉠ );\n    }\n    return root;\n}\n\nvoid weightedUnion(int i, int j) {   /* i와 j는 서로 다른 루트 */\n    int temp = parent[i] + parent[j];\n    if (parent[i] > parent[j]) {\n        parent[i] = j;\n        parent[j] = temp;\n    } else {\n        ( ㉡ );\n        parent[i] = temp;\n    }\n}"
+        },
+        {
+          "label": "(나)",
+          "kind": "code",
+          "code": "weightedUnion(0, 1);\nweightedUnion(2, 3);\nweightedUnion(4, 5);\nweightedUnion(0, 2);\nweightedUnion(4, 0);"
+        }
+      ],
+      "given": [
+        "처음에 모든 parent의 값은 −1이다."
+      ],
+      "todo": [
+        "괄호 안의 ㉠에 들어갈 문장을 쓸 것.",
+        "괄호 안의 ㉡에 들어갈 문장을 쓸 것.",
+        "(나)를 실행한 뒤 parent[0]의 값과, 이어서 find(3)을 실행한 뒤 parent[3]의 값을 순서대로 쓸 것.",
+        "노드가 적은 트리를 많은 트리의 자식으로 만드는 이유를 탐색 시간과 관련지어 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "parent[trail] = root"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉡",
+              "a": [
+                "parent[j] = i"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "parent[0]",
+              "a": [
+                "-6"
+              ]
+            },
+            {
+              "label": "parent[3]",
+              "a": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "가중 규칙을 쓰는 이유",
+          "model": "반대로 붙이면 트리가 한 줄로 길어질 수 있다. 작은 트리를 큰 트리에 붙이면 높이가 log₂n 정도를 넘지 않아 루트를 찾는 시간이 O(log n)으로 유지된다.",
+          "rubric": [
+            "트리의 높이가 커지는 것을 막아 탐색이 빠르다고 썼다"
+          ]
+        }
+      ],
+      "explanation": "4의 트리(노드 2개)는 0의 트리(노드 4개)에 붙으므로 루트는 0이고 값은 −6입니다. 3은 2를 거쳐 0에 이르고, 붕괴 규칙으로 0의 바로 아래로 옮겨집니다.",
+      "keywords": [
+        "가중 규칙",
+        "붕괴 규칙"
+      ]
     }
   ]
 }

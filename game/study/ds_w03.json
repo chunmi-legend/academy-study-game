@@ -171,6 +171,137 @@
         "계수 0"
       ],
       "calc": true
+    },
+    {
+      "id": "ds03-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "구조체와 포인터",
+      "prompt": "다음은 구조체를 함수에 넘기는 C 프로그램이다. <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "struct item { int id; int qty; };\n\nvoid change(struct item a, struct item *b) {\n    a.qty = a.qty + 10;\n    ( ㉠ ) = b->qty + 10;\n}\n\nint main(void) {\n    struct item s[3] = {{1, 5}, {2, 7}, {3, 9}};\n    struct item *p = s;\n    change(s[0], &s[1]);\n    p++;\n    printf(\"%d %d %d\\n\", s[0].qty, p->qty, (p + 1)->id);\n    return 0;\n}"
+        }
+      ],
+      "todo": [
+        "b가 가리키는 구조체의 qty를 10만큼 늘리려고 할 때, 괄호 안의 ㉠에 들어갈 식을 쓸 것.",
+        "프로그램의 출력 결과를 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "b->qty",
+                "(*b).qty"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "출력",
+              "a": [
+                "5 17 3",
+                "5, 17, 3"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "s[0]은 값이 복사되어 넘어가므로 바뀌지 않습니다. s[1]은 주소가 넘어가 17이 됩니다. p++ 뒤에는 p가 s[1]을 가리키므로 (p + 1)->id는 3입니다.",
+      "keywords": [
+        "값에 의한 전달",
+        "->"
+      ]
+    },
+    {
+      "id": "ds03-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "다항식의 덧셈",
+      "prompt": "다음은 두 다항식을 더하는 C 함수이다. 항은 지수가 큰 것부터 저장되어 있다. <조건>을 고려하여 <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "label": "(가)",
+          "kind": "code",
+          "code": "typedef struct { int coef; int expon; } term;\n\nint padd(term a[], int n, term b[], int m, term d[]) {\n    int i = 0, j = 0, k = 0;\n    while (i < n && j < m) {\n        if (a[i].expon > b[j].expon)\n            d[k++] = a[i++];\n        else if (a[i].expon < b[j].expon)\n            ( ㉠ );\n        else {\n            int c = a[i].coef + b[j].coef;\n            if ( ㉡ ) {\n                d[k].coef = c;\n                d[k++].expon = a[i].expon;\n            }\n            i++;  j++;\n        }\n    }\n    while (i < n) d[k++] = a[i++];\n    while (j < m) d[k++] = b[j++];\n    return k;\n}"
+        },
+        {
+          "label": "(나)",
+          "kind": "text",
+          "text": "A(x) = 3x⁸ + 2x⁵ − 4x³ + 7\nB(x) = 5x⁶ + 4x³ + x + 2"
+        }
+      ],
+      "given": [
+        "계수가 0이 된 항은 결과에 넣지 않는다."
+      ],
+      "todo": [
+        "괄호 안의 ㉠에 들어갈 문장을 쓸 것.",
+        "괄호 안의 ㉡에 들어갈 식을 쓸 것.",
+        "(나)의 두 다항식으로 함수를 실행했을 때의 반환값과 d[2].coef의 값을 순서대로 쓸 것.",
+        "항이 드문 다항식을 <계수, 지수>의 쌍으로 저장하면, 지수를 인덱스로 하는 배열에 저장할 때보다 유리한 이유를 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "d[k++] = b[j++]"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉡",
+              "a": [
+                "c != 0",
+                "c",
+                "(c != 0)",
+                "0 != c"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "반환값",
+              "a": [
+                "5"
+              ]
+            },
+            {
+              "label": "d[2].coef",
+              "a": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "쌍으로 저장할 때의 이점",
+          "model": "0이 아닌 항만 저장하므로 공간이 최고 차수가 아니라 항의 수에 비례한다. 지수를 인덱스로 하면 계수가 0인 자리까지 모두 저장해야 한다.",
+          "rubric": [
+            "계수가 0인 항을 저장하지 않아 공간을 아낀다고 썼다"
+          ]
+        }
+      ],
+      "explanation": "결과는 3x⁸ + 5x⁶ + 2x⁵ + x + 9입니다. x³의 항은 −4와 4가 더해져 0이 되므로 저장하지 않습니다.",
+      "keywords": [
+        "O(n + m)"
+      ]
     }
   ]
 }
