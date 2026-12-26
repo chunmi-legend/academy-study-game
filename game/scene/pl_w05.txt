@@ -1,0 +1,175 @@
+; 프로그래밍 5주차 - 함수와 되부름(재귀) (Turbo C 정복 Ⅵ장, 교재 74~91, 101~108쪽)
+; 지역: r02 나타 (프로그래밍) / 수업 id: pl_w05
+; 등장인물: c078 시틀라리, c079 올로룬
+setVar:score=0;
+changeBg:r02.webp -next;
+:어둑한 안개가 깔린 믹틀란. 흑요석으로 꾸민 방 한구석에 두꺼운 소설책이 황급히 숨겨진다.;
+changeFigure:c078/flustered.webp -left -next;
+시틀라리:누, 누가 라노벨 읽고 있었대?! 노크를 해야지, 노크를! 흠흠. 내가 믹틀란의 대샤먼 시틀라리다.;
+changeFigure:c079/basic.webp -right -next;
+올로룬:안녕하세요, 신입생님. 올로룬이에요. 방금 딴 무 드실래요? 할머니께서 함수를 정말 잘 아세요.;
+changeFigure:c078/thinking.webp -left -next;
+시틀라리:할머니라고 부르지 말랬지! …흥, 특별히 내가 친히 알려 줄 테니 딴청 피우지 마. 오늘은 함수, 그리고 되부름이야.;
+
+; ===== 함수의 정의와 호출 =====
+studyBoard:int add(int x, int y) \{      /* 정의: x, y는 형식 인자 */|  return x + y\;              /* 값을 돌려주고 끝남 */|\}|void hello(void) \{           /* 돌려주는 값이 없음 */|  printf("hi\n")\;|\}|int main(void) \{|  hello()\;|  printf("%d\n", add(3, add(1, 2)))\;   /* 3은 실인자 */|  return 0\;|\} -title=함수의 모양 -kind=code -note=돌려주는 유형 함수이름(형식 인자) \{ 몸체 \};
+changeFigure:c078/sd_explain.webp -left -next;
+시틀라리:함수는 이름 붙은 일꾼이야. 부를 때 건네는 값이 실인자, 받는 쪽 변수가 형식 인자. 결과는 return으로 돌려주지.;
+changeFigure:c079/sd_explain.webp -right -next;
+올로룬:밭일도 나눠서 하면 편하잖아요. 무 뽑는 사람, 씻는 사람, 나르는 사람. 같은 코드를 여러 번 안 써도 돼요.;
+시틀라리:add(3, add(1, 2))는 안쪽부터. 안쪽이 3을 돌려주고 바깥이 6을 돌려줘. return을 만나면 그 뒤는 실행하지 않아.;
+studyBoard:close;
+studyBoard:함수를 정의보다 먼저 부르려면 위에 원형을 적는다|int add(int x, int y)\;   또는   int add(int, int)\;|돌려주는 값이 없으면 void, 인자가 없으면 괄호 안에 void|C에는 함수 안에 함수를 정의하는 문법이 없다 -title=원형 선언(prototype) -kind=note -note=원형이 없으면 컴파일러가 인자의 수와 유형을 검사하지 못한다;
+changeFigure:c078/sd_basic.webp -left -next;
+시틀라리:컴파일러는 위에서 아래로 읽어. 아직 못 본 함수를 부르면 당황하니까 미리 소개장을 써 두는 거야.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+시틀라리:안쪽 호출부터 차근차근. 서두르다 망신당하지 말고.;
+studyBoard:int f(int n) \{|  if (n > 5) return n - 3\;|  return n * 2\;|\}|/* printf("%d\n", f(f(f(4))))\; */ -title=겹친 호출 -kind=code -quiz=on;
+getUserInput:q1_ans -title=출력되는 값은? (숫자만) -answer=10 -right=q1_right -wrong=q1_wrong -hint=f(4)는 8, f(8)은 5입니다;
+label:q1_right;
+setVar:score=score+1;
+studyBoard:int f(int n) \{|  if (n > 5) return n - 3\;|  return n * 2\;|\}|/* printf("%d\n", f(f(f(4))))\; */ -title=겹친 호출 -kind=code;
+changeFigure:c078/sd_happy.webp -left -next;
+시틀라리:제법이잖아… 뭐, 이 정도면 합격이야.;
+jumpLabel:q1_end;
+label:q1_wrong;
+studyBoard:int f(int n) \{|  if (n > 5) return n - 3\;|  return n * 2\;|\}|/* printf("%d\n", f(f(f(4))))\; */ -title=겹친 호출 -kind=code;
+changeFigure:c079/sd_basic.webp -right -next;
+올로룬:안쪽부터 하나씩 뽑으면 돼요. f(4)는 얼마일까요?;
+label:q1_end;
+changeFigure:c078/sd_explain.webp -left -next;
+시틀라리:f(4)는 5보다 크지 않으니 8, f(8)은 8 − 3으로 5, f(5)는 5보다 크지 않아서 10이야.;
+studyBoard:close;
+
+; ===== 값에 의한 호출 =====
+studyBoard:void swap(int x, int y) \{|  int t = x\;|  x = y\;|  y = t\;|\}|int main(void) \{|  int x = 10, y = 20\;|  swap(x, y)\;|  printf("%d %d\n", x, y)\;|  return 0\;|\} -title=바뀌지 않는 swap -kind=code -note=출력  10 20;
+changeFigure:c079/sd_surprised.webp -right -next;
+올로룬:어라, 분명 바꿨는데 그대로예요!;
+studyBoard:void swap(int x, int y) \{|  int t = x\;|  x = y\;|  y = t\;|\}|int main(void) \{|  int x = 10, y = 20\;|  swap(x, y)\;|  printf("%d %d\n", x, y)\;|  return 0\;|\} -title=바뀌지 않는 swap -kind=code -note=출력  10 20 -visual=pl_w05/call;
+시틀라리:C는 값을 복사해서 넘겨. 값에 의한 호출이지. swap이 바꾼 건 자기 방에 있는 복사본뿐이야.;
+changeFigure:c078/sd_basic.webp -left -next;
+시틀라리:이름이 같은 x라도 사는 방이 다르면 다른 변수야. 원본을 바꾸려면 주소를 넘겨야 하는데, 그건 포인터 시간에 하자.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+changeFigure:c079/sd_basic.webp -right -next;
+올로룬:제가 준비한 문제예요. 진딧물이 늘어나는 수를 세어 봤어요.;
+studyBoard:int grow(int n) \{|  n = n * 3\;|  return n + 1\;|\}|int main(void) \{|  int n = 2, m\;|  grow(n)\;|  m = grow(n)\;|  printf("%d %d\n", n, m)\;|  return 0\;|\} -title=복사본과 원본 -kind=code -quiz=on;
+choose:6 7:q2_wrong|6 19:q2_wrong|2 22:q2_wrong|2 7:q2_right;
+label:q2_right;
+setVar:score=score+1;
+studyBoard:int grow(int n) \{|  n = n * 3\;|  return n + 1\;|\}|int main(void) \{|  int n = 2, m\;|  grow(n)\;|  m = grow(n)\;|  printf("%d %d\n", n, m)\;|  return 0\;|\} -title=복사본과 원본 -kind=code;
+changeFigure:c079/sd_happy.webp -right -next;
+올로룬:맞았어요! 첫 번째 결과는 받는 사람이 없어서 그냥 버려졌네요.;
+jumpLabel:q2_end;
+label:q2_wrong;
+studyBoard:int grow(int n) \{|  n = n * 3\;|  return n + 1\;|\}|int main(void) \{|  int n = 2, m\;|  grow(n)\;|  m = grow(n)\;|  printf("%d %d\n", n, m)\;|  return 0\;|\} -title=복사본과 원본 -kind=code;
+changeFigure:c078/sd_thinking.webp -left -next;
+시틀라리:넘어간 건 복사본이라니까! main의 n을 바꾸는 문장이 어디 있어?;
+label:q2_end;
+changeFigure:c078/sd_explain.webp -left -next;
+시틀라리:main의 n은 계속 2야. 첫 호출은 7을 돌려줬지만 버려졌고, 두 번째 호출의 7이 m에 들어가.;
+studyBoard:close;
+
+; ===== 되부름 함수 =====
+studyBoard:long fact(int n) \{|  if (n <= 1) return 1\;          /* 멈추는 조건 */|  return n * fact(n - 1)\;        /* 더 작은 문제 */|\}|/* fact(4) */ -title=팩토리얼 -kind=code -note=되부름의 두 조각: 멈추는 조건과, 더 작은 문제로 자기를 부르기;
+시틀라리:자기가 자기를 부르는 함수, 되부름이야. 재귀라고도 하지. 두 가지만 있으면 돼. 멈추는 조건, 그리고 더 작은 문제.;
+studyBoard:long fact(int n) \{|  if (n <= 1) return 1\;          /* 멈추는 조건 */|  return n * fact(n - 1)\;        /* 더 작은 문제 */|\}|/* fact(4) */ -title=팩토리얼 -kind=code -note=되부름의 두 조각: 멈추는 조건과, 더 작은 문제로 자기를 부르기 -visual=pl_w05/fact;
+changeFigure:c079/sd_thinking.webp -right -next;
+올로룬:멈추는 조건이 없으면 어떻게 되나요?;
+시틀라리:끝없이 부르다가 스택이 바닥나서 죽어. 부를 때마다 인자와 지역 변수가 스택에 쌓이니까 되부름은 메모리도 많이 먹어.;
+studyBoard:close;
+studyBoard:void f(int n) \{|  if (n == 0) return\;|  printf("%d ", n)\;     /* 내려가면서 */|  f(n - 1)\;|  printf("[%d] ", n)\;   /* 올라오면서 */|\}|/* f(3) */ -title=부르기 전과 부른 뒤 -kind=code -note=부르기 전의 일은 내려가며, 부른 뒤의 일은 올라오며 실행된다;
+시틀라리:시험에서 가장 많이 물리는 대목! 되부르는 줄보다 위에 있으면 내려가면서, 아래에 있으면 돌아오면서 실행돼.;
+changeFigure:c079/sd_explain.webp -right -next;
+올로룬:무를 뽑으러 내려갔다가 올라오는 길에 다시 만나는 거네요. 만나는 순서가 거꾸로고요.;
+changeFigure:c078/sd_happy.webp -left -next;
+시틀라리:비유가 이상한데… 맞긴 맞아. 교재에서는 이 성질로 한 줄을 거꾸로 출력하는 함수를 만들었어.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+changeFigure:c078/sd_basic.webp -left -next;
+시틀라리:출력이 되부름의 앞에 있는지 뒤에 있는지, 그걸 봐.;
+studyBoard:void bin(int n) \{|  if (n >= 2) bin(n / 2)\;|  printf("%d", n % 2)\;|\}|int main(void) \{|  bin(13)\;|  return 0\;|\} -title=2진수로 바꾸기 -kind=code -quiz=on;
+getUserInput:q3_ans -title=출력 결과는? -answer=1101 -right=q3_right -wrong=q3_wrong -hint=13, 6, 3, 1로 내려간 뒤 올라오면서 출력합니다;
+label:q3_right;
+setVar:score=score+1;
+studyBoard:void bin(int n) \{|  if (n >= 2) bin(n / 2)\;|  printf("%d", n % 2)\;|\}|int main(void) \{|  bin(13)\;|  return 0\;|\} -title=2진수로 바꾸기 -kind=code;
+changeFigure:c078/sd_happy.webp -left -next;
+시틀라리:흐, 흥! 이 정도는 맞혀야 내 제자지!;
+jumpLabel:q3_end;
+label:q3_wrong;
+studyBoard:void bin(int n) \{|  if (n >= 2) bin(n / 2)\;|  printf("%d", n % 2)\;|\}|int main(void) \{|  bin(13)\;|  return 0\;|\} -title=2진수로 바꾸기 -kind=code;
+changeFigure:c079/sd_basic.webp -right -next;
+올로룬:내려갈 때는 아무것도 안 찍어요. 올라오면서 1, 3, 6, 13 순서로 나머지를 찍어요.;
+label:q3_end;
+changeFigure:c078/sd_explain.webp -left -next;
+시틀라리:1, 3, 6, 13을 2로 나눈 나머지는 1, 1, 0, 1. 그래서 1101이야. 거꾸로 나오는 나머지를 되부름이 바로 세워 줬지.;
+studyBoard:close;
+
+; ===== 되부름의 값과 호출 횟수 =====
+studyBoard:int calls = 0\;|int f(int n) \{|  calls++\;|  if (n <= 1) return n\;|  return f(n - 1) + f(n - 2)\;|\}|int main(void) \{|  int v = f(4)\;|  printf("%d %d\n", v, calls)\;|  return 0\;|\} -title=피보나치 수 -kind=code -note=같은 계산을 되풀이하므로 n이 커지면 반복문보다 훨씬 느리다;
+시틀라리:두 번씩 부르니까 나무 모양으로 퍼져. f(4)의 값은 3인데 부른 횟수는 9번이나 돼.;
+studyBoard:int calls = 0\;|int f(int n) \{|  calls++\;|  if (n <= 1) return n\;|  return f(n - 1) + f(n - 2)\;|\}|int main(void) \{|  int v = f(4)\;|  printf("%d %d\n", v, calls)\;|  return 0\;|\} -title=피보나치 수 -kind=code -note=같은 계산을 되풀이하므로 n이 커지면 반복문보다 훨씬 느리다 -visual=pl_w05/fib;
+changeFigure:c079/sd_thinking.webp -right -next;
+올로룬:f(2)를 두 번이나 따로 계산했네요. 아까 딴 무를 또 따러 간 셈이에요.;
+시틀라리:그래서 답을 적어 두고 다시 쓰거나, 반복문으로 바꾸지. 횟수를 묻는 문제가 나오면 나무를 그려.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+changeFigure:c078/sd_basic.webp -left -next;
+시틀라리:거듭제곱을 빨리 구하는 되부름이야. 한 번 부를 때마다 반으로 줄어.;
+studyBoard:int cnt = 0\;|int p(int x, int n) \{|  int h\;|  cnt++\;|  if (n == 0) return 1\;|  h = p(x, n / 2)\;|  return n % 2 ? h * h * x : h * h\;|\}|int main(void) \{|  int v = p(2, 10)\;|  printf("%d %d\n", v, cnt)\;|  return 0\;|\} -title=빠른 거듭제곱 -kind=code -quiz=on;
+choose:1024 11:q4_wrong|1024 5:q4_right|512 4:q4_wrong|1024 4:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+studyBoard:int cnt = 0\;|int p(int x, int n) \{|  int h\;|  cnt++\;|  if (n == 0) return 1\;|  h = p(x, n / 2)\;|  return n % 2 ? h * h * x : h * h\;|\}|int main(void) \{|  int v = p(2, 10)\;|  printf("%d %d\n", v, cnt)\;|  return 0\;|\} -title=빠른 거듭제곱 -kind=code;
+changeFigure:c078/sd_happy.webp -left -next;
+시틀라리:흥, 제법이네. n이 0일 때의 호출까지 셌구나.;
+jumpLabel:q4_end;
+label:q4_wrong;
+studyBoard:int cnt = 0\;|int p(int x, int n) \{|  int h\;|  cnt++\;|  if (n == 0) return 1\;|  h = p(x, n / 2)\;|  return n % 2 ? h * h * x : h * h\;|\}|int main(void) \{|  int v = p(2, 10)\;|  printf("%d %d\n", v, cnt)\;|  return 0\;|\} -title=빠른 거듭제곱 -kind=code;
+changeFigure:c078/sd_basic.webp -left -next;
+시틀라리:n이 어떻게 줄어드는지 적어 봐. 10, 5, 2, 1, 그리고 0!;
+label:q4_end;
+changeFigure:c078/sd_explain.webp -left -next;
+시틀라리:10, 5, 2, 1, 0으로 다섯 번 불러. 하나씩 곱했다면 열 번 넘게 불렀겠지. 값은 2의 10제곱, 1024.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c079/sd_basic.webp -right -next;
+올로룬:마지막이에요. 최대공약수를 되부름으로 구하면 이렇게 짧아져요.;
+getUserInput:q5_ans -title=유클리드 호제법의 되부름, gcd(a, b)의 return 뒤에 올 식은? (b가 0이면 a를 돌려줌) -answer=gcd(b, a % b)|gcd(b,a%b) -right=q5_right -wrong=q5_wrong -hint=작은 수와 나머지로 문제를 줄입니다;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c079/sd_happy.webp -right -next;
+올로룬:정답이에요! 무 하나 더 드릴게요.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c078/sd_basic.webp -left -next;
+시틀라리:반복문에서 a에 b를, b에 a % b를 넣었던 걸 떠올려 봐!;
+label:q5_end;
+changeFigure:c078/sd_explain.webp -left -next;
+시틀라리:gcd(b, a % b). b는 언제나 작아지니 언젠가 0이 되고, 그때 멈춰. 더 작은 문제로 가는 게 보이지?;
+
+; ===== 마무리 =====
+changeFigure:c078/explain.webp -left -next;
+시틀라리:인자는 복사되어 넘어간다. 되부름에는 멈추는 조건이 있어야 한다. 되부른 뒤의 문장은 거꾸로 실행된다. 셋 다 외웠지?;
+changeFigure:c079/basic.webp -right -next;
+올로룬:퀴즈는 5문제 중에 {score}문제 맞히셨어요. 정말 잘하셨어요.;
+changeFigure:c078/basic.webp -left -next;
+시틀라리:다음 시간도 여기로 와. 변수가 언제 태어나고 언제 죽는지 알려 줄 테니까. …기, 기다리는 건 절대 아니야!;
+setVar:lesson_pl_w05=score -global;
+end;

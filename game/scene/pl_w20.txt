@@ -1,0 +1,173 @@
+; 프로그래밍 20주차 - 오버라이딩과 다형성 (자바 4, 동적 바인딩과 형 변환)
+; 지역: r02 나타 (프로그래밍) / 수업 id: pl_w20
+; 등장인물: c006 마비카, c082 얀사
+setVar:score=0;
+changeBg:r02.webp -next;
+:성화 경기장. 여섯 부족의 깃발이 나부끼고, 한가운데서 불의 신이 신입생을 기다린다.;
+changeFigure:c006/happy.webp -left -next;
+마비카:잘 왔다! 드디어 자바의 가장 높은 고개야. 이름은 다형성. 하나의 명령에 저마다의 방식으로 답하는 힘이지.;
+changeFigure:c082/happy.webp -right -next;
+얀사:내가 돌격이라고 외치면 누구는 헤엄치고 누구는 난다! 같은 구호, 다른 움직임! 딱 우리 부대야!;
+changeFigure:c006/explain.webp -left -next;
+마비카:여섯 부족의 힘을 하나로 모으는 것과 똑같다. 부르는 쪽은 한 가지 이름만 알면 돼. 자, 타오르게 해 보자!;
+
+; ===== 오버라이딩과 동적 바인딩 =====
+studyBoard:class Saurian \{|  void fight() \{ System.out.print("... ")\; \}|\}|class Tepet extends Saurian \{|  @Override void fight() \{ System.out.print("swim ")\; \}|\}|class Koho extends Saurian \{|  @Override void fight() \{ System.out.print("glide ")\; \}|\}|// main 안에서|Saurian[] team =|    \{ new Tepet(), new Koho(), new Saurian() \}\;|for (Saurian s : team) s.fight()\; -title=같은 명령, 다른 행동 -kind=code -note=실행할 메서드를 실제 객체를 보고 실행 중에 고른다(동적 바인딩);
+changeFigure:c006/sd_explain.webp -left -next;
+마비카:s의 유형은 부모인 Saurian이다. 그래도 실제로 불리는 건 그 자리에 서 있는 용의 fight야. 이것이 동적 바인딩.;
+studyBoard:class Saurian \{|  void fight() \{ System.out.print("... ")\; \}|\}|class Tepet extends Saurian \{|  @Override void fight() \{ System.out.print("swim ")\; \}|\}|class Koho extends Saurian \{|  @Override void fight() \{ System.out.print("glide ")\; \}|\}|// main 안에서|Saurian[] team =|    \{ new Tepet(), new Koho(), new Saurian() \}\;|for (Saurian s : team) s.fight()\; -title=같은 명령, 다른 행동 -kind=code -note=실행할 메서드를 실제 객체를 보고 실행 중에 고른다(동적 바인딩) -visual=pl_w20/dyn;
+changeFigure:c082/sd_explain.webp -right -next;
+얀사:새로운 용이 들어와도 for 문은 그대로다! 부대에 줄만 세우면 끝! if로 종류를 묻지 않아도 돼!;
+changeFigure:c006/sd_basic.webp -left -next;
+마비카:@Override는 정말 다시 정의한 게 맞는지 컴파일러가 확인해 주는 표시다. 이름을 잘못 적으면 바로 알려 주지.;
+studyBoard:close;
+studyBoard:^오버로딩^오버라이딩|뜻^같은 이름을 여러 벌 정의^물려받은 것을 다시 정의|어디서^주로 한 클래스 안^부모와 자식 사이|매개변수^달라야 함^같아야 함|돌려주는 유형^상관없음^같거나 그 자식 유형|고르는 때^컴파일할 때(정적 바인딩)^실행할 때(동적 바인딩) -title=오버로딩과 오버라이딩 -kind=table -note=오버라이딩에서는 접근 범위를 좁힐 수 없다(public을 private으로 ×);
+changeFigure:c006/sd_explain.webp -left -next;
+마비카:이름이 비슷하다고 뜻까지 섞지 마라. 하나는 여러 벌, 하나는 다시 쓰기. 고르는 때도 반대야.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+changeFigure:c082/sd_basic.webp -right -next;
+얀사:첫 세트! 부르는 이름은 하나, 움직이는 건 누구냐!;
+studyBoard:class A \{|  int f() \{ return 1\; \}|  int g() \{ return f() * 10 + 5\; \}|\}|class B extends A \{|  int f() \{ return 2\; \}|\}|class C extends B \{|  int g() \{ return super.g() + f()\; \}|\}|// main 안에서|A a = new B(), c = new C()\;|System.out.println(a.g() + c.g())\; -title=동적 바인딩 -kind=code -quiz=on;
+getUserInput:q1_ans -title=출력되는 값은? (숫자만) -answer=52 -right=q1_right -wrong=q1_wrong -hint=A에 적힌 f()도 실제 객체의 f로 바뀝니다;
+label:q1_right;
+setVar:score=score+1;
+studyBoard:class A \{|  int f() \{ return 1\; \}|  int g() \{ return f() * 10 + 5\; \}|\}|class B extends A \{|  int f() \{ return 2\; \}|\}|class C extends B \{|  int g() \{ return super.g() + f()\; \}|\}|// main 안에서|A a = new B(), c = new C()\;|System.out.println(a.g() + c.g())\; -title=동적 바인딩 -kind=code;
+changeFigure:c082/sd_happy.webp -right -next;
+얀사:완벽한 돌격이다! 숨 한 번 안 흐트러졌어!;
+jumpLabel:q1_end;
+label:q1_wrong;
+studyBoard:class A \{|  int f() \{ return 1\; \}|  int g() \{ return f() * 10 + 5\; \}|\}|class B extends A \{|  int f() \{ return 2\; \}|\}|class C extends B \{|  int g() \{ return super.g() + f()\; \}|\}|// main 안에서|A a = new B(), c = new C()\;|System.out.println(a.g() + c.g())\; -title=동적 바인딩 -kind=code;
+changeFigure:c006/sd_basic.webp -left -next;
+마비카:g가 A에 적혀 있어도, 그 안의 f는 실제 객체에서 찾는다.;
+label:q1_end;
+changeFigure:c006/sd_explain.webp -left -next;
+마비카:B의 객체니까 f는 2, g는 25. C는 부모의 g로 25를 얻고 f인 2를 더해 27. 모두 52다.;
+studyBoard:close;
+
+; ===== 참조의 유형과 실제 유형 =====
+studyBoard:class P \{|  int x = 1\;|  static String s() \{ return "Ps"\; \}|  String f() \{ return "Pf" + x\; \}|\}|class C extends P \{|  int x = 2\;|  static String s() \{ return "Cs"\; \}|  String f() \{ return "Cf" + x\; \}|  void only() \{ \}|\}|// main 안에서|P p = new C()\;|System.out.println(p.x + " " + p.s() + " " + p.f())\;|// p.only()\;  → 컴파일 오류. P에는 only가 없음 -title=왼쪽을 보는 것, 오른쪽을 보는 것 -kind=code -note=필드와 static은 참조의 유형, 오버라이딩한 메서드는 실제 객체;
+마비카:왼쪽의 유형이 무엇을 부를 수 있는지 정하고, 오른쪽의 객체가 무엇이 실행되는지 정한다. 이 한 문장이 자바 시험의 심장이야.;
+studyBoard:class P \{|  int x = 1\;|  static String s() \{ return "Ps"\; \}|  String f() \{ return "Pf" + x\; \}|\}|class C extends P \{|  int x = 2\;|  static String s() \{ return "Cs"\; \}|  String f() \{ return "Cf" + x\; \}|  void only() \{ \}|\}|// main 안에서|P p = new C()\;|System.out.println(p.x + " " + p.s() + " " + p.f())\;|// p.only()\;  → 컴파일 오류. P에는 only가 없음 -title=왼쪽을 보는 것, 오른쪽을 보는 것 -kind=code -note=필드와 static은 참조의 유형, 오버라이딩한 메서드는 실제 객체 -visual=pl_w20/rule;
+changeFigure:c082/sd_thinking.webp -right -next;
+얀사:실제로는 C인데도 only를 못 부른다고?;
+마비카:컴파일러는 왼쪽의 P만 본다. P의 명단에 없는 이름은 부를 수 없어. 부르려면 형 변환이 필요하지.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+changeFigure:c006/sd_basic.webp -left -next;
+마비카:왼쪽과 오른쪽. 어느 쪽을 봐야 하는지 하나씩 판단해라.;
+studyBoard:class P \{|  int n = 3\;|  int get() \{ return n\; \}|  static int k() \{ return 100\; \}|\}|class C extends P \{|  int n = 7\;|  int get() \{ return n * 2\; \}|  static int k() \{ return 200\; \}|\}|// main 안에서|P p = new C()\;|System.out.println(p.n + p.get() + p.k())\; -title=어느 쪽을 볼까 -kind=code -quiz=on;
+choose:121:q2_wrong|217:q2_wrong|117:q2_right|106:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+studyBoard:class P \{|  int n = 3\;|  int get() \{ return n\; \}|  static int k() \{ return 100\; \}|\}|class C extends P \{|  int n = 7\;|  int get() \{ return n * 2\; \}|  static int k() \{ return 200\; \}|\}|// main 안에서|P p = new C()\;|System.out.println(p.n + p.get() + p.k())\; -title=어느 쪽을 볼까 -kind=code;
+changeFigure:c006/sd_happy.webp -left -next;
+마비카:훌륭하다! 네 안의 불꽃이 더 밝아졌어!;
+jumpLabel:q2_end;
+label:q2_wrong;
+studyBoard:class P \{|  int n = 3\;|  int get() \{ return n\; \}|  static int k() \{ return 100\; \}|\}|class C extends P \{|  int n = 7\;|  int get() \{ return n * 2\; \}|  static int k() \{ return 200\; \}|\}|// main 안에서|P p = new C()\;|System.out.println(p.n + p.get() + p.k())\; -title=어느 쪽을 볼까 -kind=code;
+changeFigure:c082/sd_basic.webp -right -next;
+얀사:필드와 static은 왼쪽! 메서드는 오른쪽! 다시 한 세트!;
+label:q2_end;
+changeFigure:c006/sd_explain.webp -left -next;
+마비카:필드는 P의 3, 메서드는 C의 것이라 14, static은 P의 100. 더하면 117이야.;
+studyBoard:close;
+
+; ===== 형 변환과 instanceof =====
+studyBoard:class Saurian \{ \}|class Tepet extends Saurian \{|  void dive() \{ System.out.print("dive ")\; \}|\}|class Koho extends Saurian \{ \}|// main 안에서|Saurian s = new Tepet()\;              // 업캐스팅|((Tepet) s).dive()\;                   // 다운캐스팅|if (s instanceof Koho) System.out.print("koho ")\;|System.out.print((s instanceof Saurian) + " ")\;|try \{|  Koho k = (Koho) s\;                  // 컴파일은 됨!|\} catch (ClassCastException e) \{|  System.out.print("fail")\;|\} -title=올라가기와 내려가기 -kind=code -note=업캐스팅은 자동, 다운캐스팅은 (유형)을 적고 instanceof로 확인;
+마비카:자식을 부모로 보는 건 언제나 안전하다. 그래서 저절로 돼. 반대로 내려갈 때는 정말 그 자식인지 네가 책임져야 하지.;
+studyBoard:class Saurian \{ \}|class Tepet extends Saurian \{|  void dive() \{ System.out.print("dive ")\; \}|\}|class Koho extends Saurian \{ \}|// main 안에서|Saurian s = new Tepet()\;              // 업캐스팅|((Tepet) s).dive()\;                   // 다운캐스팅|if (s instanceof Koho) System.out.print("koho ")\;|System.out.print((s instanceof Saurian) + " ")\;|try \{|  Koho k = (Koho) s\;                  // 컴파일은 됨!|\} catch (ClassCastException e) \{|  System.out.print("fail")\;|\} -title=올라가기와 내려가기 -kind=code -note=업캐스팅은 자동, 다운캐스팅은 (유형)을 적고 instanceof로 확인 -visual=pl_w20/cast;
+changeFigure:c082/sd_explain.webp -right -next;
+얀사:컴파일은 통과하는데 실행하다 넘어진다! 뛰기 전에 instanceof로 발밑을 확인해!;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+changeFigure:c082/sd_basic.webp -right -next;
+얀사:네 줄 중에 컴파일이 안 되는 건 하나! 실행하다 터지는 것도 있으니 헷갈리지 마!;
+studyBoard:class A \{ void f() \{ \} \}|class B extends A \{ void g() \{ \} \}|class C extends A \{ \}| |A a = new B()\;|a.f()\;              // (가)|a.g()\;              // (나)|((B) a).g()\;        // (다)|C c = (C) a\;        // (라) -title=어디서 걸릴까 -kind=code -quiz=on;
+choose:(가):q3_wrong|(라):q3_wrong|(다):q3_wrong|(나):q3_right;
+label:q3_right;
+setVar:score=score+1;
+studyBoard:class A \{ void f() \{ \} \}|class B extends A \{ void g() \{ \} \}|class C extends A \{ \}| |A a = new B()\;|a.f()\;              // (가)|a.g()\;              // (나)|((B) a).g()\;        // (다)|C c = (C) a\;        // (라) -title=어디서 걸릴까 -kind=code;
+changeFigure:c082/sd_happy.webp -right -next;
+얀사:정확하다! 심판의 눈이야!;
+jumpLabel:q3_end;
+label:q3_wrong;
+studyBoard:class A \{ void f() \{ \} \}|class B extends A \{ void g() \{ \} \}|class C extends A \{ \}| |A a = new B()\;|a.f()\;              // (가)|a.g()\;              // (나)|((B) a).g()\;        // (다)|C c = (C) a\;        // (라) -title=어디서 걸릴까 -kind=code;
+changeFigure:c006/sd_basic.webp -left -next;
+마비카:컴파일러는 a의 유형인 A만 본다. A의 명단에 없는 이름은?;
+label:q3_end;
+changeFigure:c006/sd_explain.webp -left -next;
+마비카:(나)는 A에 g가 없어 컴파일 오류. (라)는 컴파일은 되지만 실제 객체가 B라서 실행 중에 ClassCastException이 난다.;
+studyBoard:close;
+
+; ===== 오버로딩과 섞이면 =====
+studyBoard:class A \{|  String f(A x) \{ return "AA "\; \}|\}|class B extends A \{|  String f(A x) \{ return "BA "\; \}      // 오버라이딩|  String f(B x) \{ return "BB "\; \}      // 오버로딩|\}|// main 안에서|A ab = new B()\;|B b = new B()\;|System.out.println(ab.f(b) + b.f(b) + b.f(ab))\; -title=고르는 때가 다르다 -kind=code -note=어느 모양인지는 컴파일할 때, 누구의 것인지는 실행할 때;
+마비카:두 단계로 생각해라. 먼저 컴파일할 때 왼쪽 유형의 명단에서 모양을 고르고, 실행할 때 그 모양의 주인을 찾는다.;
+changeFigure:c082/sd_thinking.webp -right -next;
+얀사:ab의 명단에는 f(A)뿐이니까 b를 넘겨도 f(A)가 골라지고, 실행은 B의 f(A)! 그래서 BA!;
+changeFigure:c006/sd_happy.webp -left -next;
+마비카:바로 그거다. 인자의 유형은 변수의 유형으로 본다는 것도 잊지 마라. 마지막이 BA인 까닭이야.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+changeFigure:c006/sd_basic.webp -left -next;
+마비카:가장 가파른 언덕이다. 두 단계를 차근차근 밟아라.;
+studyBoard:class P \{|  void m(Object o) \{ System.out.print("1")\; \}|  void m(String s) \{ System.out.print("2")\; \}|\}|class Q extends P \{|  void m(Object o) \{ System.out.print("3")\; \}|\}|// main 안에서|P p = new Q()\;|Object o = "fire"\;|p.m("fire")\;|p.m(o)\;|p.m(7)\; -title=두 단계 -kind=code -quiz=on;
+getUserInput:q4_ans -title=출력 결과는? -answer=233 -right=q4_right -wrong=q4_wrong -hint=변수 o의 유형은 Object입니다;
+label:q4_right;
+setVar:score=score+1;
+studyBoard:class P \{|  void m(Object o) \{ System.out.print("1")\; \}|  void m(String s) \{ System.out.print("2")\; \}|\}|class Q extends P \{|  void m(Object o) \{ System.out.print("3")\; \}|\}|// main 안에서|P p = new Q()\;|Object o = "fire"\;|p.m("fire")\;|p.m(o)\;|p.m(7)\; -title=두 단계 -kind=code;
+changeFigure:c006/sd_happy.webp -left -next;
+마비카:대단해! 이 언덕을 넘은 사람은 많지 않다!;
+jumpLabel:q4_end;
+label:q4_wrong;
+studyBoard:class P \{|  void m(Object o) \{ System.out.print("1")\; \}|  void m(String s) \{ System.out.print("2")\; \}|\}|class Q extends P \{|  void m(Object o) \{ System.out.print("3")\; \}|\}|// main 안에서|P p = new Q()\;|Object o = "fire"\;|p.m("fire")\;|p.m(o)\;|p.m(7)\; -title=두 단계 -kind=code;
+changeFigure:c082/sd_basic.webp -right -next;
+얀사:먼저 모양! 문자열이면 m(String), 나머지는 m(Object)! 그다음에 주인!;
+label:q4_end;
+changeFigure:c006/sd_explain.webp -left -next;
+마비카:첫째는 m(String)인데 Q가 다시 정의하지 않아 2. 나머지는 m(Object)이고 Q가 다시 정의했으니 3, 3이다.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c006/sd_basic.webp -left -next;
+마비카:마지막이다. 생성자 안에서도 동적 바인딩은 살아 있다.;
+studyBoard:class A \{|  int v = 1\;|  A() \{ init()\; \}|  void init() \{ v = 5\; \}|\}|class B extends A \{|  int w = 2\;|  B() \{ v += w\; \}|  void init() \{ v = 10 + w\; \}|\}|// main 안에서|B b = new B()\;|System.out.println(b.v + " " + b.w)\; -title=생성자와 다형성 -kind=code -quiz=on;
+choose:7 2:q5_wrong|14 2:q5_wrong|12 2:q5_right|14 4:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+studyBoard:class A \{|  int v = 1\;|  A() \{ init()\; \}|  void init() \{ v = 5\; \}|\}|class B extends A \{|  int w = 2\;|  B() \{ v += w\; \}|  void init() \{ v = 10 + w\; \}|\}|// main 안에서|B b = new B()\;|System.out.println(b.v + " " + b.w)\; -title=생성자와 다형성 -kind=code;
+changeFigure:c006/sd_happy.webp -left -next;
+마비카:최고다! 이제 너도 다형성을 다룰 줄 아는 전사야!;
+jumpLabel:q5_end;
+label:q5_wrong;
+studyBoard:class A \{|  int v = 1\;|  A() \{ init()\; \}|  void init() \{ v = 5\; \}|\}|class B extends A \{|  int w = 2\;|  B() \{ v += w\; \}|  void init() \{ v = 10 + w\; \}|\}|// main 안에서|B b = new B()\;|System.out.println(b.v + " " + b.w)\; -title=생성자와 다형성 -kind=code;
+changeFigure:c082/sd_basic.webp -right -next;
+얀사:부모의 생성자가 도는 동안 자식의 w는 아직 0이다!;
+label:q5_end;
+changeFigure:c006/sd_explain.webp -left -next;
+마비카:A의 생성자에서 B의 init이 불리는데 그때 w는 0이라 v는 10. 그 뒤 w가 2가 되고 v는 12. 그래서 이런 호출은 피한다.;
+studyBoard:close;
+
+; ===== 마무리 =====
+changeFigure:c006/explain.webp -left -next;
+마비카:부를 수 있는지는 왼쪽, 무엇이 실행되는지는 오른쪽. 필드와 static은 왼쪽. 이것만 새기면 두려울 게 없다.;
+changeFigure:c082/happy.webp -right -next;
+얀사:퀴즈는 5문제 중에 {score}문제! 다형성 훈련 완료! 물 마시고 스트레칭!;
+changeFigure:c006/happy.webp -left -next;
+마비카:다음은 약속만 적어 두고 속은 비워 두는 클래스와 인터페이스다. 위칠틀란의 사냥꾼이 계약서를 들고 기다리고 있을 거야.;
+setVar:lesson_pl_w20=score -global;
+end;

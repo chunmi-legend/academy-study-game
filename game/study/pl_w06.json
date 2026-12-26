@@ -1,0 +1,272 @@
+{
+  "lessonId": "pl_w06",
+  "regionId": "r02",
+  "title": "6주차 메모리 유형과 영역 규칙",
+  "summary": [
+    {
+      "id": "pl06-note-1",
+      "topic": "메모리 유형",
+      "points": [
+        "auto 변수는 {{블록}}이 끝나면 사라지고, 초기화하지 않으면 {{쓰레기 값}}을 가진다.",
+        "static 지역 변수의 초기화는 {{한 번}}만 이루어지고 수명은 {{프로그램이 끝날 때}}까지이다.",
+        "전역 변수와 static 변수는 초기화하지 않으면 {{0}}이 된다.",
+        "전역 변수에 static을 붙이면 영역이 {{그 파일 안}}으로 좁아진다.",
+        "extern은 변수를 만드는 것이 아니라 {{다른 곳에 정의된 변수를 쓴다는 선언}}이다.",
+        "register 변수에는 {{&}} 연산자를 쓸 수 없다."
+      ],
+      "examKeywords": [
+        "auto",
+        "static",
+        "extern",
+        "register"
+      ]
+    },
+    {
+      "id": "pl06-note-2",
+      "topic": "영역 규칙",
+      "points": [
+        "같은 이름이 겹치면 {{가장 안쪽}} 블록의 변수를 쓴다.",
+        "C는 함수가 {{정의된}} 곳을 기준으로 이름을 찾는 {{정적}} 영역 규칙을 쓴다.",
+        "함수를 {{호출한}} 순서를 거슬러 이름을 찾는 것은 {{동적}} 영역 규칙이다."
+      ],
+      "examKeywords": [
+        "정적 영역 규칙",
+        "동적 영역 규칙",
+        "안쪽 우선"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pl06-q01",
+      "type": "short",
+      "topic": "static과 전역",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "7 9 11",
+      "acceptedAnswers": [
+        "7 9 11"
+      ],
+      "hint": "f의 a와 전역 a는 다른 변수입니다.",
+      "explanation": "f의 static a는 5 → 7 → 9, 전역 a는 1 → 11입니다.",
+      "keywords": [
+        "static",
+        "영역 규칙"
+      ],
+      "calc": true,
+      "code": "int a = 1;\nvoid f(void) {\n  static int a = 5;\n  a += 2;\n  printf(\"%d \", a);\n}\nint main(void) {\n  f();\n  a += 10;\n  f();\n  printf(\"%d\\n\", a);\n  return 0;\n}"
+    },
+    {
+      "id": "pl06-q02",
+      "type": "short",
+      "topic": "블록 안의 static",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "9",
+      "acceptedAnswers": [
+        "9"
+      ],
+      "hint": "i2는 바퀴마다 다시 0이 됩니다.",
+      "explanation": "i2는 언제나 1, k는 1, 2, 3이므로 (1+1)+(1+2)+(1+3) = 9입니다.",
+      "keywords": [
+        "블록",
+        "static"
+      ],
+      "calc": true,
+      "code": "int main(void) {\n  int i = 1, s = 0;\n  while (i <= 3) {\n    int i2 = 0;\n    static int k = 0;\n    i2++; k++;\n    s += i2 + k;\n    i++;\n  }\n  printf(\"%d\\n\", s);\n  return 0;\n}"
+    },
+    {
+      "id": "pl06-q03",
+      "type": "short",
+      "topic": "영역 규칙의 이름",
+      "prompt": "[기입형] 이름이 가리키는 변수를 프로그램의 글 구조, 곧 함수가 정의된 위치에 따라 정하는 규칙의 이름을 쓰시오.",
+      "canonicalAnswer": "정적 영역 규칙",
+      "acceptedAnswers": [
+        "정적 영역 규칙",
+        "정적 영역",
+        "static scope",
+        "static scoping",
+        "어휘적 영역 규칙"
+      ],
+      "hint": "C, Java, Python이 쓰는 방식입니다.",
+      "explanation": "호출 순서에 따르는 규칙은 동적 영역 규칙입니다.",
+      "keywords": [
+        "정적 영역 규칙"
+      ]
+    },
+    {
+      "id": "pl06-q04",
+      "type": "choice",
+      "topic": "저장되는 곳",
+      "prompt": "함수 안에서 static으로 선언한 변수가 저장되는 메모리 영역은?",
+      "options": [
+        "스택",
+        "힙",
+        "레지스터",
+        "데이터 영역"
+      ],
+      "answerIndex": 3,
+      "explanation": "static 변수는 전역 변수와 함께 데이터 영역에 놓여 프로그램이 끝날 때까지 유지됩니다.",
+      "keywords": [
+        "데이터 영역"
+      ]
+    },
+    {
+      "id": "pl06-q05",
+      "type": "choice",
+      "topic": "extern",
+      "prompt": "main.c의 extern int n; 에 대한 설명으로 옳은 것은?",
+      "options": [
+        "n을 위한 메모리를 새로 만든다",
+        "n을 0으로 초기화한다",
+        "다른 곳에 정의된 n을 쓰겠다고 알린다",
+        "n을 main.c 안에서만 보이게 한다"
+      ],
+      "answerIndex": 2,
+      "explanation": "extern은 선언이고 정의는 다른 곳에 한 번만 있어야 합니다.",
+      "keywords": [
+        "선언과 정의"
+      ]
+    },
+    {
+      "id": "pl06-q06",
+      "type": "essay",
+      "topic": "영역과 수명",
+      "prompt": "[서술형] 함수 안의 auto 변수와 static 변수를 영역, 수명, 초기화의 세 측면에서 비교하시오.",
+      "modelAnswer": "영역은 둘 다 선언한 블록 안이다. 수명은 auto가 블록에 들어올 때 생겨 나갈 때 사라지고, static은 프로그램이 끝날 때까지 남는다. 초기화는 auto가 블록에 들어올 때마다 다시 하며 초기값이 없으면 쓰레기 값이고, static은 한 번만 하며 초기값이 없으면 0이다.",
+      "rubric": [
+        "영역은 둘 다 블록 안",
+        "auto의 수명은 블록까지",
+        "static의 수명은 프로그램 끝까지",
+        "auto는 매번, static은 한 번 초기화"
+      ],
+      "passCount": 3,
+      "explanation": "영역이 같다는 점을 놓치기 쉽습니다.",
+      "keywords": [
+        "영역",
+        "수명"
+      ]
+    },
+    {
+      "id": "pl06-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "변수의 영역과 수명",
+      "prompt": "다음은 이름이 같은 변수를 여러 곳에서 선언한 C 프로그램이다. <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "int n = 1;\nint next(void) {\n    static int n = 10;\n    return n++;\n}\nint main(void) {\n    int s = 0;\n    for (int i = 0; i < 3; i++) {\n        int n = 100;\n        s += next() + n++;\n    }\n    printf(\"%d %d\\n\", n, s);\n    return 0;\n}"
+        }
+      ],
+      "todo": [
+        "출력되는 첫 번째 값을 쓸 것.",
+        "출력되는 두 번째 값을 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "첫 번째 값",
+              "a": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "두 번째 값",
+              "a": [
+                "333"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "main의 마지막 printf에서 보이는 n은 전역 변수 1입니다. next의 static n은 10, 11, 12를 돌려주고, for 블록의 n은 매번 100으로 다시 만들어지므로 합은 33 + 300 = 333입니다.",
+      "keywords": [
+        "static",
+        "블록 영역"
+      ]
+    },
+    {
+      "id": "pl06-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "정적 영역 규칙과 동적 영역 규칙",
+      "prompt": "다음은 C 언어로 작성한 프로그램이다. <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "int x = 5;\nvoid p(void) {\n    x = x + 2;\n}\nvoid q(void) {\n    int x = 10;\n    p();\n    printf(\"%d \", x);\n}\nint main(void) {\n    q();\n    printf(\"%d\\n\", x);\n    return 0;\n}"
+        }
+      ],
+      "todo": [
+        "C의 영역 규칙에 따라 실행했을 때의 출력 결과를 쓸 것.",
+        "만약 같은 프로그램이 동적 영역 규칙을 따른다면 출력될 결과를 쓸 것.",
+        "함수 q 안에서 선언한 x와 전역 변수 x가 저장되는 메모리 영역의 이름을 순서대로 쓸 것.",
+        "두 결과가 다른 이유를 함수 p 안의 x가 결정되는 기준을 들어 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "정적 영역 규칙",
+              "a": [
+                "10 7"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "동적 영역 규칙",
+              "a": [
+                "12 5"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "q의 x",
+              "a": [
+                "스택",
+                "스택 영역",
+                "stack"
+              ]
+            },
+            {
+              "label": "전역 x",
+              "a": [
+                "데이터",
+                "데이터 영역",
+                "data",
+                "정적 데이터 영역"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "결과가 다른 이유",
+          "model": "정적 영역 규칙에서는 p가 정의된 위치에서 보이는 전역 변수 x가 바뀌지만, 동적 영역 규칙에서는 p를 호출한 q의 지역 변수 x가 바뀌기 때문이다.",
+          "rubric": [
+            "정의된 위치(전역 x)와 호출한 함수(q의 x)라는 기준의 차이를 썼다"
+          ]
+        }
+      ],
+      "explanation": "정적 규칙에서는 전역 x가 7, 동적 규칙에서는 q의 x가 12가 됩니다.",
+      "keywords": [
+        "정적 영역 규칙",
+        "동적 영역 규칙"
+      ]
+    }
+  ]
+}

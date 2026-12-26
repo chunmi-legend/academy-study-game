@@ -1,0 +1,167 @@
+; 프로그래밍 23주차 - 제네릭과 컬렉션 (자바 7, List, Set, Map, equals와 hashCode)
+; 지역: r02 나타 (프로그래밍) / 수업 id: pl_w23
+; 등장인물: c007 말라니, c083 바레사
+setVar:score=0;
+changeBg:r02.webp -next;
+:온천 바닷가의 노점. 과일이 담긴 바구니와 조개를 꿴 줄이 나란히 놓여 있다.;
+changeFigure:c007/happy.webp -left -next;
+말라니:어서 와! 오늘은 바레사랑 같이 가게를 열었어! 물건을 담는 그릇이 많아서 고르는 재미가 있을걸!;
+changeFigure:c083/basic.webp -right -next;
+바레사:아, 안녕하세요… 과일마다 어울리는 바구니가 달라요. 순서대로 담는 것, 겹치지 않게 담는 것, 이름표로 찾는 것…;
+changeFigure:c007/explain.webp -left -next;
+말라니:파이썬의 리스트랑 딕셔너리 기억나지? 자바에서는 컬렉션이라고 불러. 대신 무엇을 담을지 꼭 적어 줘야 해!;
+
+; ===== 제네릭 =====
+studyBoard:class Box<T> \{|  private T item\;|  void put(T x) \{ item = x\; \}|  T get() \{ return item\; \}|\}|// main 안에서|Box<String> b = new Box<>()\;|b.put("mango")\;|// 형 변환이 필요 없음|System.out.println(b.get().length())\;|// b.put(3)\;   → 컴파일 오류|Box<Integer> n = new Box<>()\;      // int가 아니라 Integer|n.put(7)\;        // 저절로 포장(오토박싱)|System.out.println(n.get() + 1)\; -title=유형을 나중에 정하는 클래스 -kind=code -note=T는 유형 매개변수. 쓸 때 <String>처럼 정한다;
+changeFigure:c007/sd_explain.webp -left -next;
+말라니:꺾쇠 안에 유형을 적으면 그것 전용 상자가 돼! 엉뚱한 걸 넣으면 컴파일할 때 바로 잡아 주지!;
+studyBoard:class Box<T> \{|  private T item\;|  void put(T x) \{ item = x\; \}|  T get() \{ return item\; \}|\}|// main 안에서|Box<String> b = new Box<>()\;|b.put("mango")\;|// 형 변환이 필요 없음|System.out.println(b.get().length())\;|// b.put(3)\;   → 컴파일 오류|Box<Integer> n = new Box<>()\;      // int가 아니라 Integer|n.put(7)\;        // 저절로 포장(오토박싱)|System.out.println(n.get() + 1)\; -title=유형을 나중에 정하는 클래스 -kind=code -note=T는 유형 매개변수. 쓸 때 <String>처럼 정한다 -visual=pl_w23/gen;
+changeFigure:c083/sd_explain.webp -right -next;
+바레사:꺾쇠 안에는 객체의 유형만 들어가요. 그래서 int 대신 Integer예요. 넣고 뺄 때는 저절로 바꿔 줘요.;
+changeFigure:c083/sd_thinking.webp -right -next;
+바레사:제네릭이 없으면 Object로 담아서 꺼낼 때마다 형 변환을 해야 해요. 잘못 바꾸면 실행하다가 터지고요…;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+changeFigure:c007/sd_basic.webp -left -next;
+말라니:상자를 두 겹으로 쌓아 볼게!;
+studyBoard:class Pair<A, B> \{|  A a\; B b\;|  Pair(A a, B b) \{ this.a = a\; this.b = b\; \}|  Pair<B, A> swap() \{|    return new Pair<>(b, a)\;|  \}|\}|// main 안에서|Pair<String, Integer> p =|    new Pair<>("sea", 4)\;|Pair<Integer, String> q = p.swap()\;|System.out.println(q.a + q.b.length() + p.a)\; -title=짝을 담는 상자 -kind=code -quiz=on;
+choose:43sea:q1_wrong|sea7:q1_wrong|7sea:q1_right|4seasea:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+studyBoard:class Pair<A, B> \{|  A a\; B b\;|  Pair(A a, B b) \{ this.a = a\; this.b = b\; \}|  Pair<B, A> swap() \{|    return new Pair<>(b, a)\;|  \}|\}|// main 안에서|Pair<String, Integer> p =|    new Pair<>("sea", 4)\;|Pair<Integer, String> q = p.swap()\;|System.out.println(q.a + q.b.length() + p.a)\; -title=짝을 담는 상자 -kind=code;
+changeFigure:c007/sd_happy.webp -left -next;
+말라니:나이스! 두 겹 파도도 문제없네!;
+jumpLabel:q1_end;
+label:q1_wrong;
+studyBoard:class Pair<A, B> \{|  A a\; B b\;|  Pair(A a, B b) \{ this.a = a\; this.b = b\; \}|  Pair<B, A> swap() \{|    return new Pair<>(b, a)\;|  \}|\}|// main 안에서|Pair<String, Integer> p =|    new Pair<>("sea", 4)\;|Pair<Integer, String> q = p.swap()\;|System.out.println(q.a + q.b.length() + p.a)\; -title=짝을 담는 상자 -kind=code;
+changeFigure:c083/sd_basic.webp -right -next;
+바레사:q.a는 정수예요. 정수끼리 먼저 더해져요…;
+label:q1_end;
+changeFigure:c083/sd_explain.webp -right -next;
+바레사:바꾼 q에서는 a가 4, b가 "sea"예요. 4 + 3은 7이고, 뒤에 문자열을 이어 붙여 7sea예요.;
+studyBoard:close;
+
+; ===== 컬렉션의 세 가족 =====
+studyBoard:List<String> a = new ArrayList<>()\;|a.add("fig")\;  a.add("corn")\;  a.add("fig")\;   // 중복 됨|a.add(1, "kiwi")\;        // 1번 자리에|a.remove("fig")\;        // 처음 나온 것|a.set(0, "plum")\;                              // 바꾸기|System.out.println(a + " " + a.size() + " " + a.get(1))\;|Iterator<String> it = a.iterator()\;|while (it.hasNext())|  if (it.next().length() == 3) it.remove()\;|System.out.println(a + " " + a.indexOf("fig"))\;|List<Integer> n = new ArrayList<>(List.of(5, 6, 7))\;|n.remove(1)\;                                   // 번호로!|System.out.println(n)\; -title=List와 반복자 -kind=code -note=List<유형> 변수 = new ArrayList<>()\; 인터페이스 유형으로 받는다;
+changeFigure:c007/sd_explain.webp -left -next;
+말라니:배열이랑 달리 크기가 알아서 늘어나! 넣기는 add, 꺼내 보기는 get, 바꾸기는 set, 개수는 size!;
+studyBoard:List<String> a = new ArrayList<>()\;|a.add("fig")\;  a.add("corn")\;  a.add("fig")\;   // 중복 됨|a.add(1, "kiwi")\;        // 1번 자리에|a.remove("fig")\;        // 처음 나온 것|a.set(0, "plum")\;                              // 바꾸기|System.out.println(a + " " + a.size() + " " + a.get(1))\;|Iterator<String> it = a.iterator()\;|while (it.hasNext())|  if (it.next().length() == 3) it.remove()\;|System.out.println(a + " " + a.indexOf("fig"))\;|List<Integer> n = new ArrayList<>(List.of(5, 6, 7))\;|n.remove(1)\;                                   // 번호로!|System.out.println(n)\; -title=List와 반복자 -kind=code -note=List<유형> 변수 = new ArrayList<>()\; 인터페이스 유형으로 받는다 -visual=pl_w23/col;
+바레사:돌면서 지울 때는 반복자의 remove를 써요. for로 돌면서 리스트에서 바로 지우면 예외가 나요.;
+changeFigure:c007/sd_basic.webp -left -next;
+말라니:정수 리스트에서 remove(1)은 값 1이 아니라 1번 자리를 지워! 함정이니까 조심!;
+studyBoard:close;
+studyBoard:Set<String> s = new TreeSet<>()\;|System.out.print(s.add("kiwi") + " " + s.add("fig")|    + " ")\;|// 중복은 false|System.out.println(s.add("kiwi") + " " + s)\;|Map<String, Integer> m = new TreeMap<>()\;|for (String w : "b a c a b a".split(" "))|  m.put(w, m.getOrDefault(w, 0) + 1)\;        // 개수 세기|System.out.println(m + " " + m.get("z"))\;|for (Map.Entry<String, Integer> e : m.entrySet())|  System.out.print(e.getKey() + e.getValue() + " ")\;|System.out.println(m.containsKey("a") + " " + m.size())\; -title=Set과 Map -kind=code -note=Hash는 순서를 보장하지 않고, Tree는 정렬된 순서를 지킨다;
+바레사:Set은 같은 걸 또 넣으면 false를 돌려주고 안 담아요. Map은 같은 열쇠로 넣으면 앞의 값이 바뀌고요.;
+changeFigure:c007/sd_explain.webp -left -next;
+말라니:getOrDefault는 파이썬의 get(k, 0)이랑 똑같아! 없는 열쇠를 get으로 찾으면 null이 나와!;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+changeFigure:c083/sd_basic.webp -right -next;
+바레사:과일 바구니 정리예요… 하나씩 적어 보세요.;
+studyBoard:List<Integer> a = new ArrayList<>()\;|for (int i = 1\; i <= 5\; i++) a.add(i * i)\;|a.remove(2)\;|a.add(1, 7)\;|a.remove(Integer.valueOf(25))\;|int s = 0\;|for (int x : a) s = s * 2 + x\;|System.out.println(s + " " + a.size())\; -title=리스트 추적 -kind=code -quiz=on;
+getUserInput:q2_ans -title=출력 결과는? (띄어쓰기로 구분) -answer=60 4 -right=q2_right -wrong=q2_wrong -hint=남는 것은 1, 7, 4, 16입니다;
+label:q2_right;
+setVar:score=score+1;
+studyBoard:List<Integer> a = new ArrayList<>()\;|for (int i = 1\; i <= 5\; i++) a.add(i * i)\;|a.remove(2)\;|a.add(1, 7)\;|a.remove(Integer.valueOf(25))\;|int s = 0\;|for (int x : a) s = s * 2 + x\;|System.out.println(s + " " + a.size())\; -title=리스트 추적 -kind=code;
+changeFigure:c083/sd_happy.webp -right -next;
+바레사:맞았어요…! 바구니가 아주 가지런해요!;
+jumpLabel:q2_end;
+label:q2_wrong;
+studyBoard:List<Integer> a = new ArrayList<>()\;|for (int i = 1\; i <= 5\; i++) a.add(i * i)\;|a.remove(2)\;|a.add(1, 7)\;|a.remove(Integer.valueOf(25))\;|int s = 0\;|for (int x : a) s = s * 2 + x\;|System.out.println(s + " " + a.size())\; -title=리스트 추적 -kind=code;
+changeFigure:c007/sd_basic.webp -left -next;
+말라니:1, 4, 9, 16, 25에서 2번 자리의 9가 빠져! 그다음 1번 자리에 7!;
+label:q2_end;
+changeFigure:c083/sd_explain.webp -right -next;
+바레사:[1, 7, 4, 16]이에요. 1, 2 + 7은 9, 18 + 4는 22, 44 + 16은 60이에요.;
+studyBoard:close;
+
+; ===== equals와 hashCode =====
+studyBoard:class Fruit \{|  String n\;|  Fruit(String n) \{ this.n = n\; \}|  @Override public boolean equals(Object o) \{|    if (!(o instanceof Fruit)) return false\;|    return n.equals(((Fruit) o).n)\;|  \}|  @Override public int hashCode() \{ return n.hashCode()\; \}|\}|// main 안에서|Set<Fruit> s = new HashSet<>()\;|s.add(new Fruit("fig"))\;  s.add(new Fruit("fig"))\;|System.out.println(s.size() + " "|    + s.contains(new Fruit("fig")))\; -title=같은 과일인지 어떻게 알까 -kind=code -note=equals를 다시 정의하면 hashCode도 함께 다시 정의한다;
+바레사:우리 눈에는 같은 무화과라도, 자바는 equals를 고쳐 주기 전까지는 다른 물건으로 봐요. 원래는 ==와 같거든요.;
+studyBoard:class Fruit \{|  String n\;|  Fruit(String n) \{ this.n = n\; \}|  @Override public boolean equals(Object o) \{|    if (!(o instanceof Fruit)) return false\;|    return n.equals(((Fruit) o).n)\;|  \}|  @Override public int hashCode() \{ return n.hashCode()\; \}|\}|// main 안에서|Set<Fruit> s = new HashSet<>()\;|s.add(new Fruit("fig"))\;  s.add(new Fruit("fig"))\;|System.out.println(s.size() + " "|    + s.contains(new Fruit("fig")))\; -title=같은 과일인지 어떻게 알까 -kind=code -note=equals를 다시 정의하면 hashCode도 함께 다시 정의한다 -visual=pl_w23/hash;
+changeFigure:c007/sd_explain.webp -left -next;
+말라니:HashSet은 먼저 hashCode로 칸을 찾고, 그 칸 안에서만 equals로 비교해! 그래서 둘 다 고쳐야 하는 거야!;
+changeFigure:c083/sd_basic.webp -right -next;
+바레사:equals의 인자는 꼭 Object여야 해요. Fruit로 적으면 오버라이딩이 아니라 오버로딩이 돼 버려요…!;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+changeFigure:c007/sd_basic.webp -left -next;
+말라니:hashCode는 빼먹고 equals만 고쳤어! 옳은 설명은 뭘까?;
+choose:equals가 true인 두 객체가 HashSet에 둘 다 들어갈 수 있다:q3_right|컴파일 오류가 난다:q3_wrong|HashSet이 equals를 먼저 부르므로 문제가 없다:q3_wrong|ArrayList의 contains도 못 찾는다:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c007/sd_happy.webp -left -next;
+말라니:완벽해! 파도의 속까지 들여다봤네!;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c083/sd_basic.webp -right -next;
+바레사:칸을 찾는 게 먼저예요. 다른 칸을 보면 비교조차 안 해요…;
+label:q3_end;
+changeFigure:c007/sd_explain.webp -left -next;
+말라니:hashCode가 다르면 서로 다른 칸으로 가서 만나질 못해! ArrayList는 처음부터 하나씩 equals로 비교하니까 괜찮고!;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+changeFigure:c007/sd_basic.webp -left -next;
+말라니:세기와 거르기를 한 번에! 큰 파도야!;
+studyBoard:Map<Integer, String> m = new TreeMap<>()\;|String[] w = \{"sea", "wave", "sun", "surf"\}\;|for (String x : w)|  m.put(x.length(),|      m.getOrDefault(x.length(), "")|      + x.charAt(1))\;|m.remove(5)\;|System.out.println(m.get(3) + m.get(4)|    + m.size())\; -title=Map 추적 -kind=code -quiz=on;
+getUserInput:q4_ans -title=출력 결과는? -answer=euau2 -right=q4_right -wrong=q4_wrong -hint=길이가 같은 낱말의 두 번째 글자를 이어 붙입니다;
+label:q4_right;
+setVar:score=score+1;
+studyBoard:Map<Integer, String> m = new TreeMap<>()\;|String[] w = \{"sea", "wave", "sun", "surf"\}\;|for (String x : w)|  m.put(x.length(),|      m.getOrDefault(x.length(), "")|      + x.charAt(1))\;|m.remove(5)\;|System.out.println(m.get(3) + m.get(4)|    + m.size())\; -title=Map 추적 -kind=code;
+changeFigure:c007/sd_happy.webp -left -next;
+말라니:대박! 오늘 가게 매출은 네 덕분이야!;
+jumpLabel:q4_end;
+label:q4_wrong;
+studyBoard:Map<Integer, String> m = new TreeMap<>()\;|String[] w = \{"sea", "wave", "sun", "surf"\}\;|for (String x : w)|  m.put(x.length(),|      m.getOrDefault(x.length(), "")|      + x.charAt(1))\;|m.remove(5)\;|System.out.println(m.get(3) + m.get(4)|    + m.size())\; -title=Map 추적 -kind=code;
+changeFigure:c083/sd_basic.webp -right -next;
+바레사:길이 3은 sea와 sun, 길이 4는 wave와 surf예요. 두 번째 글자만 골라요.;
+label:q4_end;
+changeFigure:c007/sd_explain.webp -left -next;
+말라니:3번 칸에 e와 u, 4번 칸에 a와 u. 5라는 열쇠는 없으니 지워도 그대로라 개수는 2야!;
+studyBoard:close;
+
+; ===== 정렬 기준 =====
+studyBoard:class Shop implements Comparable<Shop> \{|  String n\; int p\;|  Shop(String n, int p) \{ this.n = n\; this.p = p\; \}|  // 기본 기준|  public int compareTo(Shop o) \{ return p - o.p\; \}|  public String toString() \{ return n + p\; \}|\}|// main 안에서|List<Shop> a = new ArrayList<>(List.of(|    new Shop("c", 3), new Shop("a", 9),|    new Shop("b", 1)))\;|Collections.sort(a)\;|System.out.println(a)\;|a.sort((x, y) -> x.n.compareTo(y.n))\;        // 다른 기준|System.out.println(a)\; -title=Comparable과 Comparator -kind=code -note=음수면 앞, 0이면 같음, 양수면 뒤;
+changeFigure:c083/sd_explain.webp -right -next;
+바레사:클래스 안에 기본 기준을 두고 싶으면 Comparable이에요. 그때그때 다른 기준을 넘기고 싶으면 Comparator고요.;
+말라니:화살표가 있는 저건 람다! 다음 시간에 자세히 배울 거야. 파이썬의 key=lambda랑 비슷하지?;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c083/sd_basic.webp -right -next;
+바레사:마지막이에요. 상황에 맞는 바구니를 골라 주세요.;
+choose:방문한 손님의 이름을 겹치지 않게 담는다 → ArrayList:q5_wrong|학번으로 학생을 찾는다 → TreeSet:q5_wrong|온 순서대로 주문을 담고 번호로 꺼낸다 → ArrayList:q5_right|줄 앞과 뒤에서 자주 넣고 뺀다 → HashMap:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c083/sd_happy.webp -right -next;
+바레사:맞았어요! 과일 가게를 맡겨도 되겠어요…!;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c007/sd_basic.webp -left -next;
+말라니:겹치지 않게는 Set, 열쇠로 찾기는 Map! 그럼 순서와 번호는?;
+label:q5_end;
+changeFigure:c083/sd_explain.webp -right -next;
+바레사:겹치지 않으려면 Set, 학번으로 찾으려면 Map, 앞뒤로 자주 넣고 빼려면 LinkedList가 어울려요.;
+
+; ===== 마무리 =====
+changeFigure:c007/explain.webp -left -next;
+말라니:List는 순서, Set은 중복 없이, Map은 열쇠로! 담을 유형은 꺾쇠에! 이것만 알면 어떤 파도든 담을 수 있어!;
+changeFigure:c083/basic.webp -right -next;
+바레사:퀴즈는 5문제 중에 {score}문제 맞히셨어요. 망고는 서비스예요…!;
+changeFigure:c007/happy.webp -left -next;
+말라니:다음은 드디어 마지막 수업이야! 성화 경기장으로 가! 모두가 기다리고 있어!;
+setVar:lesson_pl_w23=score -global;
+end;

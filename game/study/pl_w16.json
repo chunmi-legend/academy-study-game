@@ -1,0 +1,273 @@
+{
+  "lessonId": "pl_w16",
+  "regionId": "r02",
+  "title": "16주차 파이썬의 클래스, 모듈, 예외 처리",
+  "summary": [
+    {
+      "id": "pl16-note-1",
+      "topic": "클래스와 객체",
+      "points": [
+        "메서드의 첫 인자 self는 {{메서드를 부른 객체}}를 가리킨다.",
+        "객체를 만들 때 저절로 불리는 메서드는 {{__init__}}이다.",
+        "self.x = 값은 {{객체마다 따로}} 갖는 변수를, 클래스 안에 바로 적은 변수는 {{모든 객체가 함께}} 쓰는 변수를 만든다."
+      ],
+      "examKeywords": [
+        "self",
+        "__init__",
+        "클래스 변수",
+        "객체 변수"
+      ]
+    },
+    {
+      "id": "pl16-note-2",
+      "topic": "상속",
+      "points": [
+        "자식 클래스에서 부모의 메서드를 같은 이름으로 다시 정의하는 것을 {{메서드 오버라이딩}}이라고 한다.",
+        "부모의 메서드는 {{super()}}로 부른다.",
+        "a + b는 {{__add__}} 메서드를 부른다."
+      ],
+      "examKeywords": [
+        "오버라이딩",
+        "super",
+        "연산자 오버로딩"
+      ]
+    },
+    {
+      "id": "pl16-note-3",
+      "topic": "모듈과 예외",
+      "points": [
+        "파일을 직접 실행하면 __name__은 {{\"__main__\"}}이다.",
+        "else는 {{오류가 없을 때}}, finally는 {{언제나}} 실행된다.",
+        "일부러 예외를 일으키는 문장은 {{raise}}이다."
+      ],
+      "examKeywords": [
+        "__name__",
+        "try",
+        "finally",
+        "raise"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pl16-q01",
+      "type": "short",
+      "topic": "클래스로 만든 스택",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "[3, -2]",
+      "acceptedAnswers": [
+        "[3, -2]",
+        "[3, −2]"
+      ],
+      "hint": "a는 5입니다.",
+      "explanation": "5를 꺼내고, 다시 7을 꺼내 5 − 7 = −2를 넣습니다.",
+      "keywords": [
+        "스택",
+        "메서드 연결"
+      ],
+      "code": "class S:\n    def __init__(self): self.d = []\n    def push(self, x):\n        self.d.append(x)\n        return self\n    def pop(self): return self.d.pop()\ns = S().push(3).push(7).push(5)\na = s.pop()\ns.push(a - s.pop())\nprint(s.d)"
+    },
+    {
+      "id": "pl16-q02",
+      "type": "short",
+      "topic": "변수를 찾는 순서",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "7 5",
+      "acceptedAnswers": [
+        "7 5"
+      ],
+      "hint": "객체에 없으면 클래스에서 찾습니다.",
+      "explanation": "처음에는 객체의 x인 7, 지운 뒤에는 부모 클래스의 x인 5를 찾습니다.",
+      "keywords": [
+        "객체 변수",
+        "클래스 변수"
+      ],
+      "calc": true,
+      "code": "class P:\n    x = 5\n    def f(self): return self.x\nclass Q(P):\n    def __init__(self): self.x = 7\nq = Q()\na = q.f()\ndel q.x\nprint(a, q.f())"
+    },
+    {
+      "id": "pl16-q03",
+      "type": "short",
+      "topic": "finally의 순서",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "FF2",
+      "acceptedAnswers": [
+        "FF2"
+      ],
+      "hint": "바깥 print는 두 함수가 끝난 뒤에 실행됩니다.",
+      "explanation": "두 호출에서 F가 먼저 출력되고 3 + (−1) = 2가 나옵니다.",
+      "keywords": [
+        "finally"
+      ],
+      "calc": true,
+      "code": "def f(x):\n    try:\n        return 10 // x\n    except ZeroDivisionError:\n        return -1\n    finally:\n        print(\"F\", end=\"\")\nprint(f(3) + f(0))"
+    },
+    {
+      "id": "pl16-q04",
+      "type": "choice",
+      "topic": "self",
+      "prompt": "class A의 메서드 def f(self, x)를 a = A()에서 부르는 올바른 문장은?",
+      "options": [
+        "a.f(a, 1)",
+        "A.f(1)",
+        "a.f(1)",
+        "f(a, 1)"
+      ],
+      "answerIndex": 2,
+      "explanation": "객체로 부르면 self에는 a가 저절로 들어가므로 나머지 인자만 넘깁니다.",
+      "keywords": [
+        "self"
+      ]
+    },
+    {
+      "id": "pl16-q05",
+      "type": "choice",
+      "topic": "생성자",
+      "prompt": "자식 클래스가 __init__을 새로 정의하고 super().__init__을 부르지 않으면?",
+      "options": [
+        "부모의 __init__이 먼저 저절로 불린다",
+        "문법 오류가 난다",
+        "부모의 __init__은 실행되지 않는다",
+        "객체를 만들 수 없다"
+      ],
+      "answerIndex": 2,
+      "explanation": "파이썬에서는 오버라이딩된 부모의 생성자가 저절로 불리지 않습니다. 자바는 super()가 자동으로 들어갑니다.",
+      "keywords": [
+        "super"
+      ]
+    },
+    {
+      "id": "pl16-q06",
+      "type": "essay",
+      "topic": "클래스를 쓰는 까닭",
+      "prompt": "[서술형] C의 구조체와 비교하여 파이썬의 클래스가 가지는 특징을 두 가지 설명하시오.",
+      "modelAnswer": "첫째, 구조체는 자료만 묶지만 클래스는 자료(변수)와 그 자료를 다루는 함수(메서드)를 함께 묶는다. 둘째, 상속으로 이미 만든 클래스의 변수와 메서드를 물려받아 다시 쓰거나 오버라이딩으로 고쳐 쓸 수 있다. 또한 생성자로 객체를 만들 때 초기화를 자동으로 할 수 있다.",
+      "rubric": [
+        "자료와 메서드를 함께 묶음",
+        "상속으로 재사용",
+        "오버라이딩",
+        "생성자로 초기화"
+      ],
+      "passCount": 2,
+      "explanation": "자료와 동작을 묶는 것을 캡슐화라고 합니다.",
+      "keywords": [
+        "캡슐화",
+        "상속"
+      ]
+    },
+    {
+      "id": "pl16-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "상속과 클래스 변수",
+      "prompt": "다음은 클래스를 사용하는 파이썬 3 프로그램이다. <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "class Counter:\n    total = 0\n    def __init__(self, n=0):\n        self.n = n\n    def hit(self):\n        self.n += 1\n        Counter.total += self.n\n\nclass Double(Counter):\n    def hit(self):\n        super().hit()\n        super().hit()\n\na, b = Counter(5), Double()\nfor c in (a, b, a):\n    c.hit()\nprint(a.n, b.n, Counter.total)"
+        }
+      ],
+      "todo": [
+        "출력되는 첫 번째와 두 번째 값을 순서대로 쓸 것.",
+        "출력되는 세 번째 값을 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "첫 번째, 두 번째",
+              "a": [
+                "7 2",
+                "7, 2"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "세 번째",
+              "a": [
+                "16"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "a는 두 번 불려 6, 7이 되고 b는 한 번에 두 번 늘어 1, 2가 됩니다. total에는 6 + 1 + 2 + 7 = 16이 쌓입니다.",
+      "keywords": [
+        "super",
+        "클래스 변수"
+      ]
+    },
+    {
+      "id": "pl16-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "클래스와 예외 처리",
+      "prompt": "다음은 먼저 넣은 것을 먼저 꺼내는 큐를 만든 파이썬 3 프로그램이다. <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "class EmptyError(Exception):\n    pass\n\nclass Queue:\n    def __init__(self):\n        self.items = []\n    def put(self, x):\n        self.items.append(x)\n    def get(self):\n        if not self.items:\n            ( ㉠ ) EmptyError(\"empty\")\n        return self.items.( ㉡ )\n\nq = Queue()\nlog = \"\"\nfor op in [\"a\", \"b\", \"-\", \"-\", \"-\", \"c\"]:\n    try:\n        if op == \"-\":\n            log += q.get()\n        else:\n            q.put(op)\n    except EmptyError as e:\n        log += \"!\"\n    finally:\n        log += \".\"\nprint(log, len(q.items))"
+        }
+      ],
+      "todo": [
+        "예외를 일으키도록 ㉠에 들어갈 예약어를 쓸 것.",
+        "먼저 넣은 원소를 꺼내면서 지우도록 ㉡에 들어갈 메서드 호출을 쓸 것.",
+        "프로그램의 출력 결과를 쓸 것.",
+        "get 메서드가 빈 큐에서 None을 돌려주는 방식보다 예외를 일으키는 방식이 좋은 점을 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "raise"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉡",
+              "a": [
+                "pop(0)"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "출력",
+              "a": [
+                "..a.b.!.. 1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "예외를 쓰는 방식의 좋은 점",
+          "model": "None이 큐에 들어 있던 값인지 빈 큐라는 뜻인지 헷갈리지 않으며, 호출한 쪽이 확인을 잊어도 오류가 조용히 지나가지 않고 드러난다.",
+          "rubric": [
+            "정상 값과 오류를 구분할 수 있거나 오류를 놓치지 않는다고 썼다"
+          ]
+        }
+      ],
+      "explanation": "finally는 여섯 번 모두 실행되어 점이 여섯 개 찍힙니다. 세 번째로 꺼낼 때 큐가 비어 있어 느낌표가 붙습니다.",
+      "keywords": [
+        "raise",
+        "finally",
+        "큐"
+      ]
+    }
+  ]
+}

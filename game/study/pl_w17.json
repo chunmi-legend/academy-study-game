@@ -1,0 +1,271 @@
+{
+  "lessonId": "pl_w17",
+  "regionId": "r02",
+  "title": "17주차 자바와 객체 지향의 시작",
+  "summary": [
+    {
+      "id": "pl17-note-1",
+      "topic": "자바의 특징",
+      "points": [
+        "자바 컴파일러는 원시 코드를 {{바이트코드}}로 바꾸고, {{JVM}}이 그것을 실행한다.",
+        "더는 가리키는 참조가 없는 객체는 {{가비지 컬렉터}}가 치운다.",
+        "조건식에는 {{boolean}}만 쓸 수 있다."
+      ],
+      "examKeywords": [
+        "바이트코드",
+        "JVM",
+        "가비지 컬렉션"
+      ]
+    },
+    {
+      "id": "pl17-note-2",
+      "topic": "클래스와 객체",
+      "points": [
+        "클래스는 {{설계도}}, 객체(인스턴스)는 {{new}}로 만든 실체이다.",
+        "객체는 {{힙}}에 만들어지고 변수에는 {{참조}}가 들어간다.",
+        "초기화하지 않은 필드는 {{0, false, null}}로 채워지지만 지역 변수는 그렇지 않다."
+      ],
+      "examKeywords": [
+        "필드",
+        "메서드",
+        "참조"
+      ]
+    },
+    {
+      "id": "pl17-note-3",
+      "topic": "생성자와 오버로딩",
+      "points": [
+        "생성자의 이름은 {{클래스와 같고}} 돌려주는 유형을 적지 않는다.",
+        "같은 클래스의 다른 생성자를 부르는 {{this(...)}}는 생성자의 {{첫 문장}}이어야 한다.",
+        "오버로딩은 이름이 같고 {{매개변수}}가 다른 메서드를 여러 개 정의하는 것이며, 무엇을 부를지는 {{컴파일할 때}} 정해진다."
+      ],
+      "examKeywords": [
+        "this",
+        "this(...)",
+        "기본 생성자"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pl17-q01",
+      "type": "short",
+      "topic": "참조를 돌려주는 메서드",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "7 9 true",
+      "acceptedAnswers": [
+        "7 9 true"
+      ],
+      "hint": "add는 자기가 아니라 받은 객체를 돌려줍니다.",
+      "explanation": "a.n은 7, c는 b와 같은 객체이므로 b.n = 2 + 7 = 9입니다.",
+      "keywords": [
+        "참조",
+        "메서드"
+      ],
+      "calc": true,
+      "code": "class T {\n  int n = 5;\n  T add(T o) { n += o.n; return o; }\n}\n// main 안에서\nT a = new T(), b = new T();\nb.n = 2;\nT c = a.add(b);\nc.add(a);\nSystem.out.println(a.n + \" \" + b.n + \" \" + (c == b));"
+    },
+    {
+      "id": "pl17-q02",
+      "type": "short",
+      "topic": "오버로딩 고르기",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "9.5",
+      "acceptedAnswers": [
+        "9.5"
+      ],
+      "hint": "인자의 수와 유형으로 고릅니다.",
+      "explanation": "f(1, 2) = 2 × 3 = 6, f(6) = 7, f(5.0) = 2.5이므로 9.5입니다.",
+      "keywords": [
+        "메서드 오버로딩"
+      ],
+      "calc": true,
+      "code": "class M {\n  int f(int a) { return a + 1; }\n  int f(int a, int b) { return f(a) * f(b); }\n  double f(double a) { return a / 2; }\n}\n// main 안에서\nM m = new M();\nSystem.out.println(m.f(m.f(1, 2)) + m.f(5.0));"
+    },
+    {
+      "id": "pl17-q03",
+      "type": "short",
+      "topic": "배열도 객체",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "113",
+      "acceptedAnswers": [
+        "113"
+      ],
+      "hint": "문자열을 만나기 전에는 덧셈입니다.",
+      "explanation": "2 + 9 = 11 뒤에 b의 길이 3을 이어 붙입니다.",
+      "keywords": [
+        "배열의 참조",
+        "문자열 연결"
+      ],
+      "calc": true,
+      "code": "int[] a = {1, 2, 3};\nint[] b = a;\nb[0] = 9;\na = new int[]{4, 5};\nSystem.out.println(a.length + b[0] + \"\" + b.length);"
+    },
+    {
+      "id": "pl17-q04",
+      "type": "choice",
+      "topic": "기본 생성자",
+      "prompt": "class A { A(int x) { } } 일 때 new A()를 쓰면?",
+      "options": [
+        "x가 0인 객체가 생긴다",
+        "null이 된다",
+        "컴파일 오류가 난다",
+        "실행할 때 예외가 난다"
+      ],
+      "answerIndex": 2,
+      "explanation": "생성자를 정의했으므로 기본 생성자가 생기지 않아 컴파일할 때 오류가 납니다.",
+      "keywords": [
+        "기본 생성자"
+      ]
+    },
+    {
+      "id": "pl17-q05",
+      "type": "choice",
+      "topic": "자바와 이식성",
+      "prompt": "자바 프로그램이 여러 운영체제에서 다시 컴파일하지 않고 실행되는 까닭은?",
+      "options": [
+        "기계어로 컴파일되기 때문에",
+        "운영체제마다 있는 JVM이 같은 바이트코드를 실행하기 때문에",
+        "포인터가 없기 때문에",
+        "main 메서드가 있기 때문에"
+      ],
+      "answerIndex": 1,
+      "explanation": "바이트코드는 특정 CPU의 기계어가 아니라 JVM의 명령입니다.",
+      "keywords": [
+        "JVM",
+        "이식성"
+      ]
+    },
+    {
+      "id": "pl17-q06",
+      "type": "essay",
+      "topic": "클래스와 객체",
+      "prompt": "[서술형] 클래스와 객체의 관계를 설명하고, 객체의 상태와 동작이 클래스에서 무엇으로 나타나는지 쓰시오.",
+      "modelAnswer": "클래스는 같은 종류의 객체가 가질 상태와 동작을 정의한 설계도이고, 객체는 new로 클래스를 바탕으로 메모리에 만들어진 실체(인스턴스)이다. 한 클래스에서 여러 객체를 만들 수 있으며 객체마다 필드의 값이 다르다. 상태는 필드로, 동작은 메서드로 나타낸다.",
+      "rubric": [
+        "클래스는 설계도",
+        "객체는 만들어진 실체",
+        "상태는 필드",
+        "동작은 메서드"
+      ],
+      "passCount": 3,
+      "explanation": "인스턴스라는 말을 써도 됩니다.",
+      "keywords": [
+        "필드",
+        "메서드",
+        "인스턴스"
+      ]
+    },
+    {
+      "id": "pl17-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "생성자와 this",
+      "prompt": "다음은 Java 프로그램이다. <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "class Pt {\n    int x, y;\n    Pt() { this(1); y++; }\n    Pt(int x) { this(x, x * 2); this.x += y; }\n    Pt(int x, int y) { this.x = x; this.y = y; }\n    Pt move(int x) { this.x += x; return this; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Pt a = new Pt(), b = a.move(2);\n        b.move(b.y);\n        System.out.println(a.x + \" \" + a.y);\n    }\n}"
+        }
+      ],
+      "todo": [
+        "출력되는 첫 번째 값을 쓸 것.",
+        "출력되는 두 번째 값을 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "첫 번째 값",
+              "a": [
+                "8"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "두 번째 값",
+              "a": [
+                "3"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "가장 안쪽 생성자에서 x = 1, y = 2, 돌아와서 x = 3, 다시 돌아와서 y = 3입니다. a와 b는 같은 객체라 x에 2와 3이 더해져 8입니다.",
+      "keywords": [
+        "this(...)",
+        "참조"
+      ]
+    },
+    {
+      "id": "pl17-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "객체의 참조와 메시지",
+      "prompt": "다음은 계좌 사이에 돈을 보내는 Java 프로그램이다. <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "class Account {\n    String owner;\n    int money;\n    Account(String owner, int money) {\n        ( ㉠ ) = owner;\n        this.money = money;\n    }\n    boolean send(Account to, int m) {\n        if (money < m) return false;\n        money -= m;\n        ( ㉡ ) += m;\n        return true;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Account[] a = new Account[3];\n        a[0] = new Account(\"kim\", 100);\n        a[1] = new Account(\"lee\", 50);\n        a[2] = a[0];\n        boolean r = a[2].send(a[1], 70);\n        r = a[0].send(a[1], 70);\n        System.out.println(a[0].money + \" \" + a[1].money + \" \" + r);\n    }\n}"
+        }
+      ],
+      "todo": [
+        "필드에 매개변수의 값을 저장하도록 ㉠에 들어갈 코드를 쓸 것.",
+        "받는 계좌의 돈이 늘어나도록 ㉡에 들어갈 코드를 쓸 것.",
+        "프로그램의 출력 결과를 쓸 것.",
+        "main 메서드에서 new Account()로 객체를 만들려고 하면 컴파일 오류가 나는 이유를 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "this.owner"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉡",
+              "a": [
+                "to.money"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "출력",
+              "a": [
+                "30 120 false"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "컴파일 오류의 이유",
+          "model": "클래스에 생성자를 하나라도 정의하면 컴파일러가 기본 생성자를 만들어 주지 않는다. Account에는 매개변수가 두 개인 생성자만 있으므로 매개변수 없는 생성자를 찾을 수 없다.",
+          "rubric": [
+            "생성자를 정의하면 기본 생성자가 자동으로 생기지 않는다고 썼다"
+          ]
+        }
+      ],
+      "explanation": "a[2]와 a[0]은 같은 객체입니다. 첫 번째 송금으로 30원이 남아 두 번째 송금은 실패합니다.",
+      "keywords": [
+        "참조",
+        "기본 생성자"
+      ]
+    }
+  ]
+}

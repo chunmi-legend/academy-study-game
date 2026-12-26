@@ -373,9 +373,274 @@
       "topics": [
         "C언어: 포인터·배열·구조체",
         "Python",
-        "객체지향 개념"
+        "Java: 클래스·상속·다형성"
       ],
-      "lessons": [],
+      "lessons": [
+        {
+          "id": "pl_w01",
+          "title": "1주차 첫 C 프로그램과 데이터 유형",
+          "scene": "pl_w01.txt",
+          "study": "pl_w01.json",
+          "quizzes": 5,
+          "characters": [
+            "c006",
+            "c076"
+          ]
+        },
+        {
+          "id": "pl_w02",
+          "title": "2주차 기본 입출력, printf와 scanf",
+          "scene": "pl_w02.txt",
+          "study": "pl_w02.json",
+          "quizzes": 5,
+          "characters": [
+            "c007",
+            "c076"
+          ]
+        },
+        {
+          "id": "pl_w03",
+          "title": "3주차 연산자와 우선순위",
+          "scene": "pl_w03.txt",
+          "study": "pl_w03.json",
+          "quizzes": 5,
+          "characters": [
+            "c008",
+            "c076"
+          ]
+        },
+        {
+          "id": "pl_w04",
+          "title": "4주차 제어 구조, 갈림길과 되풀이",
+          "scene": "pl_w04.txt",
+          "study": "pl_w04.json",
+          "quizzes": 5,
+          "characters": [
+            "c080",
+            "c007"
+          ]
+        },
+        {
+          "id": "pl_w05",
+          "title": "5주차 함수와 되부름(재귀)",
+          "scene": "pl_w05.txt",
+          "study": "pl_w05.json",
+          "quizzes": 5,
+          "characters": [
+            "c078",
+            "c079"
+          ]
+        },
+        {
+          "id": "pl_w06",
+          "title": "6주차 메모리 유형과 영역 규칙",
+          "scene": "pl_w06.txt",
+          "study": "pl_w06.json",
+          "quizzes": 5,
+          "characters": [
+            "c078",
+            "c079"
+          ]
+        },
+        {
+          "id": "pl_w07",
+          "title": "7주차 포인터",
+          "scene": "pl_w07.txt",
+          "study": "pl_w07.json",
+          "quizzes": 5,
+          "characters": [
+            "c008",
+            "c076"
+          ]
+        },
+        {
+          "id": "pl_w08",
+          "title": "8주차 배열과 문자열",
+          "scene": "pl_w08.txt",
+          "study": "pl_w08.json",
+          "quizzes": 5,
+          "characters": [
+            "c082",
+            "c083"
+          ]
+        },
+        {
+          "id": "pl_w09",
+          "title": "9주차 다차원 배열과 포인터의 응용",
+          "scene": "pl_w09.txt",
+          "study": "pl_w09.json",
+          "quizzes": 5,
+          "characters": [
+            "c082",
+            "c078"
+          ]
+        },
+        {
+          "id": "pl_w10",
+          "title": "10주차 구조체와 공용체",
+          "scene": "pl_w10.txt",
+          "study": "pl_w10.json",
+          "quizzes": 5,
+          "characters": [
+            "c077",
+            "c076"
+          ]
+        },
+        {
+          "id": "pl_w11",
+          "title": "11주차 전처리기, const, 화일 입출력",
+          "scene": "pl_w11.txt",
+          "study": "pl_w11.json",
+          "quizzes": 5,
+          "characters": [
+            "c081",
+            "c080"
+          ]
+        },
+        {
+          "id": "pl_w12",
+          "title": "12주차 파이썬의 숫자와 문자열",
+          "scene": "pl_w12.txt",
+          "study": "pl_w12.json",
+          "quizzes": 5,
+          "characters": [
+            "c083",
+            "c081"
+          ]
+        },
+        {
+          "id": "pl_w13",
+          "title": "13주차 리스트, 튜플, 딕셔너리와 변수의 참조",
+          "scene": "pl_w13.txt",
+          "study": "pl_w13.json",
+          "quizzes": 5,
+          "characters": [
+            "c083",
+            "c079"
+          ]
+        },
+        {
+          "id": "pl_w14",
+          "title": "14주차 파이썬의 제어문",
+          "scene": "pl_w14.txt",
+          "study": "pl_w14.json",
+          "quizzes": 5,
+          "characters": [
+            "c082",
+            "c083"
+          ]
+        },
+        {
+          "id": "pl_w15",
+          "title": "15주차 파이썬의 함수와 내장 함수",
+          "scene": "pl_w15.txt",
+          "study": "pl_w15.json",
+          "quizzes": 5,
+          "characters": [
+            "c007",
+            "c008"
+          ]
+        },
+        {
+          "id": "pl_w16",
+          "title": "16주차 파이썬의 클래스, 모듈, 예외 처리",
+          "scene": "pl_w16.txt",
+          "study": "pl_w16.json",
+          "quizzes": 5,
+          "characters": [
+            "c077",
+            "c081"
+          ]
+        },
+        {
+          "id": "pl_w17",
+          "title": "17주차 자바와 객체 지향의 시작",
+          "scene": "pl_w17.txt",
+          "study": "pl_w17.json",
+          "quizzes": 5,
+          "characters": [
+            "c077",
+            "c076"
+          ]
+        },
+        {
+          "id": "pl_w18",
+          "title": "18주차 캡슐화, static, 문자열과 배열",
+          "scene": "pl_w18.txt",
+          "study": "pl_w18.json",
+          "quizzes": 5,
+          "characters": [
+            "c080",
+            "c077"
+          ]
+        },
+        {
+          "id": "pl_w19",
+          "title": "19주차 상속과 생성자의 순서",
+          "scene": "pl_w19.txt",
+          "study": "pl_w19.json",
+          "quizzes": 5,
+          "characters": [
+            "c078",
+            "c079"
+          ]
+        },
+        {
+          "id": "pl_w20",
+          "title": "20주차 오버라이딩과 다형성",
+          "scene": "pl_w20.txt",
+          "study": "pl_w20.json",
+          "quizzes": 5,
+          "characters": [
+            "c006",
+            "c082"
+          ]
+        },
+        {
+          "id": "pl_w21",
+          "title": "21주차 추상 클래스와 인터페이스",
+          "scene": "pl_w21.txt",
+          "study": "pl_w21.json",
+          "quizzes": 5,
+          "characters": [
+            "c008",
+            "c007"
+          ]
+        },
+        {
+          "id": "pl_w22",
+          "title": "22주차 자바의 예외 처리",
+          "scene": "pl_w22.txt",
+          "study": "pl_w22.json",
+          "quizzes": 5,
+          "characters": [
+            "c081",
+            "c080"
+          ]
+        },
+        {
+          "id": "pl_w23",
+          "title": "23주차 제네릭과 컬렉션",
+          "scene": "pl_w23.txt",
+          "study": "pl_w23.json",
+          "quizzes": 5,
+          "characters": [
+            "c007",
+            "c083"
+          ]
+        },
+        {
+          "id": "pl_w24",
+          "title": "24주차 람다와 설계 원칙, 그리고 나타 인장",
+          "scene": "pl_w24.txt",
+          "study": "pl_w24.json",
+          "quizzes": 5,
+          "characters": [
+            "c006",
+            "c076"
+          ]
+        }
+      ],
       "chapter": 3,
       "story": "불꽃처럼 뜨거운 부족들의 땅. 직접 부딪쳐 보며 코드로 명령을 내리는 법을 익힌다."
     },

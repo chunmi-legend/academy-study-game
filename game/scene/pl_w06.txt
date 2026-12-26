@@ -1,0 +1,171 @@
+; 프로그래밍 6주차 - 메모리 유형과 영역 규칙 (Turbo C 정복 Ⅵ장, 교재 91~101쪽 (블록은 51~53쪽))
+; 지역: r02 나타 (프로그래밍) / 수업 id: pl_w06
+; 등장인물: c078 시틀라리, c079 올로룬
+setVar:score=0;
+changeBg:r02.webp -next;
+:믹틀란의 밤. 영혼들이 떠도는 안개 너머로 채소밭의 등불이 흔들린다.;
+changeFigure:c079/basic.webp -right -next;
+올로룬:어서 오세요. 오늘은 할머니께서 간식도 준비하셨어요. 아침부터 세 번이나 시계를 보시면서요.;
+changeFigure:c078/flustered.webp -left -next;
+시틀라리:그, 그런 걸 왜 말해! 흠. 오늘은 변수의 삶과 죽음이야. 언제 태어나고, 어디까지 보이고, 언제 사라지는지.;
+changeFigure:c078/explain.webp -left -next;
+시틀라리:두 가지를 구분해. 이름이 통하는 곳이 영역, 살아 있는 시간이 수명. 이걸 섞으면 평생 헷갈려.;
+
+; ===== 네 가지 메모리 유형 =====
+studyBoard:유형^영역^수명^처음 값|auto^선언한 블록 안^블록이 끝날 때까지^쓰레기 값|register^선언한 블록 안^블록이 끝날 때까지^쓰레기 값|static (지역)^선언한 블록 안^프로그램이 끝날 때까지^0|전역(extern)^선언한 곳부터 파일 끝, 다른 파일도^프로그램이 끝날 때까지^0|static (전역)^선언한 파일 안에서만^프로그램이 끝날 때까지^0 -title=메모리 유형 -kind=table -note=전역과 static은 0으로 초기화, auto와 register는 쓰레기 값 -visual=pl_w06/mem;
+changeFigure:c078/sd_explain.webp -left -next;
+시틀라리:함수 안에서 그냥 선언하면 auto. 부를 때 생겼다가 끝나면 사라져. 전역과 static은 처음부터 끝까지 살아 있고.;
+changeFigure:c079/sd_explain.webp -right -next;
+올로룬:auto는 한해살이 채소, static은 나무 같은 거네요. 겨울이 와도 그 자리에 있어요.;
+changeFigure:c078/sd_basic.webp -left -next;
+시틀라리:register는 메모리 대신 레지스터에 두어 달라는 부탁이야. 레지스터에는 주소가 없으니 &를 붙일 수 없어.;
+studyBoard:close;
+studyBoard:void test(void) \{|  static int s = 0\;     /* 처음 한 번만 초기화 */|  int a = 0\;            /* 부를 때마다 새로 */|  s++\;  a++\;|  printf("%d%d ", s, a)\;|\}|int main(void) \{|  for (int i = 0\; i < 3\; i++) test()\;|  printf("\n")\;|  return 0\;|\} -title=static과 auto -kind=code -note=출력  11 21 31;
+changeFigure:c078/sd_explain.webp -left -next;
+시틀라리:static의 초기화는 프로그램이 시작될 때 딱 한 번이야. 부를 때마다 0이 되는 게 아니라고!;
+studyBoard:void test(void) \{|  static int s = 0\;     /* 처음 한 번만 초기화 */|  int a = 0\;            /* 부를 때마다 새로 */|  s++\;  a++\;|  printf("%d%d ", s, a)\;|\}|int main(void) \{|  for (int i = 0\; i < 3\; i++) test()\;|  printf("\n")\;|  return 0\;|\} -title=static과 auto -kind=code -note=출력  11 21 31 -visual=pl_w06/life;
+changeFigure:c079/sd_happy.webp -right -next;
+올로룬:그래서 s는 1, 2, 3으로 자라고 a는 매번 1이에요. 함수가 스스로 기억을 갖게 되는군요.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+changeFigure:c078/sd_basic.webp -left -next;
+시틀라리:기억이 남는 변수와 안 남는 변수. 구분해서 적어.;
+studyBoard:int f(int n) \{|  static int t = 10\;|  int k = 1\;|  t += n\;|  k += t\;|  return k\;|\}|int main(void) \{|  int a = f(1), b = f(2), c = f(3)\;|  printf("%d\n", a + b + c)\;|  return 0\;|\} -title=기억하는 함수 -kind=code -quiz=on;
+getUserInput:q1_ans -title=출력되는 값은? (숫자만) -answer=43 -right=q1_right -wrong=q1_wrong -hint=t는 11, 13, 16으로 바뀝니다;
+label:q1_right;
+setVar:score=score+1;
+studyBoard:int f(int n) \{|  static int t = 10\;|  int k = 1\;|  t += n\;|  k += t\;|  return k\;|\}|int main(void) \{|  int a = f(1), b = f(2), c = f(3)\;|  printf("%d\n", a + b + c)\;|  return 0\;|\} -title=기억하는 함수 -kind=code;
+changeFigure:c078/sd_happy.webp -left -next;
+시틀라리:흥, 이 정도는 해야지. …잘했어.;
+jumpLabel:q1_end;
+label:q1_wrong;
+studyBoard:int f(int n) \{|  static int t = 10\;|  int k = 1\;|  t += n\;|  k += t\;|  return k\;|\}|int main(void) \{|  int a = f(1), b = f(2), c = f(3)\;|  printf("%d\n", a + b + c)\;|  return 0\;|\} -title=기억하는 함수 -kind=code;
+changeFigure:c079/sd_basic.webp -right -next;
+올로룬:k는 매번 1에서 시작하고, t는 앞의 값에서 이어져요.;
+label:q1_end;
+changeFigure:c078/sd_explain.webp -left -next;
+시틀라리:t가 11, 13, 16이니 돌려주는 값은 12, 14, 17. 모두 더하면 43이야.;
+studyBoard:close;
+
+; ===== 블록과 영역 규칙 =====
+studyBoard:int i = 1\;|int main(void) \{|  int i = 3\;|  \{|    int i = 5\;|    i++\;|    printf("%d ", i)\;     /* 가장 안쪽의 i */|  \}|  printf("%d\n", i)\;      /* main의 i */|  return 0\;|\} -title=같은 이름이 겹치면 안쪽이 이긴다 -kind=code -note=출력  6 3;
+시틀라리:중괄호가 하나의 블록이고, 그 안에서 선언한 이름은 그 안에서만 통해. 같은 이름이면 가장 안쪽 것이 이겨.;
+studyBoard:int i = 1\;|int main(void) \{|  int i = 3\;|  \{|    int i = 5\;|    i++\;|    printf("%d ", i)\;     /* 가장 안쪽의 i */|  \}|  printf("%d\n", i)\;      /* main의 i */|  return 0\;|\} -title=같은 이름이 겹치면 안쪽이 이긴다 -kind=code -note=출력  6 3 -visual=pl_w06/scope;
+changeFigure:c079/sd_thinking.webp -right -next;
+올로룬:안에서 6으로 바꿨는데 밖에서는 3이에요. 이름만 같은 다른 변수니까요.;
+changeFigure:c078/sd_basic.webp -left -next;
+시틀라리:그래. 변수 이름이 보이면 안에서 밖으로 한 겹씩 나가며 찾아. 처음 만난 선언이 주인이야.;
+studyBoard:close;
+studyBoard:int x = 1\;|void show(void) \{ printf("%d ", x)\; \}|void test(void) \{|  int x = 2\;|  show()\;|\}|int main(void) \{|  test()\;|  show()\;|  printf("\n")\;|  return 0\;|\} -title=정적 영역 규칙 -kind=code -note=함수 안의 이름은 호출한 곳이 아니라 정의된 곳에서 찾는다;
+changeFigure:c079/sd_surprised.webp -right -next;
+올로룬:test가 불렀으니까 test의 x인 2가 나올 줄 알았어요.;
+changeFigure:c078/sd_explain.webp -left -next;
+시틀라리:show가 적혀 있는 자리에서 바깥을 보면 뭐가 보여? 전역 x뿐이지. 그래서 1. 이걸 정적 영역 규칙이라고 해.;
+시틀라리:부른 순서를 거슬러 찾는 언어라면 2가 나와. 그쪽은 동적 영역 규칙. 둘을 비교하는 문제가 꼭 나오니까 새겨 둬!;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+changeFigure:c078/sd_basic.webp -left -next;
+시틀라리:정적 영역 규칙이야. 부른 쪽에 속지 마.;
+studyBoard:int x = 10\;|int g(void) \{ return x + 1\; \}|int f(void) \{|  int x = 20\;|  x += g()\;|  return x\;|\}|int main(void) \{|  int r = f()\;|  printf("%d %d\n", r, x)\;|  return 0\;|\} -title=어느 x일까 -kind=code -quiz=on;
+choose:31 10:q2_right|41 10:q2_wrong|31 31:q2_wrong|41 20:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+studyBoard:int x = 10\;|int g(void) \{ return x + 1\; \}|int f(void) \{|  int x = 20\;|  x += g()\;|  return x\;|\}|int main(void) \{|  int r = f()\;|  printf("%d %d\n", r, x)\;|  return 0\;|\} -title=어느 x일까 -kind=code;
+changeFigure:c078/sd_happy.webp -left -next;
+시틀라리:제법이잖아! 부른 쪽의 20에 안 속았네.;
+jumpLabel:q2_end;
+label:q2_wrong;
+studyBoard:int x = 10\;|int g(void) \{ return x + 1\; \}|int f(void) \{|  int x = 20\;|  x += g()\;|  return x\;|\}|int main(void) \{|  int r = f()\;|  printf("%d %d\n", r, x)\;|  return 0\;|\} -title=어느 x일까 -kind=code;
+changeFigure:c078/sd_thinking.webp -left -next;
+시틀라리:g가 적힌 자리를 봐. 거기서 보이는 x는 어느 거야?;
+label:q2_end;
+changeFigure:c078/sd_explain.webp -left -next;
+시틀라리:g는 전역 x를 보니 11을 돌려줘. f의 x는 20 + 11로 31. 전역 x는 아무도 안 건드렸으니 10이야.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+changeFigure:c079/sd_basic.webp -right -next;
+올로룬:같은 코드인데 규칙만 바꿔 볼게요. 만약 동적 영역 규칙을 쓰는 언어라면요?;
+studyBoard:int x = 10\;|int g(void) \{ return x + 1\; \}|int f(void) \{|  int x = 20\;|  x += g()\;|  return x\;|\}|/* f()가 돌려주는 값은? */ -title=만약 동적 영역 규칙이라면 -kind=code -quiz=on;
+getUserInput:q3_ans -title=동적 영역 규칙일 때 f()의 값은? (숫자만) -answer=41 -right=q3_right -wrong=q3_wrong -hint=g를 부른 f의 x를 먼저 찾습니다;
+label:q3_right;
+setVar:score=score+1;
+studyBoard:int x = 10\;|int g(void) \{ return x + 1\; \}|int f(void) \{|  int x = 20\;|  x += g()\;|  return x\;|\}|/* f()가 돌려주는 값은? */ -title=만약 동적 영역 규칙이라면 -kind=code;
+changeFigure:c079/sd_happy.webp -right -next;
+올로룬:맞아요! 이번에는 부른 쪽의 밭에서 뽑아 왔어요.;
+jumpLabel:q3_end;
+label:q3_wrong;
+studyBoard:int x = 10\;|int g(void) \{ return x + 1\; \}|int f(void) \{|  int x = 20\;|  x += g()\;|  return x\;|\}|/* f()가 돌려주는 값은? */ -title=만약 동적 영역 규칙이라면 -kind=code;
+changeFigure:c079/sd_basic.webp -right -next;
+올로룬:동적 규칙은 g를 부른 함수부터 거슬러 올라가요. f의 x는 20이에요.;
+label:q3_end;
+changeFigure:c078/sd_explain.webp -left -next;
+시틀라리:g가 f의 x를 보고 21을 돌려주니 20 + 21, 41이야. 정적은 글의 구조로, 동적은 호출의 순서로. 끝!;
+studyBoard:close;
+
+; ===== 여러 파일과 extern =====
+studyBoard:/* main.c */|extern int count\;          /* 다른 파일에 있음 */|void f1(void)\;|int main(void) { f1()\; printf("%d\n", count)\; return 0\; }||/* f1.c */|int count = 10\;            /* 여기서 메모리를 만듦 */|static int secret = 7\;     /* 이 파일에서만 보임 */|void f1(void) { ++count\; } -title=파일을 나누어 쓸 때 -kind=code -note=extern은 메모리를 만들지 않는다. 다른 곳에 있는 변수를 쓰겠다는 선언일 뿐;
+시틀라리:변수를 만드는 건 정의, 있다고 알리는 건 선언. extern은 선언이야. 정의는 온 프로그램에 딱 한 번이어야 하고.;
+시틀라리:전역 변수나 함수에 static을 붙이면 그 파일 밖에서는 안 보여. 지역 변수의 static은 수명을, 전역의 static은 영역을 바꾸는 거야.;
+changeFigure:c079/sd_explain.webp -right -next;
+올로룬:main.c가 extern으로 secret을 찾으면 링크할 때 못 찾았다고 하겠네요. 울타리 안의 밭이니까요.;
+changeFigure:c078/sd_basic.webp -left -next;
+시틀라리:전역 변수는 편하지만 누가 바꿨는지 찾기가 힘들어. 꼭 필요할 때만 써.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+시틀라리:이번엔 static이 붙는 자리에 따라 뜻이 달라진다는 문제야.;
+choose:전역 static은 수명을 줄이고 지역 static은 영역을 넓힌다:q4_wrong|전역 static과 지역 static은 모두 다른 파일에서 보인다:q4_wrong|전역 static은 영역을 파일 안으로 좁히고 지역 static은 수명을 늘린다:q4_right|지역 static은 호출할 때마다 다시 초기화된다:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c078/sd_happy.webp -left -next;
+시틀라리:완벽해! 다, 다음 문제나 풀어!;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c079/sd_basic.webp -right -next;
+올로룬:전역은 원래 끝까지 살아 있으니 수명은 그대로예요. 보이는 곳만 좁아져요.;
+label:q4_end;
+changeFigure:c078/sd_explain.webp -left -next;
+시틀라리:전역은 원래 수명이 길어. static은 그 이름을 파일 안에 가둘 뿐. 지역은 원래 좁게 보이고, static은 오래 살게 해 줘.;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c078/sd_basic.webp -left -next;
+시틀라리:마지막은 종합이야. 되부름과 static과 전역이 한꺼번에 나와도 당황하지 마.;
+studyBoard:int g = 0\;|int f(int n) \{|  static int s = 1\;|  if (n == 0) return s\;|  s *= 2\;|  g += n\;|  return f(n - 1) + s\;|\}|int main(void) \{|  int r = f(2)\;|  printf("%d %d\n", r, g)\;|  return 0\;|\} -title=종합 추적 -kind=code -quiz=on;
+getUserInput:q5_ans -title=출력 결과는? (띄어쓰기로 구분) -answer=12 3 -right=q5_right -wrong=q5_wrong -hint=덧셈의 s를 읽는 때는 f(n − 1)이 끝난 뒤입니다;
+label:q5_right;
+setVar:score=score+1;
+studyBoard:int g = 0\;|int f(int n) \{|  static int s = 1\;|  if (n == 0) return s\;|  s *= 2\;|  g += n\;|  return f(n - 1) + s\;|\}|int main(void) \{|  int r = f(2)\;|  printf("%d %d\n", r, g)\;|  return 0\;|\} -title=종합 추적 -kind=code;
+changeFigure:c078/sd_happy.webp -left -next;
+시틀라리:대, 대단하잖아! 이건 나도 처음엔… 아, 아무것도 아니야!;
+jumpLabel:q5_end;
+label:q5_wrong;
+studyBoard:int g = 0\;|int f(int n) \{|  static int s = 1\;|  if (n == 0) return s\;|  s *= 2\;|  g += n\;|  return f(n - 1) + s\;|\}|int main(void) \{|  int r = f(2)\;|  printf("%d %d\n", r, g)\;|  return 0\;|\} -title=종합 추적 -kind=code;
+changeFigure:c079/sd_basic.webp -right -next;
+올로룬:s는 하나뿐이라서 모두가 마지막 값 4를 보게 돼요.;
+label:q5_end;
+changeFigure:c078/sd_explain.webp -left -next;
+시틀라리:s는 2, 4가 되고 f(0)이 4를 돌려줘. 돌아오면서 더하는 s는 모두 4니까 4 + 4 + 4로 12. g는 2 + 1로 3이야.;
+studyBoard:close;
+
+; ===== 마무리 =====
+changeFigure:c078/explain.webp -left -next;
+시틀라리:영역은 어디서 보이나, 수명은 언제까지 사나. static이 지역이면 수명, 전역이면 영역. C는 정적 영역 규칙. 됐지?;
+changeFigure:c079/happy.webp -right -next;
+올로룬:퀴즈는 5문제 중에 {score}문제 맞히셨어요. 축하하는 뜻으로 무 한 상자 드릴게요.;
+changeFigure:c078/basic.webp -left -next;
+시틀라리:다음은 포인터야. 주소를 다루는 칼잡이가 필요하니, 위칠틀란의 그 무뚝뚝한 애한테 가. …또 놀러 오든지.;
+setVar:lesson_pl_w06=score -global;
+end;

@@ -1,0 +1,266 @@
+{
+  "lessonId": "pl_w19",
+  "regionId": "r02",
+  "title": "19주차 상속과 생성자의 순서",
+  "summary": [
+    {
+      "id": "pl19-note-1",
+      "topic": "상속",
+      "points": [
+        "자바는 부모 클래스를 {{하나}}만 가질 수 있고, 적지 않으면 {{Object}}를 상속한다.",
+        "무엇은 무엇이다(is-a)이면 {{상속}}, 무엇을 가진다(has-a)이면 {{포함(필드)}}을 쓴다.",
+        "{{final}} 클래스는 상속할 수 없다."
+      ],
+      "examKeywords": [
+        "extends",
+        "is-a",
+        "단일 상속",
+        "Object"
+      ]
+    },
+    {
+      "id": "pl19-note-2",
+      "topic": "생성자의 순서",
+      "points": [
+        "자식의 생성자는 먼저 {{부모의 생성자}}를 부르며, 적지 않으면 {{super()}}가 자동으로 들어간다.",
+        "부모에 매개변수 없는 생성자가 없으면 {{super(인자)}}를 직접 적어야 한다.",
+        "객체가 만들어질 때의 순서는 {{부모 생성자 → 자식 필드의 초기화 → 자식 생성자의 몸체}}이다."
+      ],
+      "examKeywords": [
+        "super()",
+        "this()",
+        "필드 초기화"
+      ]
+    },
+    {
+      "id": "pl19-note-3",
+      "topic": "필드의 숨김",
+      "points": [
+        "자식이 같은 이름의 필드를 선언하면 부모의 필드가 {{가려지며}}, {{super.x}}로 쓸 수 있다.",
+        "필드는 {{참조 변수의 유형}}에 따라 정해진다."
+      ],
+      "examKeywords": [
+        "super.x",
+        "참조의 유형"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pl19-q01",
+      "type": "short",
+      "topic": "생성자와 static",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "23",
+      "acceptedAnswers": [
+        "23"
+      ],
+      "hint": "C에는 기본 생성자가 저절로 생깁니다.",
+      "explanation": "A는 1, B는 1 + 10, C는 B를 거쳐 1 + 10이므로 23입니다.",
+      "keywords": [
+        "기본 생성자",
+        "super()"
+      ],
+      "calc": true,
+      "code": "class A {\n  static int c = 0;\n  A() { c++; }\n}\nclass B extends A { B() { c += 10; } }\nclass C extends B { }\n// main 안에서\nnew A(); new B(); new C();\nSystem.out.println(A.c);"
+    },
+    {
+      "id": "pl19-q02",
+      "type": "short",
+      "topic": "가려진 필드",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "15",
+      "acceptedAnswers": [
+        "15"
+      ],
+      "hint": "f는 P에 적힌 메서드입니다.",
+      "explanation": "f()는 부모의 v인 4, v는 7, super.v는 4이므로 15입니다.",
+      "keywords": [
+        "필드의 숨김"
+      ],
+      "calc": true,
+      "code": "class P {\n  int v = 1;\n  P() { v = 4; }\n  int f() { return v; }\n}\nclass Q extends P {\n  int v = 7;\n  int g() { return f() + v + super.v; }\n}\n// main 안에서\nSystem.out.println(new Q().g());"
+    },
+    {
+      "id": "pl19-q03",
+      "type": "short",
+      "topic": "부모의 생성자",
+      "prompt": "[기입형] 자식 클래스의 생성자에서 부모의 생성자를 부르는 예약어를 쓰시오.",
+      "canonicalAnswer": "super",
+      "acceptedAnswers": [
+        "super"
+      ],
+      "hint": "첫 문장에만 쓸 수 있습니다.",
+      "explanation": "super(...)로 부모의 생성자를, super.이름으로 부모의 멤버를 가리킵니다.",
+      "keywords": [
+        "super"
+      ]
+    },
+    {
+      "id": "pl19-q04",
+      "type": "choice",
+      "topic": "컴파일 오류",
+      "prompt": "class P { P(int x) { } } 일 때 오류가 나지 않는 자식 클래스는?",
+      "options": [
+        "class Q extends P { }",
+        "class Q extends P { Q() { } }",
+        "class Q extends P { Q() { super(1); } }",
+        "class Q extends P { Q() { int a; super(1); } }"
+      ],
+      "answerIndex": 2,
+      "explanation": "부모에 매개변수 없는 생성자가 없으므로 첫 문장에서 super(인자)를 불러야 합니다.",
+      "keywords": [
+        "super(인자)"
+      ]
+    },
+    {
+      "id": "pl19-q05",
+      "type": "choice",
+      "topic": "상속되는 것",
+      "prompt": "상속에 대한 설명으로 옳은 것은?",
+      "options": [
+        "생성자도 상속된다",
+        "부모를 여러 개 둘 수 있다",
+        "private 필드는 자식 객체 안에 있지만 자식이 바로 쓸 수 없다",
+        "final 클래스도 상속할 수 있다"
+      ],
+      "answerIndex": 2,
+      "explanation": "private 필드도 객체 안에는 들어 있으며 부모의 메서드를 통해 쓸 수 있습니다.",
+      "keywords": [
+        "접근 제어"
+      ]
+    },
+    {
+      "id": "pl19-q06",
+      "type": "essay",
+      "topic": "상속의 장단점",
+      "prompt": "[서술형] 상속을 쓰면 좋은 점 한 가지와, 상속보다 포함(합성)을 쓰는 것이 나은 경우를 쓰시오.",
+      "modelAnswer": "상속을 쓰면 여러 클래스에 되풀이되는 필드와 메서드를 부모에 모아 다시 쓸 수 있고 고칠 곳도 한 곳으로 줄어든다. 그러나 두 클래스가 '무엇은 무엇이다'의 관계가 아니라 '무엇을 가진다'의 관계이거나 단지 코드를 빌려 쓰려는 것이라면, 부모의 변경이 자식에게 그대로 영향을 주므로 객체를 필드로 가지는 포함이 낫다.",
+      "rubric": [
+        "코드의 재사용",
+        "고칠 곳이 줄어듦",
+        "has-a 관계이면 포함",
+        "부모의 변경이 자식에 영향"
+      ],
+      "passCount": 3,
+      "explanation": "is-a와 has-a를 구분합니다.",
+      "keywords": [
+        "is-a",
+        "has-a",
+        "재사용"
+      ]
+    },
+    {
+      "id": "pl19-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "생성자의 호출 순서",
+      "prompt": "다음은 상속 관계에 있는 클래스들의 Java 프로그램이다. <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "class A {\n    A() { this(\"x\"); System.out.print(\"1\"); }\n    A(String s) { System.out.print(s); }\n}\nclass B extends A {\n    B() { System.out.print(\"2\"); }\n    B(int n) { super(\"y\"); System.out.print(n); }\n}\nclass C extends B {\n    C() { super(3); System.out.print(\"4\"); }\n    C(int n) { System.out.print(n); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new C();\n        System.out.println();\n        new C(5);\n    }\n}"
+        }
+      ],
+      "todo": [
+        "첫째 줄의 출력 결과를 쓸 것.",
+        "둘째 줄의 출력 결과를 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "첫째 줄",
+              "a": [
+                "y34"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "둘째 줄",
+              "a": [
+                "x125"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "C()는 super(3)으로 B(int)를, 그것은 super(\"y\")로 A(String)을 부릅니다. C(int)에는 super()가 숨어 있어 B(), A(), this(\"x\")의 순서로 올라갔다가 x, 1, 2, 5를 출력합니다.",
+      "keywords": [
+        "super()",
+        "this()"
+      ]
+    },
+    {
+      "id": "pl19-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "상속과 가려진 필드",
+      "prompt": "다음은 상속을 사용하는 Java 프로그램이다. <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "class Vehicle {\n    protected int speed;\n    private String name;\n    Vehicle(String name, int speed) {\n        this.name = name;\n        this.speed = speed;\n    }\n    public String info() { return name + \":\" + speed; }\n}\nclass Bus ( ㉠ ) Vehicle {\n    int speed = 5;\n    Bus(String name) {\n        ( ㉡ );\n        speed += 1;\n        super.speed += 10;\n    }\n    public String info() { return super.info() + \"/\" + speed; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Bus b = new Bus(\"bus\");\n        System.out.println(b.info());\n    }\n}"
+        }
+      ],
+      "todo": [
+        "Bus가 Vehicle을 상속하도록 ㉠에 들어갈 예약어를 쓸 것.",
+        "부모의 생성자로 이름은 name, 속력은 50이 되도록 ㉡에 들어갈 코드를 쓸 것.",
+        "프로그램의 출력 결과를 쓸 것.",
+        "㉡을 지우면 컴파일 오류가 나는 이유를 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "extends"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉡",
+              "a": [
+                "super(name, 50)"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "출력",
+              "a": [
+                "bus:60/6"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "컴파일 오류의 이유",
+          "model": "부모의 생성자 호출을 적지 않으면 컴파일러가 super()를 넣는데, Vehicle에는 매개변수가 없는 생성자가 없기 때문이다.",
+          "rubric": [
+            "자동으로 들어가는 super()에 맞는 생성자가 부모에 없다고 썼다"
+          ]
+        }
+      ],
+      "explanation": "Bus의 speed는 부모의 speed를 가립니다. 부모의 것은 50 + 10 = 60, 자식의 것은 5 + 1 = 6이며, 부모의 info는 부모의 speed를 봅니다.",
+      "keywords": [
+        "super",
+        "필드의 숨김"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+; 프로그래밍 13주차 - 리스트, 튜플, 딕셔너리와 변수의 참조 (점프 투 파이썬 2장, 63~92쪽)
+; 지역: r02 나타 (프로그래밍) / 수업 id: pl_w13
+; 등장인물: c083 바레사, c079 올로룬
+setVar:score=0;
+changeBg:r02.webp -next;
+:과수원 옆 작은 오두막. 커다란 솥에서 옥수수 스튜가 끓고, 조용한 청년이 채소 바구니를 내려놓는다.;
+changeFigure:c083/happy.webp -left -next;
+바레사:스튜 다 됐어요! 어, 엄청 많이 끓였는데… 혼자서도 먹을 수 있지만 같이 먹으면 더 좋아요!;
+changeFigure:c079/basic.webp -right -next;
+올로룬:고맙습니다. 무랑 감자를 가져왔어요. 오늘은 여러 개를 담는 자료형이라면서요?;
+changeFigure:c083/explain.webp -left -next;
+바레사:네. 순서대로 담는 리스트, 못 바꾸는 튜플, 이름표로 찾는 딕셔너리… 바구니마다 쓰임이 달라요.;
+
+; ===== 리스트 =====
+studyBoard:a = [1, 2, ["mango", "corn"], 3.5]|print(a[2][0], a[-1], len(a))|print(a[2][1][0])               # 겹쳐 꺼내기|b = [1, 2] + [3] * 2|print(b, b[1:3]) -title=아무거나 담는 리스트 -kind=code -note=C의 배열과 달리 유형이 섞여도 되고, 크기도 늘었다 줄었다 한다;
+changeFigure:c083/sd_explain.webp -left -next;
+바레사:대괄호 안에 쉼표로 넣으면 끝이에요. 숫자도 글자도, 바구니 속에 또 바구니도 들어가요.;
+changeFigure:c079/sd_explain.webp -right -next;
+올로룬:꺼낼 때는 문자열과 똑같네요. 앞에서 0번, 뒤에서 −1번, 콜론으로 조각내기. 겹쳐 있으면 바깥부터 차례로요.;
+studyBoard:close;
+studyBoard:a = [1, 2, 3, 4]|a[1:3] = [7, 8, 9]|print(a)|a.append(5)\;  a.insert(0, 0)|a.remove(7)\;  del a[1]          # 값으로, 번호로|print(a, a.pop(), a.count(8))|c = [3, 1, 2]|c.sort()\;  c.reverse()|print(c, c.index(1)) -title=리스트 고치기 -kind=code -note=리스트는 바꿀 수 있는(mutable) 자료형;
+changeFigure:c083/sd_thinking.webp -left -next;
+바레사:어라? pop으로 빠진 5가 앞에 찍힌 리스트에도 없네요…;
+studyBoard:a = [1, 2, 3, 4]|a[1:3] = [7, 8, 9]|print(a)|a.append(5)\;  a.insert(0, 0)|a.remove(7)\;  del a[1]          # 값으로, 번호로|print(a, a.pop(), a.count(8))|c = [3, 1, 2]|c.sort()\;  c.reverse()|print(c, c.index(1)) -title=리스트 고치기 -kind=code -note=리스트는 바꿀 수 있는(mutable) 자료형 -visual=pl_w13/slice;
+올로룬:인자를 다 계산한 다음에 출력하니까요. pop이 먼저 5를 빼내고, 그다음에 리스트가 찍힌 거예요.;
+changeFigure:c083/sd_explain.webp -left -next;
+바레사:append는 맨 뒤에, insert는 정한 자리에. remove는 처음 나온 값을, del은 번호로 지워요.;
+changeFigure:c083/sd_basic.webp -left -next;
+바레사:sort는 제자리에서 정렬하고 None을 돌려줘요. b = a.sort()라고 쓰면 b가 비어 버려요… 저도 자주 틀렸어요.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+바레사:바구니에 넣고 빼는 문제예요. 한 줄씩 적어 보세요…;
+studyBoard:a = [5, 3, 8]|a.append([1, 2])|a.extend([1, 2])|a.insert(1, 7)|a.remove(8)|print(len(a), a[3][1], a.pop(2)) -title=리스트 추적 -kind=code -quiz=on;
+choose:7 2 3:q1_wrong|6 2 3:q1_right|6 1 8:q1_wrong|5 2 7:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+studyBoard:a = [5, 3, 8]|a.append([1, 2])|a.extend([1, 2])|a.insert(1, 7)|a.remove(8)|print(len(a), a[3][1], a.pop(2)) -title=리스트 추적 -kind=code;
+changeFigure:c083/sd_happy.webp -left -next;
+바레사:맞았어요…! 스튜 한 그릇 더 드세요!;
+jumpLabel:q1_end;
+label:q1_wrong;
+studyBoard:a = [5, 3, 8]|a.append([1, 2])|a.extend([1, 2])|a.insert(1, 7)|a.remove(8)|print(len(a), a[3][1], a.pop(2)) -title=리스트 추적 -kind=code;
+changeFigure:c079/sd_basic.webp -right -next;
+올로룬:append는 바구니째 넣고, extend는 풀어서 넣어요.;
+label:q1_end;
+changeFigure:c083/sd_explain.webp -left -next;
+바레사:[5, 7, 3, [1, 2], 1, 2]가 돼요. 여섯 개고, 3번 칸의 두 번째가 2, 2번 칸을 꺼내면 3이에요.;
+studyBoard:close;
+
+; ===== 튜플 =====
+studyBoard:t = (1, 2, "a")|print(t[0], t[1:], t + (3,))|u = 5, 6                  # 괄호는 생략 가능|x, y = u                  # 풀어서 담기|print(x + y, type((1)).__name__, type((1,)).__name__) -title=바꿀 수 없는 튜플 -kind=code -note=값이 하나면 쉼표를 꼭 찍는다: (1,);
+changeFigure:c079/sd_explain.webp -right -next;
+올로룬:리스트와 똑같이 꺼내지만, 고치거나 지울 수는 없어요. 값이 바뀌면 안 될 때 쓰지요.;
+바레사:하나짜리는 쉼표가 있어야 튜플이에요. 괄호만 있으면 그냥 숫자가 돼요.;
+studyBoard:close;
+
+; ===== 딕셔너리 =====
+studyBoard:d = \{"name": "varesa", "n": 12\}|d["n"] += 8                 # 고치기|d["fruit"] = "mango"        # 넣기|print(d["n"], len(d), "n" in d, 20 in d)|print(d.get("size"), d.get("size", 0))|print(list(d.keys()), list(d.values()))|del d["name"]|for k, v in d.items():|    print(k, v, end=" ") -title=열쇠로 찾는 딕셔너리 -kind=code -note=key는 바꿀 수 없는 값만 된다. 같은 key를 다시 쓰면 앞의 값은 사라짐;
+바레사:번호 대신 열쇠로 찾아요. in으로 물으면 값이 아니라 열쇠가 있는지를 봐요.;
+studyBoard:d = \{"name": "varesa", "n": 12\}|d["n"] += 8                 # 고치기|d["fruit"] = "mango"        # 넣기|print(d["n"], len(d), "n" in d, 20 in d)|print(d.get("size"), d.get("size", 0))|print(list(d.keys()), list(d.values()))|del d["name"]|for k, v in d.items():|    print(k, v, end=" ") -title=열쇠로 찾는 딕셔너리 -kind=code -note=key는 바꿀 수 없는 값만 된다. 같은 key를 다시 쓰면 앞의 값은 사라짐 -visual=pl_w13/dict;
+올로룬:없는 열쇠를 대괄호로 찾으면 오류지만, get은 None이나 미리 정한 값을 줘요. 안전하지요.;
+changeFigure:c083/sd_basic.webp -left -next;
+바레사:리스트는 열쇠가 될 수 없어요. 바뀔 수 있으니까요. 튜플은 돼요. 교재의 has_key는 파이썬 3에서 없어져서 in을 써요.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+changeFigure:c079/sd_basic.webp -right -next;
+올로룬:채소 개수를 세는 딕셔너리예요. 끝에 무엇이 남을까요?;
+studyBoard:d = \{\}|for c in "abcabca":|    d[c] = d.get(c, 0) + 1|d["b"] = d["a"] - d["c"]|print(d["a"] * 10 + d["b"]) -title=개수 세기 -kind=code -quiz=on;
+getUserInput:q2_ans -title=출력되는 값은? (숫자만) -answer=31 -right=q2_right -wrong=q2_wrong -hint=a는 3번, b와 c는 2번 나옵니다;
+label:q2_right;
+setVar:score=score+1;
+studyBoard:d = \{\}|for c in "abcabca":|    d[c] = d.get(c, 0) + 1|d["b"] = d["a"] - d["c"]|print(d["a"] * 10 + d["b"]) -title=개수 세기 -kind=code;
+changeFigure:c079/sd_happy.webp -right -next;
+올로룬:정답이에요. 무 농사를 맡겨도 되겠어요.;
+jumpLabel:q2_end;
+label:q2_wrong;
+studyBoard:d = \{\}|for c in "abcabca":|    d[c] = d.get(c, 0) + 1|d["b"] = d["a"] - d["c"]|print(d["a"] * 10 + d["b"]) -title=개수 세기 -kind=code;
+changeFigure:c083/sd_basic.webp -left -next;
+바레사:get은 없으면 0을 줘요. 그래서 처음에는 1이 돼요.;
+label:q2_end;
+changeFigure:c079/sd_explain.webp -right -next;
+올로룬:a가 3, b와 c가 2. b를 3 − 2로 바꾸니 1. 그래서 30 + 1은 31이에요. 이 방법은 시험에 정말 자주 나와요.;
+studyBoard:close;
+
+; ===== 참과 거짓 =====
+studyBoard:자료형^참인 예^거짓인 예|숫자^1, −3, 0.1^0, 0.0|문자열^"a", "0", " "^""|리스트, 튜플, 딕셔너리^[1], (0,), \{1: 2\}^[], (), \{\}|기타^True^None, False -title=값의 참과 거짓 -kind=table -note=비어 있거나 0이면 거짓, 나머지는 참;
+올로룬:비어 있으면 거짓이에요. 그래서 while a 아래에 a.pop()을 쓰면 리스트가 빌 때까지 돌아요.;
+changeFigure:c083/sd_thinking.webp -left -next;
+바레사:문자열 "0"은 글자가 들어 있으니까 참이에요. 헷갈리지 마세요…;
+studyBoard:close;
+
+; ===== 변수는 이름표 =====
+studyBoard:a = [1, 2, 3]|b = a                 # 이름표를 하나 더|c = a[:]              # 새로 복사|a[1] = 9|print(b, c)|print(a is b, a is c)|a = a + [4]           # 새 리스트를 만들어 a에 붙임|print(b, len(a)) -title=같은 바구니와 다른 바구니 -kind=code -note===는 값이 같은지, is는 같은 객체인지;
+changeFigure:c083/sd_surprised.webp -left -next;
+바레사:a만 고쳤는데 b도 바뀌었어요!;
+studyBoard:a = [1, 2, 3]|b = a                 # 이름표를 하나 더|c = a[:]              # 새로 복사|a[1] = 9|print(b, c)|print(a is b, a is c)|a = a + [4]           # 새 리스트를 만들어 a에 붙임|print(b, len(a)) -title=같은 바구니와 다른 바구니 -kind=code -note===는 값이 같은지, is는 같은 객체인지 -visual=pl_w13/ref;
+올로룬:b = a는 바구니를 새로 만드는 게 아니라 같은 바구니에 이름표를 하나 더 다는 거예요. 복사하려면 통째로 조각내거나 copy를 써요.;
+올로룬:그리고 a = a + [4]는 새 바구니를 만들어요. 그래서 b는 그대로죠. a.append(4)였다면 b도 같이 늘었을 거예요.;
+changeFigure:c083/sd_basic.webp -left -next;
+바레사:바구니 속의 바구니는 이렇게 해도 복사가 안 돼요. 겉만 새것이라 얕은 복사라고 불러요.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+changeFigure:c079/sd_basic.webp -right -next;
+올로룬:이름표가 어느 바구니에 달려 있는지 그림을 그려 보세요.;
+studyBoard:a = [1, 2]|b = a|a.append(3)|a = [4]|a.append(5)|b[0] = 9|print(a, b) -title=이름표 추적 -kind=code -quiz=on;
+choose:[9, 5] [9, 5]:q3_wrong|[4, 5] [9, 2]:q3_wrong|[9, 2, 3] [9, 2, 3]:q3_wrong|[4, 5] [9, 2, 3]:q3_right;
+label:q3_right;
+setVar:score=score+1;
+studyBoard:a = [1, 2]|b = a|a.append(3)|a = [4]|a.append(5)|b[0] = 9|print(a, b) -title=이름표 추적 -kind=code;
+changeFigure:c079/sd_happy.webp -right -next;
+올로룬:맞아요. 이름표를 떼어 옮기는 순간을 놓치지 않으셨네요.;
+jumpLabel:q3_end;
+label:q3_wrong;
+studyBoard:a = [1, 2]|b = a|a.append(3)|a = [4]|a.append(5)|b[0] = 9|print(a, b) -title=이름표 추적 -kind=code;
+changeFigure:c083/sd_basic.webp -left -next;
+바레사:a = [4]에서 a의 이름표가 새 바구니로 옮겨 가요!;
+label:q3_end;
+changeFigure:c079/sd_explain.webp -right -next;
+올로룬:처음에는 같은 바구니라 3이 함께 보여요. a가 새 바구니로 간 뒤로는 서로 상관이 없어요.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+changeFigure:c083/sd_basic.webp -left -next;
+바레사:바구니 속의 바구니예요… 이건 정말 조심해야 해요.;
+studyBoard:a = [1, [2, 3]]|b = a[:]|a[0] = 7|a[1][0] = 8|a[1] = 0|print(b) -title=얕은 복사 -kind=code -quiz=on;
+choose:[1, [8, 3]]:q4_right|[1, [2, 3]]:q4_wrong|[7, [8, 3]]:q4_wrong|[1, 0]:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+studyBoard:a = [1, [2, 3]]|b = a[:]|a[0] = 7|a[1][0] = 8|a[1] = 0|print(b) -title=얕은 복사 -kind=code;
+changeFigure:c083/sd_happy.webp -left -next;
+바레사:대단해요…! 저는 이걸 이해하는 데 옥수수 열 개가 필요했어요.;
+jumpLabel:q4_end;
+label:q4_wrong;
+studyBoard:a = [1, [2, 3]]|b = a[:]|a[0] = 7|a[1][0] = 8|a[1] = 0|print(b) -title=얕은 복사 -kind=code;
+changeFigure:c079/sd_basic.webp -right -next;
+올로룬:겉은 따로지만 안쪽 바구니는 둘이 함께 쓰고 있어요.;
+label:q4_end;
+changeFigure:c083/sd_explain.webp -left -next;
+바레사:겉의 a[0]과 a[1]을 바꾸는 건 b와 상관없어요. 하지만 안쪽의 2를 8로 바꾼 건 b에서도 보여요.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c079/sd_basic.webp -right -next;
+올로룬:마지막이에요. 짧은 답을 적어 주세요.;
+studyBoard:m = [[0] * 2] * 3|m[0][1] = 5|m[2] = [1, 1]|print(sum(m[1]) + sum(m[2])) -title=곱하기의 함정 -kind=code -quiz=on;
+getUserInput:q5_ans -title=출력되는 값은? (숫자만) -answer=7 -right=q5_right -wrong=q5_wrong -hint=곱하기는 같은 바구니의 이름표를 세 번 답니다;
+label:q5_right;
+setVar:score=score+1;
+studyBoard:m = [[0] * 2] * 3|m[0][1] = 5|m[2] = [1, 1]|print(sum(m[1]) + sum(m[2])) -title=곱하기의 함정 -kind=code;
+changeFigure:c079/sd_happy.webp -right -next;
+올로룬:정답이에요. 이건 어르신들도 자주 틀리는 문제예요.;
+jumpLabel:q5_end;
+label:q5_wrong;
+studyBoard:m = [[0] * 2] * 3|m[0][1] = 5|m[2] = [1, 1]|print(sum(m[1]) + sum(m[2])) -title=곱하기의 함정 -kind=code;
+changeFigure:c083/sd_basic.webp -left -next;
+바레사:세 줄이 사실은 같은 한 줄이에요…! 그래서 m[1]도 바뀌어요.;
+label:q5_end;
+changeFigure:c079/sd_explain.webp -right -next;
+올로룬:세 줄이 같은 리스트라 m[0][1]을 바꾸면 m[1]도 [0, 5]가 돼요. m[2]만 새 줄로 바꿨으니 5 + 2로 7이에요.;
+studyBoard:close;
+
+; ===== 마무리 =====
+changeFigure:c083/explain.webp -left -next;
+바레사:리스트는 바꿀 수 있고 튜플은 못 바꿔요. 딕셔너리는 열쇠로 찾고요. 그리고 b = a는 복사가 아니에요!;
+changeFigure:c079/basic.webp -right -next;
+올로룬:퀴즈는 5문제 중에 {score}문제 맞히셨어요. 오늘 배운 이름표 이야기는 자바에서도 다시 만날 거예요.;
+changeFigure:c083/happy.webp -left -next;
+바레사:다음은 훈련장이에요! 코치님이 파이썬으로도 반복 훈련을 하신대요. 도, 도시락 싸 드릴게요!;
+setVar:lesson_pl_w13=score -global;
+end;

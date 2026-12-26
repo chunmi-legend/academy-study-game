@@ -1,0 +1,270 @@
+{
+  "lessonId": "pl_w23",
+  "regionId": "r02",
+  "title": "23주차 제네릭과 컬렉션",
+  "summary": [
+    {
+      "id": "pl23-note-1",
+      "topic": "제네릭",
+      "points": [
+        "제네릭을 쓰면 잘못된 유형을 {{컴파일할 때}} 찾아내고 꺼낼 때 {{형 변환}}이 필요 없다.",
+        "꺾쇠 안에는 기본 유형을 쓸 수 없어 int 대신 {{Integer}}를 쓴다."
+      ],
+      "examKeywords": [
+        "유형 매개변수",
+        "유형 안전성",
+        "오토박싱"
+      ]
+    },
+    {
+      "id": "pl23-note-2",
+      "topic": "컬렉션",
+      "points": [
+        "{{List}}는 순서가 있고 중복을 허용하며, {{Set}}은 중복을 허용하지 않는다.",
+        "{{Map}}은 열쇠로 값을 찾고, 같은 열쇠로 넣으면 앞의 값이 {{바뀐다}}.",
+        "TreeSet과 TreeMap은 {{정렬된}} 순서를 지키지만 HashSet과 HashMap은 순서를 보장하지 않는다.",
+        "반복하면서 지울 때는 {{Iterator의 remove}}를 쓴다."
+      ],
+      "examKeywords": [
+        "List",
+        "Set",
+        "Map",
+        "Iterator"
+      ]
+    },
+    {
+      "id": "pl23-note-3",
+      "topic": "equals와 hashCode",
+      "points": [
+        "equals를 다시 정의하면 {{hashCode}}도 다시 정의해야 HashSet이 중복을 바르게 찾는다.",
+        "클래스의 기본 정렬 기준은 {{Comparable}}의 compareTo로, 다른 기준은 {{Comparator}}로 준다."
+      ],
+      "examKeywords": [
+        "칸 찾기",
+        "비교",
+        "Comparable"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pl23-q01",
+      "type": "short",
+      "topic": "덱 추적",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "[4, 4, 5, 8]",
+      "acceptedAnswers": [
+        "[4, 4, 5, 8]"
+      ],
+      "hint": "3과 6일 때만 앞에서 하나를 꺼냅니다.",
+      "explanation": "[1, 2] → 1을 꺼내 4를 넣어 [2, 4] → [2, 4, 4, 5] → 2를 꺼내 8을 넣어 [4, 4, 5, 8]입니다.",
+      "keywords": [
+        "pollFirst",
+        "addLast"
+      ],
+      "calc": true,
+      "code": "Deque<Integer> d = new ArrayDeque<>();\nfor (int i = 1; i <= 6; i++)\n  if (i % 3 == 0) d.addLast(d.pollFirst() + i);\n  else d.addLast(i);\nSystem.out.println(d);"
+    },
+    {
+      "id": "pl23-q02",
+      "type": "short",
+      "topic": "두 번 나온 낱말 지우기",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "[not, or]",
+      "acceptedAnswers": [
+        "[not, or]"
+      ],
+      "hint": "add는 이미 있으면 false를 돌려줍니다.",
+      "explanation": "to와 be는 두 번째 나올 때 지워지고 not과 or이 정렬된 순서로 남습니다.",
+      "keywords": [
+        "Set의 add"
+      ],
+      "calc": true,
+      "code": "Set<String> s = new TreeSet<>();\nfor (String x : \"to be or not to be\".split(\" \"))\n  if (!s.add(x)) s.remove(x);\nSystem.out.println(s);"
+    },
+    {
+      "id": "pl23-q03",
+      "type": "short",
+      "topic": "반복자",
+      "prompt": "[기입형] 컬렉션의 원소를 하나씩 꺼내며, hasNext와 next 메서드를 가진 인터페이스의 이름을 쓰시오.",
+      "canonicalAnswer": "Iterator",
+      "acceptedAnswers": [
+        "Iterator",
+        "iterator",
+        "반복자",
+        "이터레이터"
+      ],
+      "hint": "반복한다는 뜻의 낱말입니다.",
+      "explanation": "속의 구조를 몰라도 같은 방법으로 원소를 훑을 수 있습니다.",
+      "keywords": [
+        "반복자 패턴"
+      ]
+    },
+    {
+      "id": "pl23-q04",
+      "type": "choice",
+      "topic": "remove의 두 모양",
+      "prompt": "List<Integer> a = [3, 2, 1]일 때 a.remove(1)의 결과는?",
+      "options": [
+        "[3, 2]",
+        "[3, 1]",
+        "[2, 1]",
+        "예외가 난다"
+      ],
+      "answerIndex": 1,
+      "explanation": "int 인자는 자리 번호이므로 1번 자리의 2를 지웁니다.",
+      "keywords": [
+        "오버로딩"
+      ]
+    },
+    {
+      "id": "pl23-q05",
+      "type": "choice",
+      "topic": "equals의 인자",
+      "prompt": "class A에 public boolean equals(A o)만 정의했을 때 옳은 설명은?",
+      "options": [
+        "Object의 equals를 오버라이딩한 것이다",
+        "컴파일 오류가 난다",
+        "Object의 equals와는 별개인 오버로딩이다",
+        "hashCode도 저절로 바뀐다"
+      ],
+      "answerIndex": 2,
+      "explanation": "매개변수의 유형이 Object가 아니므로 오버라이딩이 아니고, 컬렉션은 Object의 equals를 부릅니다.",
+      "keywords": [
+        "오버로딩과 오버라이딩"
+      ]
+    },
+    {
+      "id": "pl23-q06",
+      "type": "essay",
+      "topic": "제네릭의 장점",
+      "prompt": "[서술형] 유형을 적지 않은 ArrayList와 비교하여 ArrayList<String>을 쓸 때의 장점을 두 가지 쓰시오.",
+      "modelAnswer": "첫째, String이 아닌 객체를 넣으려고 하면 컴파일할 때 오류로 알려 주므로 잘못된 유형 때문에 실행 중에 생기는 ClassCastException을 막는다. 둘째, 꺼낸 값이 이미 String이므로 형 변환을 적지 않아도 되어 코드가 간결하다.",
+      "rubric": [
+        "컴파일할 때 유형을 검사",
+        "실행 중의 형 변환 예외를 막음",
+        "형 변환이 필요 없음"
+      ],
+      "passCount": 2,
+      "explanation": "이를 유형 안전성이라고 합니다.",
+      "keywords": [
+        "유형 안전성"
+      ]
+    },
+    {
+      "id": "pl23-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "Map과 List",
+      "prompt": "다음은 Java 프로그램이다. <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, List<Integer>> m = new TreeMap<>();\n        String[] k = {\"b\", \"a\", \"b\", \"c\", \"a\", \"b\"};\n        for (int i = 0; i < k.length; i++) {\n            if (!m.containsKey(k[i]))\n                m.put(k[i], new ArrayList<>());\n            m.get(k[i]).add(i);\n        }\n        m.get(\"b\").remove(1);\n        System.out.println(m);\n        System.out.println(m.get(\"b\").size() + m.size());\n    }\n}"
+        }
+      ],
+      "todo": [
+        "첫째 줄의 출력에서 key가 b인 리스트를 쓸 것.",
+        "둘째 줄의 출력 결과를 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "b의 리스트",
+              "a": [
+                "[0, 5]",
+                "0, 5",
+                "0 5"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "둘째 줄",
+              "a": [
+                "5"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "b의 리스트는 [0, 2, 5]였다가 1번 자리의 2가 지워집니다. 정수끼리의 덧셈이므로 2 + 3 = 5입니다.",
+      "keywords": [
+        "TreeMap",
+        "remove(int)"
+      ]
+    },
+    {
+      "id": "pl23-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "equals와 hashCode",
+      "prompt": "다음은 대문자와 소문자를 구분하지 않고 낱말의 종류를 세는 Java 프로그램이다. equalsIgnoreCase는 대소문자를 무시하고 내용을 비교하고, toLowerCase는 모두 소문자로 바꾼 문자열을 돌려준다. <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "import java.util.*;\nclass Word {\n    private String s;\n    Word(String s) { this.s = s; }\n    public boolean equals( ㉠ ) {\n        if (!(o instanceof Word)) return false;\n        return s.equalsIgnoreCase(((Word) o).s);\n    }\n    public int hashCode() { return ( ㉡ ); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Set<Word> set = new HashSet<>();\n        int dup = 0;\n        for (String x : \"Go go stop GO Stop end\".split(\" \"))\n            if (!set.add(new Word(x))) dup++;\n        System.out.println(set.size() + \" \" + dup);\n    }\n}"
+        }
+      ],
+      "todo": [
+        "Object의 equals를 오버라이딩하도록 ㉠에 들어갈 매개변수의 선언을 쓸 것.",
+        "대소문자만 다른 낱말이 같은 값을 가지도록 ㉡에 들어갈 식을 s, toLowerCase, hashCode를 사용하여 쓸 것.",
+        "프로그램의 출력 결과를 쓸 것.",
+        "hashCode를 오버라이딩하지 않으면 중복을 제대로 찾지 못하는 이유를 HashSet의 동작과 관련지어 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "Object o"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉡",
+              "a": [
+                "s.toLowerCase().hashCode()",
+                "this.s.toLowerCase().hashCode()"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "출력",
+              "a": [
+                "3 3"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "중복을 찾지 못하는 이유",
+          "model": "HashSet은 먼저 hashCode로 저장할 칸을 찾고 그 칸에 있는 것과만 equals로 비교한다. 오버라이딩하지 않으면 내용이 같아도 해시 코드가 달라 다른 칸을 보게 되므로 비교하지 못한다.",
+          "rubric": [
+            "hashCode로 칸을 먼저 찾으므로 값이 다르면 equals로 비교되지 않는다고 썼다"
+          ]
+        }
+      ],
+      "explanation": "낱말의 종류는 go, stop, end의 세 가지이고 나머지 세 번은 중복입니다.",
+      "keywords": [
+        "hashCode",
+        "오버라이딩"
+      ]
+    }
+  ]
+}

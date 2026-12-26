@@ -1,0 +1,277 @@
+{
+  "lessonId": "pl_w04",
+  "regionId": "r02",
+  "title": "4주차 제어 구조, 갈림길과 되풀이",
+  "summary": [
+    {
+      "id": "pl04-note-1",
+      "topic": "선택",
+      "points": [
+        "else는 짝이 없는 {{가장 가까운 if}}에 붙는다.",
+        "if (x = 0)은 x에 0을 {{대입}}하고 그 값 0으로 판단하므로 언제나 {{거짓}}이다.",
+        "switch의 case에는 {{정수 상수}}만 쓸 수 있고, {{break}}가 없으면 다음 case로 흘러내린다."
+      ],
+      "examKeywords": [
+        "가까운 if",
+        "흘러내림",
+        "break"
+      ]
+    },
+    {
+      "id": "pl04-note-2",
+      "topic": "반복",
+      "points": [
+        "do while은 조건이 거짓이어도 {{최소 한 번}} 실행된다.",
+        "for (A; B; C) D의 실행 순서는 {{A → B → D → C → B}} …이다.",
+        "for (i = 1; i <= 4; i++)가 끝난 뒤 i의 값은 {{5}}이다.",
+        "getchar의 결과는 EOF(−1)와 구별하기 위해 {{int}}로 받는다."
+      ],
+      "examKeywords": [
+        "while",
+        "do while",
+        "for의 순서",
+        "EOF"
+      ]
+    },
+    {
+      "id": "pl04-note-3",
+      "topic": "흐름 바꾸기",
+      "points": [
+        "{{break}}는 가장 안쪽의 반복이나 switch를 끝내고, {{continue}}는 다음 바퀴로 넘어간다.",
+        "for에서 continue를 만나면 {{증가식}}은 실행된다."
+      ],
+      "examKeywords": [
+        "break",
+        "continue"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pl04-q01",
+      "type": "short",
+      "topic": "겹친 반복과 분기",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "2323",
+      "acceptedAnswers": [
+        "2323"
+      ],
+      "hint": "i마다 j를 1, 2, 3으로 넣어 봅니다.",
+      "explanation": "i=1이면 j=2, 3에서 2와 3, i=2이면 j=1에서 2를 찍고 j=3에서 멈춤, i=3이면 j=1에서 3을 찍고 j=2에서 멈춥니다.",
+      "keywords": [
+        "break",
+        "continue"
+      ],
+      "calc": true,
+      "code": "int i, j;\nfor (i = 1; i <= 3; i++) {\n  for (j = 1; j <= 3; j++) {\n    if (j == i) continue;\n    if (i + j == 5) break;\n    printf(\"%d\", i * j);\n  }\n}\nprintf(\"\\n\");"
+    },
+    {
+      "id": "pl04-q02",
+      "type": "short",
+      "topic": "자릿수 뒤집기",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "4321",
+      "acceptedAnswers": [
+        "4321"
+      ],
+      "hint": "n % 10은 마지막 자릿수입니다.",
+      "explanation": "마지막 자리를 떼어 r의 뒤에 붙이는 일을 n이 0이 될 때까지 되풀이합니다.",
+      "keywords": [
+        "do while",
+        "나머지 연산"
+      ],
+      "calc": true,
+      "code": "int n = 1234, r = 0;\ndo {\n  r = r * 10 + n % 10;\n  n /= 10;\n} while (n);\nprintf(\"%d\\n\", r);"
+    },
+    {
+      "id": "pl04-q03",
+      "type": "short",
+      "topic": "default의 위치",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "3",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "hint": "맞는 case가 없으면 default로 갑니다.",
+      "explanation": "default에서 1을 더하고 break가 없어 case 1로 흘러내려 2를 더합니다.",
+      "keywords": [
+        "default",
+        "흘러내림"
+      ],
+      "calc": true,
+      "code": "int k = 3, c = 0;\nswitch (k) {\n  default: c += 1;\n  case 1: c += 2; break;\n  case 2: c += 4;\n}\nprintf(\"%d\\n\", c);"
+    },
+    {
+      "id": "pl04-q04",
+      "type": "choice",
+      "topic": "while과 do while",
+      "prompt": "처음부터 조건이 거짓일 때 몸체를 실행하는 횟수는?",
+      "options": [
+        "while 1번, do while 0번",
+        "while 0번, do while 0번",
+        "while 0번, do while 1번",
+        "while 1번, do while 1번"
+      ],
+      "answerIndex": 2,
+      "explanation": "while은 조건을 먼저, do while은 몸체를 먼저 실행합니다.",
+      "keywords": [
+        "do while"
+      ]
+    },
+    {
+      "id": "pl04-q05",
+      "type": "choice",
+      "topic": "무한 반복",
+      "prompt": "다음 중 무한 반복이 되는 것은? (처음 i = 0)",
+      "options": [
+        "for (; i < 3; i++);",
+        "while (i++ < 3);",
+        "do i++; while (i < 3);",
+        "while (i < 3) if (i == 0) continue; else i++;"
+      ],
+      "answerIndex": 3,
+      "explanation": "i가 0이면 continue로 돌아가 i가 늘지 않으므로 끝나지 않습니다.",
+      "keywords": [
+        "continue",
+        "무한 반복"
+      ]
+    },
+    {
+      "id": "pl04-q06",
+      "type": "essay",
+      "topic": "for와 while의 변환",
+      "prompt": "[서술형] for (i = 0; i < n; i++) { if (a[i] < 0) continue; s += a[i]; }를 while로 바꿀 때 조심할 점을 continue와 관련지어 설명하고, 바르게 바꾼 코드를 쓰시오.",
+      "modelAnswer": "for에서는 continue를 만나도 증가식 i++가 실행되지만, while에서 i++를 몸체 끝에 두면 continue가 이를 건너뛰어 i가 늘지 않고 무한 반복이 된다. 따라서 continue 앞에서 i를 늘려야 한다.\ni = 0;\nwhile (i < n) {\n  if (a[i] < 0) { i++; continue; }\n  s += a[i];\n  i++;\n}",
+      "rubric": [
+        "for의 continue는 증가식을 실행함",
+        "while에서는 건너뜀",
+        "무한 반복",
+        "continue 앞에 i++"
+      ],
+      "passCount": 3,
+      "explanation": "조건을 뒤집어 continue 없이 쓰는 방법도 옳습니다.",
+      "keywords": [
+        "증가식",
+        "무한 반복"
+      ]
+    },
+    {
+      "id": "pl04-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "switch와 continue",
+      "prompt": "다음은 switch문과 for문을 사용하는 C 프로그램이다. <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "int main(void) {\n    int i, s = 0;\n    for (i = 1; i <= 6; i++) {\n        switch (i % 4) {\n            case 0: s += 10;\n            case 1: s += 1; break;\n            case 2: continue;\n            default: s += 5;\n        }\n        s *= 2;\n    }\n    printf(\"%d %d\\n\", i, s);\n    return 0;\n}"
+        }
+      ],
+      "todo": [
+        "프로그램이 끝날 때 i의 값을 쓸 것.",
+        "프로그램이 끝날 때 s의 값을 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "i",
+              "a": [
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "s",
+              "a": [
+                "102"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "i가 1이면 1을 더해 2, 3이면 5를 더해 14, 4이면 break가 없어 10과 1을 모두 더해 50, 5이면 1을 더해 102가 됩니다. i가 2와 6일 때는 continue로 바로 증감식으로 가므로 2배도 하지 않습니다. 반복이 끝났을 때 i는 7입니다.",
+      "keywords": [
+        "fall-through",
+        "continue"
+      ]
+    },
+    {
+      "id": "pl04-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "소수를 구하는 이중 반복",
+      "prompt": "다음은 작은 것부터 소수 5개를 출력하는 C 프로그램이다. <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "int main(void) {\n    int n, d, cnt = 0;\n    for (n = 2; cnt < 5; n++) {\n        d = 2;\n        while (( ㉠ ))\n            d++;\n        if ( ㉡ ) {\n            printf(\"%d \", n);\n            cnt++;\n        }\n    }\n    printf(\"/ %d\\n\", n);\n    return 0;\n}"
+        }
+      ],
+      "todo": [
+        "d가 n의 약수가 아닌 동안 반복하도록 ㉠에 들어갈 조건식을 쓸 것.",
+        "n이 소수인지 판단하도록 ㉡에 들어갈 조건식을 쓸 것.",
+        "빗금(/) 뒤에 출력되는 n의 값을 쓸 것.",
+        "while문이 무한히 반복되지 않고 언제나 끝나는 이유를 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "n % d != 0",
+                "n % d",
+                "(n % d) != 0",
+                "n % d > 0",
+                "0 != n % d"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉡",
+              "a": [
+                "d == n",
+                "n == d",
+                "d >= n"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "n",
+              "a": [
+                "12"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "반드시 끝나는 이유",
+          "model": "d는 2부터 1씩 커지고, 늦어도 d가 n이 되면 n % n이 0이므로 조건이 거짓이 되어 끝난다.",
+          "rubric": [
+            "d가 커지다가 n과 같아지면 나머지가 0이 되어 끝난다고 썼다"
+          ]
+        }
+      ],
+      "explanation": "가장 작은 약수가 자기 자신이면 소수입니다. 11을 출력하면서 cnt가 5가 되지만 n++를 한 번 더 실행한 뒤 조건을 검사하므로 n은 12입니다.",
+      "keywords": [
+        "반복 조건",
+        "for의 실행 순서"
+      ]
+    }
+  ]
+}

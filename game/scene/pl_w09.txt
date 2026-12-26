@@ -1,0 +1,168 @@
+; 프로그래밍 9주차 - 다차원 배열과 포인터의 응용 (Turbo C 정복 Ⅷ장, 교재 125~147쪽)
+; 지역: r02 나타 (프로그래밍) / 수업 id: pl_w09
+; 등장인물: c082 얀사, c078 시틀라리
+setVar:score=0;
+changeBg:r02.webp -next;
+:테테오칸의 훈련장. 오늘은 바위 대신 흑요석 두루마리를 든 손님이 와 있다.;
+changeFigure:c082/happy.webp -left -next;
+얀사:자, 이번엔 특별 합동 훈련! 몸은 내가, 함정은 이쪽 어르신이 맡는다!;
+changeFigure:c078/thinking.webp -right -next;
+시틀라리:누가 어르신이야! …흥, 포인터 함정이라면 나만큼 아는 사람이 없으니 온 것뿐이야.;
+changeFigure:c082/explain.webp -left -next;
+얀사:지난번엔 한 줄 배열! 이번엔 겹겹이 쌓는다. 배열의 배열, 주소의 배열, 함수의 주소까지! 허리 펴고 시작!;
+
+; ===== 2차원 배열 =====
+studyBoard:int a[2][3] = \{ \{1, 2, 3\}, \{4, 5, 6\} \}\;|int *p = &a[0][0]\;|printf("%d %d\n", a[1][2], p[1 * 3 + 2])\;|printf("%d %d %d\n", (int)sizeof(a), (int)sizeof(a[0]),|       (int)(sizeof(a) / sizeof(a[0])))\; -title=배열의 배열 -kind=code -note=초기화할 때 첫 번째 크기만 생략할 수 있다: int a[][3];
+changeFigure:c082/sd_explain.webp -left -next;
+얀사:a[2][3]은 세 칸짜리 배열이 두 개! 메모리에서는 0행을 다 쓰고 1행이 이어진다. 행 우선 저장!;
+studyBoard:int a[2][3] = \{ \{1, 2, 3\}, \{4, 5, 6\} \}\;|int *p = &a[0][0]\;|printf("%d %d\n", a[1][2], p[1 * 3 + 2])\;|printf("%d %d %d\n", (int)sizeof(a), (int)sizeof(a[0]),|       (int)(sizeof(a) / sizeof(a[0])))\; -title=배열의 배열 -kind=code -note=초기화할 때 첫 번째 크기만 생략할 수 있다: int a[][3] -visual=pl_w09/mat;
+changeFigure:c078/sd_explain.webp -right -next;
+시틀라리:그래서 a[i][j]는 처음에서 i × 열의 수 + j번째야. 이 계산에 행의 수는 안 쓰여. 그러니 첫 크기만 생략할 수 있는 거지.;
+changeFigure:c082/sd_basic.webp -left -next;
+얀사:주소로 하면 시작 주소 + (i × 열의 수 + j) × 원소 크기! 세 번 복창!;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+얀사:계산 드릴 간다! int는 4바이트로 한다!;
+getUserInput:q1_ans -title=int a[5][8]의 시작 주소가 1000번지일 때 a[3][2]의 주소는? (숫자만) -answer=1104|1104번지 -right=q1_right -wrong=q1_wrong -hint=(3 × 8 + 2) × 4를 더합니다;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c082/sd_happy.webp -left -next;
+얀사:정확한 자세! 26칸을 4배로 뛰었다!;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c082/sd_basic.webp -left -next;
+얀사:열의 수가 8! 행을 세 개 지나고 두 칸 더!;
+label:q1_end;
+changeFigure:c078/sd_explain.webp -right -next;
+시틀라리:3 × 8 + 2는 26, 26 × 4는 104. 1000에 더하면 1104번지야. 5는 쓸 데가 없지.;
+
+; ===== 2차원 배열과 포인터 =====
+studyBoard:int a[2][3] = \{1, 2, 3, 4, 5, 6\}\;|printf("%d ", **a)\;               /* a[0][0] */|printf("%d ", *(*(a + 1) + 1))\;   /* a[1][1] */|printf("%d ", *(*a + 2))\;         /* a[0][2] */|printf("%d ", **(a + 1))\;         /* a[1][0] */|printf("%d\n", (*(a + 1))[2])\;    /* a[1][2] */ -title=별을 하나씩 벗기기 -kind=code -note=*(*(a + i) + j)는 a[i][j]와 같다;
+시틀라리:a는 행을 가리키는 포인터야. a + 1은 다음 행. 별을 한 번 벗기면 그 행의 첫 칸, 한 번 더 벗기면 값.;
+changeFigure:c082/sd_explain.webp -left -next;
+얀사:a + 1은 12바이트를 뛰고, *a + 1은 4바이트를 뛴다! 숫자 1인데 보폭이 다르다!;
+changeFigure:c078/sd_basic.webp -right -next;
+시틀라리:함수가 2차원 배열을 받을 때는 int x[][3]이나 int (*x)[3]. 보폭을 알아야 하니까 열의 수는 꼭 적어야 해.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+시틀라리:별과 괄호의 자리를 똑바로 봐. 여기서 다들 넘어지더라고.;
+studyBoard:int a[3][2] = \{2, 4, 6, 8, 10, 12\}\;|int x = *(*(a + 2) + 1)\;|int y = *(*a + 3)\;|int z = **(a + 1) + 1\;|printf("%d %d %d\n", x, y, z)\; -title=별의 자리 -kind=code -quiz=on;
+choose:10 6 7:q2_wrong|12 8 8:q2_wrong|12 8 7:q2_right|12 6 7:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+studyBoard:int a[3][2] = \{2, 4, 6, 8, 10, 12\}\;|int x = *(*(a + 2) + 1)\;|int y = *(*a + 3)\;|int z = **(a + 1) + 1\;|printf("%d %d %d\n", x, y, z)\; -title=별의 자리 -kind=code;
+changeFigure:c078/sd_happy.webp -right -next;
+시틀라리:제법이잖아… 하나도 안 넘어졌네.;
+jumpLabel:q2_end;
+label:q2_wrong;
+studyBoard:int a[3][2] = \{2, 4, 6, 8, 10, 12\}\;|int x = *(*(a + 2) + 1)\;|int y = *(*a + 3)\;|int z = **(a + 1) + 1\;|printf("%d %d %d\n", x, y, z)\; -title=별의 자리 -kind=code;
+changeFigure:c082/sd_basic.webp -left -next;
+얀사:*a + 3은 0행의 첫 칸에서 세 칸! 줄이 이어져 있으니 1행까지 넘어간다!;
+label:q2_end;
+changeFigure:c078/sd_explain.webp -right -next;
+시틀라리:x는 a[2][1]로 12. y는 한 줄로 셌을 때 네 번째인 8. z는 a[1][0]의 값 6에 1을 더한 7이야.;
+studyBoard:close;
+
+; ===== 포인터 배열 =====
+studyBoard:char  a[3][12] = \{"sun", "moon", "starlight"\}\;|char *s[3]     = \{"sun", "moon", "starlight"\}\;|printf("%d\n", (int)sizeof(a))\;       /* 12 * 3 */|printf("%s %c %s\n", s[1], s[2][4], s[2] + 4)\;|printf("%c %c\n", **s, *(*(s + 1) + 1))\; -title=문자열을 담는 두 가지 방법 -kind=code -note=2차원 배열은 가장 긴 것에 맞춰 칸을 잡고, 포인터 배열은 주소만 담는다;
+시틀라리:char *s[3]은 포인터가 세 개인 배열이야. 대괄호가 별보다 세니까 배열이 먼저.;
+studyBoard:char  a[3][12] = \{"sun", "moon", "starlight"\}\;|char *s[3]     = \{"sun", "moon", "starlight"\}\;|printf("%d\n", (int)sizeof(a))\;       /* 12 * 3 */|printf("%s %c %s\n", s[1], s[2][4], s[2] + 4)\;|printf("%c %c\n", **s, *(*(s + 1) + 1))\; -title=문자열을 담는 두 가지 방법 -kind=code -note=2차원 배열은 가장 긴 것에 맞춰 칸을 잡고, 포인터 배열은 주소만 담는다 -visual=pl_w09/ptrs;
+changeFigure:c082/sd_explain.webp -left -next;
+얀사:a는 36바이트! s는 포인터 세 개에 글자는 4 + 5 + 10! 교재의 Turbo C는 포인터가 2바이트라 6 + 19로 25바이트다!;
+changeFigure:c078/sd_basic.webp -right -next;
+시틀라리:헷갈리는 짝 하나 더. int *p[3]은 포인터의 배열, int (*p)[3]은 세 칸짜리 배열을 가리키는 포인터. 괄호가 먼저야.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+changeFigure:c082/sd_basic.webp -left -next;
+얀사:주소만 바꾸는 정렬이다! 누가 누구를 가리키는지 봐!;
+studyBoard:char *s[] = \{"corn", "bean", "apple"\}\;|char *t = s[0]\;|s[0] = s[2]\;|s[2] = t\;|printf("%c%c%s\n", *s[0], s[1][2], s[2] + 2)\; -title=포인터 배열 -kind=code -quiz=on;
+getUserInput:q3_ans -title=출력 결과는? -answer=aarn -right=q3_right -wrong=q3_wrong -hint=s[0]은 "apple", s[2]는 "corn"이 됩니다;
+label:q3_right;
+setVar:score=score+1;
+studyBoard:char *s[] = \{"corn", "bean", "apple"\}\;|char *t = s[0]\;|s[0] = s[2]\;|s[2] = t\;|printf("%c%c%s\n", *s[0], s[1][2], s[2] + 2)\; -title=포인터 배열 -kind=code;
+changeFigure:c082/sd_happy.webp -left -next;
+얀사:훌륭하다! 글자는 하나도 안 움직이고 화살표만 바꿨다!;
+jumpLabel:q3_end;
+label:q3_wrong;
+studyBoard:char *s[] = \{"corn", "bean", "apple"\}\;|char *t = s[0]\;|s[0] = s[2]\;|s[2] = t\;|printf("%c%c%s\n", *s[0], s[1][2], s[2] + 2)\; -title=포인터 배열 -kind=code;
+changeFigure:c082/sd_basic.webp -left -next;
+얀사:바꾼 다음의 s부터 적어! apple, bean, corn!;
+label:q3_end;
+changeFigure:c078/sd_explain.webp -right -next;
+시틀라리:apple의 첫 글자 a, bean의 세 번째 글자 a, corn에서 두 글자를 건너뛴 rn. 이어 붙여서 aarn이야.;
+studyBoard:close;
+
+; ===== 함수 포인터와 void 포인터 =====
+studyBoard:int add(int a, int b) \{ return a + b\; \}|int mul(int a, int b) \{ return a * b\; \}|int calc(int (*op)(int, int), int a, int b) \{|  return op(a, b)\;              /* (*op)(a, b)와 같음 */|\}|int main(void) \{|  int (*t[2])(int, int) = \{add, mul\}\;|  printf("%d %d\n", calc(add, 6, 2), t[1](6, 2))\;|  return 0\;|\} -title=함수를 넘기기 -kind=code -note=int (*op)(int, int): 정수 둘을 받아 정수를 돌려주는 함수를 가리킴;
+시틀라리:함수의 이름은 그 함수의 주소야. 그래서 변수에 담고, 배열에 넣고, 다른 함수에 넘길 수 있어.;
+studyBoard:int add(int a, int b) \{ return a + b\; \}|int mul(int a, int b) \{ return a * b\; \}|int calc(int (*op)(int, int), int a, int b) \{|  return op(a, b)\;              /* (*op)(a, b)와 같음 */|\}|int main(void) \{|  int (*t[2])(int, int) = \{add, mul\}\;|  printf("%d %d\n", calc(add, 6, 2), t[1](6, 2))\;|  return 0\;|\} -title=함수를 넘기기 -kind=code -note=int (*op)(int, int): 정수 둘을 받아 정수를 돌려주는 함수를 가리킴 -visual=pl_w09/fp;
+changeFigure:c082/sd_explain.webp -left -next;
+얀사:같은 calc인데 무엇을 넘기느냐에 따라 하는 일이 바뀐다! 정렬 기준을 바꿔 끼울 때 딱이지!;
+changeFigure:c078/sd_basic.webp -right -next;
+시틀라리:void *는 유형을 모르는 주소. 무엇이든 받지만, *를 쓰려면 먼저 형 변환을 해야 해. malloc이 돌려주는 게 바로 이거야.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+시틀라리:함수가 함수를 부르는 순서까지 따라와 봐.;
+studyBoard:int inc(int x) \{ return x + 1\; \}|int dbl(int x) \{ return x * 2\; \}|int twice(int (*f)(int), int x) \{|  return f(f(x))\;|\}|int main(void) \{|  int a = twice(inc, 5)\;|  int b = twice(dbl, inc(2))\;|  printf("%d %d\n", a, b)\;|  return 0\;|\} -title=함수 포인터 추적 -kind=code -quiz=on;
+choose:6 6:q4_wrong|7 10:q4_wrong|12 7:q4_wrong|7 12:q4_right;
+label:q4_right;
+setVar:score=score+1;
+studyBoard:int inc(int x) \{ return x + 1\; \}|int dbl(int x) \{ return x * 2\; \}|int twice(int (*f)(int), int x) \{|  return f(f(x))\;|\}|int main(void) \{|  int a = twice(inc, 5)\;|  int b = twice(dbl, inc(2))\;|  printf("%d %d\n", a, b)\;|  return 0\;|\} -title=함수 포인터 추적 -kind=code;
+changeFigure:c078/sd_happy.webp -right -next;
+시틀라리:흥, 이 정도 되니까 내가 가르칠 맛이 나지.;
+jumpLabel:q4_end;
+label:q4_wrong;
+studyBoard:int inc(int x) \{ return x + 1\; \}|int dbl(int x) \{ return x * 2\; \}|int twice(int (*f)(int), int x) \{|  return f(f(x))\;|\}|int main(void) \{|  int a = twice(inc, 5)\;|  int b = twice(dbl, inc(2))\;|  printf("%d %d\n", a, b)\;|  return 0\;|\} -title=함수 포인터 추적 -kind=code;
+changeFigure:c082/sd_basic.webp -left -next;
+얀사:두 번 적용이다! 5에 1을 두 번, 3에 2배를 두 번!;
+label:q4_end;
+changeFigure:c078/sd_explain.webp -right -next;
+시틀라리:inc를 두 번 하면 7. inc(2)는 3이고, 두 배를 두 번 하면 12야.;
+studyBoard:close;
+
+; ===== main의 인자 =====
+studyBoard:/* C:\TC>copy a.txt b.txt */|int main(int argc, char *argv[]) {|  int i\;|  for (i = 1\; i < argc\; i++)      /* argc = 3 */|    printf("%s\n", argv[i])\;      /* a.txt, b.txt */|  return 0\;|} -title=명령행 인자 argc와 argv -kind=code -note=argv[0]은 프로그램 이름. 인자는 모두 문자열이라 수로 쓰려면 atoi로 바꾼다;
+changeFigure:c082/sd_explain.webp -left -next;
+얀사:argc는 개수, argv는 문자열을 가리키는 포인터들의 배열! 프로그램 이름까지 세니까 인자가 둘이면 argc는 3이다!;
+시틀라리:argv는 포인터의 배열을 받은 거니까 char **argv라고 써도 같아. 끝에는 NULL이 하나 더 있고.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c082/sd_basic.webp -left -next;
+얀사:마지막! 명령줄에 calc 12 + 5 라고 쳤다! argc와 argv[2]의 값은?;
+choose:argc는 3, argv[2]는 "12":q5_wrong|argc는 3, argv[2]는 "5":q5_wrong|argc는 4, argv[2]는 "+":q5_right|argc는 4, argv[2]는 정수 12:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c082/sd_happy.webp -left -next;
+얀사:완주! 오늘 훈련량이면 내일 근육통 온다!;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c082/sd_basic.webp -left -next;
+얀사:프로그램 이름이 0번 자리를 차지한다! 거기부터 세!;
+label:q5_end;
+changeFigure:c078/sd_explain.webp -right -next;
+시틀라리:calc, 12, +, 5로 네 개. argv[0]이 calc, argv[1]이 "12", argv[2]가 "+". 전부 문자열이라는 것도 잊지 마.;
+
+; ===== 마무리 =====
+changeFigure:c082/explain.webp -left -next;
+얀사:2차원 배열은 행 우선! 보폭은 열의 수! 포인터 배열은 주소의 줄! 함수 이름도 주소! 이상!;
+changeFigure:c078/basic.webp -right -next;
+시틀라리:퀴즈는 5문제 중에 {score}문제네. 나쁘지 않아. …응원한 건 아니야. 그냥 사실을 말한 거지.;
+changeFigure:c082/happy.webp -left -next;
+얀사:다음은 나나치카얀의 장인을 찾아가라! 서로 다른 재료를 하나로 묶는 구조체의 달인이다!;
+setVar:lesson_pl_w09=score -global;
+end;

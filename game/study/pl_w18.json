@@ -1,0 +1,269 @@
+{
+  "lessonId": "pl_w18",
+  "regionId": "r02",
+  "title": "18주차 캡슐화, static, 문자열과 배열",
+  "summary": [
+    {
+      "id": "pl18-note-1",
+      "topic": "캡슐화",
+      "points": [
+        "자료와 메서드를 묶고 속을 감추는 것을 {{캡슐화}}라고 한다.",
+        "접근 범위가 좁은 것부터 {{private → 생략(default) → protected → public}}이다.",
+        "protected는 {{같은 패키지}}와 {{다른 패키지의 자식 클래스}}에서 쓸 수 있다."
+      ],
+      "examKeywords": [
+        "정보 은닉",
+        "private",
+        "getter"
+      ]
+    },
+    {
+      "id": "pl18-note-2",
+      "topic": "static과 final",
+      "points": [
+        "static 변수는 {{클래스에 하나}}만 있어 모든 객체가 함께 쓴다.",
+        "static 메서드에는 {{this}}가 없으므로 인스턴스 필드를 바로 쓸 수 없다.",
+        "final 변수에는 값을 {{한 번만}} 넣을 수 있다."
+      ],
+      "examKeywords": [
+        "클래스 변수",
+        "this 없음"
+      ]
+    },
+    {
+      "id": "pl18-note-3",
+      "topic": "문자열과 배열",
+      "points": [
+        "문자열의 내용은 {{equals}}로, 같은 객체인지는 {{==}}로 비교한다.",
+        "String은 {{바꿀 수 없으므로}} 메서드는 새 문자열을 돌려준다. 고칠 수 있는 것은 {{StringBuilder}}이다.",
+        "배열의 크기는 {{length}}이고, 범위를 벗어나면 {{ArrayIndexOutOfBoundsException}}이 발생한다."
+      ],
+      "examKeywords": [
+        "==와 equals",
+        "변경 불가능",
+        "length"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pl18-q01",
+      "type": "short",
+      "topic": "static과 필드 초기화",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "14 11",
+      "acceptedAnswers": [
+        "14 11"
+      ],
+      "hint": "필드의 초기화 식은 객체를 만들 때마다 실행됩니다.",
+      "explanation": "1 + 2 + 11 = 14이고 n은 11입니다.",
+      "keywords": [
+        "클래스 변수"
+      ],
+      "calc": true,
+      "code": "class E {\n  static int n = 0;\n  int v = ++n;\n  static void reset() { n = 10; }\n}\n// main 안에서\nE a = new E(), b = new E();\nE.reset();\nE c = new E();\nSystem.out.println(a.v + b.v + c.v + \" \" + E.n);"
+    },
+    {
+      "id": "pl18-q02",
+      "type": "short",
+      "topic": "문자열의 참조",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "java true true",
+      "acceptedAnswers": [
+        "java true true"
+      ],
+      "hint": "상수끼리의 +는 컴파일할 때 하나의 상수가 됩니다.",
+      "explanation": "s에 새 문자열이 들어가도 t는 그대로이고, u는 상수 \"java\"라서 t와 같은 객체입니다.",
+      "keywords": [
+        "문자열 상수",
+        "변경 불가능"
+      ],
+      "calc": true,
+      "code": "String s = \"java\";\nString t = s;\ns += \"c\";\nString u = \"ja\" + \"va\";\nSystem.out.println(t + \" \" + (t == u) + \" \"\n    + s.equals(\"javac\"));"
+    },
+    {
+      "id": "pl18-q03",
+      "type": "short",
+      "topic": "배열의 참조와 복사",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "133",
+      "acceptedAnswers": [
+        "133"
+      ],
+      "hint": "b는 a와 같은 배열입니다.",
+      "explanation": "정렬하면 b[0]도 1이 되고, 복사본 c[0]은 3이므로 100 + 30 + 3입니다.",
+      "keywords": [
+        "clone"
+      ],
+      "calc": true,
+      "code": "int[] a = {3, 1, 2};\nint[] b = a, c = a.clone();\nArrays.sort(a);\nSystem.out.println(b[0] * 100 + c[0] * 10 + a[2]);"
+    },
+    {
+      "id": "pl18-q04",
+      "type": "choice",
+      "topic": "static 메서드",
+      "prompt": "static 메서드 안에서 할 수 없는 것은?",
+      "options": [
+        "static 변수를 바꾼다",
+        "다른 static 메서드를 부른다",
+        "this를 쓴다",
+        "객체를 만든다"
+      ],
+      "answerIndex": 2,
+      "explanation": "static 메서드는 객체 없이 불리므로 this가 없습니다.",
+      "keywords": [
+        "this"
+      ]
+    },
+    {
+      "id": "pl18-q05",
+      "type": "choice",
+      "topic": "캡슐화의 장점",
+      "prompt": "필드를 private으로 하고 메서드로만 바꾸게 할 때의 장점이 아닌 것은?",
+      "options": [
+        "잘못된 값이 들어오는 것을 막는다",
+        "속을 바꾸어도 쓰는 쪽을 고치지 않아도 된다",
+        "필드에 접근하는 속도가 빨라진다",
+        "값을 바꾸는 곳을 찾기 쉽다"
+      ],
+      "answerIndex": 2,
+      "explanation": "메서드를 거치므로 빨라지는 것은 아닙니다.",
+      "keywords": [
+        "정보 은닉"
+      ]
+    },
+    {
+      "id": "pl18-q06",
+      "type": "essay",
+      "topic": "==와 equals",
+      "prompt": "[서술형] String a = new String(\"x\"), b = new String(\"x\"); 일 때 a == b와 a.equals(b)의 결과를 쓰고 까닭을 설명하시오.",
+      "modelAnswer": "a == b는 false이고 a.equals(b)는 true이다. ==는 두 참조가 같은 객체를 가리키는지를 비교하는데 new로 만든 두 객체는 서로 다르다. String의 equals는 문자열의 내용을 비교하도록 오버라이딩되어 있으므로 내용이 같으면 true이다.",
+      "rubric": [
+        "==는 false",
+        "equals는 true",
+        "==는 참조를 비교",
+        "equals는 내용을 비교"
+      ],
+      "passCount": 3,
+      "explanation": "Object의 equals는 원래 ==와 같습니다.",
+      "keywords": [
+        "참조 비교",
+        "오버라이딩"
+      ]
+    },
+    {
+      "id": "pl18-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "static과 문자열의 비교",
+      "prompt": "다음은 Java 프로그램이다. <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "class Item {\n    static int made = 0;\n    private final int no;\n    private String name;\n    Item(String name) { this.name = name; no = ++made; }\n    boolean same(Item o) { return name == o.name; }\n    boolean like(Item o) { return name.equals(o.name); }\n    int no() { return no * made; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Item a = new Item(\"pen\");\n        Item b = new Item(new String(\"pen\"));\n        System.out.println(a.same(b) + \" \" + a.like(b));\n        System.out.println(a.no() + b.no() + \"\" + Item.made);\n    }\n}"
+        }
+      ],
+      "todo": [
+        "첫째 줄에 출력되는 두 값을 순서대로 쓸 것.",
+        "둘째 줄의 출력 결과를 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "첫째 줄",
+              "a": [
+                "false true",
+                "false, true"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "둘째 줄",
+              "a": [
+                "62"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "==는 같은 객체인지, equals는 내용이 같은지를 비교합니다. made는 모든 객체가 함께 쓰는 2이므로 1 × 2 + 2 × 2 = 6이고, 뒤에 2를 이어 붙여 62입니다.",
+      "keywords": [
+        "equals",
+        "static"
+      ]
+    },
+    {
+      "id": "pl18-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "캡슐화와 클래스 메서드",
+      "prompt": "다음은 온도를 다루는 Java 프로그램이다. <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "class Thermo {\n    private int temp = 20;\n    public static final int MAX = 30;\n    public int getTemp() { return ( ㉠ ); }\n    public void setTemp(int t) {\n        if (t > MAX) temp = MAX;\n        else if (t >= 0) temp = t;\n    }\n    public ( ㉡ ) double toF(int c) { return c * 1.8 + 32; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Thermo t = new Thermo();\n        int[] in = {25, -5, 99, 10, -1};\n        int sum = 0;\n        for (int x : in) {\n            t.setTemp(x);\n            sum += t.getTemp();\n        }\n        System.out.println(sum + \" \" + Thermo.toF(10));\n    }\n}"
+        }
+      ],
+      "todo": [
+        "㉠에 들어갈 식을 쓸 것.",
+        "main 메서드에서 객체 없이 toF를 부를 수 있도록 ㉡에 들어갈 예약어를 쓸 것.",
+        "프로그램의 출력 결과를 쓸 것.",
+        "temp를 private으로 선언하고 setTemp로만 바꾸게 한 설계의 이점을 이 프로그램의 예를 들어 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "temp",
+                "this.temp"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉡",
+              "a": [
+                "static"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "출력",
+              "a": [
+                "100 50.0"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "설계의 이점",
+          "model": "밖에서 temp에 직접 대입할 수 없으므로 음수나 30보다 큰 값처럼 잘못된 값이 저장되는 것을 setTemp 한 곳에서 막을 수 있다.",
+          "rubric": [
+            "잘못된 값(음수, MAX 초과)이 들어오는 것을 메서드에서 막는다고 썼다"
+          ]
+        }
+      ],
+      "explanation": "온도는 25, 25, 30, 10, 10으로 바뀌어 합이 100입니다. 음수는 무시되므로 앞의 값이 남습니다.",
+      "keywords": [
+        "캡슐화",
+        "정보 은닉"
+      ]
+    }
+  ]
+}

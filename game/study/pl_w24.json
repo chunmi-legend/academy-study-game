@@ -1,0 +1,269 @@
+{
+  "lessonId": "pl_w24",
+  "regionId": "r02",
+  "title": "24주차 람다와 설계 원칙, 그리고 나타 인장",
+  "summary": [
+    {
+      "id": "pl24-note-1",
+      "topic": "익명 클래스와 람다",
+      "points": [
+        "메서드가 {{하나뿐인}} 인터페이스는 람다로 구현할 수 있다.",
+        "람다에서 쓰는 바깥의 지역 변수는 {{값이 바뀌지 않아야}} 한다."
+      ],
+      "examKeywords": [
+        "함수형 인터페이스",
+        "->"
+      ]
+    },
+    {
+      "id": "pl24-note-2",
+      "topic": "객체 지향의 설계 원칙",
+      "points": [
+        "클래스가 바뀔 까닭이 하나여야 한다는 원칙은 {{단일 책임}} 원칙이다.",
+        "확장에는 열리고 수정에는 닫혀야 한다는 원칙은 {{개방-폐쇄}} 원칙이다.",
+        "자식이 부모를 대신할 수 있어야 한다는 원칙은 {{리스코프 치환}} 원칙이다.",
+        "구체적인 클래스가 아니라 추상에 기대야 한다는 원칙은 {{의존성 역전}} 원칙이다."
+      ],
+      "examKeywords": [
+        "SOLID",
+        "응집도",
+        "결합도"
+      ]
+    },
+    {
+      "id": "pl24-note-3",
+      "topic": "UML과 디자인 패턴",
+      "points": [
+        "상속은 {{실선과 빈 세모}}, 인터페이스의 구현은 {{점선과 빈 세모}}로 그린다.",
+        "전체와 부분의 수명이 같으면 {{합성}}(찬 마름모), 다르면 {{집합}}(빈 마름모)이다.",
+        "객체를 하나만 만들게 하는 패턴은 {{싱글턴}}, 변화를 등록된 객체들에 알리는 패턴은 {{관찰자}}이다."
+      ],
+      "examKeywords": [
+        "일반화",
+        "실체화",
+        "합성",
+        "관찰자"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pl24-q01",
+      "type": "short",
+      "topic": "람다의 합성",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "ire44",
+      "acceptedAnswers": [
+        "ire44"
+      ],
+      "hint": "가장 안쪽의 a부터 적용합니다.",
+      "explanation": "\"fire4\" → \"ire4\" → 길이 4를 붙여 \"ire44\"입니다.",
+      "keywords": [
+        "람다"
+      ],
+      "calc": true,
+      "code": "interface G { String t(String s); }\n// main 안에서\nG a = s -> s + s.length();\nG b = s -> s.substring(1);\nG c = s -> a.t(b.t(a.t(s)));\nSystem.out.println(c.t(\"fire\"));"
+    },
+    {
+      "id": "pl24-q02",
+      "type": "short",
+      "topic": "객체로 만든 연결 리스트",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "11 3",
+      "acceptedAnswers": [
+        "11 3"
+      ],
+      "hint": "가운데 노드가 새 노드로 바뀝니다.",
+      "explanation": "1, 7, 3이 이어지므로 합은 11, 세 번째 값은 3입니다.",
+      "keywords": [
+        "자기 참조",
+        "참조의 교체"
+      ],
+      "calc": true,
+      "code": "class Node {\n  int v; Node next;\n  Node(int v, Node next) { this.v = v; this.next = next; }\n  int sum() {\n    return v + (next == null ? 0 : next.sum());\n  }\n}\n// main 안에서\nNode h = new Node(1, new Node(2, new Node(3, null)));\nh.next = new Node(7, h.next.next);\nSystem.out.println(h.sum() + \" \" + h.next.next.v);"
+    },
+    {
+      "id": "pl24-q03",
+      "type": "short",
+      "topic": "결합도와 응집도",
+      "prompt": "[기입형] 좋은 설계에서 모듈 안의 요소들이 하나의 일을 위해 모여 있는 정도를 가리키며 높을수록 좋은 것의 이름을 쓰시오.",
+      "canonicalAnswer": "응집도",
+      "acceptedAnswers": [
+        "응집도"
+      ],
+      "hint": "낮을수록 좋은 것은 결합도입니다.",
+      "explanation": "응집도는 높게, 결합도는 낮게 설계합니다.",
+      "keywords": [
+        "응집도"
+      ]
+    },
+    {
+      "id": "pl24-q04",
+      "type": "choice",
+      "topic": "어긴 원칙",
+      "prompt": "정사각형 클래스가 직사각형을 상속해, 너비만 바꾸는 메서드가 높이까지 바꾸게 하였다. 어긴 원칙은?",
+      "options": [
+        "단일 책임 원칙",
+        "인터페이스 분리 원칙",
+        "리스코프 치환 원칙",
+        "의존성 역전 원칙"
+      ],
+      "answerIndex": 2,
+      "explanation": "부모의 약속(너비만 바뀐다)을 자식이 깨뜨려 부모를 대신할 수 없습니다.",
+      "keywords": [
+        "치환"
+      ]
+    },
+    {
+      "id": "pl24-q05",
+      "type": "choice",
+      "topic": "UML의 화살표",
+      "prompt": "클래스 다이어그램에서 class Card implements Payable을 나타내는 것은?",
+      "options": [
+        "Payable에서 Card로 향하는 실선과 빈 세모",
+        "Card에서 Payable로 향하는 점선과 빈 세모",
+        "Card와 Payable을 잇는 찬 마름모",
+        "Card에서 Payable로 향하는 실선과 빈 세모"
+      ],
+      "answerIndex": 1,
+      "explanation": "구현(실체화)은 점선이고 세모의 머리가 인터페이스를 향합니다.",
+      "keywords": [
+        "실체화"
+      ]
+    },
+    {
+      "id": "pl24-q06",
+      "type": "essay",
+      "topic": "개방-폐쇄 원칙",
+      "prompt": "[서술형] 도형의 종류를 if로 검사해 넓이를 구하는 메서드의 문제점을 쓰고, 다형성을 써서 개선하는 방법을 설명하시오.",
+      "modelAnswer": "새로운 도형이 생길 때마다 그 메서드에 조건을 덧붙여야 하므로 이미 잘 되는 코드를 계속 고쳐야 하고 개방-폐쇄 원칙에 어긋난다. 추상 클래스나 인터페이스에 area()를 선언하고 도형마다 자기 넓이를 구하도록 오버라이딩한 뒤 부모 유형으로 area()를 부르면, 새로운 도형은 클래스만 추가하면 되고 부르는 코드는 고치지 않아도 된다.",
+      "rubric": [
+        "종류가 늘 때마다 수정해야 함",
+        "추상 메서드 area() 선언",
+        "도형마다 오버라이딩",
+        "부르는 코드는 그대로"
+      ],
+      "passCount": 3,
+      "explanation": "원칙의 이름을 함께 쓰면 좋습니다.",
+      "keywords": [
+        "다형성",
+        "확장"
+      ]
+    },
+    {
+      "id": "pl24-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "람다와 상태",
+      "prompt": "다음은 람다식을 돌려주는 메서드를 사용하는 Java 프로그램이다. Supplier<Integer>의 get()은 람다식의 결과를 돌려준다. <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "import java.util.function.*;\npublic class Main {\n    static Supplier<Integer> make(int k) {\n        int[] n = {0};\n        return () -> n[0] += k;\n    }\n    public static void main(String[] args) {\n        Supplier<Integer> a = make(2), b = make(10);\n        int x = a.get() + a.get();\n        int y = b.get() + a.get();\n        System.out.println(x + \" \" + y);\n    }\n}"
+        }
+      ],
+      "todo": [
+        "출력되는 첫 번째 값을 쓸 것.",
+        "출력되는 두 번째 값을 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "첫 번째 값",
+              "a": [
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "두 번째 값",
+              "a": [
+                "16"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "make를 부를 때마다 배열이 새로 만들어지므로 a와 b는 따로 셉니다. a는 2, 4, 6을 차례로 돌려주고 b는 10을 돌려주어 x = 6, y = 16입니다.",
+      "keywords": [
+        "람다",
+        "참조"
+      ]
+    },
+    {
+      "id": "pl24-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "관찰자 패턴",
+      "prompt": "다음은 센서의 값이 바뀌면 등록된 객체들에 알리는 Java 프로그램이다. <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "import java.util.*;\ninterface Observer { void update(int v); }\nclass Sensor {\n    private List<Observer> list = new ArrayList<>();\n    private int value;\n    void attach(Observer o) { ( ㉠ ); }\n    void set(int v) {\n        if (v == value) return;\n        value = v;\n        for (Observer o : list) ( ㉡ );\n    }\n}\nclass Max implements Observer {\n    int m = 0;\n    public void update(int v) { m = Math.max(m, v); }\n}\nclass Count implements Observer {\n    int n = 0;\n    public void update(int v) { n++; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Sensor s = new Sensor();\n        Max a = new Max();\n        Count b = new Count();\n        s.attach(a);\n        s.set(7);  s.set(7);\n        s.attach(b);\n        s.set(3);  s.set(5);  s.set(5);\n        System.out.println(a.m + \" \" + b.n);\n    }\n}"
+        }
+      ],
+      "todo": [
+        "o를 목록에 등록하도록 ㉠에 들어갈 코드를 쓸 것.",
+        "바뀐 값을 알리도록 ㉡에 들어갈 코드를 쓸 것.",
+        "프로그램의 출력 결과를 쓸 것.",
+        "Sensor가 Max와 Count가 아니라 Observer에 의존하게 한 설계의 이점을 결합도와 관련지어 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "list.add(o)",
+                "this.list.add(o)"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉡",
+              "a": [
+                "o.update(v)",
+                "o.update(value)",
+                "o.update(this.value)"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "출력",
+              "a": [
+                "7 2"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "설계의 이점",
+          "model": "Sensor는 구체적인 클래스를 몰라도 되므로 결합도가 낮아진다. 새로운 관찰자 클래스를 추가하거나 바꾸어도 Sensor를 고칠 필요가 없다.",
+          "rubric": [
+            "결합도가 낮아져 관찰자가 늘거나 바뀌어도 Sensor를 고치지 않는다고 썼다"
+          ]
+        }
+      ],
+      "explanation": "값이 그대로이면 알리지 않습니다. Count는 7이 지나간 뒤 등록되어 3과 5의 두 번만 셉니다. Max에는 7이 남습니다.",
+      "keywords": [
+        "관찰자 패턴",
+        "결합도"
+      ]
+    }
+  ]
+}

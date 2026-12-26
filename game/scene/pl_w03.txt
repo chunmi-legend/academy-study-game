@@ -1,0 +1,206 @@
+; 프로그래밍 3주차 - 연산자와 우선순위 (Turbo C 정복 Ⅳ장, 교재 32~50쪽)
+; 지역: r02 나타 (프로그래밍) / 수업 id: pl_w03
+; 등장인물: c008 키니치, c076 카치나
+setVar:score=0;
+changeBg:r02.webp -next;
+:거대한 나무뿌리가 얽힌 숲, 위칠틀란의 훈련장. 밧줄 하나에 매달린 그림자가 소리 없이 내려온다.;
+changeFigure:c008/basic.webp -left -next;
+키니치:키니치다. 용 사냥이든 수식이든, 순서를 틀리면 대가를 치른다. 효율적으로 끝내자.;
+:팔찌에서 네모난 용이 튀어나온다. 「이 위대한 성룡 쿠훌 아쥬 님께 먼저 인사해라, 하인!」;
+키니치:닥쳐, 아쥬. 저 녀석이 엉뚱한 소리를 하면 그게 오답이라고 생각하면 돼. 의외로 쓸모 있다.;
+changeFigure:c076/basic.webp -right -next;
+카치나:자, 잘 부탁드려요! 저는 곱셈이 덧셈보다 먼저라는 것까지는 알아요!;
+
+; ===== 산술 연산자 =====
+studyBoard:printf("%d %d\n", 7 / 2, -7 / 2)\; /* 정수 나눗셈은 버림 */|printf("%d %d\n", 7 % 3, -7 % 3)\; /* 부호는 왼쪽을 따름 */|printf("%.1f %.1f\n", 7 / 2.0, (double)7 / 2)\; -title=나눗셈과 나머지 -kind=code -note=출력  3 -3 / 1 -1 / 3.5 3.5;
+changeFigure:c008/sd_explain.webp -left -next;
+키니치:정수끼리 나누면 소수점 아래를 버린다. 한쪽이라도 실수면 실수 나눗셈이야. 나머지 연산은 정수끼리만 된다.;
+changeFigure:c076/sd_thinking.webp -right -next;
+카치나:−7 % 3은 왜 −1이에요?;
+키니치:a % b는 a에서 (a / b) * b를 뺀 것. −7에서 −6을 빼면 −1이다. 외우지 말고 이 식으로 구해.;
+studyBoard:close;
+studyBoard:int i = 5, a, b\;|a = i++\;      /* 지금 값을 쓰고 나서 늘림 */|b = ++i\;      /* 먼저 늘리고 나서 씀 */|printf("%d %d %d\n", i, a, b)\; -title=앞에 붙나, 뒤에 붙나 -kind=code -note=출력  7 5 7;
+키니치:증감 연산자는 위치가 전부다. 뒤에 붙으면 쓰고 나서 늘리고, 앞에 붙으면 늘리고 나서 쓴다.;
+studyBoard:int i = 5, a, b\;|a = i++\;      /* 지금 값을 쓰고 나서 늘림 */|b = ++i\;      /* 먼저 늘리고 나서 씀 */|printf("%d %d %d\n", i, a, b)\; -title=앞에 붙나, 뒤에 붙나 -kind=code -note=출력  7 5 7 -visual=pl_w03/post;
+changeFigure:c076/sd_basic.webp -right -next;
+카치나:i++는 외상, ++i는 선불 같은 거네요!;
+changeFigure:c008/sd_happy.webp -left -next;
+키니치:…나쁘지 않은 비유다. 대가를 언제 치르느냐의 차이니까.;
+studyBoard:close;
+studyBoard:n * n++ 또는 printf("%d %d", ++i, ++i) 같은 식은 결과가 정해져 있지 않다|피연산자와 함수 인자를 계산하는 순서를 C가 정하지 않았기 때문이다|한 식 안에서 같은 변수를 두 번 바꾸거나, 바꾸면서 또 읽지 않는다 -title=한 식에서 두 번 바꾸지 마라 -kind=note -note=교재에서도 같은 코드가 컴파일러마다 30과 25로 갈렸다;
+:아쥬가 소리친다. 「이 몸이 해 보니까 30이었다! 30이 정답이다!」;
+changeFigure:c008/sd_basic.webp -left -next;
+키니치:저게 바로 틀린 태도다. 내 컴퓨터에서 나온 값이 정답이라는 보장이 없어. 임용 문제에도 이런 식은 나오지 않는다.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+키니치:한 줄씩 값을 적으면서 따라가라. 암산으로 덤비지 말고.;
+studyBoard:int x = 3, y, z\;|y = x++ * 2\;|z = --x + y--\;|printf("%d %d %d\n", x, y, z)\; -title=증감 연산자 -kind=code -quiz=on;
+choose:3 6 9:q1_wrong|4 5 10:q1_wrong|3 5 9:q1_right|3 5 8:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+studyBoard:int x = 3, y, z\;|y = x++ * 2\;|z = --x + y--\;|printf("%d %d %d\n", x, y, z)\; -title=증감 연산자 -kind=code;
+changeFigure:c008/sd_happy.webp -left -next;
+키니치:깔끔하군. 낭비 없는 풀이다.;
+jumpLabel:q1_end;
+label:q1_wrong;
+studyBoard:int x = 3, y, z\;|y = x++ * 2\;|z = --x + y--\;|printf("%d %d %d\n", x, y, z)\; -title=증감 연산자 -kind=code;
+changeFigure:c076/sd_basic.webp -right -next;
+카치나:저도 한 번 놓쳤어요. y--도 쓰고 나서 줄어드는 거예요!;
+label:q1_end;
+changeFigure:c008/sd_explain.webp -left -next;
+키니치:y는 3 * 2로 6, x는 4. 그다음 --x로 3, 거기에 y의 지금 값 6을 더해 z는 9. 마지막에 y가 5가 된다.;
+studyBoard:close;
+
+; ===== 대입, 관계, 논리 =====
+studyBoard:int i = 10, k = 5\;|printf("%d %d\n", i > k, i == k)\;|printf("%d\n", 1 < i < 3)\;     /* (1 < 10) < 3 은 1 < 3 */|printf("%d %d\n", !i, !!i)\;       /* 0이 아니면 참 */|i -= k + 2\;                       /* i = i - (k + 2) */|printf("%d\n", i)\; -title=비교의 결과는 1 아니면 0 -kind=code -note=출력  1 0 / 1 / 0 1 / 3;
+키니치:C에는 참 거짓이 따로 없었다. 0이면 거짓, 0이 아니면 전부 참. 비교한 결과는 1이나 0이라는 정수다.;
+changeFigure:c076/sd_surprised.webp -right -next;
+카치나:1 < i < 3에 10을 넣었는데 참이 나와요!;
+키니치:왼쪽부터 계산하니까. 1 < 10이 1이 되고, 1 < 3은 참. 범위를 물으려면 1 < i && i < 3으로 써야 해.;
+changeFigure:c008/sd_basic.webp -left -next;
+키니치:그리고 복합 대입은 오른쪽을 통째로 묶는다. i -= k + 2는 i − k + 2가 아니라 i − (k + 2)야.;
+studyBoard:close;
+studyBoard:int a = 0, b = 5\;|int r = a && ++b\;     /* a가 거짓 → ++b 는 실행 안 함 */|printf("%d %d\n", r, b)\;|r = b \|\| ++a\;         /* b가 참 → ++a 는 실행 안 함 */|printf("%d %d\n", r, a)\; -title=단락 평가 -kind=code -note=앞에서 결과가 정해지면 뒤는 아예 계산하지 않는다;
+changeFigure:c008/sd_explain.webp -left -next;
+키니치:그리고(&&)는 앞이 거짓이면, 또는은 앞이 참이면 거기서 끝낸다. 필요 없는 일은 하지 않는 거지. 아주 마음에 드는 규칙이다.;
+changeFigure:c076/sd_thinking.webp -right -next;
+카치나:그래서 b도 a도 그대로예요. 출력은 0 5와 1 0이고요.;
+changeFigure:c008/sd_basic.webp -left -next;
+키니치:실전에서는 방패로 쓴다. i != 0 && n / i > 2처럼 쓰면 0으로 나누는 일이 생기지 않아.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+키니치:단락 평가다. 실행되지 않는 부분을 먼저 지워라.;
+studyBoard:int a = 1, b = 0, c = 3\;|int r = b++ && a++ \|\| --c\;|printf("%d %d %d %d\n", a, b, c, r)\; -title=어디까지 실행될까 -kind=code -quiz=on;
+choose:1 1 2 1:q2_right|2 1 2 1:q2_wrong|2 1 3 1:q2_wrong|1 0 2 1:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+studyBoard:int a = 1, b = 0, c = 3\;|int r = b++ && a++ \|\| --c\;|printf("%d %d %d %d\n", a, b, c, r)\; -title=어디까지 실행될까 -kind=code;
+changeFigure:c008/sd_happy.webp -left -next;
+키니치:대가 없이 얻은 답은 아니겠지. 정확하다.;
+jumpLabel:q2_end;
+label:q2_wrong;
+studyBoard:int a = 1, b = 0, c = 3\;|int r = b++ && a++ \|\| --c\;|printf("%d %d %d %d\n", a, b, c, r)\; -title=어디까지 실행될까 -kind=code;
+changeFigure:c076/sd_explain.webp -right -next;
+카치나:b++는 지금 값 0을 내놓으니까 거짓이에요. 그러면 a++는 건너뛰어요!;
+label:q2_end;
+changeFigure:c008/sd_explain.webp -left -next;
+키니치:b++가 0이라 a++는 실행되지 않는다. 앞부분이 거짓이니 --c까지 가서 2, 참이므로 r은 1이다.;
+studyBoard:close;
+
+; ===== 비트 연산자 =====
+studyBoard:unsigned char c = 0x7A\;             /* 0111 1010 */|printf("%02X\n", c & 0x0F)\;        /* 아래 4비트만 남김 */|printf("%02X\n", c \| 0x0F)\;         /* 아래 4비트를 켬 */|printf("%02X\n", c ^ 0x0F)\;      /* 아래 4비트를 뒤집음 */|printf("%02X\n", (unsigned char)~c)\; /* 모두 뒤집음 */ -title=비트 단위 연산 -kind=code -note=&는 골라내기, \|는 켜기, ^는 뒤집기;
+키니치:비트 연산은 자리마다 따로 계산한다. 원하는 자리만 1로 둔 값을 마스크라고 부르지.;
+studyBoard:unsigned char c = 0x7A\;             /* 0111 1010 */|printf("%02X\n", c & 0x0F)\;        /* 아래 4비트만 남김 */|printf("%02X\n", c \| 0x0F)\;         /* 아래 4비트를 켬 */|printf("%02X\n", c ^ 0x0F)\;      /* 아래 4비트를 뒤집음 */|printf("%02X\n", (unsigned char)~c)\; /* 모두 뒤집음 */ -title=비트 단위 연산 -kind=code -note=&는 골라내기, \|는 켜기, ^는 뒤집기 -visual=pl_w03/mask;
+키니치:&로 골라내고, 세로줄로 켜고, ^로 뒤집는다. 비트를 끄고 싶으면 뒤집은 마스크와 &를 한다.;
+changeFigure:c076/sd_basic.webp -right -next;
+카치나:&&는 전체의 참 거짓이고, &는 비트마다 따로군요. 6 && 1은 1인데 6 & 1은 0이에요!;
+studyBoard:close;
+studyBoard:int c = 5\;|printf("%d %d\n", c << 1, c << 3)\;     /* 2배, 8배 */|printf("%d %d\n", 48 >> 2, -4 >> 1)\;  /* 4로 나눔, 산술 */|int n = 0\;|for (int x = 0xB5\; x\; x >>= 1)         /* 1인 비트 세기 */|  n += x & 1\;|printf("%d\n", n)\; -title=쉬프트 -kind=code -note=unsigned는 논리 쉬프트. 음수의 >>는 대부분 산술 쉬프트;
+키니치:왼쪽으로 한 칸 밀면 2배, 오른쪽으로 한 칸은 2로 나눈 몫. 곱셈보다 싸게 먹힌다.;
+studyBoard:int c = 5\;|printf("%d %d\n", c << 1, c << 3)\;     /* 2배, 8배 */|printf("%d %d\n", 48 >> 2, -4 >> 1)\;  /* 4로 나눔, 산술 */|int n = 0\;|for (int x = 0xB5\; x\; x >>= 1)         /* 1인 비트 세기 */|  n += x & 1\;|printf("%d\n", n)\; -title=쉬프트 -kind=code -note=unsigned는 논리 쉬프트. 음수의 >>는 대부분 산술 쉬프트 -visual=pl_w03/shift;
+키니치:오른쪽으로 밀 때 빈자리가 문제야. 부호 비트로 채우면 산술, 0으로 채우면 논리 쉬프트다.;
+changeFigure:c076/sd_happy.webp -right -next;
+카치나:맨 아래 비트를 &로 확인하고 한 칸씩 밀면, 1이 몇 개인지 셀 수 있어요!;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+changeFigure:c008/sd_basic.webp -left -next;
+키니치:8비트짜리 값이다. 2진수로 적어 놓고 풀어라.;
+studyBoard:unsigned char c = 0xB6\;|int hi = c >> 4\;|int lo = c & 0x07\;|printf("%d\n", hi * 10 + lo)\; -title=마스크와 쉬프트 -kind=code -quiz=on;
+getUserInput:q3_ans -title=출력되는 값은? (숫자만) -answer=116 -right=q3_right -wrong=q3_wrong -hint=0xB6은 1011 0110입니다;
+label:q3_right;
+setVar:score=score+1;
+studyBoard:unsigned char c = 0xB6\;|int hi = c >> 4\;|int lo = c & 0x07\;|printf("%d\n", hi * 10 + lo)\; -title=마스크와 쉬프트 -kind=code;
+changeFigure:c008/sd_happy.webp -left -next;
+키니치:좋아. 위와 아래를 정확히 잘라 냈다.;
+jumpLabel:q3_end;
+label:q3_wrong;
+studyBoard:unsigned char c = 0xB6\;|int hi = c >> 4\;|int lo = c & 0x07\;|printf("%d\n", hi * 10 + lo)\; -title=마스크와 쉬프트 -kind=code;
+changeFigure:c008/sd_basic.webp -left -next;
+키니치:1011 0110을 써 놓고 위쪽 네 자리, 아래쪽 세 자리를 떼어 봐.;
+label:q3_end;
+changeFigure:c076/sd_explain.webp -right -next;
+카치나:위의 1011은 11, 아래 세 비트 110은 6이에요. 11 * 10 + 6이니까 116이에요.;
+studyBoard:close;
+
+; ===== 조건, 콤마, sizeof =====
+studyBoard:int x = 7, y = 12\;|int max = x > y ? x : y\;           /* 조건 연산자 */|int e = (x = 2, x + 3)\;       /* 콤마: 오른쪽 값을 내줌 */|printf("%d %d %d\n", max, e, x)\;|int i = 1\;|int s = (int)sizeof(i++)\;      /* 크기만 잼. 실행 안 함 */|printf("%d %d\n", s, i)\; -title=나머지 연산자들 -kind=code -note=출력  12 5 2 / 4 1;
+changeFigure:c008/sd_explain.webp -left -next;
+키니치:조건 연산자는 물음표 앞이 참이면 콜론 앞, 거짓이면 콜론 뒤의 값이다. if를 한 줄로 줄인 셈이지.;
+키니치:콤마 연산자는 왼쪽부터 차례로 계산하고 맨 오른쪽 값을 내준다. 함수 인자를 나누는 쉼표와는 다른 거야.;
+changeFigure:c076/sd_surprised.webp -right -next;
+카치나:sizeof 안의 i++는 실행되지 않았어요! i가 그대로 1이에요.;
+studyBoard:close;
+
+; ===== 유형 변환 =====
+studyBoard:int i = 10\;  double d = 3.7\;|printf("%.1f\n", i + d)\;        /* int가 double로 */|printf("%d\n", i + (int)d)\;        /* 직접 바꾸면 버림 */|printf("%d\n", -1 < 1u)\;               /* 함정! */ -title=자동 변환과 형 변환 -kind=code -note=순서: char, short → int → unsigned → long → float → double;
+키니치:서로 다른 유형이 만나면 더 큰 쪽으로 맞춘 다음 계산한다. 직접 바꾸려면 괄호 안에 유형을 적어.;
+카치나:−1이 1보다 작지 않다고요?!;
+키니치:unsigned와 만나 −1이 가장 큰 양수로 바뀐 거다. 부호 있는 것과 없는 것을 섞지 마라. 비싼 대가를 치른다.;
+studyBoard:close;
+studyBoard:순위^연산자^결합 방향|1^( )  [ ]  −>  .^왼쪽부터|2^!  ~  ++  −-  *(간접)  &(주소)  (유형)  sizeof^오른쪽부터|3^*  /  %  그다음  +  −^왼쪽부터|4^<<  >>^왼쪽부터|5^<  <=  >  >=  그다음  ==  !=^왼쪽부터|6^&  그다음  \^  그다음  \|^왼쪽부터|7^&&  그다음  \|\|^왼쪽부터|8^? :  그다음  =  +=  −= …^오른쪽부터 -title=우선순위 (높은 것부터) -kind=table -note=단항과 대입, 조건만 오른쪽부터. 나머지는 왼쪽부터;
+키니치:단항, 산술, 쉬프트, 관계, 비트, 논리, 조건, 대입. 이 흐름만 잡으면 된다.;
+changeFigure:c008/sd_basic.webp -left -next;
+키니치:가장 많이 당하는 곳이 비트다. x & 1 == 0은 x & (1 == 0)으로 묶여. 비트 연산에는 괄호를 써라.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+changeFigure:c076/sd_basic.webp -right -next;
+카치나:우선순위 문제예요! 괄호를 직접 쳐 보면 보여요.;
+studyBoard:int a = 2, b = 3, c = 4\;|printf("%d ", a + b * c % 5)\;|printf("%d ", a << b - 1)\;|printf("%d\n", a > 1 == c > b)\; -title=괄호가 없는 식 -kind=code -quiz=on;
+choose:0 8 1:q4_wrong|4 8 1:q4_right|4 15 1:q4_wrong|4 8 0:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+studyBoard:int a = 2, b = 3, c = 4\;|printf("%d ", a + b * c % 5)\;|printf("%d ", a << b - 1)\;|printf("%d\n", a > 1 == c > b)\; -title=괄호가 없는 식 -kind=code;
+changeFigure:c076/sd_happy.webp -right -next;
+카치나:완벽해요! 쉬프트보다 빼기가 먼저라는 걸 아셨네요!;
+jumpLabel:q4_end;
+label:q4_wrong;
+studyBoard:int a = 2, b = 3, c = 4\;|printf("%d ", a + b * c % 5)\;|printf("%d ", a << b - 1)\;|printf("%d\n", a > 1 == c > b)\; -title=괄호가 없는 식 -kind=code;
+changeFigure:c076/sd_flustered.webp -right -next;
+카치나:b − 1을 먼저 계산해야 해요. 2를 두 칸 밀면 8이에요!;
+label:q4_end;
+changeFigure:c008/sd_explain.webp -left -next;
+키니치:3 * 4는 12, 5로 나눈 나머지 2, 더하기 2로 4. 2 << 2는 8. 마지막은 1 == 1이라 1이다.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c008/sd_basic.webp -left -next;
+키니치:마지막. 조건 연산자가 겹쳐 있다. 오른쪽부터 묶인다.;
+studyBoard:int s = 75\;|char g = s >= 90 ? 'A' : s >= 70 ? 'B' : 'C'\;|int t = (g == 'B') * 10 + (s % 10 > 5)\;|printf("%c%d\n", g, t)\; -title=겹친 조건 연산자 -kind=code -quiz=on;
+getUserInput:q5_ans -title=출력 결과는? -answer=B10 -right=q5_right -wrong=q5_wrong -hint=75 % 10은 5이고, 5 > 5는 거짓입니다;
+label:q5_right;
+setVar:score=score+1;
+studyBoard:int s = 75\;|char g = s >= 90 ? 'A' : s >= 70 ? 'B' : 'C'\;|int t = (g == 'B') * 10 + (s % 10 > 5)\;|printf("%c%d\n", g, t)\; -title=겹친 조건 연산자 -kind=code;
+changeFigure:c008/sd_happy.webp -left -next;
+키니치:의뢰 완료. 보수는… 다음 수업이다.;
+jumpLabel:q5_end;
+label:q5_wrong;
+studyBoard:int s = 75\;|char g = s >= 90 ? 'A' : s >= 70 ? 'B' : 'C'\;|int t = (g == 'B') * 10 + (s % 10 > 5)\;|printf("%c%d\n", g, t)\; -title=겹친 조건 연산자 -kind=code;
+changeFigure:c076/sd_basic.webp -right -next;
+카치나:비교의 결과가 1이나 0이라는 걸 써서 계산하는 거예요!;
+label:q5_end;
+changeFigure:c008/sd_explain.webp -left -next;
+키니치:75는 90보다 작고 70 이상이라 'B'. 비교가 참이라 1 * 10, 뒤의 비교는 거짓이라 0. 합쳐서 B10이다.;
+studyBoard:close;
+
+; ===== 마무리 =====
+changeFigure:c008/explain.webp -left -next;
+키니치:정수 나눗셈은 버림, 증감은 위치, 논리는 단락 평가, 비트에는 괄호. 이 넷이면 손해 볼 일은 없다.;
+:아쥬가 투덜댄다. 「흥, 이 몸은 처음부터 다 알고 있었다!」;
+changeFigure:c008/basic.webp -left -next;
+키니치:퀴즈는 5문제 중에 {score}문제. 다음은 갈림길과 되풀이, 제어 구조다. 틀라로칸 쪽에서 기다린다고 하더군.;
+setVar:lesson_pl_w03=score -global;
+end;

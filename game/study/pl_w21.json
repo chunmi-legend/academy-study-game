@@ -1,0 +1,270 @@
+{
+  "lessonId": "pl_w21",
+  "regionId": "r02",
+  "title": "21주차 추상 클래스와 인터페이스",
+  "summary": [
+    {
+      "id": "pl21-note-1",
+      "topic": "추상 클래스",
+      "points": [
+        "추상 메서드가 있는 클래스는 {{abstract}}로 선언해야 하고 {{객체를 만들 수 없다}}.",
+        "추상 메서드를 모두 채우지 않은 자식 클래스는 {{추상 클래스}}여야 한다.",
+        "추상 클래스는 필드와 {{생성자}}를 가질 수 있다."
+      ],
+      "examKeywords": [
+        "abstract",
+        "추상 메서드",
+        "템플릿"
+      ]
+    },
+    {
+      "id": "pl21-note-2",
+      "topic": "인터페이스",
+      "points": [
+        "인터페이스의 메서드는 저절로 {{public abstract}}, 변수는 저절로 {{public static final}}이다.",
+        "클래스는 하나만 상속하지만 인터페이스는 {{여러 개}} 구현할 수 있다.",
+        "인터페이스의 메서드를 구현할 때는 {{public}}을 적어야 한다.",
+        "몸체가 있는 메서드를 인터페이스에 두려면 {{default}}를 붙인다."
+      ],
+      "examKeywords": [
+        "implements",
+        "상수",
+        "default"
+      ]
+    },
+    {
+      "id": "pl21-note-3",
+      "topic": "인터페이스에 기대기",
+      "points": [
+        "구체적인 클래스 대신 {{인터페이스}} 유형의 필드를 두면 구현을 갈아 끼울 수 있다.",
+        "행동을 객체로 만들어 바꾸어 끼우는 설계를 {{전략 패턴}}이라고 한다."
+      ],
+      "examKeywords": [
+        "전략 패턴",
+        "결합도"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pl21-q01",
+      "type": "short",
+      "topic": "default 메서드",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "AbcAb",
+      "acceptedAnswers": [
+        "AbcAb"
+      ],
+      "hint": "default 메서드 안의 g도 실제 객체의 것입니다.",
+      "explanation": "x.f()는 \"A\" + C의 g인 \"bc\", B의 f()는 \"A\" + \"b\"입니다.",
+      "keywords": [
+        "default",
+        "동적 바인딩"
+      ],
+      "calc": true,
+      "code": "interface A {\n  default String f() { return \"A\" + g(); } String g();\n}\nclass B implements A { public String g() { return \"b\"; } }\nclass C extends B {\n  public String g() { return super.g() + \"c\"; }\n}\n// main 안에서\nA x = new C();\nSystem.out.println(x.f() + new B().f());"
+    },
+    {
+      "id": "pl21-q02",
+      "type": "short",
+      "topic": "추상 메서드로 조건 바꾸기",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "13",
+      "acceptedAnswers": [
+        "13"
+      ],
+      "hint": "c는 0으로 돌아가지 않습니다.",
+      "explanation": "첫 호출에서 1 + 3 = 4, 두 번째에서 1 + 3 + 5 = 9를 더해 13입니다.",
+      "keywords": [
+        "템플릿 메서드",
+        "필드의 수명"
+      ],
+      "calc": true,
+      "code": "abstract class M {\n  private int c = 0;\n  int go(int n) {\n    for (int i = 1; i <= n; i++) if (ok(i)) c += i;\n    return c;\n  }\n  protected abstract boolean ok(int i);\n}\nclass Odd extends M {\n  protected boolean ok(int i) { return i % 2 == 1; }\n}\n// main 안에서\nM m = new Odd();\nm.go(3);\nSystem.out.println(m.go(5));"
+    },
+    {
+      "id": "pl21-q03",
+      "type": "short",
+      "topic": "인터페이스의 키워드",
+      "prompt": "[기입형] 클래스가 인터페이스를 구현한다고 적을 때 쓰는 예약어를 쓰시오.",
+      "canonicalAnswer": "implements",
+      "acceptedAnswers": [
+        "implements"
+      ],
+      "hint": "상속의 extends와 짝을 이룹니다.",
+      "explanation": "여러 인터페이스는 쉼표로 이어 적습니다.",
+      "keywords": [
+        "implements"
+      ]
+    },
+    {
+      "id": "pl21-q04",
+      "type": "choice",
+      "topic": "인터페이스의 변수",
+      "prompt": "interface I { int N = 3; } 에서 N에 대한 설명으로 옳은 것은?",
+      "options": [
+        "구현한 객체마다 하나씩 있다",
+        "구현한 클래스에서 값을 바꿀 수 있다",
+        "I.N으로 쓸 수 있는 상수이다",
+        "private이다"
+      ],
+      "answerIndex": 2,
+      "explanation": "인터페이스의 변수는 public static final입니다.",
+      "keywords": [
+        "상수"
+      ]
+    },
+    {
+      "id": "pl21-q05",
+      "type": "choice",
+      "topic": "인스턴스",
+      "prompt": "추상 클래스 A와 인터페이스 I에 대해 옳은 문장은?",
+      "options": [
+        "new A()로 객체를 만들 수 있다",
+        "I 유형의 변수로 I를 구현한 객체를 가리킬 수 있다",
+        "I는 생성자를 가질 수 있다",
+        "한 클래스가 A와 또 다른 추상 클래스를 함께 상속할 수 있다"
+      ],
+      "answerIndex": 1,
+      "explanation": "객체는 만들 수 없지만 참조 변수의 유형으로는 쓸 수 있습니다.",
+      "keywords": [
+        "참조의 유형"
+      ]
+    },
+    {
+      "id": "pl21-q06",
+      "type": "essay",
+      "topic": "추상 클래스와 인터페이스",
+      "prompt": "[서술형] 추상 클래스와 인터페이스의 차이를 필드, 상속(구현)할 수 있는 개수의 측면에서 쓰고, 각각 어울리는 상황을 설명하시오.",
+      "modelAnswer": "추상 클래스는 일반 필드와 생성자를 가질 수 있고 하나만 상속할 수 있다. 인터페이스는 상수만 가질 수 있고 여러 개를 구현할 수 있다. 서로 비슷한 클래스들의 공통된 상태와 동작을 모아 물려줄 때는 추상 클래스가, 관계없는 클래스들에 같은 능력을 약속하게 할 때는 인터페이스가 어울린다.",
+      "rubric": [
+        "추상 클래스는 일반 필드",
+        "인터페이스는 상수",
+        "하나와 여러 개",
+        "어울리는 상황"
+      ],
+      "passCount": 3,
+      "explanation": "is-a와 can-do로 구분할 수 있습니다.",
+      "keywords": [
+        "단일 상속",
+        "다중 구현"
+      ]
+    },
+    {
+      "id": "pl21-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "인터페이스와 추상 클래스",
+      "prompt": "다음은 Java 프로그램이다. <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "interface Step {\n    int BASE = 3;\n    int go(int x);\n    default int run(int x) { return go(go(x)) + BASE; }\n}\nabstract class Half implements Step {\n    int cnt = 0;\n    public int go(int x) { cnt++; return cut(x); }\n    abstract int cut(int x);\n}\nclass Third extends Half {\n    int cut(int x) { return x / 3; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Third t = new Third();\n        Step s = t;\n        System.out.println(s.run(50) + s.run(9) + \" \" + t.cnt);\n    }\n}"
+        }
+      ],
+      "todo": [
+        "출력되는 첫 번째 값을 쓸 것.",
+        "출력되는 두 번째 값을 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "첫 번째 값",
+              "a": [
+                "12"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "두 번째 값",
+              "a": [
+                "4"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "50 → 16 → 5에 3을 더해 8, 9 → 3 → 1에 3을 더해 4이므로 12입니다. go는 모두 네 번 불립니다.",
+      "keywords": [
+        "default 메서드",
+        "추상 메서드"
+      ]
+    },
+    {
+      "id": "pl21-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "전략 패턴",
+      "prompt": "다음은 할인 방법을 바꿀 수 있는 장바구니의 Java 프로그램이다. <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "interface Discount { ( ㉠ ); }\nclass Rate implements Discount {\n    private int r;\n    Rate(int r) { this.r = r; }\n    public int apply(int price) { return price - price * r / 100; }\n}\nclass Fixed implements Discount {\n    public int apply(int price) { return Math.max(0, price - 300); }\n}\nclass Cart {\n    private Discount d;\n    private int sum = 0;\n    Cart(Discount d) { this.d = d; }\n    void setDiscount(Discount d) { this.d = d; }\n    void add(int price) { sum += ( ㉡ ); }\n    int getSum() { return sum; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Cart c = new Cart(new Rate(10));\n        c.add(1000);\n        c.setDiscount(new Fixed());\n        c.add(1000);\n        c.add(200);\n        System.out.println(c.getSum());\n    }\n}"
+        }
+      ],
+      "todo": [
+        "두 클래스가 구현하는 메서드에 맞게 ㉠에 들어갈 메서드 선언을 쓸 것.",
+        "현재의 할인 방법을 적용한 값을 더하도록 ㉡에 들어갈 식을 쓸 것.",
+        "프로그램의 출력 결과를 쓸 것.",
+        "새로운 할인 방법을 추가할 때 이 설계가 좋은 점을 Cart 클래스와 관련지어 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "int apply(int price)",
+                "public int apply(int price)",
+                "public abstract int apply(int price)",
+                "abstract int apply(int price)"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉡",
+              "a": [
+                "d.apply(price)",
+                "this.d.apply(price)"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "출력",
+              "a": [
+                "1600"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "설계의 좋은 점",
+          "model": "Discount를 구현한 새 클래스만 만들어 넣으면 되고, Cart는 인터페이스에만 의존하므로 코드를 고치지 않아도 된다.",
+          "rubric": [
+            "Cart를 고치지 않고 Discount를 구현한 클래스만 추가하면 된다고 썼다"
+          ]
+        }
+      ],
+      "explanation": "900 + 700 + 0 = 1600입니다. 행동을 인터페이스로 떼어 내어 갈아 끼우는 전략 패턴입니다.",
+      "keywords": [
+        "전략 패턴",
+        "개방-폐쇄 원칙"
+      ]
+    }
+  ]
+}

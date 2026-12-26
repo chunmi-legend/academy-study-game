@@ -1,0 +1,277 @@
+{
+  "lessonId": "pl_w13",
+  "regionId": "r02",
+  "title": "13주차 리스트, 튜플, 딕셔너리와 변수의 참조",
+  "summary": [
+    {
+      "id": "pl13-note-1",
+      "topic": "리스트와 튜플",
+      "points": [
+        "리스트는 {{바꿀 수 있고}}(mutable), 튜플과 문자열은 {{바꿀 수 없다}}(immutable).",
+        "append는 통째로 {{한 원소}}를, extend는 {{풀어서}} 여러 원소를 덧붙인다.",
+        "remove는 {{값}}으로, del과 pop은 {{번호}}로 지운다.",
+        "sort()는 제자리에서 정렬하고 {{None}}을 돌려준다.",
+        "원소가 하나인 튜플은 {{(1,)}}처럼 쉼표를 찍는다."
+      ],
+      "examKeywords": [
+        "append",
+        "extend",
+        "pop",
+        "변경 가능성"
+      ]
+    },
+    {
+      "id": "pl13-note-2",
+      "topic": "딕셔너리",
+      "points": [
+        "딕셔너리의 key에는 {{바꿀 수 없는}} 값만 쓸 수 있다.",
+        "in은 {{key}}가 있는지 검사한다.",
+        "d.get(k, 0)은 k가 없을 때 {{0}}을 돌려준다."
+      ],
+      "examKeywords": [
+        "key",
+        "value",
+        "get"
+      ]
+    },
+    {
+      "id": "pl13-note-3",
+      "topic": "변수와 참조",
+      "points": [
+        "b = a는 같은 객체를 {{함께 가리키게}} 하는 것이고, b = a[:]는 {{새 리스트}}를 만든다.",
+        "{{==}}는 값이 같은지, {{is}}는 같은 객체인지를 비교한다.",
+        "a[:]는 안쪽 리스트를 공유하므로 {{얕은 복사}}이다."
+      ],
+      "examKeywords": [
+        "is",
+        "얕은 복사"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pl13-q01",
+      "type": "short",
+      "topic": "sort와 sorted",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "313",
+      "acceptedAnswers": [
+        "313"
+      ],
+      "hint": "c는 a와 같은 리스트입니다.",
+      "explanation": "a는 [3, 2, 1]로 바뀌고 b는 새 리스트 [1, 2, 3]이므로 300 + 10 + 3 = 313입니다.",
+      "keywords": [
+        "참조",
+        "제자리 정렬"
+      ],
+      "calc": true,
+      "code": "a = [3, 1, 2]\nb = sorted(a)\nc = a\nc.sort(reverse=True)\nprint(a[0] * 100 + b[0] * 10 + len(c))"
+    },
+    {
+      "id": "pl13-q02",
+      "type": "short",
+      "topic": "딕셔너리의 참조",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "2 2 3",
+      "acceptedAnswers": [
+        "2 2 3"
+      ],
+      "hint": "d와 e는 같은 딕셔너리입니다.",
+      "explanation": "z에 3을 넣고, y를 꺼내 지우며 그 값 2를 x에 넣으므로 x와 z만 남습니다.",
+      "keywords": [
+        "pop",
+        "참조"
+      ],
+      "calc": true,
+      "code": "d = {\"x\": 1, \"y\": 2}\ne = d\ne[\"z\"] = d[\"x\"] + d[\"y\"]\nd[\"x\"] = e.pop(\"y\")\nprint(len(d), d[\"x\"], e[\"z\"])"
+    },
+    {
+      "id": "pl13-q03",
+      "type": "short",
+      "topic": "튜플 안의 리스트",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "(1, [5, 3, 4])",
+      "acceptedAnswers": [
+        "(1, [5, 3, 4])"
+      ],
+      "hint": "튜플이 가리키는 리스트의 내용은 바뀔 수 있습니다.",
+      "explanation": "튜플의 칸은 못 바꾸지만 그 칸이 가리키는 리스트는 바꿀 수 있습니다. 1 + 4 = 5가 들어갑니다.",
+      "keywords": [
+        "변경 불가능의 뜻"
+      ],
+      "code": "t = (1, [2, 3])\nt[1].append(4)\nx, y = t\ny[0] = x + y[2]\nprint(t)"
+    },
+    {
+      "id": "pl13-q04",
+      "type": "choice",
+      "topic": "딕셔너리의 key",
+      "prompt": "딕셔너리의 key로 쓸 수 없는 것은?",
+      "options": [
+        "3",
+        "\"a\"",
+        "(1, 2)",
+        "[1, 2]"
+      ],
+      "answerIndex": 3,
+      "explanation": "리스트는 바뀔 수 있어 key로 쓸 수 없습니다.",
+      "keywords": [
+        "변경 가능성"
+      ]
+    },
+    {
+      "id": "pl13-q05",
+      "type": "choice",
+      "topic": "거짓인 값",
+      "prompt": "조건식에서 참으로 판단되는 것은?",
+      "options": [
+        "[]",
+        "None",
+        "\"0\"",
+        "0.0"
+      ],
+      "answerIndex": 2,
+      "explanation": "\"0\"은 비어 있지 않은 문자열이므로 참입니다.",
+      "keywords": [
+        "자료형의 참과 거짓"
+      ]
+    },
+    {
+      "id": "pl13-q06",
+      "type": "essay",
+      "topic": "참조와 복사",
+      "prompt": "[서술형] a = [1, 2]일 때 b = a와 b = a[:]의 차이를 a.append(3)을 실행한 뒤의 b를 들어 설명하시오.",
+      "modelAnswer": "b = a이면 두 변수가 같은 리스트 객체를 가리키므로 a.append(3)을 하면 b도 [1, 2, 3]으로 보인다. b = a[:]이면 원소를 복사한 새 리스트를 가리키므로 a를 바꾸어도 b는 [1, 2] 그대로이다.",
+      "rubric": [
+        "b = a는 같은 객체를 가리킴",
+        "b도 [1, 2, 3]",
+        "a[:]는 새 리스트",
+        "b는 [1, 2] 그대로"
+      ],
+      "passCount": 3,
+      "explanation": "is로 비교하면 앞은 True, 뒤는 False입니다.",
+      "keywords": [
+        "객체",
+        "참조",
+        "복사"
+      ]
+    },
+    {
+      "id": "pl13-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "리스트의 참조와 복사",
+      "prompt": "다음은 파이썬 3 프로그램이다. <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "a = [1, 2, 3]\nb = [a, a[:]]\na[0] = 7\na = a + [4]\na[1] = 8\nb[1].append(9)\nprint(b[0])\nprint(b[1], len(a))"
+        }
+      ],
+      "todo": [
+        "첫째 줄의 출력 결과를 쓸 것.",
+        "둘째 줄의 출력 결과를 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "첫째 줄",
+              "a": [
+                "[7, 2, 3]"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "둘째 줄",
+              "a": [
+                "[1, 2, 3, 9] 4"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "b[0]은 a와 같은 리스트라 7이 보입니다. a = a + [4]는 새 리스트를 만들므로 그 뒤의 a[1] = 8은 b[0]과 상관없습니다. b[1]은 처음에 복사한 별개의 리스트입니다.",
+      "keywords": [
+        "참조",
+        "얕은 복사"
+      ]
+    },
+    {
+      "id": "pl13-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "딕셔너리로 묶기",
+      "prompt": "다음은 학생을 등급별로 묶는 파이썬 3 프로그램이다. <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "data = [(\"kim\", \"A\"), (\"lee\", \"B\"), (\"park\", \"A\"), (\"choi\", \"C\")]\ngroup = {}\nfor name, g in data:\n    if ( ㉠ ):\n        group[g] = []\n    group[g].( ㉡ )\n\nbest = max(group, key=lambda k: len(group[k]))\nprint(best, group[best])\nprint(len(group), \"kim\" in group)"
+        }
+      ],
+      "todo": [
+        "등급 g가 처음 나왔을 때만 참이 되도록 ㉠에 들어갈 조건식을 쓸 것.",
+        "이름을 해당 등급의 리스트에 덧붙이도록 ㉡에 들어갈 메서드 호출을 쓸 것.",
+        "둘째 줄에 출력되는 두 값을 순서대로 쓸 것.",
+        "등급별 이름을 저장하는 데 값으로는 리스트를 쓸 수 있지만 key로는 리스트를 쓸 수 없는 이유를 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "g not in group",
+                "not g in group",
+                "not (g in group)",
+                "g not in group.keys()",
+                "group.get(g) == None",
+                "group.get(g) is None"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉡",
+              "a": [
+                "append(name)"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "둘째 줄",
+              "a": [
+                "3 False",
+                "3, False"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "key로 쓸 수 없는 이유",
+          "model": "리스트는 내용을 바꿀 수 있는(mutable) 자료형이라 해시 값이 일정하지 않으므로 key가 될 수 없다. 값에는 그런 제한이 없다.",
+          "rubric": [
+            "리스트가 변경 가능한 자료형이라 key(해시)로 쓸 수 없다고 썼다"
+          ]
+        }
+      ],
+      "explanation": "in은 값이 아니라 key가 있는지를 검사하므로 \"kim\" in group은 False입니다.",
+      "keywords": [
+        "딕셔너리의 key",
+        "변경 가능성"
+      ]
+    }
+  ]
+}

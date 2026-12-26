@@ -1,0 +1,192 @@
+; 프로그래밍 8주차 - 배열과 문자열 (Turbo C 정복 Ⅷ장, 교재 121~134쪽)
+; 지역: r02 나타 (프로그래밍) / 수업 id: pl_w08
+; 등장인물: c082 얀사, c083 바레사
+setVar:score=0;
+changeBg:r02.webp -next;
+:쿵, 쿵. 땅이 울린다. 테테오칸의 훈련장에서 두 사람이 바위를 번쩍 들어 올리고 있다.;
+changeFigure:c082/happy.webp -left -next;
+얀사:좋아, 신입생 왔다! 난 얀사, 테테오칸의 코치야! 오늘은 반복 훈련으로 배열 근육을 만든다. 자세 잡고!;
+changeFigure:c083/basic.webp -right -next;
+바레사:아, 안녕하세요… 바레사예요. 과수원에서 과일을 상자에 담다가 왔어요. 배열이 과일 상자랑 닮았다고 하셔서요…;
+changeFigure:c082/explain.webp -left -next;
+얀사:맞아! 같은 종류를 줄 세워서 번호를 붙인 것, 그게 배열이야. 번호는 언제나 0번부터. 하나, 둘이 아니라 영, 하나!;
+
+; ===== 배열의 선언과 초기화 =====
+studyBoard:int a[5] = \{3, 1, 4\}\;           /* 3 1 4 0 0 */|int b[] = \{2, 7, 1, 8\}\;         /* 크기는 4 */|char c[] = "Test"\;              /* 널까지 5칸 */|int n = sizeof(b) / sizeof(b[0])\;|printf("%d %d %d\n", a[2], a[4], n)\;|printf("%d\n", (int)sizeof(c))\; -title=배열 만들기 -kind=code -note=원소가 모자라면 나머지는 0, 크기를 비우면 원소 수로 정해짐;
+changeFigure:c082/sd_explain.webp -left -next;
+얀사:int a[5]면 a[0]부터 a[4]까지 다섯 칸! a[5]는 없어! 넘어가도 컴파일러가 안 막아 주니까 네가 지켜야 해!;
+changeFigure:c083/sd_thinking.webp -right -next;
+바레사:일부만 채우면 남은 칸은 0이 되는군요. 아예 안 채우면 쓰레기 값이고요.;
+얀사:그리고 전체 크기를 한 칸 크기로 나누면 칸의 수! 이 공식은 몸에 새겨 둬!;
+studyBoard:close;
+
+; ===== 배열과 포인터 =====
+studyBoard:int a[4] = \{5, 8, 2, 9\}\;|int *p = a\;                      /* &a[0] */|printf("%d %d\n", a[2], *(a + 2))\;|printf("%d %d\n", p[3], *p + 3)\;|p++\;        /* 포인터는 움직일 수 있음 */|printf("%d %d\n", *p, p[1])\; -title=배열 이름은 첫 원소의 주소 -kind=code -note=a[i]와 *(a + i)는 같다. 하지만 a는 상수라 a++는 안 됨;
+얀사:배열 이름을 쓰면 첫 원소의 주소가 나온다! 그래서 포인터처럼 더하고, 포인터에도 대괄호를 쓸 수 있지!;
+studyBoard:int a[4] = \{5, 8, 2, 9\}\;|int *p = a\;                      /* &a[0] */|printf("%d %d\n", a[2], *(a + 2))\;|printf("%d %d\n", p[3], *p + 3)\;|p++\;        /* 포인터는 움직일 수 있음 */|printf("%d %d\n", *p, p[1])\; -title=배열 이름은 첫 원소의 주소 -kind=code -note=a[i]와 *(a + i)는 같다. 하지만 a는 상수라 a++는 안 됨 -visual=pl_w08/arr;
+changeFigure:c083/sd_basic.webp -right -next;
+바레사:p를 한 칸 옮기면 p[1]은 a[2]가 돼요. 기준이 되는 상자가 바뀐 거네요.;
+changeFigure:c082/sd_basic.webp -left -next;
+얀사:*p + 3과 *(p + 3)도 달라! 앞은 값에 3, 뒤는 주소에 3! 괄호 하나에 승패가 갈린다!;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+얀사:첫 세트 간다! 상자 번호를 손가락으로 짚어!;
+studyBoard:int a[] = \{4, 7, 1, 6, 3\}\;|int *p = a + 2\;|printf("%d\n", p[-1] * 10 + *(p + 1) - *p)\; -title=배열과 포인터 -kind=code -quiz=on;
+getUserInput:q1_ans -title=출력되는 값은? (숫자만) -answer=75 -right=q1_right -wrong=q1_wrong -hint=p는 a[2]를 가리키고 p[−1]은 a[1]입니다;
+label:q1_right;
+setVar:score=score+1;
+studyBoard:int a[] = \{4, 7, 1, 6, 3\}\;|int *p = a + 2\;|printf("%d\n", p[-1] * 10 + *(p + 1) - *p)\; -title=배열과 포인터 -kind=code;
+changeFigure:c082/sd_happy.webp -left -next;
+얀사:깔끔한 자세! 한 세트 더 갈 수 있겠는데!;
+jumpLabel:q1_end;
+label:q1_wrong;
+studyBoard:int a[] = \{4, 7, 1, 6, 3\}\;|int *p = a + 2\;|printf("%d\n", p[-1] * 10 + *(p + 1) - *p)\; -title=배열과 포인터 -kind=code;
+changeFigure:c082/sd_basic.webp -left -next;
+얀사:기준은 a[2]! 거기서 뒤로 한 칸, 앞으로 한 칸!;
+label:q1_end;
+changeFigure:c083/sd_explain.webp -right -next;
+바레사:p[−1]은 a[1]이라 7, *(p + 1)은 a[3]이라 6, *p는 1이에요. 70 + 6 − 1은 75예요.;
+studyBoard:close;
+
+; ===== 배열을 함수에 넘기기 =====
+studyBoard:int total(int x[], int n) \{      /* 크기를 따로 받음 */|  int s = 0\;|  for (int i = 0\; i < n\; i++) s += x[i]\;|  x[0] = 100\;                    /* 원본이 바뀜! */|  return s\;|\}|int main(void) \{|  int a[4] = \{1, 2, 3, 4\}\;|  int s = total(a, 4)\;|  printf("%d %d\n", s, a[0])\;|  return 0\;|\} -title=배열을 넘기면 주소가 간다 -kind=code -note=형식 인자 int x[5], int x[], int *x는 모두 같은 뜻(포인터);
+changeFigure:c082/sd_explain.webp -left -next;
+얀사:배열은 통째로 복사되지 않아! 첫 칸의 주소만 넘어가지. 그래서 함수 안에서 바꾸면 원본도 바뀐다!;
+changeFigure:c083/sd_thinking.webp -right -next;
+바레사:상자를 통째로 옮기면 무거우니까… 창고 위치만 알려 주는 거네요.;
+changeFigure:c082/sd_basic.webp -left -next;
+얀사:함수 안에서 sizeof(x)를 재면 배열이 아니라 포인터의 크기가 나와! 그래서 개수 n은 꼭 따로 넘겨!;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+얀사:두 번째 세트! 어디가 바뀌는지 끝까지 따라가!;
+studyBoard:void f(int *x, int n) \{|  for (int i = 1\; i < n\; i++)|    x[i] += x[i - 1]\;|\}|int main(void) \{|  int a[5] = \{1, 2, 3, 4, 5\}\;|  f(a, 4)\;|  printf("%d %d\n", a[3], a[4])\;|  return 0\;|\} -title=함수 안의 배열 -kind=code -quiz=on;
+choose:7 5:q2_wrong|10 15:q2_wrong|4 5:q2_wrong|10 5:q2_right;
+label:q2_right;
+setVar:score=score+1;
+studyBoard:void f(int *x, int n) \{|  for (int i = 1\; i < n\; i++)|    x[i] += x[i - 1]\;|\}|int main(void) \{|  int a[5] = \{1, 2, 3, 4, 5\}\;|  f(a, 4)\;|  printf("%d %d\n", a[3], a[4])\;|  return 0\;|\} -title=함수 안의 배열 -kind=code;
+changeFigure:c082/sd_happy.webp -left -next;
+얀사:훌륭해! 네 칸까지만 돈다는 걸 놓치지 않았어!;
+jumpLabel:q2_end;
+label:q2_wrong;
+studyBoard:void f(int *x, int n) \{|  for (int i = 1\; i < n\; i++)|    x[i] += x[i - 1]\;|\}|int main(void) \{|  int a[5] = \{1, 2, 3, 4, 5\}\;|  f(a, 4)\;|  printf("%d %d\n", a[3], a[4])\;|  return 0\;|\} -title=함수 안의 배열 -kind=code;
+changeFigure:c083/sd_basic.webp -right -next;
+바레사:a[1]은 3, a[2]는 6… 앞의 상자가 이미 바뀐 다음이에요.;
+label:q2_end;
+changeFigure:c082/sd_explain.webp -left -next;
+얀사:1, 3, 6, 10으로 쌓이는 누적합! n이 4라서 마지막 a[4]는 손대지 않아 5 그대로!;
+studyBoard:close;
+
+; ===== 정렬 =====
+studyBoard:int a[] = \{5, 2, 8, 1\}, n = 4, t\;|for (int i = 0\; i < n - 1\; i++)|  for (int j = i + 1\; j < n\; j++)|    if (a[i] > a[j]) \{|      t = a[i]\;  a[i] = a[j]\;  a[j] = t\;|    \}|for (int i = 0\; i < n\; i++) printf("%d ", a[i])\; -title=교재의 정렬 -kind=code -note=교재는 버블 정렬이라 부르지만, 앞 칸을 뒤의 칸들과 바꾸는 교환(선택) 정렬 꼴;
+얀사:첫 칸을 기준으로 뒤에 있는 전부와 겨뤄서 작은 쪽을 앞으로! 한 바퀴 돌면 가장 작은 값이 맨 앞에 선다!;
+studyBoard:int a[] = \{5, 2, 8, 1\}, n = 4, t\;|for (int i = 0\; i < n - 1\; i++)|  for (int j = i + 1\; j < n\; j++)|    if (a[i] > a[j]) \{|      t = a[i]\;  a[i] = a[j]\;  a[j] = t\;|    \}|for (int i = 0\; i < n\; i++) printf("%d ", a[i])\; -title=교재의 정렬 -kind=code -note=교재는 버블 정렬이라 부르지만, 앞 칸을 뒤의 칸들과 바꾸는 교환(선택) 정렬 꼴 -visual=pl_w08/sort;
+changeFigure:c083/sd_explain.webp -right -next;
+바레사:비교는 3 + 2 + 1로 여섯 번이에요. n개면 n(n − 1) / 2번이고요.;
+changeFigure:c082/sd_basic.webp -left -next;
+얀사:진짜 버블 정렬은 옆에 있는 둘, a[j]와 a[j + 1]을 비교해. 이름보다 코드를 봐라! 시험은 코드로 묻는다!;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+얀사:이번엔 진짜 버블 정렬이다! 옆 사람끼리만 바꾼다! 딱 한 바퀴만!;
+studyBoard:int a[] = \{6, 3, 8, 2, 5\}, t\;|for (int j = 0\; j < 4\; j++)|  if (a[j] > a[j + 1]) \{|    t = a[j]\;|    a[j] = a[j + 1]\;|    a[j + 1] = t\;|  \}|for (int j = 0\; j < 5\; j++)|  printf("%d", a[j])\; -title=버블 정렬 한 바퀴 -kind=code -quiz=on;
+choose:23568:q3_wrong|36258:q3_right|36825:q3_wrong|26835:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+studyBoard:int a[] = \{6, 3, 8, 2, 5\}, t\;|for (int j = 0\; j < 4\; j++)|  if (a[j] > a[j + 1]) \{|    t = a[j]\;|    a[j] = a[j + 1]\;|    a[j + 1] = t\;|  \}|for (int j = 0\; j < 5\; j++)|  printf("%d", a[j])\; -title=버블 정렬 한 바퀴 -kind=code;
+changeFigure:c082/sd_happy.webp -left -next;
+얀사:완벽! 가장 무거운 8이 맨 뒤로 갔어!;
+jumpLabel:q3_end;
+label:q3_wrong;
+studyBoard:int a[] = \{6, 3, 8, 2, 5\}, t\;|for (int j = 0\; j < 4\; j++)|  if (a[j] > a[j + 1]) \{|    t = a[j]\;|    a[j] = a[j + 1]\;|    a[j + 1] = t\;|  \}|for (int j = 0\; j < 5\; j++)|  printf("%d", a[j])\; -title=버블 정렬 한 바퀴 -kind=code;
+changeFigure:c082/sd_basic.webp -left -next;
+얀사:숨 고르고! 6과 3부터 바꾸고, 바뀐 상태에서 다음 칸으로!;
+label:q3_end;
+changeFigure:c083/sd_explain.webp -right -next;
+바레사:6과 3을 바꾸고, 6과 8은 그대로, 8과 2를 바꾸고, 8과 5를 바꿔요. 3 6 2 5 8이에요.;
+studyBoard:close;
+
+; ===== 문자열 =====
+studyBoard:char a[] = "mango"\;          /* 복사본. 고칠 수 있음 */|char *p = "papaya"\;          /* 상수를 가리킴 */|a[0] = 'M'\;|printf("%s %s %c\n", a, p + 2, *(p + 1))\;|a[3] = '\0'\;                 /* 여기서 끝난 것으로 봄 */|printf("%s %d\n", a, (int)strlen(a))\; -title=문자열은 널로 끝나는 char 배열 -kind=code -note=배열로 받으면 고칠 수 있고, 포인터로 받은 문자열 상수는 고치면 안 됨;
+changeFigure:c083/sd_happy.webp -right -next;
+바레사:망고랑 파파야예요! …아, 죄송해요. 배가 조금 고파서요.;
+changeFigure:c082/sd_explain.webp -left -next;
+얀사:%s는 받은 주소부터 널 문자를 만날 때까지 찍는다! p + 2를 주면 앞의 두 글자를 건너뛰지. 널을 가운데 심으면 거기서 끊겨!;
+changeFigure:c082/sd_basic.webp -left -next;
+얀사:p = "kiwi"처럼 포인터에는 다른 문자열을 넣을 수 있지만, 배열 a = "kiwi"는 안 돼! 배열에는 strcpy를 써야 해!;
+studyBoard:close;
+studyBoard:char s[] = "hi", d[10]\;|char *p = s, *q = d\;|while (*q++ = *p++)\;         /* 널까지 옮기고 멈춤 */|printf("%s %d\n", d, d == s)\;|printf("%d %d\n", strcmp(d, s), strcmp("abc", "abd") < 0)\; -title=한 줄로 끝내는 문자열 복사 -kind=code -note=비교는 ==가 아니라 strcmp. 같으면 0, 앞서면 음수, 뒤면 양수;
+changeFigure:c082/sd_explain.webp -left -next;
+얀사:옮긴 글자가 곧 조건! 널을 옮긴 순간 0이 되어 멈춘다. 교재에 나오는 유명한 한 줄이야!;
+studyBoard:char s[] = "hi", d[10]\;|char *p = s, *q = d\;|while (*q++ = *p++)\;         /* 널까지 옮기고 멈춤 */|printf("%s %d\n", d, d == s)\;|printf("%d %d\n", strcmp(d, s), strcmp("abc", "abd") < 0)\; -title=한 줄로 끝내는 문자열 복사 -kind=code -note=비교는 ==가 아니라 strcmp. 같으면 0, 앞서면 음수, 뒤면 양수 -visual=pl_w08/copy;
+changeFigure:c083/sd_thinking.webp -right -next;
+바레사:d == s는 내용이 아니라 주소를 비교해서 0이에요. 같은 사과라도 다른 상자에 있는 거니까요.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+changeFigure:c083/sd_basic.webp -right -next;
+바레사:문자열 문제예요… 글자를 하나씩 세면 돼요. 과일 세는 것처럼요.;
+studyBoard:char s[] = "natlan"\;|char *p = s, *q = s + strlen(s) - 1, t\;|while (p < q) \{|  t = *p\;|  *p++ = *q\;|  *q-- = t\;|\}|s[4] = '\0'\;|printf("%s\n", s)\; -title=문자열 뒤집기 -kind=code -quiz=on;
+getUserInput:q4_ans -title=출력 결과는? -answer=nalt -right=q4_right -wrong=q4_wrong -hint=뒤집으면 naltan입니다;
+label:q4_right;
+setVar:score=score+1;
+studyBoard:char s[] = "natlan"\;|char *p = s, *q = s + strlen(s) - 1, t\;|while (p < q) \{|  t = *p\;|  *p++ = *q\;|  *q-- = t\;|\}|s[4] = '\0'\;|printf("%s\n", s)\; -title=문자열 뒤집기 -kind=code;
+changeFigure:c083/sd_happy.webp -right -next;
+바레사:맞았어요! 저, 저도 힘이 나요!;
+jumpLabel:q4_end;
+label:q4_wrong;
+studyBoard:char s[] = "natlan"\;|char *p = s, *q = s + strlen(s) - 1, t\;|while (p < q) \{|  t = *p\;|  *p++ = *q\;|  *q-- = t\;|\}|s[4] = '\0'\;|printf("%s\n", s)\; -title=문자열 뒤집기 -kind=code;
+changeFigure:c083/sd_basic.webp -right -next;
+바레사:끝에서부터 한 글자씩 바꾸면 naltan이 돼요. 거기서 네 글자까지만이에요.;
+label:q4_end;
+changeFigure:c082/sd_explain.webp -left -next;
+얀사:natlan을 뒤집으면 naltan! 5번째 칸에 널을 넣었으니 nalt까지만 출력된다!;
+studyBoard:close;
+
+; ===== 빈도수 세기 =====
+studyBoard:int f[10] = \{0\}\;|int d[] = \{71, 85, 78, 92, 88, 74, 70\}\;|for (int i = 0\; i < 7\; i++)|  f[d[i] / 10]++\;             /* 70점대는 7번 칸 */|for (int i = 7\; i < 10\; i++)|  printf("%d0: %d\n", i, f[i])\; -title=배열을 셈판으로 쓰기 -kind=code -note=값을 칸 번호로 바꾸는 것이 핵심. 문자는 c - 'a';
+얀사:점수를 10으로 나눈 몫이 칸 번호! 조건문을 줄줄이 쓸 필요가 없어. 힘은 똑똑하게 쓰는 거다!;
+changeFigure:c083/sd_explain.webp -right -next;
+바레사:배열 안에 또 배열이 있어도 안쪽부터 읽으면 돼요. d[i]가 71이면 7, f[7]이 하나 늘어나요.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c082/sd_basic.webp -left -next;
+얀사:마지막 세트! 버티면 이긴다!;
+studyBoard:char s[] = "banana"\;|int c[26] = \{0\}, m = 0\;|for (int i = 0\; s[i]\; i++)|  c[s[i] - 'a']++\;|for (int i = 1\; i < 26\; i++)|  if (c[i] > c[m]) m = i\;|printf("%c%d\n", m + 'a', c[m])\; -title=셈판 추적 -kind=code -quiz=on;
+choose:a3:q5_right|n3:q5_wrong|b1:q5_wrong|a6:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+studyBoard:char s[] = "banana"\;|int c[26] = \{0\}, m = 0\;|for (int i = 0\; s[i]\; i++)|  c[s[i] - 'a']++\;|for (int i = 1\; i < 26\; i++)|  if (c[i] > c[m]) m = i\;|printf("%c%d\n", m + 'a', c[m])\; -title=셈판 추적 -kind=code;
+changeFigure:c082/sd_happy.webp -left -next;
+얀사:끝까지 해냈다! 이게 바로 테테오칸의 정신이야!;
+jumpLabel:q5_end;
+label:q5_wrong;
+studyBoard:char s[] = "banana"\;|int c[26] = \{0\}, m = 0\;|for (int i = 0\; s[i]\; i++)|  c[s[i] - 'a']++\;|for (int i = 1\; i < 26\; i++)|  if (c[i] > c[m]) m = i\;|printf("%c%d\n", m + 'a', c[m])\; -title=셈판 추적 -kind=code;
+changeFigure:c083/sd_basic.webp -right -next;
+바레사:바나나에 a가 몇 개인지 세어 보세요… 하나, 둘, 셋이에요.;
+label:q5_end;
+changeFigure:c082/sd_explain.webp -left -next;
+얀사:가장 많이 나온 글자를 찾는 코드다! b가 1, a가 3, n이 2. 그래서 a와 3!;
+studyBoard:close;
+
+; ===== 마무리 =====
+changeFigure:c082/explain.webp -left -next;
+얀사:배열 이름은 첫 칸의 주소! 함수에는 주소와 개수를! 문자열은 널까지! 복창!;
+changeFigure:c083/basic.webp -right -next;
+바레사:배, 배열 이름은 첫 칸의 주소… 문자열은 널까지…! 코치님, 이제 밥 먹으러 가도 돼요?;
+changeFigure:c082/happy.webp -left -next;
+얀사:퀴즈는 5문제 중에 {score}문제! 수고했다, 단백질 챙겨 먹어! 다음 시간에는 배열을 겹겹이 쌓는다!;
+setVar:lesson_pl_w08=score -global;
+end;

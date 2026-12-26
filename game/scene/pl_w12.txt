@@ -1,0 +1,171 @@
+; 프로그래밍 12주차 - 파이썬의 숫자와 문자열 (점프 투 파이썬 1장~2장, 27~62쪽)
+; 지역: r02 나타 (프로그래밍) / 수업 id: pl_w12
+; 등장인물: c083 바레사, c081 이파
+setVar:score=0;
+changeBg:r02.webp -next;
+:햇살이 쏟아지는 과수원. 알록달록한 과일 바구니 사이에서 분홍 머리의 소녀가 손을 흔든다.;
+changeFigure:c083/basic.webp -left -next;
+바레사:아, 오셨어요…? 기다리고 있었어요. 파이썬은 정말 다정한 언어예요. 저처럼 힘 조절이 서툰 사람도 금방 쓸 수 있어요…;
+changeFigure:c081/happy.webp -right -next;
+이파:형씨, 또 만났네! 오늘은 카쿠쿠가 과일 실컷 먹는 날이야. C에서 고생했으니 이제 좀 편해질 거라고!;
+:「편해질 거라고! 편해질 거라고!」 카쿠쿠가 망고를 굴리며 따라 한다.;
+
+; ===== 파이썬이라는 언어 =====
+studyBoard:a = 3              # 유형을 적지 않음|a = "mango"        # 다른 유형을 다시 넣어도 됨|print(type(a).__name__)|if a == "mango":|    print("sweet")     # 들여쓰기가 블록|x, y = 1, 2|x, y = y, x            # 한 줄로 맞바꾸기|print(x, y) -title=C와 다른 점 -kind=code -note=유형을 선언하지 않고, 세미콜론이 없고, 들여쓰기로 블록을 나눈다;
+changeFigure:c083/sd_explain.webp -left -next;
+바레사:변수에 이름표만 붙이면 돼요. 유형은 값이 갖고 있어서 실행할 때 정해져요. 이걸 동적 타이핑이라고 해요.;
+studyBoard:a = 3              # 유형을 적지 않음|a = "mango"        # 다른 유형을 다시 넣어도 됨|print(type(a).__name__)|if a == "mango":|    print("sweet")     # 들여쓰기가 블록|x, y = 1, 2|x, y = y, x            # 한 줄로 맞바꾸기|print(x, y) -title=C와 다른 점 -kind=code -note=유형을 선언하지 않고, 세미콜론이 없고, 들여쓰기로 블록을 나눈다 -visual=pl_w12/run;
+changeFigure:c081/sd_explain.webp -right -next;
+이파:C는 변수가 그릇이라 유형이 정해져 있었지. 파이썬 변수는 이름표라서 어디든 옮겨 붙일 수 있는 거야, 형씨!;
+changeFigure:c083/sd_basic.webp -left -next;
+바레사:그리고 인터프리터 언어예요. 한 문장씩 바로 실행해 볼 수 있어서… 실수해도 금방 고칠 수 있어요.;
+studyBoard:close;
+
+; ===== 숫자 =====
+studyBoard:print(5 / 2, 5 // 2, 5 % 2)|print(-7 // 2, -7 % 2)     # 내림. C는 -3과 -1|print(2 ** 10, 7 // 2.0)|print(0o17, 0xff, 1e3)     # 8진, 16진, 지수|print(2 ** 70)             # 자릿수 제한이 없음 -title=숫자와 연산자 -kind=code -note=교재(파이썬 2)에서는 5 / 2가 2. 파이썬 3에서는 2.5이고 몫은 //로 구한다;
+changeFigure:c083/sd_explain.webp -left -next;
+바레사:나누기가 두 가지예요. 빗금 하나는 소수까지, 둘은 몫만. 별 두 개는 거듭제곱이에요.;
+이파:조심, 형씨! 음수의 몫은 작은 쪽으로 내려가. −3.5를 내리면 −4지. 0 쪽으로 자르는 C와 다르다고!;
+바레사:그래서 나머지는 항상 나누는 수와 부호가 같아요. −4 × 2 + 1이 −7이 되니까요.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+changeFigure:c081/sd_basic.webp -right -next;
+이파:첫 진찰이야, 형씨! 파이썬 3으로 계산해!;
+studyBoard:a = -17 // 5|b = -17 % 5|c = 17 // -5|print(a, b, c) -title=음수의 몫과 나머지 -kind=code -quiz=on;
+choose:−3 −2 −3:q1_wrong|−4 −2 −3:q1_wrong|−4 3 −4:q1_right|−3 3 −4:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+studyBoard:a = -17 // 5|b = -17 % 5|c = 17 // -5|print(a, b, c) -title=음수의 몫과 나머지 -kind=code;
+changeFigure:c081/sd_happy.webp -right -next;
+이파:완벽해! 카쿠쿠보다 빠른데?;
+jumpLabel:q1_end;
+label:q1_wrong;
+studyBoard:a = -17 // 5|b = -17 % 5|c = 17 // -5|print(a, b, c) -title=음수의 몫과 나머지 -kind=code;
+changeFigure:c083/sd_basic.webp -left -next;
+바레사:작은 쪽으로 내려가는 거예요. −3.4를 내리면 얼마일까요…?;
+label:q1_end;
+changeFigure:c081/sd_explain.webp -right -next;
+이파:−17 나누기 5는 −3.4라서 내리면 −4. 나머지는 −17 + 20으로 3. 17 나누기 −5도 −3.4라서 −4야.;
+studyBoard:close;
+
+; ===== 문자열 인덱싱과 슬라이싱 =====
+studyBoard:s = "Python"|print(s[0], s[-1], s[1:4])|print(s[:2], s[-3:], s[::2])|print(s[::-1])                 # 거꾸로|d = "20101120Rainy"|print(d[:8], d[8:], int(d[:4]) + 1) -title=글자 하나와 글자 조각 -kind=code -note=s[시작:끝:간격]. 끝 번호는 포함하지 않음;
+changeFigure:c083/sd_explain.webp -left -next;
+바레사:앞에서는 0번부터, 뒤에서는 −1번부터예요. 조각을 낼 때 끝 번호는 들어가지 않아요. 1에서 4까지라고 쓰면 1, 2, 3번이에요.;
+studyBoard:s = "Python"|print(s[0], s[-1], s[1:4])|print(s[:2], s[-3:], s[::2])|print(s[::-1])                 # 거꾸로|d = "20101120Rainy"|print(d[:8], d[8:], int(d[:4]) + 1) -title=글자 하나와 글자 조각 -kind=code -note=s[시작:끝:간격]. 끝 번호는 포함하지 않음 -visual=pl_w12/idx;
+이파:간격에 −1을 넣으면 뒤집히지! 그리고 인덱싱은 범위를 넘으면 오류인데, 슬라이싱은 넘어도 있는 데까지만 줘.;
+studyBoard:close;
+studyBoard:s = "Python"|t = "J" + s[1:]|print(t, s)|print("=" * 5 + "ha" * 2)      # 더하기와 곱하기|print(len("I eat"), "eat" in "I eat") -title=문자열은 바꿀 수 없다 -kind=code -note=s[0] = "J"는 TypeError. 새 문자열을 만들어 쓴다;
+changeFigure:c083/sd_thinking.webp -left -next;
+바레사:문자열은 한 번 만들면 고칠 수 없어요. 그래서 필요한 조각을 이어서 새로 만들어요. 과일을 다시 나무에 붙일 수는 없으니까요…;
+studyBoard:s = "Python"|t = "J" + s[1:]|print(t, s)|print("=" * 5 + "ha" * 2)      # 더하기와 곱하기|print(len("I eat"), "eat" in "I eat") -title=문자열은 바꿀 수 없다 -kind=code -note=s[0] = "J"는 TypeError. 새 문자열을 만들어 쓴다 -visual=pl_w12/immut;
+이파:그걸 immutable, 변경 불가능이라고 해. C에서는 s[0]에 바로 넣을 수 있었지만 여기서는 오류야, 형씨!;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+changeFigure:c083/sd_basic.webp -left -next;
+바레사:과일 이름으로 만든 문제예요… 번호를 천천히 붙여 보세요.;
+studyBoard:s = "pineapple"|a = s[4:]|b = s[1:-5]|c = s[::-3]|print(a[0] + b + c) -title=조각내기 -kind=code -quiz=on;
+getUserInput:q2_ans -title=출력 결과는? -answer=aineepn -right=q2_right -wrong=q2_wrong -hint=b는 1번부터 뒤에서 6번째까지입니다;
+label:q2_right;
+setVar:score=score+1;
+studyBoard:s = "pineapple"|a = s[4:]|b = s[1:-5]|c = s[::-3]|print(a[0] + b + c) -title=조각내기 -kind=code;
+changeFigure:c083/sd_happy.webp -left -next;
+바레사:와아, 맞았어요…! 파인애플 하나 드릴게요!;
+jumpLabel:q2_end;
+label:q2_wrong;
+studyBoard:s = "pineapple"|a = s[4:]|b = s[1:-5]|c = s[::-3]|print(a[0] + b + c) -title=조각내기 -kind=code;
+changeFigure:c081/sd_basic.webp -right -next;
+이파:번호를 0부터 8까지 매겨 봐! −5번은 4번 글자야!;
+label:q2_end;
+changeFigure:c083/sd_explain.webp -left -next;
+바레사:a는 apple이라 첫 글자가 a, b는 1, 2, 3번의 ine, c는 8, 5, 2번이라 epn이에요.;
+studyBoard:close;
+
+; ===== 문자열 포맷팅과 메서드 =====
+studyBoard:n, day = 3, "three"|print("I ate %d apples for %s days." % (n, day))|print("%5d\|%-5d\|%05.1f\|%d%%" % (42, 42, 3.14159, 98))|print("\{0\} \{1\} \{0\}".format("a", "b"))|print(f"\{n + 1\} apples, \{3.14159:.2f\}") -title=문자열에 값 끼우기 -kind=code -note=교재는 % 방식. 요즘은 format과 f 문자열도 많이 쓴다;
+changeFigure:c081/sd_explain.webp -right -next;
+이파:%d, %s, 너비, 소수 자리까지 C의 printf와 똑같지? %s는 무엇이든 글자로 바꿔 주니까 급할 때 편해!;
+바레사:앞에 f를 붙이면 중괄호 안에 계산식을 바로 쓸 수 있어요. 새 파이썬에 생긴 방법이에요.;
+studyBoard:close;
+studyBoard:s = "a:b:c:b"|print(s.count("b"), s.find("b"), s.find("z"))|print(s.split(":"), "-".join("xyz"))|print(s.replace("b", "B"), s.upper(), s)|print("  hi ".strip() + "!") -title=자주 쓰는 문자열 메서드 -kind=code -note=원본은 그대로 두고 새 값을 돌려준다;
+바레사:find는 처음 나온 번호를 주고, 없으면 −1이에요. index도 비슷하지만 없으면 오류가 나요.;
+changeFigure:c081/sd_basic.webp -right -next;
+이파:split은 쪼개서 리스트로, join은 이어서 문자열로. join은 끼워 넣을 글자가 앞에 온다는 걸 기억해, 형씨!;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+이파:원본이 바뀌는지 안 바뀌는지, 그게 이 병의 원인이야!;
+studyBoard:s = "banana"|s.replace("a", "o")|t = s.replace("n", "N", 1)|print(s, t, s.find("n", 3)) -title=메서드와 원본 -kind=code -quiz=on;
+choose:bonono boNono 4:q3_wrong|banana baNana 4:q3_right|banana baNaNa 2:q3_wrong|bonono baNana 2:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+studyBoard:s = "banana"|s.replace("a", "o")|t = s.replace("n", "N", 1)|print(s, t, s.find("n", 3)) -title=메서드와 원본 -kind=code;
+changeFigure:c081/sd_happy.webp -right -next;
+이파:정확해! 돌려준 값을 안 받으면 그냥 사라지는 거지!;
+jumpLabel:q3_end;
+label:q3_wrong;
+studyBoard:s = "banana"|s.replace("a", "o")|t = s.replace("n", "N", 1)|print(s, t, s.find("n", 3)) -title=메서드와 원본 -kind=code;
+changeFigure:c083/sd_basic.webp -left -next;
+바레사:문자열은 바뀌지 않아요. 새로 만든 걸 받아야 해요…;
+label:q3_end;
+changeFigure:c081/sd_explain.webp -right -next;
+이파:둘째 줄의 결과는 아무도 안 받았어. 1은 한 번만 바꾸라는 뜻, find의 3은 3번 자리부터 찾으라는 뜻이라 4가 나와.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+changeFigure:c083/sd_basic.webp -left -next;
+바레사:이번에는 쪼개고 다시 잇는 문제예요.;
+studyBoard:d = "2026/12/05"|p = d.split("/")|r = "".join(p[::-1])|print(int(p[1]) + int(r[:2]), r[4:]) -title=쪼개고 잇기 -kind=code -quiz=on;
+choose:17 122026:q4_wrong|125 2026:q4_wrong|1205 2026:q4_wrong|17 2026:q4_right;
+label:q4_right;
+setVar:score=score+1;
+studyBoard:d = "2026/12/05"|p = d.split("/")|r = "".join(p[::-1])|print(int(p[1]) + int(r[:2]), r[4:]) -title=쪼개고 잇기 -kind=code;
+changeFigure:c083/sd_happy.webp -left -next;
+바레사:맞았어요…! 상자에 담았다 다시 꺼내는 게 정말 빠르세요.;
+jumpLabel:q4_end;
+label:q4_wrong;
+studyBoard:d = "2026/12/05"|p = d.split("/")|r = "".join(p[::-1])|print(int(p[1]) + int(r[:2]), r[4:]) -title=쪼개고 잇기 -kind=code;
+changeFigure:c081/sd_basic.webp -right -next;
+이파:p를 뒤집으면 05, 12, 2026 순서야. 이어 붙인 다음에 잘라 봐!;
+label:q4_end;
+changeFigure:c083/sd_explain.webp -left -next;
+바레사:r은 05122026이에요. 앞의 두 글자가 05니까 12 + 5로 17, 4번부터는 2026이에요.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c081/sd_basic.webp -right -next;
+이파:마지막은 C와 파이썬의 다른 점! 옳은 걸 골라, 형씨.;
+choose:파이썬 변수의 유형은 실행 중에 값에 따라 정해진다:q5_right|파이썬에서는 변수를 선언해야 쓸 수 있다:q5_wrong|파이썬 3에서 7 / 2의 결과는 3이다:q5_wrong|파이썬에서는 중괄호로 블록을 나눈다:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c081/sd_happy.webp -right -next;
+이파:좋았어! 파이썬 적응 완료!;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c083/sd_basic.webp -left -next;
+바레사:이름표와 그릇의 차이를 떠올려 보세요…;
+label:q5_end;
+changeFigure:c081/sd_explain.webp -right -next;
+이파:선언 없이 값을 넣는 순간 변수가 생겨. 7 / 2는 3.5, 블록은 들여쓰기로 나누지. 모두 오늘 본 거야!;
+
+; ===== 마무리 =====
+changeFigure:c083/explain.webp -left -next;
+바레사:끝 번호는 빼고, 문자열은 바꿀 수 없고, 몫은 아래로 내린다. 이 세 가지만 기억해 주세요.;
+changeFigure:c081/happy.webp -right -next;
+이파:퀴즈는 5문제 중에 {score}문제! 건강 상태 아주 좋아, 형씨!;
+changeFigure:c083/basic.webp -left -next;
+바레사:다음 시간에는 과일을 상자에 담을 거예요. 리스트예요. 옥수수 스튜도 끓여 놓을게요…!;
+setVar:lesson_pl_w12=score -global;
+end;

@@ -1,0 +1,165 @@
+; 프로그래밍 17주차 - 자바와 객체 지향의 시작 (자바 1, 클래스와 객체, 생성자)
+; 지역: r02 나타 (프로그래밍) / 수업 id: pl_w17
+; 등장인물: c077 실로닌, c076 카치나
+setVar:score=0;
+changeBg:r02.webp -next;
+:나나치카얀의 대장간. 이번에는 가장 큰 작업대 위에 커다란 설계도가 펼쳐져 있다.;
+changeFigure:c077/basic.webp -left -next;
+실로닌:왔구나. 이제 자바야. 파이썬이 자유로운 스케치라면, 자바는 치수까지 다 적은 정식 도면이지.;
+changeFigure:c076/happy.webp -right -next;
+카치나:자바는 시험에 해마다 꼭 나온대요! 저도 필기 준비 다 했어요!;
+changeFigure:c077/explain.webp -left -next;
+실로닌:자바에서는 모든 코드가 클래스 안에 있어. 그러니까 객체 지향을 모르면 한 줄도 못 읽는 셈이야. 처음부터 천천히 가자.;
+
+; ===== 자바 프로그램의 모양 =====
+studyBoard:public class Main \{        // 화일 이름은 Main.java|  public static void main(String[] args) \{|    int n = 7\;                       // 유형을 선언|    double d = n / 2\;                // 정수끼리는 몫|    boolean ok = n > 5 && d != 3.5\;|    char c = 'A'\;|    c++\;|    System.out.println(n + " " + d + " " + ok + c)\;|    System.out.printf("%.1f%n", n / 2.0)\;|  \}|\} -title=첫 자바 프로그램 -kind=code -note=원시 코드 → javac → 바이트코드(.class) → JVM이 실행;
+changeFigure:c077/sd_explain.webp -left -next;
+실로닌:main은 프로그램의 입구야. println은 찍고 줄을 바꾸고, print는 안 바꾸고, printf는 C랑 같아.;
+studyBoard:public class Main \{        // 화일 이름은 Main.java|  public static void main(String[] args) \{|    int n = 7\;                       // 유형을 선언|    double d = n / 2\;                // 정수끼리는 몫|    boolean ok = n > 5 && d != 3.5\;|    char c = 'A'\;|    c++\;|    System.out.println(n + " " + d + " " + ok + c)\;|    System.out.printf("%.1f%n", n / 2.0)\;|  \}|\} -title=첫 자바 프로그램 -kind=code -note=원시 코드 → javac → 바이트코드(.class) → JVM이 실행 -visual=pl_w17/jvm;
+changeFigure:c076/sd_thinking.webp -right -next;
+카치나:컴파일도 하고 인터프리터도 쓰는 거네요? javac가 바이트코드로 바꾸고, JVM이 그걸 실행하니까요!;
+실로닌:맞아. 그래서 한 번 컴파일하면 어디서나 돌아가. 운영체제마다 다른 건 JVM이 떠맡거든.;
+studyBoard:close;
+studyBoard:^C^자바|int의 크기^컴파일러마다 다름^언제나 32비트|참과 거짓^정수(0이 거짓)^boolean만 됨. if (n)은 오류|문자^1바이트^2바이트(유니코드)|포인터^있음^없음. 참조만 있음|메모리 반납^free로 직접^가비지 컬렉터가 자동으로|지역 변수^초기화 안 하면 쓰레기 값^초기화 안 하고 읽으면 컴파일 오류 -title=C와 다른 점 -kind=table -note=제어문과 연산자의 모양은 C와 거의 같다;
+changeFigure:c077/sd_basic.webp -left -next;
+실로닌:문자열에 +를 쓰면 이어 붙여. 1 + 2 + "a"는 3a, "a" + 1 + 2는 a12. 왼쪽부터 계산하니까.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+실로닌:가볍게 손 풀기. 왼쪽부터, 문자열을 만나는 순간을 봐.;
+studyBoard:int a = 3, b = 4\;|char c = 'a'\;|System.out.print(a + b + "x" + a + b)\;|System.out.print(" ")\;|System.out.print(c + 1)\;|System.out.print(" ")\;|System.out.println((char) (c + 1))\; -title=더하기의 두 얼굴 -kind=code -quiz=on;
+choose:7x7 98 b:q1_wrong|34x34 b b:q1_wrong|7x34 98 b:q1_right|7x34 b 98:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+studyBoard:int a = 3, b = 4\;|char c = 'a'\;|System.out.print(a + b + "x" + a + b)\;|System.out.print(" ")\;|System.out.print(c + 1)\;|System.out.print(" ")\;|System.out.println((char) (c + 1))\; -title=더하기의 두 얼굴 -kind=code;
+changeFigure:c077/sd_happy.webp -left -next;
+실로닌:좋아. 도면 읽는 눈이 있네.;
+jumpLabel:q1_end;
+label:q1_wrong;
+studyBoard:int a = 3, b = 4\;|char c = 'a'\;|System.out.print(a + b + "x" + a + b)\;|System.out.print(" ")\;|System.out.print(c + 1)\;|System.out.print(" ")\;|System.out.println((char) (c + 1))\; -title=더하기의 두 얼굴 -kind=code;
+changeFigure:c076/sd_basic.webp -right -next;
+카치나:문자열을 만나기 전에는 진짜 덧셈이에요!;
+label:q1_end;
+changeFigure:c077/sd_explain.webp -left -next;
+실로닌:3 + 4는 7, 그 뒤로는 문자열이라 이어 붙여. 문자에 정수를 더하면 int가 되니까 98, 다시 char로 바꾸면 b.;
+studyBoard:close;
+
+; ===== 클래스와 객체 =====
+studyBoard:class Tool \{|  String name\;                 // 필드(인스턴스 변수)|  int n\;                       // 0으로 시작|  void use(int k) \{ n += k\; \}  // 메서드|\}|// main 안에서|Tool a = new Tool(), b = new Tool()\;|a.name = "axe"\;|a.use(2)\;|System.out.println(a.n + " " + b.n + " " + b.name)\;|b = a\;                         // 참조를 복사|b.use(5)\;|System.out.println(a.n + " " + (a == b))\; -title=설계도에서 물건 찍어 내기 -kind=code -note=필드는 상태, 메서드는 동작. new가 힙에 객체를 만든다;
+실로닌:클래스는 도면, 객체는 찍어 낸 물건. a에 들어 있는 건 물건이 아니라 물건을 가리키는 참조야.;
+studyBoard:class Tool \{|  String name\;                 // 필드(인스턴스 변수)|  int n\;                       // 0으로 시작|  void use(int k) \{ n += k\; \}  // 메서드|\}|// main 안에서|Tool a = new Tool(), b = new Tool()\;|a.name = "axe"\;|a.use(2)\;|System.out.println(a.n + " " + b.n + " " + b.name)\;|b = a\;                         // 참조를 복사|b.use(5)\;|System.out.println(a.n + " " + (a == b))\; -title=설계도에서 물건 찍어 내기 -kind=code -note=필드는 상태, 메서드는 동작. new가 힙에 객체를 만든다 -visual=pl_w17/ref;
+changeFigure:c076/sd_explain.webp -right -next;
+카치나:파이썬의 이름표랑 같아요! b = a를 하면 물건은 하나인데 이름이 둘이에요!;
+실로닌:필드는 초기화하지 않아도 0, false, null로 채워져. 지역 변수는 아니야. 직접 넣어야 해.;
+changeFigure:c076/sd_thinking.webp -right -next;
+카치나:파이썬처럼 self를 안 적어도 되네요? 그냥 n이라고 써도 자기 필드를 찾아요!;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+changeFigure:c076/sd_basic.webp -right -next;
+카치나:참조를 따라가는 문제예요! 물건이 몇 개인지 먼저 세어 봐요!;
+studyBoard:class P \{ int x = 1\; \}|// main 안에서|P a = new P(), b = new P(), c = a\;|c.x += 4\;|b.x = a.x + c.x\;|a = b\;|a.x++\;|System.out.println(a.x + " " + b.x + " "|    + c.x)\; -title=참조 추적 -kind=code -quiz=on;
+choose:11 10 5:q2_wrong|11 11 11:q2_wrong|6 10 5:q2_wrong|11 11 5:q2_right;
+label:q2_right;
+setVar:score=score+1;
+studyBoard:class P \{ int x = 1\; \}|// main 안에서|P a = new P(), b = new P(), c = a\;|c.x += 4\;|b.x = a.x + c.x\;|a = b\;|a.x++\;|System.out.println(a.x + " " + b.x + " "|    + c.x)\; -title=참조 추적 -kind=code;
+changeFigure:c076/sd_happy.webp -right -next;
+카치나:우와, 한 번에 맞혔어요! 물건은 두 개뿐이었죠!;
+jumpLabel:q2_end;
+label:q2_wrong;
+studyBoard:class P \{ int x = 1\; \}|// main 안에서|P a = new P(), b = new P(), c = a\;|c.x += 4\;|b.x = a.x + c.x\;|a = b\;|a.x++\;|System.out.println(a.x + " " + b.x + " "|    + c.x)\; -title=참조 추적 -kind=code;
+changeFigure:c077/sd_basic.webp -left -next;
+실로닌:c는 처음에 a가 가리키던 물건을 계속 가리켜. a만 옮겨 간 거야.;
+label:q2_end;
+changeFigure:c077/sd_explain.webp -left -next;
+실로닌:첫 물건은 5. b의 물건은 5 + 5로 10. a가 b 쪽으로 옮겨 가 하나 올리니 11. c는 그대로 5야.;
+studyBoard:close;
+
+; ===== 생성자와 this =====
+studyBoard:class Tool \{|  String name\; int n\;|  Tool() \{ this("none", 1)\; \}        // 다른 생성자를 부름|  Tool(String name) \{ this(name, 5)\; \}|  Tool(String name, int n) \{|    this.name = name\;                  // 필드 = 매개변수|    this.n = n\;|  \}|\}|// main 안에서|Tool a = new Tool(), b = new Tool("axe")\;|System.out.println(a.name + a.n + " " + b.name + b.n)\; -title=만들 때 부르는 생성자 -kind=code -note=이름은 클래스와 같고, 돌려주는 유형을 적지 않는다(void도 안 됨);
+실로닌:매개변수와 필드의 이름이 같으면 가까운 매개변수가 이겨. this를 붙여야 필드야. 빼먹으면 매개변수에 자기를 넣는 헛일이 되지.;
+studyBoard:class Tool \{|  String name\; int n\;|  Tool() \{ this("none", 1)\; \}        // 다른 생성자를 부름|  Tool(String name) \{ this(name, 5)\; \}|  Tool(String name, int n) \{|    this.name = name\;                  // 필드 = 매개변수|    this.n = n\;|  \}|\}|// main 안에서|Tool a = new Tool(), b = new Tool("axe")\;|System.out.println(a.name + a.n + " " + b.name + b.n)\; -title=만들 때 부르는 생성자 -kind=code -note=이름은 클래스와 같고, 돌려주는 유형을 적지 않는다(void도 안 됨) -visual=pl_w17/this;
+실로닌:this(...)는 같은 클래스의 다른 생성자를 부르는 거야. 반드시 첫 줄에 있어야 하고.;
+changeFigure:c076/sd_explain.webp -right -next;
+카치나:생성자를 하나도 안 쓰면 빈 기본 생성자가 저절로 생기는데, 하나라도 쓰면 안 생긴대요!;
+studyBoard:close;
+studyBoard:class Pr \{|  String f(int x) \{ return "int"\; \}|  String f(double x) \{ return "double"\; \}|  String f(int x, int y) \{ return "two"\; \}|  String f(String s) \{ return "str"\; \}|\}|// main 안에서|Pr p = new Pr()\;|System.out.println(p.f(3) + " " + p.f(3.0) + " "|    + p.f('a'))\;|System.out.println(p.f(1, 2) + " " + p.f("3") + " "|    + p.f(3L))\; -title=메서드 오버로딩 -kind=code -note=이름은 같고 매개변수의 수나 유형이 다르다. 돌려주는 유형만 다른 것은 안 됨;
+실로닌:같은 이름을 여러 벌 만드는 게 오버로딩. 어느 걸 부를지는 컴파일할 때 인자의 유형으로 정해.;
+실로닌:딱 맞는 게 없으면 넓은 쪽으로 자동 변환해. 문자는 int로, long은 double로. 이건 나중에 오버라이딩과 섞여서 나와.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+changeFigure:c077/sd_basic.webp -left -next;
+실로닌:this를 붙인 것과 안 붙인 것. 도면을 꼼꼼히 봐.;
+studyBoard:class C \{|  int a = 1, b = 2\;|  C(int a, int c) \{|    a = a * 10\;|    b = c\;|    this.a += a\;|  \}|\}|// main 안에서|C o = new C(3, 7)\;|System.out.println(o.a * 100 + o.b)\; -title=빠진 this -kind=code -quiz=on;
+getUserInput:q3_ans -title=출력되는 값은? (숫자만) -answer=3107 -right=q3_right -wrong=q3_wrong -hint=this가 없는 a는 매개변수, b는 필드입니다;
+label:q3_right;
+setVar:score=score+1;
+studyBoard:class C \{|  int a = 1, b = 2\;|  C(int a, int c) \{|    a = a * 10\;|    b = c\;|    this.a += a\;|  \}|\}|// main 안에서|C o = new C(3, 7)\;|System.out.println(o.a * 100 + o.b)\; -title=빠진 this -kind=code;
+changeFigure:c077/sd_happy.webp -left -next;
+실로닌:좋네. 이음새 하나 안 놓쳤어.;
+jumpLabel:q3_end;
+label:q3_wrong;
+studyBoard:class C \{|  int a = 1, b = 2\;|  C(int a, int c) \{|    a = a * 10\;|    b = c\;|    this.a += a\;|  \}|\}|// main 안에서|C o = new C(3, 7)\;|System.out.println(o.a * 100 + o.b)\; -title=빠진 this -kind=code;
+changeFigure:c076/sd_basic.webp -right -next;
+카치나:a는 매개변수가 가까워요. b는 매개변수에 없으니까 필드예요!;
+label:q3_end;
+changeFigure:c077/sd_explain.webp -left -next;
+실로닌:매개변수 a가 30이 되고, 필드 a는 1 + 30으로 31. b는 필드라 7. 그래서 3100 + 7이야.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+changeFigure:c077/sd_basic.webp -left -next;
+실로닌:어느 생성자가 불리고 무엇이 찍히는지 순서대로.;
+studyBoard:class D \{|  int v\;|  D() \{ this(2)\; v += 1\; \}|  D(int v) \{ this(v, 10)\; this.v *= 2\; \}|  D(int a, int b) \{ v = a + b\; \}|\}|// main 안에서|System.out.println(new D().v + " "|    + new D(1, 1).v)\; -title=생성자 추적 -kind=code -quiz=on;
+choose:13 2:q4_wrong|25 2:q4_right|26 4:q4_wrong|24 2:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+studyBoard:class D \{|  int v\;|  D() \{ this(2)\; v += 1\; \}|  D(int v) \{ this(v, 10)\; this.v *= 2\; \}|  D(int a, int b) \{ v = a + b\; \}|\}|// main 안에서|System.out.println(new D().v + " "|    + new D(1, 1).v)\; -title=생성자 추적 -kind=code;
+changeFigure:c077/sd_happy.webp -left -next;
+실로닌:완벽해. 조립 순서까지 딱 맞네.;
+jumpLabel:q4_end;
+label:q4_wrong;
+studyBoard:class D \{|  int v\;|  D() \{ this(2)\; v += 1\; \}|  D(int v) \{ this(v, 10)\; this.v *= 2\; \}|  D(int a, int b) \{ v = a + b\; \}|\}|// main 안에서|System.out.println(new D().v + " "|    + new D(1, 1).v)\; -title=생성자 추적 -kind=code;
+changeFigure:c076/sd_basic.webp -right -next;
+카치나:this(...)가 끝나야 다음 줄로 넘어가요! 안쪽부터 끝내고 돌아와요!;
+label:q4_end;
+changeFigure:c077/sd_explain.webp -left -next;
+실로닌:가장 안쪽이 2 + 10으로 12, 돌아와서 두 배 24, 다시 돌아와 1을 더해 25. 두 번째는 2로 끝이야.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c076/sd_basic.webp -right -next;
+카치나:마지막은 말로 묻는 문제예요! 자바에 대해 옳은 설명을 골라 주세요!;
+choose:생성자를 하나라도 정의하면 기본 생성자가 저절로 생기지 않는다:q5_right|바이트코드는 CPU가 직접 실행하는 기계어이다:q5_wrong|생성자에는 void를 적어야 한다:q5_wrong|돌려주는 유형만 다르면 오버로딩할 수 있다:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c076/sd_happy.webp -right -next;
+카치나:정답이에요! 저도 이제 도면을 읽을 수 있어요!;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c077/sd_basic.webp -left -next;
+실로닌:바이트코드는 JVM이 읽고, 생성자에는 유형을 안 적고, 오버로딩은 매개변수를 봐.;
+label:q5_end;
+changeFigure:c077/sd_explain.webp -left -next;
+실로닌:그래서 Tool(String)만 있는 클래스에 new Tool()을 쓰면 컴파일 오류야. 상속에서 이게 또 문제가 돼.;
+
+; ===== 마무리 =====
+changeFigure:c077/explain.webp -left -next;
+실로닌:클래스는 도면, new로 만든 게 객체, 변수에는 참조. this는 자기 자신, this(...)는 다른 생성자. 여기까지가 뼈대야.;
+changeFigure:c076/happy.webp -right -next;
+카치나:퀴즈는 5문제 중에 {score}문제 맞히셨어요! 다음에는 물건을 감싸고 잠그는 법을 배운대요!;
+changeFigure:c077/basic.webp -left -next;
+실로닌:캡슐화. 부품을 다 드러내 놓으면 누가 만져서 망가뜨리거든. 다음엔 이걸 지키는 사람도 부를게.;
+setVar:lesson_pl_w17=score -global;
+end;

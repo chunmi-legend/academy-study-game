@@ -1,0 +1,264 @@
+{
+  "lessonId": "pl_w20",
+  "regionId": "r02",
+  "title": "20주차 오버라이딩과 다형성",
+  "summary": [
+    {
+      "id": "pl20-note-1",
+      "topic": "오버라이딩과 동적 바인딩",
+      "points": [
+        "부모 유형의 참조로 메서드를 부르면 {{실제 객체}}의 클래스에서 다시 정의한 메서드가 실행된다. 이를 {{동적 바인딩}}이라고 한다.",
+        "오버로딩은 {{컴파일할 때}}, 오버라이딩은 {{실행할 때}} 무엇을 부를지 정한다.",
+        "오버라이딩에서는 접근 범위를 {{좁힐}} 수 없다."
+      ],
+      "examKeywords": [
+        "실제 객체",
+        "@Override"
+      ]
+    },
+    {
+      "id": "pl20-note-2",
+      "topic": "참조의 유형과 실제 유형",
+      "points": [
+        "부를 수 있는 이름은 {{참조 변수의 유형}}이 정한다.",
+        "필드와 {{static}} 메서드는 참조의 유형을 따른다."
+      ],
+      "examKeywords": [
+        "필드",
+        "static",
+        "호출 가능"
+      ]
+    },
+    {
+      "id": "pl20-note-3",
+      "topic": "형 변환",
+      "points": [
+        "자식을 부모 유형으로 바꾸는 {{업캐스팅}}은 자동이고, 반대인 {{다운캐스팅}}은 형 변환을 적어야 한다.",
+        "실제 객체와 맞지 않는 다운캐스팅은 실행 중에 {{ClassCastException}}을 일으킨다."
+      ],
+      "examKeywords": [
+        "업캐스팅",
+        "다운캐스팅",
+        "instanceof"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pl20-q01",
+      "type": "short",
+      "topic": "도형의 넓이",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "58",
+      "acceptedAnswers": [
+        "58"
+      ],
+      "hint": "매번 2배를 한 뒤 더합니다.",
+      "explanation": "6, 6×2+17 = 29, 29×2+0 = 58입니다.",
+      "keywords": [
+        "동적 바인딩"
+      ],
+      "calc": true,
+      "code": "class S { int area() { return 0; } }\nclass R extends S {\n  int w, h;\n  R(int w, int h) { this.w = w; this.h = h; }\n  int area() { return w * h; }\n}\nclass Q extends R {\n  Q(int a) { super(a, a); }\n  int area() { return super.area() + 1; }\n}\n// main 안에서\nS[] s = { new R(2, 3), new Q(4), new S() };\nint t = 0;\nfor (S x : s) t = t * 2 + x.area();\nSystem.out.println(t);"
+    },
+    {
+      "id": "pl20-q02",
+      "type": "short",
+      "topic": "private은 오버라이딩되지 않는다",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "a1a",
+      "acceptedAnswers": [
+        "a1a"
+      ],
+      "hint": "private 메서드는 자식이 물려받아 다시 정의할 수 없습니다.",
+      "explanation": "f 안의 n은 A의 n, g는 A의 private 메서드가 그대로 불립니다.",
+      "keywords": [
+        "private",
+        "정적 바인딩"
+      ],
+      "calc": true,
+      "code": "class A {\n  String n = \"a\";\n  String f() { return n + g(); }\n  private String g() { return \"1\"; }\n}\nclass B extends A {\n  String n = \"b\";\n  String g() { return \"2\"; }\n}\n// main 안에서\nA a = new B();\nSystem.out.println(a.f() + a.n);"
+    },
+    {
+      "id": "pl20-q03",
+      "type": "short",
+      "topic": "실행 중의 예외",
+      "prompt": "[기입형] 실제 객체와 맞지 않는 유형으로 다운캐스팅할 때 발생하는 예외의 이름을 쓰시오.",
+      "canonicalAnswer": "ClassCastException",
+      "acceptedAnswers": [
+        "ClassCastException"
+      ],
+      "hint": "Class로 시작합니다.",
+      "explanation": "instanceof로 확인하면 막을 수 있습니다.",
+      "keywords": [
+        "다운캐스팅"
+      ],
+      "calc": true
+    },
+    {
+      "id": "pl20-q04",
+      "type": "choice",
+      "topic": "오버라이딩의 조건",
+      "prompt": "부모의 protected int f(int x)를 바르게 오버라이딩한 것은?",
+      "options": [
+        "private int f(int x)",
+        "int f(long x)",
+        "public int f(int x)",
+        "protected String f(int x)"
+      ],
+      "answerIndex": 2,
+      "explanation": "접근 범위는 넓힐 수만 있고, 매개변수와 돌려주는 유형이 맞아야 합니다.",
+      "keywords": [
+        "오버라이딩의 조건"
+      ]
+    },
+    {
+      "id": "pl20-q05",
+      "type": "choice",
+      "topic": "다형성의 장점",
+      "prompt": "부모 유형의 배열에 여러 자식 객체를 담아 같은 메서드를 부르는 방식의 장점은?",
+      "options": [
+        "자식마다 if로 종류를 검사해야 한다",
+        "새로운 자식 클래스가 생겨도 부르는 코드를 고치지 않아도 된다",
+        "자식에만 있는 메서드를 바로 부를 수 있다",
+        "실행할 메서드가 컴파일할 때 정해진다"
+      ],
+      "answerIndex": 1,
+      "explanation": "부르는 쪽은 부모의 메서드만 알면 되므로 확장이 쉽습니다.",
+      "keywords": [
+        "확장성"
+      ]
+    },
+    {
+      "id": "pl20-q06",
+      "type": "essay",
+      "topic": "두 가지 바인딩",
+      "prompt": "[서술형] A a = new B(); 에서 a.x(필드)와 a.f()(B가 오버라이딩한 메서드)가 각각 어느 클래스의 것으로 정해지는지, 정해지는 때와 함께 설명하시오.",
+      "modelAnswer": "필드 a.x는 참조 변수의 유형인 A의 것으로 컴파일할 때 정해진다(정적 바인딩). 메서드 a.f()는 실제 객체의 유형인 B의 것으로 실행할 때 정해진다(동적 바인딩).",
+      "rubric": [
+        "필드는 A",
+        "컴파일할 때",
+        "메서드는 B",
+        "실행할 때"
+      ],
+      "passCount": 3,
+      "explanation": "static 메서드는 필드처럼 A의 것입니다.",
+      "keywords": [
+        "정적 바인딩",
+        "동적 바인딩"
+      ]
+    },
+    {
+      "id": "pl20-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "정적 바인딩과 동적 바인딩",
+      "prompt": "다음은 Java 프로그램이다. <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "class P {\n    int n = 1;\n    int f() { return n; }\n    int g(P p) { return p.n + f(); }\n}\nclass Q extends P {\n    int n = 20;\n    int f() { return n; }\n    int g(Q q) { return 1000; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        P a = new Q();\n        Q b = new Q();\n        System.out.println(a.n + a.f());\n        System.out.println(a.g(b));\n    }\n}"
+        }
+      ],
+      "todo": [
+        "첫째 줄의 출력 결과를 쓸 것.",
+        "둘째 줄의 출력 결과를 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "첫째 줄",
+              "a": [
+                "21"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "둘째 줄",
+              "a": [
+                "21"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "필드 a.n은 참조의 유형 P의 1, 메서드 a.f()는 실제 객체 Q의 20입니다. a.g(b)는 P에 있는 g(P)로 정해지고 Q가 이것을 다시 정의하지 않았으므로 P의 g가 실행되어 p.n인 1과 f()의 20을 더합니다.",
+      "keywords": [
+        "오버로딩",
+        "동적 바인딩"
+      ]
+    },
+    {
+      "id": "pl20-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "다형성과 형 변환",
+      "prompt": "다음은 급여를 계산하는 Java 프로그램이다. <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "abstract class Pay {\n    protected int base;\n    Pay(int base) { this.base = base; }\n    int total() { return base + bonus(); }\n    abstract int bonus();\n}\nclass Staff extends Pay {\n    Staff(int b) { super(b); }\n    int bonus() { return base / 10; }\n}\nclass Boss extends Staff {\n    Boss(int b) { super(b); }\n    int bonus() { return ( ㉠ ) * 2; }\n    void sign() { base += 50; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Pay[] p = { new Staff(100), new Boss(200) };\n        int sum = 0;\n        for (Pay x : p) {\n            if (( ㉡ )) ((Boss) x).sign();\n            sum += x.total();\n        }\n        System.out.println(sum);\n    }\n}"
+        }
+      ],
+      "todo": [
+        "Boss의 보너스가 Staff의 방식으로 계산한 보너스의 2배가 되도록 ㉠에 들어갈 코드를 쓸 것.",
+        "x가 가리키는 객체가 Boss일 때만 참이 되도록 ㉡에 들어갈 식을 쓸 것.",
+        "프로그램의 출력 결과를 쓸 것.",
+        "형 변환 없이 x.sign()으로 부르면 컴파일 오류가 나는 이유를 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "super.bonus()"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉡",
+              "a": [
+                "x instanceof Boss"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "출력",
+              "a": [
+                "410"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "컴파일 오류의 이유",
+          "model": "부를 수 있는 메서드는 참조 변수의 유형에 따라 컴파일할 때 정해지는데, x의 유형인 Pay에는 sign 메서드가 없기 때문이다.",
+          "rubric": [
+            "참조 변수의 유형 Pay에 sign이 없다고 썼다"
+          ]
+        }
+      ],
+      "explanation": "Staff는 100 + 10 = 110입니다. Boss는 base가 250이 된 뒤 250 + 25 × 2 = 300이므로 합은 410입니다.",
+      "keywords": [
+        "instanceof",
+        "다운캐스팅"
+      ]
+    }
+  ]
+}

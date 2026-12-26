@@ -1,0 +1,280 @@
+{
+  "lessonId": "pl_w08",
+  "regionId": "r02",
+  "title": "8주차 배열과 문자열",
+  "summary": [
+    {
+      "id": "pl08-note-1",
+      "topic": "배열과 포인터",
+      "points": [
+        "배열 이름은 {{첫 원소의 주소}}이며 a[i]는 {{*(a + i)}}와 같다.",
+        "배열 이름은 {{상수}}이므로 a++처럼 바꿀 수 없다.",
+        "배열을 함수에 넘기면 {{주소}}가 전달되므로 함수 안에서 바꾼 것이 {{원본}}에 나타난다.",
+        "원소의 수는 {{sizeof(a) / sizeof(a[0])}}로 구하지만, 함수의 형식 인자에서는 {{포인터의 크기}}가 나와 쓸 수 없다."
+      ],
+      "examKeywords": [
+        "첫 원소의 주소",
+        "a[i] = *(a + i)",
+        "포인터 상수"
+      ]
+    },
+    {
+      "id": "pl08-note-2",
+      "topic": "문자열",
+      "points": [
+        "문자열은 {{널 문자(\\0)}}로 끝나는 char 배열이다.",
+        "문자열의 내용을 비교할 때는 == 대신 {{strcmp}}를 쓰며, 같으면 {{0}}을 돌려준다.",
+        "char *p = \"abc\"가 가리키는 {{문자열 상수}}는 고치면 안 된다.",
+        "while (*d++ = *s++); 는 {{널 문자}}를 옮긴 뒤 멈춘다."
+      ],
+      "examKeywords": [
+        "널 문자",
+        "strlen",
+        "strcmp",
+        "문자열 상수"
+      ]
+    },
+    {
+      "id": "pl08-note-3",
+      "topic": "배열의 활용",
+      "points": [
+        "원소가 n개일 때 교환 정렬의 비교 횟수는 {{n(n − 1) / 2}}이다.",
+        "문자 c의 빈도는 {{c − 'a'}}를 첨자로 삼아 센다."
+      ],
+      "examKeywords": [
+        "교환 정렬",
+        "빈도수"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pl08-q01",
+      "type": "short",
+      "topic": "포인터로 배열 훑기",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "319 5",
+      "acceptedAnswers": [
+        "319 5"
+      ],
+      "hint": "홀수만 이어 붙입니다.",
+      "explanation": "3, 1, 9를 차례로 붙여 319, 반복이 끝난 p는 a + 5입니다.",
+      "keywords": [
+        "포인터 비교"
+      ],
+      "calc": true,
+      "code": "int a[] = {3, 8, 1, 9, 4};\nint *p, m = 0;\nfor (p = a; p < a + 5; p++)\n  if (*p % 2) m = m * 10 + *p;\nprintf(\"%d %d\\n\", m, (int)(p - a));"
+    },
+    {
+      "id": "pl08-q02",
+      "type": "short",
+      "topic": "문자열에서 숫자 모으기",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "1223",
+      "acceptedAnswers": [
+        "1223"
+      ],
+      "hint": "문자 '0'을 빼면 숫자가 됩니다.",
+      "explanation": "1, 2, 2, 3을 이어 붙여 1223입니다.",
+      "keywords": [
+        "문자와 숫자의 변환"
+      ],
+      "calc": true,
+      "code": "char s[] = \"a1b22c3\";\nint n = 0;\nfor (char *p = s; *p; p++)\n  if (*p >= '0' && *p <= '9')\n    n = n * 10 + (*p - '0');\nprintf(\"%d\\n\", n);"
+    },
+    {
+      "id": "pl08-q03",
+      "type": "short",
+      "topic": "문자열과 포인터",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "gra q",
+      "acceptedAnswers": [
+        "gra q"
+      ],
+      "hint": "%.3s는 세 글자까지만 출력합니다.",
+      "explanation": "p + 3부터 세 글자는 gra, *p + 1은 'p' 다음 문자 'q'입니다.",
+      "keywords": [
+        "간접 연산과 덧셈의 순서"
+      ],
+      "calc": true,
+      "code": "char *p = \"programming\";\nprintf(\"%.3s \", p + 3);\nprintf(\"%c\\n\", *p + 1);"
+    },
+    {
+      "id": "pl08-q04",
+      "type": "choice",
+      "topic": "배열 인자",
+      "prompt": "void f(int x[10])의 안에서 sizeof(x)가 뜻하는 것은?",
+      "options": [
+        "원소 10개의 전체 크기",
+        "원소 하나의 크기",
+        "포인터의 크기",
+        "원소의 수"
+      ],
+      "answerIndex": 2,
+      "explanation": "형식 인자의 배열 표기는 포인터와 같습니다.",
+      "keywords": [
+        "배열의 전달",
+        "포인터"
+      ]
+    },
+    {
+      "id": "pl08-q05",
+      "type": "choice",
+      "topic": "문자열 대입",
+      "prompt": "char s[10];일 때 s에 \"sun\"을 넣는 올바른 문장은?",
+      "options": [
+        "s = \"sun\";",
+        "strcpy(s, \"sun\");",
+        "s[10] = \"sun\";",
+        "*s = \"sun\";"
+      ],
+      "answerIndex": 1,
+      "explanation": "배열 이름은 상수라 대입할 수 없으므로 strcpy로 글자를 복사합니다.",
+      "keywords": [
+        "strcpy",
+        "포인터 상수"
+      ]
+    },
+    {
+      "id": "pl08-q06",
+      "type": "essay",
+      "topic": "배열과 포인터의 차이",
+      "prompt": "[서술형] char a[] = \"sun\"; 과 char *p = \"sun\"; 의 차이를 저장되는 내용과 수정할 수 있는지의 측면에서 설명하시오.",
+      "modelAnswer": "a는 네 칸짜리 배열로 s, u, n, 널 문자가 배열 안에 복사되어 있어 글자를 바꿀 수 있지만, a 자체는 상수라 다른 문자열을 대입할 수 없다. p는 문자열 상수의 첫 글자 주소를 담은 포인터로, 다른 문자열을 가리키게 할 수 있지만 가리키는 상수의 글자를 바꾸면 안 된다.",
+      "rubric": [
+        "a에는 글자들이 복사됨",
+        "a의 글자는 고칠 수 있음",
+        "p에는 주소가 들어감",
+        "p는 다른 곳을 가리킬 수 있으나 상수는 못 고침"
+      ],
+      "passCount": 3,
+      "explanation": "sizeof(a)는 4, sizeof(p)는 포인터의 크기입니다.",
+      "keywords": [
+        "문자열 상수",
+        "포인터 상수"
+      ]
+    },
+    {
+      "id": "pl08-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "널 문자와 문자열",
+      "prompt": "다음은 문자열을 다루는 C 프로그램이다. <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "int main(void) {\n    char s[20] = \"computer\";\n    char *p = s + 3;\n    s[6] = '\\0';\n    *p = 'P';\n    printf(\"%s %s %d\\n\", s, p, (int)strlen(p));\n    return 0;\n}"
+        }
+      ],
+      "todo": [
+        "출력되는 첫 번째와 두 번째 문자열을 순서대로 쓸 것.",
+        "출력되는 세 번째 값을 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "첫 번째",
+              "a": [
+                "comPut"
+              ]
+            },
+            {
+              "label": "두 번째",
+              "a": [
+                "Put"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "세 번째",
+              "a": [
+                "3"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "s[6]에 널 문자를 넣었으므로 문자열은 여섯 글자에서 끝납니다. p는 s[3]부터의 문자열을 가리킵니다.",
+      "keywords": [
+        "널 문자",
+        "strlen"
+      ]
+    },
+    {
+      "id": "pl08-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "정렬된 배열의 중복 제거",
+      "prompt": "다음은 오름차순으로 정렬된 배열에서 중복된 값을 하나만 남기는 C 프로그램이다. 함수는 남은 원소의 개수를 반환한다. <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "int remove_dup(int *a, int n) {\n    int k = 1;\n    for (int i = 1; i < n; i++)\n        if (a[i] != ( ㉠ ))\n            a[k++] = a[i];\n    return ( ㉡ );\n}\nint main(void) {\n    int a[] = {1, 1, 2, 4, 4, 4, 7};\n    int n = sizeof(a) / sizeof(a[0]);\n    int m = remove_dup(a, n);\n    printf(\"%d %d %d\\n\", m, a[2], a[5]);\n    return 0;\n}"
+        }
+      ],
+      "todo": [
+        "㉠에 들어갈 식을 쓸 것.",
+        "㉡에 들어갈 식을 쓸 것.",
+        "프로그램의 출력 결과를 쓸 것.",
+        "sizeof(a) / sizeof(a[0])를 remove_dup 함수 안에서 계산하면 원소의 개수를 구할 수 없는 이유를 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "a[k - 1]",
+                "a[k-1]",
+                "*(a + k - 1)",
+                "a[i - 1]",
+                "a[i-1]"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉡",
+              "a": [
+                "k"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "출력",
+              "a": [
+                "4 4 4"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "함수 안에서 구할 수 없는 이유",
+          "model": "배열을 인자로 넘기면 첫 원소의 주소만 전달되어 함수 안의 a는 포인터이다. 따라서 sizeof(a)는 배열 전체가 아니라 포인터의 크기가 된다.",
+          "rubric": [
+            "함수의 매개변수 a가 포인터라서 sizeof(a)가 포인터의 크기라고 썼다"
+          ]
+        }
+      ],
+      "explanation": "남는 값은 1, 2, 4, 7의 네 개입니다. a[2]는 4로 바뀌고, 손대지 않은 a[5]에는 원래의 4가 남아 있습니다.",
+      "keywords": [
+        "배열의 전달",
+        "sizeof"
+      ]
+    }
+  ]
+}

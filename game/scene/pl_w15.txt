@@ -1,0 +1,178 @@
+; 프로그래밍 15주차 - 파이썬의 함수와 내장 함수 (점프 투 파이썬 4장, 121~141쪽 (내장 함수 179~190쪽))
+; 지역: r02 나타 (프로그래밍) / 수업 id: pl_w15
+; 등장인물: c007 말라니, c008 키니치
+setVar:score=0;
+changeBg:r02.webp -next;
+:하얀 물보라가 이는 온천 바다. 상어 모양 서핑보드가 파도를 가르고 들어온다.;
+changeFigure:c007/happy.webp -left -next;
+말라니:왔구나! 오늘 파도 진짜 좋다! 함수는 파도랑 똑같아. 들어온 게 있으면 나가는 게 있지. 자, 타 보자!;
+changeFigure:c008/basic.webp -right -next;
+키니치:나도 불려 왔다. C의 함수와 뭐가 다른지만 짚으면 되겠지. 다른 점은 셋. 기본값, 묶어 받기, 여러 값 돌려주기.;
+:아쥬가 튜브 위에서 외친다. 「이 몸은 돌려주지 않는다! 받기만 한다!」;
+
+; ===== 함수의 정의 =====
+studyBoard:def f(a, b=2, *rest):           # 기본값, 묶어 받기|    return a + b + sum(rest)|def g(x):|    print("in g", end=" ")      # return이 없음|def h(a, b):|    return a // b, a % b        # 튜플 하나를 돌려줌|print(f(1), f(1, 5), f(1, 5, 7, 9))|print(g(0))|q, r = h(17, 5)|print(q, r, f(b=10, a=1))       # 이름으로 넘기기 -title=def -kind=code -note=유형을 적지 않는다. return이 없으면 None을 돌려준다;
+changeFigure:c007/sd_explain.webp -left -next;
+말라니:기본값을 정해 두면 안 넘겨도 돼! 별 하나를 붙이면 몇 개가 오든 튜플로 받아. 파도가 몇 개 올지 모르니까!;
+studyBoard:def f(a, b=2, *rest):           # 기본값, 묶어 받기|    return a + b + sum(rest)|def g(x):|    print("in g", end=" ")      # return이 없음|def h(a, b):|    return a // b, a % b        # 튜플 하나를 돌려줌|print(f(1), f(1, 5), f(1, 5, 7, 9))|print(g(0))|q, r = h(17, 5)|print(q, r, f(b=10, a=1))       # 이름으로 넘기기 -title=def -kind=code -note=유형을 적지 않는다. return이 없으면 None을 돌려준다 -visual=pl_w15/args;
+changeFigure:c008/sd_explain.webp -right -next;
+키니치:기본값이 있는 인자는 뒤쪽에 몰아야 한다. 앞에 두면 어느 값이 어느 인자인지 정할 수 없어서 문법 오류야.;
+키니치:여러 값을 돌려주는 것처럼 보여도 실은 튜플 하나다. 돌려주는 값은 언제나 하나.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+
+; ===== 퀴즈 1 =====
+changeFigure:c007/sd_basic.webp -left -next;
+말라니:첫 파도야! 넘긴 값이 어디로 들어가는지 봐!;
+studyBoard:def f(x, y=3, *z):|    return x * y + len(z)|a = f(2)|b = f(2, 5, 1, 1)|c = f(*[4, 1, 9])|print(a, b, c) -title=인자의 짝 -kind=code -quiz=on;
+choose:6 17 13:q1_wrong|5 12 5:q1_wrong|6 12 5:q1_right|6 10 14:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+studyBoard:def f(x, y=3, *z):|    return x * y + len(z)|a = f(2)|b = f(2, 5, 1, 1)|c = f(*[4, 1, 9])|print(a, b, c) -title=인자의 짝 -kind=code;
+changeFigure:c007/sd_happy.webp -left -next;
+말라니:나이스 라이딩! 완벽하게 탔어!;
+jumpLabel:q1_end;
+label:q1_wrong;
+studyBoard:def f(x, y=3, *z):|    return x * y + len(z)|a = f(2)|b = f(2, 5, 1, 1)|c = f(*[4, 1, 9])|print(a, b, c) -title=인자의 짝 -kind=code;
+changeFigure:c008/sd_basic.webp -right -next;
+키니치:z에는 앞의 둘을 뺀 나머지가 들어간다. len은 합이 아니라 개수다.;
+label:q1_end;
+changeFigure:c008/sd_explain.webp -right -next;
+키니치:2 × 3은 6, 2 × 5 + 2는 12. 별을 붙여 넘기면 리스트가 풀려서 4 × 1 + 1로 5가 된다.;
+studyBoard:close;
+
+; ===== 변수의 영역 =====
+studyBoard:a = 1|def f(a):|    a = a + 1            # 인자 a만 바뀜|def g():|    global a|    a = a + 10           # 전역 a가 바뀜|def h():|    return a * 2         # 읽기만 하면 전역을 봄|f(5)|g()|print(a, h()) -title=지역과 전역 -kind=code -note=함수 안에서 대입하면 지역 변수가 된다. 전역을 바꾸려면 global;
+changeFigure:c007/sd_explain.webp -left -next;
+말라니:함수 안의 물과 밖의 물은 달라! 안에서 a에 대입하면 안쪽에 새 a가 생기는 거야!;
+studyBoard:a = 1|def f(a):|    a = a + 1            # 인자 a만 바뀜|def g():|    global a|    a = a + 10           # 전역 a가 바뀜|def h():|    return a * 2         # 읽기만 하면 전역을 봄|f(5)|g()|print(a, h()) -title=지역과 전역 -kind=code -note=함수 안에서 대입하면 지역 변수가 된다. 전역을 바꾸려면 global -visual=pl_w15/leg;
+키니치:함수 안 어딘가에 대입이 있으면 그 함수 전체에서 지역 변수로 본다. global 없이 a = a + 10을 쓰면 읽을 값이 없어 오류다.;
+changeFigure:c008/sd_basic.webp -right -next;
+키니치:이름은 안에서 밖으로 찾는다. 파이썬도 C처럼 정적 영역 규칙이야. 다만 if나 for는 새 영역을 만들지 않아.;
+studyBoard:close;
+studyBoard:def f(x, y):|    x.append(4)          # 같은 리스트를 고침|    y = y + [4]          # 새 리스트를 y에 붙임|    x = [0]              # 이름표만 옮김|a, b = [1], [1]|f(a, b)|print(a, b) -title=바꿀 수 있는 것을 넘기면 -kind=code -note=객체의 참조가 넘어간다. 내용을 고치면 보이고, 새로 대입하면 안 보인다;
+changeFigure:c008/sd_explain.webp -right -next;
+키니치:넘어가는 건 이름표가 가리키는 곳이다. 그 자리의 물건을 고치면 밖에서도 보이고, 이름표를 떼면 밖은 그대로.;
+말라니:지난번에 배운 b = a랑 똑같은 원리네! 함수에 넘기는 것도 결국 대입이니까!;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+
+; ===== 퀴즈 2 =====
+changeFigure:c008/sd_basic.webp -right -next;
+키니치:고친 것과 새로 붙인 것. 둘을 갈라내면 끝난다.;
+studyBoard:n, a = 1, [1, 2]|def f(n, a):|    n += 5|    a[0] = n|    a = a + [9]|    return len(a)|k = f(n, a)|print(n, a, k) -title=넘긴 뒤의 값 -kind=code -quiz=on;
+choose:1 [6, 2] 3:q2_right|6 [6, 2] 3:q2_wrong|1 [1, 2] 3:q2_wrong|1 [6, 2, 9] 3:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+studyBoard:n, a = 1, [1, 2]|def f(n, a):|    n += 5|    a[0] = n|    a = a + [9]|    return len(a)|k = f(n, a)|print(n, a, k) -title=넘긴 뒤의 값 -kind=code;
+changeFigure:c008/sd_happy.webp -right -next;
+키니치:낭비 없는 판단이다.;
+jumpLabel:q2_end;
+label:q2_wrong;
+studyBoard:n, a = 1, [1, 2]|def f(n, a):|    n += 5|    a[0] = n|    a = a + [9]|    return len(a)|k = f(n, a)|print(n, a, k) -title=넘긴 뒤의 값 -kind=code;
+changeFigure:c007/sd_basic.webp -left -next;
+말라니:a[0]을 고친 건 밖에서도 보여! 그런데 a = a + [9]는 새 리스트야!;
+label:q2_end;
+changeFigure:c008/sd_explain.webp -right -next;
+키니치:숫자는 바꿀 수 없으니 n은 그대로 1. a[0]은 6으로 고쳐지고, 9를 붙인 리스트는 함수 안에만 있다.;
+studyBoard:close;
+
+; ===== 이름 없는 함수와 내장 함수 =====
+studyBoard:a = [1, 2, 3, 4]|print(list(map(lambda x: x * x, a)))|print(list(filter(lambda x: x > 2, a)))|add = lambda x, y: x + y|print(add(3, 4))|from functools import reduce|print(reduce(lambda x, y: x * y, a))     # ((1*2)*3)*4 -title=lambda, map, filter -kind=code -note=파이썬 3의 map과 filter는 리스트가 아니라서 list로 감싸야 보인다;
+changeFigure:c007/sd_explain.webp -left -next;
+말라니:lambda는 이름 없는 한 줄짜리 함수! 함수를 다른 함수에 넘길 때 휙 써서 던져 주는 거지!;
+studyBoard:a = [1, 2, 3, 4]|print(list(map(lambda x: x * x, a)))|print(list(filter(lambda x: x > 2, a)))|add = lambda x, y: x + y|print(add(3, 4))|from functools import reduce|print(reduce(lambda x, y: x * y, a))     # ((1*2)*3)*4 -title=lambda, map, filter -kind=code -note=파이썬 3의 map과 filter는 리스트가 아니라서 list로 감싸야 보인다 -visual=pl_w15/mapf;
+키니치:map은 바꾸고, filter는 거르고, reduce는 하나로 모은다. C에서 함수 포인터를 넘기던 것과 같은 생각이야.;
+studyBoard:close;
+studyBoard:함수^하는 일^보기|len, sum, max, min^개수, 합, 최대, 최소^max([3, 9, 2]) → 9|sorted^정렬한 새 리스트^sorted("bca") → ['a', 'b', 'c']|zip^같은 자리끼리 묶음^zip([1, 2], "ab") → (1, 'a'), (2, 'b')|enumerate^번호를 붙임^(0, 첫 원소), (1, 다음)…|ord, chr^문자와 코드의 변환^ord("a") → 97|any, all^하나라도 참, 모두 참^all([1, 0]) → False|int, str, list, tuple^자료형을 바꿈^int("11", 2) → 3 -title=자주 쓰는 내장 함수 -kind=table -note=결과는 파이썬 3 기준;
+changeFigure:c008/sd_basic.webp -right -next;
+키니치:직접 만들기 전에 있는지부터 봐라. 바퀴를 다시 발명하는 건 낭비다.;
+말라니:sorted에 key를 넘기면 정렬 기준도 바꿀 수 있어! sorted(w, key=len)은 길이 순서!;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+
+; ===== 퀴즈 3 =====
+changeFigure:c007/sd_basic.webp -left -next;
+말라니:연달아 오는 파도야! 안쪽부터 차근차근!;
+studyBoard:a = [5, 2, 8, 3]|b = filter(lambda x: x % 2, a)|c = map(lambda x: x * 10, b)|print(sum(c) + max(a, key=lambda x: -x)) -title=함수를 넘기기 -kind=code -quiz=on;
+getUserInput:q3_ans -title=출력되는 값은? (숫자만) -answer=82 -right=q3_right -wrong=q3_wrong -hint=홀수만 남긴 뒤 10배를 합니다;
+label:q3_right;
+setVar:score=score+1;
+studyBoard:a = [5, 2, 8, 3]|b = filter(lambda x: x % 2, a)|c = map(lambda x: x * 10, b)|print(sum(c) + max(a, key=lambda x: -x)) -title=함수를 넘기기 -kind=code;
+changeFigure:c007/sd_happy.webp -left -next;
+말라니:대박! 큰 파도를 한 번에 넘었어!;
+jumpLabel:q3_end;
+label:q3_wrong;
+studyBoard:a = [5, 2, 8, 3]|b = filter(lambda x: x % 2, a)|c = map(lambda x: x * 10, b)|print(sum(c) + max(a, key=lambda x: -x)) -title=함수를 넘기기 -kind=code;
+changeFigure:c008/sd_basic.webp -right -next;
+키니치:마지막 max는 부호를 바꾼 값이 가장 큰 원소를 고른다.;
+label:q3_end;
+changeFigure:c008/sd_explain.webp -right -next;
+키니치:홀수 5와 3이 50과 30이 되어 합은 80. 부호를 바꿔 가장 큰 건 가장 작은 2. 그래서 82다.;
+studyBoard:close;
+
+; ===== 입출력과 파일 =====
+studyBoard:print("a", "b", sep="-", end="!\n")|f = open("t.txt", "w")|for i in range(3):|    f.write("%d line\n" % i)|f.close()|with open("t.txt", "a") as f:      # 끝나면 저절로 닫힘|    f.write("last")|with open("t.txt") as f:|    first = f.readline()|    rest = f.readlines()|print(first.strip(), len(rest), rest[-1])|# n = int(input("number: "))       # 수로 바꾸어 씀 -title=키보드, 화면, 파일 -kind=code -note=파이썬 2의 raw_input은 3에서 input이 되었고, 언제나 문자열을 준다;
+changeFigure:c007/sd_explain.webp -left -next;
+말라니:input으로 받은 건 전부 글자야! 계산하려면 int로 바꿔야 해. "3" + "4"는 "34"니까!;
+키니치:readline은 한 줄, readlines는 모든 줄의 리스트, read는 전체를 한 문자열로. 모드 r, w, a의 뜻은 C와 같다.;
+changeFigure:c008/sd_basic.webp -right -next;
+키니치:with를 쓰면 블록이 끝날 때 저절로 닫힌다. 닫는 걸 잊는 실수를 없애 주지.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+
+; ===== 퀴즈 4 =====
+changeFigure:c007/sd_basic.webp -left -next;
+말라니:입력이 3과 12라고 하자! 무엇이 나올까?;
+studyBoard:a = "3"      # a = input()  에 3을 침|b = "12"     # b = input()  에 12를 침|c = int(a) * 2 + int(b)|print(a + b, c, a * 2, a < b) -title=입력은 문자열 -kind=code -quiz=on;
+choose:15 18 6 True:q4_wrong|312 18 6 False:q4_wrong|312 18 33 True:q4_wrong|312 18 33 False:q4_right;
+label:q4_right;
+setVar:score=score+1;
+studyBoard:a = "3"      # a = input()  에 3을 침|b = "12"     # b = input()  에 12를 침|c = int(a) * 2 + int(b)|print(a + b, c, a * 2, a < b) -title=입력은 문자열 -kind=code;
+changeFigure:c007/sd_happy.webp -left -next;
+말라니:최고야! 마지막 비교까지 맞혔네!;
+jumpLabel:q4_end;
+label:q4_wrong;
+studyBoard:a = "3"      # a = input()  에 3을 침|b = "12"     # b = input()  에 12를 침|c = int(a) * 2 + int(b)|print(a + b, c, a * 2, a < b) -title=입력은 문자열 -kind=code;
+changeFigure:c008/sd_basic.webp -right -next;
+키니치:문자열의 비교는 첫 글자부터다. '3'과 '1' 중에 뒤는 어느 쪽인가?;
+label:q4_end;
+changeFigure:c008/sd_explain.webp -right -next;
+키니치:글자끼리 더하면 이어지고, 곱하면 되풀이된다. "3"은 "12"보다 사전에서 뒤에 오니 False다.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+
+; ===== 퀴즈 5 =====
+changeFigure:c008/sd_basic.webp -right -next;
+키니치:마지막. 되부름은 파이썬에서도 똑같다.;
+studyBoard:def f(s):|    if len(s) <= 1:|        return s|    return s[-1] + f(s[1:-1]) + s[0]|def g(n, acc=1):|    if n == 0: return acc|    return g(n - 1, acc * n)|print(f("wave"), g(4)) -title=되부름과 슬라이싱 -kind=code -quiz=on;
+getUserInput:q5_ans -title=출력 결과는? (띄어쓰기로 구분) -answer=evaw 24 -right=q5_right -wrong=q5_wrong -hint=f는 양 끝을 맞바꿉니다;
+label:q5_right;
+setVar:score=score+1;
+studyBoard:def f(s):|    if len(s) <= 1:|        return s|    return s[-1] + f(s[1:-1]) + s[0]|def g(n, acc=1):|    if n == 0: return acc|    return g(n - 1, acc * n)|print(f("wave"), g(4)) -title=되부름과 슬라이싱 -kind=code;
+changeFigure:c008/sd_happy.webp -right -next;
+키니치:완벽하다. 대가를 치를 필요가 없군.;
+jumpLabel:q5_end;
+label:q5_wrong;
+studyBoard:def f(s):|    if len(s) <= 1:|        return s|    return s[-1] + f(s[1:-1]) + s[0]|def g(n, acc=1):|    if n == 0: return acc|    return g(n - 1, acc * n)|print(f("wave"), g(4)) -title=되부름과 슬라이싱 -kind=code;
+changeFigure:c007/sd_basic.webp -left -next;
+말라니:양 끝을 바꾸고 가운데를 다시 넘기는 거야! 파도가 안쪽으로 밀려가는 느낌!;
+label:q5_end;
+changeFigure:c008/sd_explain.webp -right -next;
+키니치:끝 글자 e, 가운데 av를 뒤집은 va, 첫 글자 w로 evaw. g는 곱을 들고 내려가며 4 × 3 × 2 × 1을 만든다.;
+studyBoard:close;
+
+; ===== 마무리 =====
+changeFigure:c007/happy.webp -left -next;
+말라니:기본값은 뒤에, 대입하면 지역 변수, 고치면 밖에서도 보인다! 이 세 개만 타면 무서운 파도는 없어!;
+changeFigure:c008/basic.webp -right -next;
+키니치:퀴즈는 5문제 중에 {score}문제. 다음은 클래스다. 설계도라면 나나치카얀의 장인이 전문이지.;
+changeFigure:c007/basic.webp -left -next;
+말라니:파이썬의 마지막 수업이래! 끝나면 바다에 또 놀러 와!;
+setVar:lesson_pl_w15=score -global;
+end;

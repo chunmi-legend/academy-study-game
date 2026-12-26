@@ -1,0 +1,276 @@
+{
+  "lessonId": "pl_w07",
+  "regionId": "r02",
+  "title": "7주차 포인터",
+  "summary": [
+    {
+      "id": "pl07-note-1",
+      "topic": "포인터의 기본",
+      "points": [
+        "포인터는 {{주소}}를 담는 변수이다. {{&}}는 주소를 얻고 {{*}}는 가리키는 곳으로 간다.",
+        "함수에서 호출한 쪽의 변수를 바꾸려면 그 변수의 {{주소}}를 넘긴다.",
+        "아무 데도 가리키지 않는 포인터에는 {{NULL}}을 넣는다."
+      ],
+      "examKeywords": [
+        "주소 연산자 &",
+        "간접 연산자 *",
+        "NULL"
+      ]
+    },
+    {
+      "id": "pl07-note-2",
+      "topic": "포인터 연산",
+      "points": [
+        "p + n은 주소를 {{n × sizeof(가리키는 유형)}}만큼 늘린다.",
+        "두 포인터의 뺄셈 결과는 사이에 있는 {{원소의 수}}이다. 포인터끼리의 {{덧셈}}은 할 수 없다.",
+        "*p++는 {{p}}를 옮기고, (*p)++는 {{가리키는 값}}을 늘린다."
+      ],
+      "examKeywords": [
+        "원소 하나의 크기",
+        "원소의 수"
+      ]
+    },
+    {
+      "id": "pl07-note-3",
+      "topic": "이중 포인터와 동적 할당",
+      "points": [
+        "함수 안에서 포인터 자체를 바꾸려면 {{이중 포인터}}를 넘긴다.",
+        "malloc은 {{힙}}에서 메모리를 얻고, 실패하면 {{NULL}}을 돌려준다.",
+        "이미 돌려준 메모리를 가리키는 것을 {{허상 포인터}}, 주소를 잃어 돌려줄 수 없는 것을 {{메모리 누수}}라고 한다."
+      ],
+      "examKeywords": [
+        "**",
+        "malloc",
+        "free",
+        "허상 포인터",
+        "누수"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pl07-q01",
+      "type": "short",
+      "topic": "배열의 일부를 넘기기",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "1321",
+      "acceptedAnswers": [
+        "1321"
+      ],
+      "hint": "함수가 받은 p는 a[1]을 가리킵니다.",
+      "explanation": "n이 2, 1, 0이 되면서 a[1]에 2, a[2]에 1, a[3]에 0을 더합니다.",
+      "keywords": [
+        "포인터 증가",
+        "후위 감소"
+      ],
+      "calc": true,
+      "code": "void f(int *p, int n) {\n  while (n-- > 0) {\n    *p += n;\n    p++;\n  }\n}\nint main(void) {\n  int a[4] = {1, 1, 1, 1};\n  f(a + 1, 3);\n  printf(\"%d%d%d%d\\n\", a[0], a[1], a[2], a[3]);\n  return 0;\n}"
+    },
+    {
+      "id": "pl07-q02",
+      "type": "short",
+      "topic": "포인터의 뺄셈",
+      "prompt": "[기입형] 다음 프로그램의 출력을 쓰시오.",
+      "canonicalAnswer": "6 8 3",
+      "acceptedAnswers": [
+        "6 8 3"
+      ],
+      "hint": "괄호의 위치에 따라 주소를 빼는지 값을 빼는지가 달라집니다.",
+      "explanation": "*(q−2)는 a[2] = 6, *q − 2는 10 − 2 = 8, q − p는 원소 3개입니다.",
+      "keywords": [
+        "포인터 연산"
+      ],
+      "calc": true,
+      "code": "int a[] = {2, 4, 6, 8, 10};\nint *p = a + 1, *q = a + 4;\nprintf(\"%d \", *(q - 2));\nprintf(\"%d \", *q - 2);\nprintf(\"%d\\n\", (int)(q - p));"
+    },
+    {
+      "id": "pl07-q03",
+      "type": "short",
+      "topic": "주소 계산",
+      "prompt": "[기입형] double *p가 2000번지를 가리킬 때 p + 5의 주소를 10진수로 쓰시오. (double은 8바이트)",
+      "canonicalAnswer": "2040",
+      "acceptedAnswers": [
+        "2040",
+        "2040번지"
+      ],
+      "hint": "원소의 크기를 곱합니다.",
+      "explanation": "2000 + 5 × 8 = 2040입니다.",
+      "keywords": [
+        "sizeof"
+      ],
+      "calc": true
+    },
+    {
+      "id": "pl07-q04",
+      "type": "choice",
+      "topic": "이중 포인터",
+      "prompt": "함수 안에서 호출한 쪽의 int *head가 새 메모리를 가리키게 하려면 매개변수의 유형은?",
+      "options": [
+        "int",
+        "int *",
+        "int **",
+        "void"
+      ],
+      "answerIndex": 2,
+      "explanation": "포인터 변수 자체를 바꾸려면 그 포인터의 주소가 필요하므로 이중 포인터를 받습니다.",
+      "keywords": [
+        "이중 포인터"
+      ]
+    },
+    {
+      "id": "pl07-q05",
+      "type": "choice",
+      "topic": "잘못된 연산",
+      "prompt": "int *p, *q가 같은 배열을 가리킬 때 쓸 수 없는 식은?",
+      "options": [
+        "p + 2",
+        "q − p",
+        "p < q",
+        "p + q"
+      ],
+      "answerIndex": 3,
+      "explanation": "두 주소의 합은 뜻이 없어 컴파일 오류가 납니다.",
+      "keywords": [
+        "포인터 연산"
+      ]
+    },
+    {
+      "id": "pl07-q06",
+      "type": "essay",
+      "topic": "포인터에 유형이 필요한 까닭",
+      "prompt": "[서술형] 모든 포인터 변수의 크기가 같은데도 int *, char *처럼 유형을 구분하는 까닭을 두 가지 쓰시오.",
+      "modelAnswer": "첫째, *로 가리키는 곳을 읽고 쓸 때 몇 바이트를 어떤 형식으로 해석할지 알아야 한다. 둘째, p + 1과 같은 연산에서 주소를 얼마나 늘릴지, 곧 원소 하나의 크기를 알아야 한다.",
+      "rubric": [
+        "읽고 쓸 바이트 수",
+        "비트의 해석 방법",
+        "덧셈과 뺄셈에서 늘어나는 크기"
+      ],
+      "passCount": 2,
+      "explanation": "void *는 유형이 없어 형 변환을 하지 않으면 *를 쓸 수 없습니다.",
+      "keywords": [
+        "sizeof",
+        "형 변환"
+      ]
+    },
+    {
+      "id": "pl07-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "포인터의 연산",
+      "prompt": "다음은 포인터로 배열을 다루는 C 프로그램이다. <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "int main(void) {\n    int a[5] = {10, 20, 30, 40, 50};\n    int *p = a, *q;\n    q = p + 3;\n    *p++ += 5;\n    (*p)++;\n    printf(\"%d %d \", a[0], a[1]);\n    printf(\"%d %d\\n\", (int)(q - p), *q - *p);\n    return 0;\n}"
+        }
+      ],
+      "todo": [
+        "출력되는 첫 번째와 두 번째 값을 순서대로 쓸 것.",
+        "출력되는 세 번째와 네 번째 값을 순서대로 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "첫 번째, 두 번째",
+              "a": [
+                "15 21",
+                "15, 21"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "세 번째, 네 번째",
+              "a": [
+                "2 19",
+                "2, 19"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "*p++ += 5는 a[0]에 5를 더하고 p를 a[1]로 옮깁니다. (*p)++는 a[1]을 21로 만듭니다. q는 a[3]이므로 원소 2개만큼 떨어져 있고, 값의 차는 40 − 21 = 19입니다.",
+      "keywords": [
+        "*p++",
+        "포인터의 뺄셈"
+      ]
+    },
+    {
+      "id": "pl07-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "포인터 인자와 동적 할당",
+      "prompt": "다음은 배열의 최솟값과 최댓값을 구하는 C 프로그램이다. <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "void minmax(int *a, int n, int *min, int *max) {\n    ( ㉠ ) = *max = a[0];\n    for (int i = 1; i < n; i++) {\n        if (a[i] < *min) *min = a[i];\n        if (a[i] > *max) *max = a[i];\n    }\n}\nint *make(int n) {\n    int *p = (int *)malloc( ㉡ );\n    for (int i = 0; i < n; i++) p[i] = (i * 7) % 5;\n    return p;\n}\nint main(void) {\n    int lo, hi, *d = make(5);\n    minmax(d + 1, 4, &lo, &hi);\n    printf(\"%d %d\\n\", lo, hi);\n    free(d);\n    return 0;\n}"
+        }
+      ],
+      "todo": [
+        "㉠에 들어갈 식을 쓸 것.",
+        "int형 n개를 저장할 메모리를 할당하도록 ㉡에 들어갈 식을 쓸 것.",
+        "프로그램의 출력 결과를 쓸 것.",
+        "make 함수에서 p가 malloc 대신 지역 배열 int t[100]을 가리키게 하고 그대로 반환하면 안 되는 이유를 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "*min",
+                "min[0]"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉡",
+              "a": [
+                "n * sizeof(int)",
+                "sizeof(int) * n",
+                "n * sizeof(*p)",
+                "sizeof(*p) * n",
+                "n * sizeof *p"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "출력",
+              "a": [
+                "1 4"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "지역 배열을 반환하면 안 되는 이유",
+          "model": "지역 배열은 스택에 있어 함수가 끝나면 사라진다. 그 주소를 반환하면 이미 해제된 곳을 가리키는 허상 포인터가 되어 올바른 값을 보장할 수 없다.",
+          "rubric": [
+            "함수가 끝나면 지역 배열의 메모리가 사라져 반환된 주소가 유효하지 않다고 썼다"
+          ]
+        }
+      ],
+      "explanation": "d에는 0, 2, 4, 1, 3이 들어갑니다. d + 1부터 네 개는 2, 4, 1, 3이므로 최솟값 1, 최댓값 4입니다.",
+      "keywords": [
+        "주소에 의한 전달",
+        "malloc",
+        "허상 포인터"
+      ]
+    }
+  ]
+}
