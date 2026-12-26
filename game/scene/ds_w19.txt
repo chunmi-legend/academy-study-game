@@ -1,4 +1,4 @@
-; 자료구조 및 알고리즘 19주차 - 효율적인 이원 탐색 트리 (10장) (Horowitz C로 쓴 자료구조론 2판 10.1~10.4, 교재 503~552쪽)
+; 자료구조 및 알고리즘 19주차 - 동적 계획법과 효율적인 이원 탐색 트리 (10장) (Horowitz C로 쓴 자료구조론 2판 10.1~10.4, 교재 503~552쪽)
 ; 지역: r03 몬드 (자료구조 및 알고리즘) / 수업 id: ds_w19
 ; 등장인물: c097 알베도, c093 설탕
 setVar:score=0;
@@ -9,33 +9,100 @@ changeFigure:c097/happy.webp -left -next;
 changeFigure:c093/basic.webp -right -next;
 설탕:아, 안녕하세요… 저, 10주차에 배운 이원 탐색 트리는, 한쪽으로 기울면 탐색이 O(n)이 되어 버리잖아요.;
 changeFigure:c097/explain.webp -left -next;
-알베도:그렇습니다. 오늘의 실험 주제는 하나입니다. 나무를 어떻게 하면 낮게 유지할 수 있을까.;
+알베도:그렇습니다. 오늘은 나무를 낮게 유지하는 법을 실험합니다. 다만 첫 나무를 그리려면 도구가 하나 필요하지요.;
+알베도:이름은 동적 계획법(Dynamic Programming). 한 번 구한 답을 적어 두고 다시 쓰는, 아주 정직한 도구입니다.;
+
+; ===== 동적 계획법의 생각 =====
+studyBoard:fib(n) {                             /* 분할 정복 */|    if (n <= 1) return n\;|    return fib(n-1) + fib(n-2)\;|}|f[0] = 0\;  f[1] = 1\;                  /* 동적 계획법 */|for (k = 2\; k <= n\; k++)|    f[k] = f[k-1] + f[k-2]\; -title=같은 계산을 되풀이하지 않기 -kind=code -note=분할 정복은 지수 시간, 동적 계획법은 O(n) -exam=2019, 2021학년도에 나왔어요;
+changeFigure:c097/sd_explain.webp -left -next;
+알베도:피보나치 수를 봅시다. 앞의 두 수를 더하면 다음 수가 됩니다. 식을 그대로 재귀로 옮긴 것이 위쪽 코드입니다.;
+studyBoard:close;
+studyBoard:fib(4)를 부르면 fib(3)과 fib(2)를 부른다|fib(3)이 다시 fib(2)를 부르므로 fib(2)를 두 번 계산한다|한 번 구한 값을 표에 적어 두면 두 번째는 읽기만 한다 -title=fib(4)가 부르는 함수들 -kind=note -visual=ds_w19/fib;
+changeFigure:c093/sd_surprised.webp -right -next;
+설탕:어… 그런데 fib(4)를 부르면 fib(2)를 두 번이나 처음부터 계산해요! n이 커지면 이런 게 엄청나게 늘어나요…;
+changeFigure:c097/sd_basic.webp -left -next;
+알베도:그래서 답을 배열에 적어 둡니다. 조금 전의 아래쪽 코드는 작은 수부터 표를 채우니, 덧셈이 n − 1번이면 끝나지요.;
+studyBoard:close;
+studyBoard:구분^분할 정복^동적 계획법|부분 문제^서로 겹치지 않을 때 알맞음^여러 번 겹칠 때 알맞음|구한 답^쓰고 버림^표에 적어 두고 다시 씀|푸는 방향^큰 문제에서 아래로^보통 작은 문제부터 위로|보기^이원 탐색, 합병 정렬^피보나치, 배낭, 플로이드 -title=분할 정복과 동적 계획법 -kind=table -note=작은 문제의 최적해로 큰 문제의 최적해를 만들 수 있어야 한다 (최적성의 원리);
+changeFigure:c093/sd_explain.webp -right -next;
+설탕:둘 다 문제를 작게 나누는 건 같아요. 나눈 조각이 겹치는지, 답을 적어 두는지가 달라요!;
+studyBoard:close;
+studyBoard:int memo(int n) {|    if (f[n] == −1) {                    /* 아직 적은 답이 없으면 */|        if (n <= 1) f[n] = n\;|        else f[n] = memo(n-1) + memo(n-2)\;|    }|    return f[n]\;                         /* 있으면 읽기만 */|} -title=메모이제이션: 재귀에 메모장을 붙이기 -kind=code -note=처음에 f의 모든 칸을 −1로 채운다. 더하는 줄은 n마다 한 번만 실행;
+changeFigure:c097/sd_explain.webp -left -next;
+알베도:재귀의 모양을 그대로 두고 메모장만 붙일 수도 있습니다. 메모이제이션(Memoization)이라고 하지요.;
+changeFigure:c093/sd_thinking.webp -right -next;
+설탕:음, 중복 호출을 어떻게 없앴느냐고 물으면요…? 「구한 값을 배열에 저장하고, 다시 부르면 그 값을 바로 돌려준다」라고 쓰면 돼요!;
+studyBoard:close;
+
+; ===== 0-1 배낭 문제 =====
+studyBoard:K[i][j] = 1번부터 i번까지, 용량 j의 최대 가치|w[i] > j 이면 (들어가지 않음): K[i−1][j]|아니면: max( K[i−1][j],  K[i−1][j−w[i]] + v[i] )|앞의 값은 넣지 않을 때, 뒤의 값은 넣을 때|처음 값: K[0][j] = K[i][0] = 0 -title=0-1 배낭 문제 -kind=formula -note=물건 n개, 용량 C이면 O(nC). 물건은 쪼갤 수 없다 -exam=표 채우기가 2024학년도에 나왔어요;
+changeFigure:c097/sd_explain.webp -left -next;
+알베도:탐사 배낭을 꾸린다고 합시다. 물건마다 무게와 가치가 있고, 쪼갤 수는 없습니다. 가치의 합을 가장 크게 하려면?;
+알베도:물건을 하나씩 늘려 가며 표를 채웁니다. 칸마다 할 질문은 하나. 이 물건을 넣을까, 말까.;
+changeFigure:c093/sd_explain.webp -right -next;
+설탕:넣는다면 자리를 w[i]만큼 비워야 해요. 그래서 바로 윗줄에서 왼쪽으로 w[i]칸 간 값에 v[i]를 더해요!;
+changeFigure:c093/sd_thinking.webp -right -next;
+설탕:윗줄을 보는 게 중요해요. 같은 줄을 보면 이미 넣은 물건을 또 넣는 셈이 되거든요…;
+studyBoard:close;
+studyBoard:줄은 1번부터 i번까지의 물건, 칸은 용량 j|K[3][6] = max( K[2][6],  K[2][2] + 6 ) = max(7, 9) = 9|K[3][6]이 K[2][6]과 다르다 → 3번을 넣었다, 남은 용량 2|K[2][2] = K[1][2] → 2번은 넣지 않았다|K[1][2]가 K[0][2]와 다르다 → 1번을 넣었다 -title=배낭의 표 채우기와 역추적 -kind=note -visual=ds_w19/knap;
+changeFigure:c097/sd_basic.webp -left -next;
+알베도:무엇을 넣었는지는 표를 거꾸로 읽습니다. 맨 끝 칸이 바로 윗칸과 다르면 그 물건을 넣은 것입니다.;
+알베도:넣었다면 그 무게만큼 왼쪽으로 옮겨 윗줄로, 같다면 그대로 윗줄로 갑니다. 이것을 역추적이라고 하지요.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c097/sd_basic.webp -left -next;
+알베도:물건은 셋. 무게와 가치가 각각 (1, 2), (3, 5), (4, 6)이고 배낭의 용량은 5입니다.;
+getUserInput:q1_ans -title=담을 수 있는 최대 가치는? (숫자만) -answer=8 -right=q1_right -wrong=q1_wrong -hint=무게의 합이 5를 넘지 않는 묶음을 비교하세요;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c097/sd_happy.webp -left -next;
+알베도:좋습니다. 빈틈없이 꾸린 배낭이군요.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c093/sd_basic.webp -right -next;
+설탕:괘, 괜찮아요! 마지막 물건을 넣으면 용량이 1만 남아요. 그 1로 얻을 수 있는 가치를 더해 봐요.;
+label:q1_end;
+changeFigure:c093/sd_explain.webp -right -next;
+설탕:K[3][5]는 K[2][5] = 7과 K[2][1] + 6 = 2 + 6 = 8 가운데 큰 값이에요. 그래서 8, 1번과 3번을 담아요!;
+
+; ===== 두 서열의 정렬 =====
+studyBoard:S[i][j]: X의 앞 i글자와 Y의 앞 j글자를 맞춘 최고 점수. 아래 셋 가운데 가장 큰 값|왼쪽 위 S[i−1][j−1] + 두 글자가 같으면 일치 점수, 다르면 불일치 점수|위 S[i−1][j] + 빈칸 점수 (X의 글자를 빈칸과 맞춤)|왼쪽 S[i][j−1] + 빈칸 점수 (Y의 글자를 빈칸과 맞춤)|첫 줄과 첫 칸은 빈칸 점수를 거듭 더한 값 -title=두 글자열의 닮은 정도 -kind=note -note=표의 맨 끝 칸이 답. 길이가 n, m이면 O(nm) -visual=ds_w19/align -exam=2025학년도에 유사도를 구했어요;
+changeFigure:c097/sd_explain.webp -left -next;
+알베도:두 표본의 염기 서열이 얼마나 닮았는지도 같은 방법으로 잽니다. 글자끼리 맞추거나, 한쪽에 빈칸을 끼웁니다.;
+changeFigure:c093/sd_happy.webp -right -next;
+설탕:이건 제가 실험실에서 정말 자주 써요! 한 칸은 왼쪽 위, 위, 왼쪽, 이렇게 세 이웃만 보면 정해져요.;
+changeFigure:c093/sd_explain.webp -right -next;
+설탕:점수가 나온 길을 끝에서부터 되짚으면 일치, 불일치, 삽입, 삭제가 어떤 순서였는지도 알 수 있어요.;
+changeFigure:c097/sd_basic.webp -left -next;
+알베도:새로운 문제를 만나면 세 가지를 확인하십시오. 칸의 뜻, 칸을 채우는 식, 그리고 처음에 채워 둘 칸입니다.;
+studyBoard:close;
 
 ; ===== 10.1 최적 이원 탐색 트리 =====
 studyBoard:pᵢ: 키 aᵢ를 탐색할 확률,   qᵢ: aᵢ와 aᵢ₊₁ 사이에서 실패할 확률|비용 = Σ pᵢ × level(aᵢ) + Σ qᵢ × (level(실패 노드 i) − 1)|wᵢⱼ = wᵢ,ⱼ₋₁ + pⱼ + qⱼ                     (wᵢᵢ = qᵢ)|cᵢⱼ = wᵢⱼ + min( cᵢ,ₖ₋₁ + cₖⱼ )   i < k ≤ j       (cᵢᵢ = 0)|rᵢⱼ = 최솟값을 준 k  (뿌리) -title=최적 이원 탐색 트리 (10.1) -kind=formula -note=키의 집합이 변하지 않고 탐색 확률을 알 때. 모두 구하는 데 O(n²);
 changeFigure:c097/sd_explain.webp -left -next;
-알베도:자주 찾는 열매는 가지 끝이 아니라 뿌리 가까이에 두는 편이 좋습니다. 균형만이 최선은 아니라는 뜻이지요.;
+알베도:이제 이 도구로 나무를 그립니다. 자주 찾는 열매는 가지 끝이 아니라 뿌리 가까이에 두는 편이 좋습니다. 균형만이 최선은 아니라는 뜻이지요.;
 알베도:하루에 100번 찾는 열매와 1번 찾는 열매가 있다고 합시다. 자주 찾는 쪽이 뿌리면 100 × 1 + 1 × 2, 102걸음입니다.;
 알베도:반대로 두면 1 × 1 + 100 × 2, 201걸음. 모양은 똑같이 두 층인데 거의 두 배지요.;
 changeFigure:c093/sd_explain.webp -right -next;
 설탕:작은 구간의 답을 먼저 구해 두고, 그걸로 큰 구간의 답을 만들어요. 뿌리 후보 k를 하나씩 바꿔 보면서요…;
 studyBoard:close;
 
-; ===== 퀴즈 1 =====
+; ===== 퀴즈 2 =====
 
-; ===== 퀴즈 1 =====
+; ===== 퀴즈 2 =====
 changeFigure:c097/sd_basic.webp -left -next;
 알베도:키가 a₁ < a₂ < a₃이고 탐색 가중치는 p₁ = 4, p₂ = 2, p₃ = 6입니다. 실패는 없다고 합시다.;
-getUserInput:q1_ans -title=최적 이원 탐색 트리의 비용은? (숫자만) -answer=20 -right=q1_right -wrong=q1_wrong -hint=뿌리의 레벨은 1입니다. 뿌리 후보 셋을 비교하세요;
-label:q1_right;
+getUserInput:q2_ans -title=최적 이원 탐색 트리의 비용은? (숫자만) -answer=20 -right=q2_right -wrong=q2_wrong -hint=뿌리의 레벨은 1입니다. 뿌리 후보 셋을 비교하세요;
+label:q2_right;
 setVar:score=score+1;
 changeFigure:c097/sd_happy.webp -left -next;
 알베도:정확합니다. 실험이 깔끔하게 재현되었군요.;
-jumpLabel:q1_end;
-label:q1_wrong;
+jumpLabel:q2_end;
+label:q2_wrong;
 changeFigure:c093/sd_basic.webp -right -next;
 설탕:저, 저도 세 가지를 다 그려 봤어요. 가운데를 뿌리로 하는 게 늘 가장 좋은 건 아니에요…;
-label:q1_end;
+label:q2_end;
 changeFigure:c097/sd_explain.webp -left -next;
 알베도:뿌리가 a₃이면 6 × 1 + 4 × 2 + 2 × 3 = 20. a₂가 뿌리면 2 + 8 + 12 = 22, a₁이면 4 + 12 + 6 = 22입니다.;
 
@@ -53,40 +120,40 @@ changeFigure:c093/sd_explain.webp -right -next;
 설탕:3, 1, 2로 넣으면 왼쪽으로 갔다가 오른쪽으로 꺾여요. 그래도 맨 위에 올 건 가운데 값 2라서, 끝 모양은 똑같아요.;
 studyBoard:close;
 
-; ===== 퀴즈 2 =====
+; ===== 퀴즈 3 =====
 
-; ===== 퀴즈 2 =====
+; ===== 퀴즈 3 =====
 changeFigure:c093/sd_basic.webp -right -next;
 설탕:빈 AVL 트리에 5, 3, 8, 7, 9, 6을 차례로 넣어요. 6을 넣을 때 균형이 깨져요.;
 설탕:어떤 회전이 일어나고 새 뿌리는 무엇일까요?;
-choose:RR 회전, 뿌리 8:q2_wrong|LR 회전, 뿌리 6:q2_wrong|RL 회전, 뿌리 8:q2_wrong|RL 회전, 뿌리 7:q2_right;
-label:q2_right;
+choose:RR 회전, 뿌리 8:q3_wrong|LR 회전, 뿌리 6:q3_wrong|RL 회전, 뿌리 8:q3_wrong|RL 회전, 뿌리 7:q3_right;
+label:q3_right;
 setVar:score=score+1;
 changeFigure:c093/sd_happy.webp -right -next;
 설탕:와, 맞았어요! 실험 노트에 적어 둘게요!;
-jumpLabel:q2_end;
-label:q2_wrong;
+jumpLabel:q3_end;
+label:q3_wrong;
 changeFigure:c097/sd_basic.webp -left -next;
 알베도:뿌리 5에서 새 노드 6까지, 처음 두 걸음의 방향을 말해 보세요.;
-label:q2_end;
+label:q3_end;
 changeFigure:c097/sd_explain.webp -left -next;
 알베도:5의 오른쪽 8, 8의 왼쪽 7의 아래에 6이 들어갑니다. RL이므로 가운데 값 7이 올라오고, 5는 왼쪽, 8은 오른쪽입니다.;
 
-; ===== 퀴즈 3 =====
+; ===== 퀴즈 4 =====
 
-; ===== 퀴즈 3 =====
+; ===== 퀴즈 4 =====
 changeFigure:c097/sd_basic.webp -left -next;
 알베도:노드 하나짜리 트리의 높이를 1이라 합시다.;
-getUserInput:q3_ans -title=높이가 5인 AVL 트리의 최소 노드 수는? (숫자만) -answer=12 -right=q3_right -wrong=q3_wrong -hint=N₃ = 4, N₄ = 7;
-label:q3_right;
+getUserInput:q4_ans -title=높이가 5인 AVL 트리의 최소 노드 수는? (숫자만) -answer=12 -right=q4_right -wrong=q4_wrong -hint=N₃ = 4, N₄ = 7;
+label:q4_right;
 setVar:score=score+1;
 changeFigure:c097/sd_happy.webp -left -next;
 알베도:좋습니다. 가장 야윈 나무의 모습까지 본 셈이군요.;
-jumpLabel:q3_end;
-label:q3_wrong;
+jumpLabel:q4_end;
+label:q4_wrong;
 changeFigure:c093/sd_basic.webp -right -next;
 설탕:높이 4짜리와 3짜리를 양쪽에 매달고, 뿌리 하나를 더하는 거예요…!;
-label:q3_end;
+label:q4_end;
 changeFigure:c093/sd_explain.webp -right -next;
 설탕:N₁ = 1, N₂ = 2, N₃ = 4, N₄ = 7이니까 N₅ = 7 + 4 + 1 = 12예요. 피보나치 수와 닮았죠.;
 
@@ -100,21 +167,21 @@ changeFigure:c093/sd_basic.webp -right -next;
 설탕:왜 새 노드를 레드로 넣는지 궁금했는데… 블랙으로 넣으면 그 길만 블랙이 하나 많아져서 RB3이 바로 깨지는 거였어요!;
 studyBoard:close;
 
-; ===== 퀴즈 4 =====
+; ===== 퀴즈 5 =====
 
-; ===== 퀴즈 4 =====
+; ===== 퀴즈 5 =====
 설탕:레드-블랙 트리에 대한 설명이에요. 틀린 걸 하나 찾아 주세요.;
 설탕:틀린 설명은 무엇일까요?;
-choose:뿌리는 언제나 블랙이다:q4_wrong|모든 노드의 균형 인수는 −1, 0, 1이다:q4_right|레드 노드의 자식은 블랙이다:q4_wrong|모든 경로의 블랙 노드 수가 같다:q4_wrong;
-label:q4_right;
+choose:뿌리는 언제나 블랙이다:q5_wrong|모든 노드의 균형 인수는 −1, 0, 1이다:q5_right|레드 노드의 자식은 블랙이다:q5_wrong|모든 경로의 블랙 노드 수가 같다:q5_wrong;
+label:q5_right;
 setVar:score=score+1;
 changeFigure:c093/sd_happy.webp -right -next;
 설탕:네, 그건 AVL 트리의 조건이에요!;
-jumpLabel:q4_end;
-label:q4_wrong;
+jumpLabel:q5_end;
+label:q5_wrong;
 changeFigure:c097/sd_basic.webp -left -next;
 알베도:하나는 오늘 먼저 배운 다른 나무의 성질입니다. 무엇의 이름이었는지 떠올려 보세요.;
-label:q4_end;
+label:q5_end;
 changeFigure:c097/sd_explain.webp -left -next;
 알베도:균형 인수는 AVL 트리의 것입니다. 레드-블랙 트리는 높이의 균형이 조금 느슨한 대신, 고치는 일이 적습니다.;
 
@@ -125,31 +192,14 @@ changeFigure:c093/sd_explain.webp -right -next;
 알베도:한 번의 연산은 오래 걸릴 수 있지만, 여러 번을 모으면 평균은 O(log n)입니다. 지난 시간에 들은 상환 시간의 개념이지요.;
 studyBoard:close;
 studyBoard:^AVL 트리^레드-블랙 트리^스플레이 트리|저장하는 정보^균형 인수^색 한 비트^없음|최악의 연산 하나^O(log n)^O(log n)^O(n)|알맞은 때^탐색이 대부분일 때^삽입과 삭제도 많을 때^같은 키를 거듭 찾을 때 -title=세 가지 트리의 비교 -kind=table -exam=세 트리의 쓰임;
+설탕:스플레이는 찾기만 해도 모양이 바뀌어요. 방금 찾은 노드가 맨 위에 와 있으니까요!;
 알베도:높이가 가장 낮은 것은 AVL이라, 탐색이 대부분이면 AVL이 유리합니다. 목적에 따라 나무를 고르면 됩니다.;
 studyBoard:close;
 
-; ===== 퀴즈 5 =====
-
-; ===== 퀴즈 5 =====
-changeFigure:c097/sd_basic.webp -left -next;
-알베도:마지막 질문입니다.;
-알베도:스플레이 트리에서 키 x를 찾는 데 성공한 직후의 상태로 옳은 것은?;
-choose:트리의 모양이 그대로이다:q5_wrong|x가 삭제된다:q5_wrong|x가 뿌리에 있다:q5_right|모든 리프의 레벨이 같다:q5_wrong;
-label:q5_right;
-setVar:score=score+1;
-changeFigure:c097/sd_happy.webp -left -next;
-알베도:훌륭합니다. 오늘의 관찰은 이것으로 완성이군요.;
-jumpLabel:q5_end;
-label:q5_wrong;
-changeFigure:c093/sd_basic.webp -right -next;
-설탕:찾은 노드를 회전으로 어디까지 끌어올린다고 했는지, 다시 한번 떠올려 봐요…!;
-label:q5_end;
-changeFigure:c093/sd_explain.webp -right -next;
-설탕:탐색만 해도 모양이 바뀐다는 게 스플레이 트리의 특징이에요. 리프의 레벨이 모두 같은 나무는 다음 시간에 나와요.;
-
 ; ===== 마무리 =====
 changeFigure:c097/explain.webp -left -next;
-알베도:확률을 알고 키가 변하지 않으면 최적 이원 탐색 트리. 변하면 AVL, 레드-블랙, 스플레이 가운데 고릅니다.;
+알베도:겹치는 문제의 답은 표에 적어 다시 씁니다. 배낭은 넣을 때와 넣지 않을 때 가운데 큰 값이지요.;
+알베도:나무는, 확률을 알고 키가 변하지 않으면 최적 이원 탐색 트리. 변하면 AVL, 레드-블랙, 스플레이 가운데 고릅니다.;
 changeFigure:c093/explain.webp -right -next;
 설탕:AVL은 균형 인수와 네 가지 회전, 레드-블랙은 색 바꾸기와 회전, 스플레이는 뿌리로 끌어올리기예요.;
 changeFigure:c097/happy.webp -left -next;

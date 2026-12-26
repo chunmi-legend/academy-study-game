@@ -1,4 +1,4 @@
-; 자료구조 및 알고리즘 15주차 - 정렬 1, 삽입과 퀵과 합병 (7장) (Horowitz C로 쓴 자료구조론 2판 7.1~7.5, 교재 351~370쪽)
+; 자료구조 및 알고리즘 15주차 - 정렬 1, 삽입과 셸과 퀵과 합병 (7장) (Horowitz C로 쓴 자료구조론 2판 7.1~7.5, 교재 351~370쪽)
 ; 지역: r03 몬드 (자료구조 및 알고리즘) / 수업 id: ds_w15
 ; 등장인물: c091 노엘, c089 베넷
 setVar:score=0;
@@ -46,6 +46,26 @@ changeFigure:c089/sd_basic.webp -right -next;
 label:q1_end;
 changeFigure:c091/sd_explain.webp -left -next;
 노엘:앞에서부터 네 권 2, 3, 7, 9가 정리되고, 마지막 5는 아직 제자리입니다.;
+
+; ===== 셸 정렬 =====
+studyBoard:for (gap = n / 2\; gap > 0\; gap = gap / 2)|    for (i = gap\; i < n\; i++)|        for (k = i − gap\; k >= 0\; k = k − gap) {|            if (a[k] > a[k + gap])|                SWAP(a[k], a[k + gap], temp)\;|            else break\;                 /* 앞쪽은 이미 정렬됨 */|        } -title=셸 정렬 (Shell sort) -kind=code -note=gap을 절반씩 줄이는 방식의 최악은 O(n²). 안정적이지 않음 -exam=코드 추적이 2023학년도에 나왔어요;
+changeFigure:c089/sd_thinking.webp -right -next;
+베넷:삽입 정렬 말이야, 제일 작은 책이 하필 맨 끝에 있으면? 한 칸씩 끝까지 밀어야 하잖아. 내 책은 꼭 그렇더라고!;
+changeFigure:c091/sd_explain.webp -left -next;
+노엘:그럴 때는 멀리 떨어진 책끼리 먼저 정리합니다. 떨어진 칸 수를 간격(gap)이라고 하고, 셸 정렬이라고 불러요.;
+studyBoard:close;
+studyBoard:간격 4: 네 칸 떨어진 값끼리 비교|간격 2: 두 칸 떨어진 값끼리 삽입 정렬|간격 1: 보통의 삽입 정렬 -title=셸 정렬의 간격 4, 2, 1 -kind=note -visual=ds_w15/shell;
+노엘:책이 여덟 권이면 간격은 4, 2, 1로 줄어듭니다. 간격이 4일 때는 0번과 4번, 1번과 5번처럼 네 칸 떨어진 책을 견줘요.;
+changeFigure:c089/sd_happy.webp -right -next;
+베넷:오, 뒤에 있던 작은 책이 한 번에 네 칸을 뛰었어! 마지막에 간격이 1이면… 그냥 삽입 정렬이네?;
+changeFigure:c091/sd_happy.webp -left -next;
+노엘:맞습니다! 그때는 거의 정리되어 있어서 밀 책이 적어요. 삽입 정렬이 가장 잘하는 상황을 미리 만들어 두는 것이지요.;
+changeFigure:c091/sd_explain.webp -left -next;
+노엘:코드를 따라갈 때는 break를 조심해 주세요. 바꾸지 않을 때만 실행되고, k가 0보다 작아져 끝나면 실행되지 않습니다.;
+changeFigure:c089/sd_explain.webp -right -next;
+베넷:그림에서 간격이 4일 때는 네 번 견줘서 두 번 바꿨으니까, 나머지 두 번이 break! 좋아, 이번엔 안 놓쳤어!;
+노엘:다만 멀리 건너뛰다 보니 같은 번호의 책끼리 앞뒤가 바뀔 수 있습니다. 그래서 안정적이지 않아요.;
+studyBoard:close;
 
 ; ===== 7.3 퀵 정렬 =====
 studyBoard:i = left\; j = right + 1\; pivot = a[left].key\;|do {|    do i++\; while (a[i].key < pivot)\;     /* 왼쪽에서 큰 것을 찾음 */|    do j--\; while (a[j].key > pivot)\;     /* 오른쪽에서 작은 것을 찾음 */|    if (i < j) SWAP(a[i], a[j], temp)\;|} while (i < j)\;|SWAP(a[left], a[j], temp)\;                /* 피벗을 제자리로 */|quickSort(a, left, j-1)\;  quickSort(a, j+1, right)\; -title=퀵 정렬 (프로그램 7.6) -kind=code -note=평균 O(n log n), 최악 O(n²). 안정적이지 않음 -visual=ds_w15/quick -exam=빈칸으로 나온 분할 코드;
