@@ -1,0 +1,158 @@
+; 정보통신윤리 10주차 인공지능 윤리 (2022 개정 교육과정, 현행 법 조문, 기출과 대조함)
+; 지역: r10 폰타인 / 수업 id: et_w10
+; 등장인물: c119 리니, c030 나비아, c029 느비예트
+setVar:score=0;
+changeBg:r10.webp -next;
+
+; ===== 도입 =====
+changeFigure:c119/happy.webp -left -next;
+리니:신사 숙녀 여러분! 오늘의 마술은 「스스로 생각하는 상자」! 질문을 넣으면 답이 나옵니다!;
+changeFigure:c030/thinking.webp -right -next;
+나비아:그 상자가 틀리면 누가 책임져, 리니? 상자야, 너야? 아니면 상자를 산 손님?;
+changeFigure:c119/surprised.webp -left -next;
+리니:어라, 벌써 간파당한 건가? 바로 그게 오늘의 수수께끼야!;
+changeFigure:c029/basic.webp -right -next;
+느비예트:인공지능의 판단이 사람의 삶을 좌우하게 되었습니다. 그러니 그 판단을 누가, 어떻게 살필지 따져야 합니다.;
+studyBoard:close;
+
+; ===== 딜레마 =====
+studyBoard:관점^어떻게 볼까^남는 문제|공리주의^다치는 사람이 적은 쪽을 고른다^적은 쪽은 희생되어도 되나|의무론^사람을 수단으로 삼아 희생시켜서는 안 된다^아무것도 하지 않으면 더 많이 다칠 수 있음|책임윤리^이런 상황이 오지 않게 미리 막는다^모든 상황을 미리 알 수는 없음 -title=자율주행 자동차의 딜레마 -kind=table -note=딜레마 = 어느 쪽을 골라도 나쁜 결과를 피할 수 없는 상황 -visual=et_w10/trolley -exam=2024학년도 활동지에 나온 상황이에요;
+changeFigure:c030/sd_explain.webp -right -next;
+나비아:자동차가 곧장 가면 여러 명이 다치고, 방향을 틀면 한 명이 다쳐. 자, 파트너라면 어떻게 프로그램을 짤래?;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:사람은 순간에 반응하지만, 인공지능은 미리 정해 둔 대로 움직입니다. 그래서 정하는 일이 곧 윤리가 됩니다.;
+changeFigure:c119/sd_explain.webp -left -next;
+리니:게다가 차에 탄 사람이 위험하도록 만들면 아무도 안 살 거고, 보행자가 위험하도록 만들면 아무도 허락 안 하겠지!;
+changeFigure:c030/sd_explain.webp -right -next;
+나비아:정답을 찾는 게 아니라, 근거를 대며 따져 보는 게 수업의 목표야. 교육과정에도 「딜레마」라는 말이 그대로 나와!;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+나비아:사건 노트 확인! 2022 개정 「인공지능 기초」 성취기준이야. 「인공지능의 활용사례와 윤리적 ( ) 상황을 인공지능 윤리 관점에서 분석한다.」;
+getUserInput:q1_ans -title=빈칸의 세 글자 -answer=딜레마|dilemma|윤리적 딜레마 -right=q1_right -wrong=q1_wrong -hint=어느 쪽도 고르기 어려운 상황;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c030/sd_happy.webp -right -next;
+나비아:역시 파트너! 2024학년도 시험이 바로 이 낱말과 「윤리」를 물었어.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c030/sd_flustered.webp -right -next;
+나비아:「딜레마」야! 성취기준의 낱말은 글자 그대로 외워야 해.;
+label:q1_end;
+
+; ===== 편향 =====
+changeFigure:c119/explain.webp -left -next;
+리니:이번엔 카드 마술! 카드를 섞기 전에 내가 빨간 카드만 넣어 뒀다면? 아무리 공정하게 뽑아도 빨간색만 나오지!;
+studyBoard:갈래^어디서 생기나^보기|데이터의 편향^모은 자료가 한쪽으로 치우침^밝은 피부의 얼굴만 많아 어두운 피부를 잘못 알아봄|알고리즘의 편향^무엇을 중요하게 볼지 정하는 방법이 치우침^집 주소에 점수를 크게 매긴 심사|사람의 편향^만들고 쓰는 사람의 선입견^과거의 차별이 담긴 합격 기록을 정답으로 줌 -title=인공지능의 편향성 -kind=table -note=공정한 계산도 치우친 데이터를 넣으면 치우친 답이 나옴 -visual=et_w10/bias -exam=데이터와 알고리즘의 편향을 나누기;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:인공지능은 거울과 같습니다. 과거의 재판이 불공정했다면, 그것을 배운 기계도 불공정한 판결을 내립니다.;
+changeFigure:c030/sd_thinking.webp -right -next;
+나비아:우리 아버지 일도 그랬어. 처음부터 범인이라고 정해 두고 보면 모든 증거가 그렇게 보이거든.;
+changeFigure:c119/sd_explain.webp -left -next;
+리니:고치는 방법도 있어! 자료를 고르게 모으고, 집단마다 틀리는 정도를 견주고, 내놓은 뒤에도 계속 살피는 거야.;
+studyBoard:말^뜻|필터 버블^좋아할 만한 것만 골라 보여 주어 다른 생각을 만나지 못함|확증 편향^내 생각에 맞는 정보만 믿으려는 마음|에코 체임버^비슷한 사람끼리 모여 같은 말이 메아리처럼 커짐 -title=추천 알고리즘이 만드는 치우침 -kind=table -note=필터 버블은 알고리즘이 걸러 준 결과, 확증 편향은 사람의 마음 -visual=et_w10/bubble;
+리니:관객이 좋아하는 마술만 계속 보여 주면 신나지. 하지만 관객은 세상에 다른 마술이 있다는 걸 잊어버려.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+리니:자, 상자를 열어 봐! 지원자를 뽑는 인공지능이 남학교 졸업생에게만 높은 점수를 줬어. 지난 10년의 합격 기록으로 배웠대. 가장 큰 까닭은?;
+choose:컴퓨터가 너무 느려서:q2_wrong|전기가 부족해서:q2_wrong|배운 데이터가 한쪽으로 치우쳐 있어서:q2_right|지원자가 너무 적어서:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c119/sd_happy.webp -left -next;
+리니:대성공! 비밀은 상자 속이 아니라, 상자에 넣은 카드에 있었지!;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c119/sd_flustered.webp -left -next;
+리니:데이터의 편향이야! 예전에 남학교 졸업생을 많이 뽑았으니 그게 정답인 줄 배운 거지.;
+label:q2_end;
+
+; ===== 누가 책임지나 =====
+studyBoard:구성원^할 일|개발자^치우치지 않은 데이터 쓰기, 예외 상황 검토, 내놓은 뒤에도 살피기|사용자^나쁜 데 쓰지 않기, 이상한 점과 부작용을 알리기, 결과를 그대로 믿지 않기|운영·관리자^공공의 이익에 맞게 쓰이는지, 남의 권리를 해치지 않는지 감독하기 -title=인공지능 사회의 구성원과 책임 -kind=table -note=2015 개정 인공지능 기초의 내용 요소 = 사회적 책임과 공정성 -visual=et_w10/roles -exam=2023학년도에 구성원 이름을 썼어요;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:책임을 한 사람에게만 지우면 모두가 책임을 피합니다. 만든 이, 쓰는 이, 관리하는 이가 저마다 몫을 집니다.;
+changeFigure:c030/sd_explain.webp -right -next;
+나비아:만드는 사람은 개발자, 쓰는 사람은 사용자, 살피는 사람은 운영·관리자. 셋을 짝지어 두자!;
+changeFigure:c119/sd_explain.webp -left -next;
+리니:그리고 상자 속이 안 보이면 책임을 따질 수가 없지. 마술은 비밀이어야 멋있지만, 인공지능은 비밀이면 곤란해!;
+studyBoard:조건^뜻|공정성^까닭 없이 특정한 사람을 불리하게 하지 않음|투명성^인공지능을 쓴다는 것과 판단의 방법을 알 수 있음|설명 가능성^왜 그런 결과가 나왔는지 설명할 수 있음|책임성^문제가 생기면 누가 책임지는지 분명함|안전성^잘못 움직여도 사람을 다치게 하지 않음 -title=믿을 수 있는 인공지능의 조건 -kind=table -note=설명 가능한 인공지능 (XAI) = 왜 그렇게 판단했는지 사람이 알 수 있게 하는 기술 -exam=사례에 맞는 조건 찾기;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:판결문에는 반드시 까닭이 적힙니다. 까닭을 말하지 못하는 판결은 받아들일 수 없는 것입니다.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+느비예트:판단해 보십시오. 「배우지 않은 특별한 상황까지 검토해 방지책을 마련하고, 치우치지 않은 데이터를 쓴다.」 누구의 실천입니까?;
+choose:인공지능 사용자:q3_wrong|인공지능 개발자:q3_right|인공지능 운영·관리자:q3_wrong|개인정보 보호위원회:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c029/sd_happy.webp -right -next;
+느비예트:옳습니다. 데이터를 고르고 예외를 살피는 일은 만드는 이의 몫입니다.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c029/sd_flustered.webp -right -next;
+느비예트:개발자입니다. 쓰는 이는 악용하지 않고 이상을 알리며, 관리하는 이는 공익에 맞는지 감독합니다.;
+label:q3_end;
+
+; ===== 윤리 기준 =====
+studyBoard:원칙^뜻|인간 존엄성 원칙^사람의 생명과 존엄을 해치지 않음|사회의 공공선 원칙^모두의 행복과 약한 사람을 위해 쓰임|기술의 합목적성 원칙^사람의 삶을 돕는 도구라는 목적에 맞게 쓰임 -title=국가 인공지능 윤리기준 (2020)의 3대 기본원칙 -kind=table -note=「인간성을 위한 인공지능」을 향한 원칙. 법이 아니라 스스로 지키는 기준 -exam=세 원칙의 이름;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:존엄, 공공선, 합목적성. 이 셋 아래에 인권 보장, 프라이버시 보호, 다양성 존중 등 열 가지 요건이 이어집니다.;
+changeFigure:c030/sd_explain.webp -right -next;
+나비아:사람, 사회, 기술! 가까운 것부터 차례로 외우면 쉽다, 파트너.;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:법도 뒤따릅니다. 2026년 1월 인공지능 기본법이 시행되었습니다.;
+느비예트:사람의 생명과 권리에 큰 영향을 주는 인공지능에는 더 무거운 의무를 지웁니다.;
+studyBoard:문제^뜻^바른 태도|환각^그럴듯하지만 사실이 아닌 답^다른 자료로 사실 확인|저작권^남의 작품과 비슷한 결과, 주인이 모호함^쓴 도구와 고친 부분을 밝힘|개인정보^입력한 내용이 저장될 수 있음^이름과 연락처를 넣지 않음|딥페이크^진짜 같은 가짜^만들거나 퍼뜨리지 않음 -title=생성형 인공지능을 쓸 때 -kind=table -note=생성형 AI의 결과물에는 인공지능이 만들었다는 표시가 필요함 (투명성);
+changeFigure:c119/sd_explain.webp -left -next;
+리니:환각은 상자가 거짓말을 하려는 게 아니야. 모르면서도 그럴듯한 말을 이어 붙이는 거지. 그래서 더 속기 쉬워!;
+changeFigure:c030/sd_thinking.webp -right -next;
+나비아:숙제에 쓰는 건 어때? 「썼다」고 밝히고, 맞는지 확인하고, 내 생각을 더하는 거. 그 셋이 약속이겠지?;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+리니:관객 여러분, 눈을 크게 뜨세요! 인공지능이 있지도 않은 책을 그럴듯하게 지어내 추천했습니다. 이 현상의 이름은?;
+choose:환각:q4_right|필터 버블:q4_wrong|확증 편향:q4_wrong|디지털 발자국:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c119/sd_happy.webp -left -next;
+리니:완벽해! 진짜 같을수록 한 번 더 의심하기. 그게 마술을 즐기는 법이기도 하지!;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c119/sd_flustered.webp -left -next;
+리니:환각이야! 할루시네이션이라고도 해. 자신 있게 말한다고 해서 사실인 건 아니거든.;
+label:q4_end;
+
+; ===== 공존 =====
+studyBoard:태도^뜻|무조건 받아들이기^틀려도 알아채지 못함|무조건 거부하기^도움을 얻지 못함|비판적 자세^근거를 따져 보고, 마지막 판단은 사람이 함 -title=인공지능을 대하는 태도 -kind=table -note=[12인기03-03] 비판적 자세를 바탕으로 인공지능과 인간의 공존 방안을 도출 -exam=2022 개정의 핵심 태도예요;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:교육과정은 일방적인 수용도 거부도 아닌, 비판적인 자세를 바탕으로 한 공존을 가르치라고 합니다.;
+changeFigure:c030/sd_happy.webp -right -next;
+나비아:마지막 판단은 사람이! 기계가 준 단서로 진실을 밝히는 건 결국 우리 탐정이라는 거지!;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:마지막으로 묻겠습니다. 2022 개정 교육과정이 인공지능을 대할 때 바탕으로 삼으라고 한 자세는 무엇입니까?;
+choose:모든 결과를 그대로 받아들이는 자세:q5_wrong|어떤 경우에도 쓰지 않는 자세:q5_wrong|책임을 기계에 맡기는 자세:q5_wrong|근거를 따져 보는 비판적 자세:q5_right;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c029/sd_happy.webp -right -next;
+느비예트:훌륭합니다. 믿음도 거부도 까닭이 있어야 합니다. 그 까닭을 묻는 것이 비판적 자세입니다.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c029/sd_flustered.webp -right -next;
+느비예트:비판적 자세입니다. 무조건 받아들이지도, 무조건 거부하지도 않고 근거를 따지는 것입니다.;
+label:q5_end;
+
+; ===== 마무리 =====
+studyBoard:주제^열쇠말|딜레마^어느 쪽도 나쁜 결과를 피할 수 없음, 근거를 대며 따짐|편향^데이터와 알고리즘|구성원^개발자, 사용자, 운영·관리자|원칙^인간 존엄성, 사회의 공공선, 기술의 합목적성|태도^비판적 자세, 공존 -title=오늘의 정리 -kind=table -note=서술형 열쇠말: 편향되지 않은 데이터, 사회적 책임, 공정성;
+changeFigure:c119/sd_basic.webp -left -next;
+리니:5문제 중 {score}문제! 상자의 비밀을 이만큼 꿰뚫어 본 관객은 드물다고!;
+changeFigure:c029/sd_basic.webp -right -next;
+느비예트:이제 마지막 재판만 남았습니다. 그대가 가르치는 자리에 서게 됩니다.;
+느비예트:오페라 하우스에서 뵙겠습니다.;
+studyBoard:close;
+changeFigure:c030/happy.webp -right -next;
+나비아:파트너, 긴장하지 마! 마지막 날엔 내가 특대 마카롱 탑을 쌓아 둘게!;
+setVar:lesson_et_w10=score -global;
+end;

@@ -1,0 +1,158 @@
+; 정보통신윤리 4주차 정보주체의 권리와 잊힐 권리 (2022 개정 교육과정, 현행 법 조문, 기출과 대조함)
+; 지역: r10 폰타인 / 수업 id: et_w04
+; 등장인물: c125 에밀리, c122 샤를로트, c029 느비예트
+setVar:score=0;
+changeBg:r10.webp -next;
+
+; ===== 도입 =====
+changeFigure:c122/happy.webp -right -next;
+샤를로트:특종이에요, 특종! 스팀버드사의 샤를로트입니다! 신입생님, 이 제보 편지 좀 봐 주세요!;
+changeFigure:c122/explain.webp -right -next;
+샤를로트:「5년 전 철없이 올린 글이 아직도 검색돼요. 지워 달라고 했더니 안 된대요.」 이거, 정말 못 지우는 걸까요?;
+changeFigure:c125/explain.webp -left -next;
+에밀리:오래 남은 향기를 지우고 싶은 분이군요. 오늘은 정보의 주인이 무엇을 요구할 수 있는지 알려 드릴게요.;
+changeFigure:c029/basic.webp -right -next;
+느비예트:법조문은 제가 해석하겠습니다. 권리는 이름을 알아야 주장할 수 있는 법입니다.;
+
+; ===== 정보주체의 권리 =====
+studyBoard:권리^쉽게 말하면|처리에 관한 정보를 제공받을 권리^내 정보를 어떻게 쓰는지 알려 달라|동의 여부와 범위를 선택할 권리^여기까지만 동의한다|열람과 전송을 요구할 권리^보여 달라, 다른 곳으로 옮겨 달라|처리 정지, 정정·삭제, 파기를 요구할 권리^멈춰 달라, 고쳐 달라, 지워 달라|피해를 구제받을 권리^손해를 물어 달라|자동화된 결정을 거부하거나 설명을 요구할 권리^기계만의 결정은 받지 않겠다 -title=정보주체의 권리 (개인정보 보호법 제4조) -kind=table -note=열람하고, 고치고, 지우고, 멈추고, 옮기고, 거부하고, 구제받는다 -visual=et_w04/rights -exam=사례에 맞는 권리 이름 쓰기;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:여섯 갈래입니다. 앞의 네 가지는 자기 정보를 스스로 다스릴 권리, 곧 개인정보 자기결정권을 풀어 쓴 것입니다.;
+changeFigure:c122/sd_explain.webp -right -next;
+샤를로트:「열람」은 보는 거, 「정정」은 틀린 걸 고치는 거죠? 이 핵심 조항, 지금 바로 찍어 두세요!;
+changeFigure:c125/sd_explain.webp -left -next;
+에밀리:「전송 요구」는 비교적 새로운 권리랍니다. 내 기록을 다른 서비스로 옮겨 달라고 할 수 있어요.;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:다만 삭제에는 예외가 있습니다. 다른 법령이 모으도록 정한 정보는 삭제를 요구할 수 없습니다. (제36조);
+changeFigure:c122/sd_thinking.webp -right -next;
+샤를로트:학교생활기록부를 통째로 지워 달라고는 못 하는 거네요. 취재 수첩에 적어 둘게요!;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:판단해 보십시오. 인공지능 면접만으로 불합격한 지원자가 「왜 떨어졌는지 설명해 달라」고 요구하였습니다. 어떤 권리입니까?;
+choose:개인정보의 전송을 요구할 권리:q1_wrong|틀린 정보를 고칠 권리:q1_wrong|처리에 동의할 권리:q1_wrong|자동화된 결정에 대해 설명을 요구할 권리:q1_right;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c029/sd_happy.webp -right -next;
+느비예트:옳습니다. 사람이 끼지 않은 결정이 중대한 영향을 준다면 거부하거나 설명을 요구할 수 있습니다.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c029/sd_flustered.webp -right -next;
+느비예트:자동화된 결정에 대한 권리입니다. 제37조의2에 따라 거부하거나 설명을 요구할 수 있습니다.;
+label:q1_end;
+
+; ===== 잊힐 권리 =====
+studyBoard:구분^내용|뜻^인터넷에 있는 자신에 관한 정보의 삭제를 요청할 수 있는 권리|법의 근거^정보통신망법 제44조의2 (정보의 삭제요청 등)|요청할 수 있는 경우^사생활 침해나 명예훼손 등으로 권리가 침해된 경우|요청하는 것^그 정보의 삭제 또는 반박 내용의 게재 -title=잊힐 권리 (right to be forgotten) -kind=table -note=글을 처리한 곳에 삭제를 요청 = 정보통신망법 제44조의2 -visual=et_w04/forget -exam=2021학년도에 뜻을 묻는 문제가 나왔어요;
+changeFigure:c122/sd_explain.webp -right -next;
+샤를로트:제보자의 권리에는 이름이 있었어요! 「잊힐 권리」. 지우는 버튼을 가진 쪽은 서비스 회사라서, 회사에 요청해야 하고요.;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:법은 침해를 받은 사람이 그 사실을 소명하여 삭제나 반박 내용의 게재를 요청할 수 있다고 정하였습니다.;
+changeFigure:c125/sd_thinking.webp -left -next;
+에밀리:소명이란, 확실한 증명까지는 아니어도 그럴 만한 까닭과 자료를 내보이는 것이지요.;
+studyBoard:상황^할 일|침해가 분명함^지체 없이 삭제나 임시조치를 하고, 신청인과 글쓴이에게 알림|판단하기 어렵거나 다툼이 예상됨^임시조치로 접근을 막음 (30일 이내)|스스로 침해라고 인정함^요청이 없어도 임시조치를 할 수 있음 (제44조의3) -title=요청을 받은 회사가 할 일 -kind=table -note=임시조치 = 30일 이내로 접근을 막는 것. 삭제와 다름;
+느비예트:임시조치는 글을 없애는 것이 아니라 잠시 문을 닫는 것입니다. 기간은 30일 이내입니다.;
+changeFigure:c122/sd_flustered.webp -right -next;
+샤를로트:그런데 말이죠, 기자로서 걱정도 돼요. 비리를 저지른 사람이 기사까지 지워 달라고 하면요?;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:그래서 저울이 필요합니다. 한쪽에는 개인의 사생활이, 다른 쪽에는 표현의 자유와 알 권리가 있습니다.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c122/sd_explain.webp -right -next;
+샤를로트:자, 속보 퀴즈! 삭제를 요청받았는데 침해인지 가리기 어려울 때, 30일 이내로 글에 대한 접근을 막는 걸 뭐라고 하죠?;
+getUserInput:q2_ans -title=네 글자 -answer=임시조치|임시 조치 -right=q2_right -wrong=q2_wrong -hint=잠시 막아 두는 조치;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c122/sd_happy.webp -right -next;
+샤를로트:정답이에요! 진실은 언제나 현장 속에 있죠! 접근만 막고 글은 아직 남아 있답니다.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c122/sd_flustered.webp -right -next;
+샤를로트:「임시조치」예요! 삭제가 아니라 잠깐 막는 거라서 이름에 「임시」가 붙었어요.;
+label:q2_end;
+
+; ===== 가명과 익명 =====
+changeFigure:c125/basic.webp -left -next;
+에밀리:이번에는 제 전문 분야랍니다. 향은 남기되 누구의 것인지는 모르게 하는 기술이지요.;
+studyBoard:비교^가명정보^익명정보|방법^일부를 지우거나 다른 값으로 바꿈^다른 정보를 써도 알아볼 수 없게 함|되돌리기^추가 정보가 있으면 알아볼 수 있음^되돌릴 수 없음|법의 적용^개인정보 보호법을 적용받음^적용받지 않음 (제58조의2)|보기^이름을 「환자 07」로 바꾸고 대응표를 따로 보관^나이대별 평균만 남긴 표 -title=가명처리와 익명처리 -kind=table -note=가명정보는 아직 개인정보, 익명정보는 개인정보가 아님 -visual=et_w04/mask -exam=두 가지의 차이 서술하기;
+changeFigure:c125/sd_explain.webp -left -next;
+에밀리:「환자 07」이 누구인지 적힌 표를 따로 가지고 있지요? 그 표가 추가 정보랍니다. 표를 합치면 다시 알아볼 수 있어요.;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:그래서 가명정보는 여전히 개인정보입니다. 추가 정보는 반드시 따로 떼어 보관하여야 합니다. (제28조의4);
+studyBoard:① 통계작성|② 과학적 연구|③ 공익적 기록보존 등 -title=동의 없이 가명정보를 쓸 수 있는 세 가지 목적 (제28조의2) -kind=note -note=누구인지 알아내려고 처리하면 안 됨 = 재식별 금지 (제28조의5);
+changeFigure:c122/sd_explain.webp -right -next;
+샤를로트:통계, 연구, 기록보존! 그럼 광고를 보내려고 쓰는 건 안 되는 거네요?;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:가명으로 바꾸었다 하여 무엇에든 써도 되는 것은 아닙니다. 누구인지 다시 알아내려는 처리도 금지됩니다.;
+에밀리:순서도 정해져 있어요. 익명으로 목적을 이룰 수 있으면 익명으로, 그것이 어려우면 가명으로 처리한답니다. (제3조);
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+에밀리:향을 구별해 보세요. 「이름을 번호로 바꾸고, 번호와 이름의 대응표를 다른 금고에 보관한 자료」는 무엇일까요?;
+choose:익명정보이며 개인정보가 아니다:q3_wrong|가명정보이며 개인정보이다:q3_right|가명정보이며 개인정보가 아니다:q3_wrong|익명정보이며 개인정보이다:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c125/sd_happy.webp -left -next;
+에밀리:정확한 코를 가지셨네요. 대응표와 합치면 다시 알아볼 수 있으니 아직 개인정보랍니다.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c125/sd_flustered.webp -left -next;
+에밀리:가명정보이고, 아직 개인정보예요. 대응표라는 추가 정보가 남아 있으니까요.;
+label:q3_end;
+
+; ===== 유출과 구제 =====
+studyBoard:누가^할 일|개인정보처리자^지체 없이 정보주체에게 알리고, 보호위원회 등에 신고 (제34조)|알릴 내용^새어 나간 항목, 시점과 경위, 피해를 줄이는 방법, 대응과 구제 절차, 연락처|정보주체^손해배상 청구, 분쟁조정 신청|법정손해배상 (제39조의2)^손해액을 일일이 증명하지 않아도 300만원 이하에서 청구|고의나 중대한 과실 (제39조)^손해액의 5배 이내에서 배상액을 정할 수 있음 -title=개인정보가 새어 나갔을 때 -kind=table -note=과실이 없었다는 증명은 개인정보처리자가 함 -exam=알려야 할 것과 배상;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:피해자가 「얼마의 손해를 보았는지」 밝히기는 어렵습니다. 그래서 300만원 이하의 법정손해배상을 두었습니다.;
+changeFigure:c122/sd_explain.webp -right -next;
+샤를로트:우리가 할 수 있는 일도 기사에 실을게요! 비밀번호 바꾸기, 같은 비밀번호를 쓴 곳도 바꾸기, 이상한 문자 조심하기!;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:신고와 상담은 개인정보 침해 신고센터에서 받습니다. 한국인터넷진흥원이 운영합니다.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+느비예트:묻겠습니다. 개인정보가 새어 나가 정보주체가 법정손해배상을 청구할 때, 그 금액은 얼마 이하입니까?;
+choose:100만원:q4_wrong|300만원:q4_right|1천만원:q4_wrong|5천만원:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c029/sd_happy.webp -right -next;
+느비예트:정확합니다. 1천만원과 5천만원은 저작권법의 법정손해배상에 나오는 금액입니다.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c029/sd_flustered.webp -right -next;
+느비예트:300만원 이하입니다. 저작권법의 1천만원, 5천만원과 섞이지 않도록 하십시오.;
+label:q4_end;
+
+; ===== 내 정보 지키기 =====
+studyBoard:장면^실천|올리기 전^사진 속 교복, 창밖 풍경, 위치 표시를 확인|가입할 때^선택 항목은 비우고, 꼭 필요한 접근 권한만 허용|쓰는 동안^공용 컴퓨터에서 로그아웃, 비밀번호는 길게|그만둘 때^쓰지 않는 계정은 탈퇴 -title=스스로 지키는 방법 -kind=table -note=중학교 성취기준 [9정05-03]: 사례를 중심으로 개인 정보와 권리의 보호 방법을 탐구하고 실천;
+changeFigure:c122/sd_explain.webp -right -next;
+샤를로트:사진 한 장에도 정보가 가득해요! 교복이면 학교, 창밖이면 동네, 사진 파일에는 찍은 위치까지 숨어 있거든요.;
+changeFigure:c125/sd_explain.webp -left -next;
+에밀리:다른 사람이 나온 사진은 그 사람의 향기이기도 하지요. 얼굴에는 함부로 찍히거나 쓰이지 않을 초상권이 있답니다.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+샤를로트:마지막 취재예요! 친구와 찍은 사진을 올리려 해요. 가장 먼저 해야 할 일은?;
+choose:친구의 얼굴을 예쁘게 고친다:q5_wrong|위치를 자세히 적는다:q5_wrong|친구의 이름을 표시한다:q5_wrong|친구에게 올려도 되는지 묻는다:q5_right;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c122/sd_happy.webp -right -next;
+샤를로트:바로 그거예요! 허락을 구하는 것, 그게 취재 윤리의 첫 줄이기도 해요!;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c122/sd_flustered.webp -right -next;
+샤를로트:허락이 먼저예요! 내가 찍었어도 친구의 얼굴은 친구의 것이니까요.;
+label:q5_end;
+
+; ===== 마무리 =====
+studyBoard:주제^열쇠말|권리^열람, 전송, 정정·삭제, 처리 정지, 자동화된 결정의 거부와 설명|잊힐 권리^삭제 요청, 정보통신망법 제44조의2, 임시조치 30일 이내|가명과 익명^추가 정보가 있으면 가명, 되돌릴 수 없으면 익명|유출^지체 없이 알림, 법정손해배상 300만원 이하 -title=오늘의 정리 -kind=table -note=열쇠말: 삭제, 임시조치, 추가 정보, 재식별;
+changeFigure:c122/sd_happy.webp -right -next;
+샤를로트:5문제 중에 {score}문제! 오늘 기사 제목은 「잊힐 권리를 찾은 신입생」으로 할게요!;
+changeFigure:c029/sd_basic.webp -right -next;
+느비예트:다음 재판은 저작권입니다. 폰타인의 대스타께서 무대의 사건을 하나 가져오신다고 합니다.;
+studyBoard:close;
+changeFigure:c125/happy.webp -left -next;
+에밀리:오늘의 기록은 가명으로 남겨 둘게요. 「신입생 01」 님, 안녕히 가세요.;
+setVar:lesson_et_w04=score -global;
+end;

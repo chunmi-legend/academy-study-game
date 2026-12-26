@@ -1,0 +1,170 @@
+; 정보통신윤리 1주차 정보사회와 정보통신윤리의 원칙 (2022 개정 교육과정, 현행 법 조문, 기출과 대조함)
+; 지역: r10 폰타인 / 수업 id: et_w01
+; 등장인물: c029 느비예트, c028 푸리나, c030 나비아
+setVar:score=0;
+changeBg:r10.webp -next;
+
+; ===== 도착 =====
+:물길을 따라 달리던 배가 멈췄다. 사방에서 물소리가 들리는 정의의 나라, 폰타인이다.;
+:주머니 속 편지에는 이렇게 적혀 있었다. 「몬드의 바람을 기억해. 자유로운 곳일수록 지켜야 할 약속이 필요하거든.」;
+changeFigure:c028/happy.webp -right -next;
+푸리나:하핫! 이 대스타 푸리나 님이 친히 마중을 나오셨다고! 폰타인에 온 걸 환영해, 신입생!;
+changeFigure:c028/explain.webp -right -next;
+푸리나:여기는 에피클레스 오페라 하우스. 이 나라에서는 재판도 무대 위에서 열리지!;
+changeFigure:c029/basic.webp -left -next;
+느비예트:어서 오십시오. 폰타인의 최고 심판관, 느비예트입니다. 그대가 배울 과목은 정보통신윤리입니다.;
+changeFigure:c030/happy.webp -right -next;
+나비아:나는 가시 장미회 회장 나비아! 앞으로 사건이 생기면 같이 풀어 보자, 파트너!;
+changeFigure:c029/explain.webp -left -next;
+느비예트:정보 사회에서 무엇이 옳은지 따지고, 그 판단을 법과 규칙으로 뒷받침하는 과목입니다. 차례로 살펴보겠습니다.;
+
+; ===== 정보사회의 특징 =====
+studyBoard:비교^산업사회^정보사회|중심 자원^자본, 노동, 천연자원^정보와 지식|만드는 것^같은 물건을 대량으로^여러 종류를 조금씩, 서비스와 콘텐츠|관계^시간과 장소가 정해짐^시간과 공간의 제약이 줄어듦|소통^한쪽에서 여럿에게^양방향, 누구나 만들고 퍼뜨림 -title=정보사회와 산업사회 -kind=table -note=정보의 생산과 활용이 중심이 되는 사회 = 정보사회 -visual=et_w01/society;
+changeFigure:c029/sd_explain.webp -left -next;
+느비예트:정보사회란 정보를 만들고 쓰는 일이 중심이 되는 사회입니다. 공장의 굴뚝보다 자료가 더 값진 사회이지요.;
+changeFigure:c028/sd_explain.webp -right -next;
+푸리나:옛날엔 신문사나 극장만 말할 수 있었어. 지금은 누구나 무대에 올라 온 세상에 외칠 수 있지!;
+changeFigure:c030/sd_thinking.webp -right -next;
+나비아:그런데 무대가 넓어지면 사고도 커지지 않아? 헛소문 하나가 하루 만에 온 나라에 퍼진다거나.;
+studyBoard:정보의 특성^좋은 점^생기기 쉬운 문제|복제하기 쉬움^똑같은 품질로 얼마든지 나눔^저작권 침해|퍼지는 속도가 빠름^필요한 소식을 바로 앎^허위 정보, 신상 정보의 확산|오래 남음^기록을 다시 찾아봄^지우고 싶은 기록이 남음|써도 없어지지 않음^여럿이 함께 씀^훔쳐도 티가 나지 않음 -title=정보의 특성과 거기서 생기는 문제 -kind=table -note=물건과 달리 나누어도 줄지 않는다는 점이 편리함과 문제의 뿌리;
+느비예트:사과를 훔치면 주인의 사과가 사라집니다. 그러나 파일은 복사해도 주인에게 그대로 남아 있습니다.;
+changeFigure:c028/sd_thinking.webp -right -next;
+푸리나:그래서 다들 「없어진 것도 아닌데 뭐가 문제야?」라고 하는구나. 그게 바로 함정이네!;
+studyBoard:close;
+
+; ===== 순기능과 역기능 =====
+studyBoard:갈래^순기능^역기능|일과 직업^재택 근무, 새로운 직업^사라지는 직업, 일과 쉼의 경계가 흐려짐|소통^멀리 있는 사람과의 교류^사이버 폭력, 허위조작정보|정보 이용^누구나 배우고 참여함^정보 격차, 과의존|재산과 권리^창작물을 쉽게 알림^저작권 침해, 개인정보 유출 -title=정보화의 순기능과 역기능 -kind=table -note=순기능 = 바람직한 영향, 역기능 = 바라지 않은 나쁜 영향;
+changeFigure:c030/sd_explain.webp -right -next;
+나비아:사건 목록이 딱 정리되네! 오른쪽 칸이 앞으로 우리가 한 주에 하나씩 풀 사건들이야, 파트너.;
+느비예트:하나의 기술에 두 얼굴이 함께 있습니다. 그래서 기술을 막는 것이 아니라 쓰는 이의 판단을 기르는 것입니다.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+나비아:첫 번째 추리야, 파트너! 파일을 베끼는 일이 물건을 훔치는 일보다 가볍게 여겨지기 쉬운 까닭은?;
+choose:파일은 늘 공짜로 만들어지기 때문에:q1_wrong|베껴도 원래 가진 사람의 것이 줄지 않기 때문에:q1_right|파일은 저절로 사라지기 때문에:q1_wrong|파일에는 주인이 없기 때문에:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c030/sd_happy.webp -right -next;
+나비아:맞아! 피해가 눈에 안 보일 뿐이야. 만든 사람이 받을 몫은 분명히 줄어들었는걸.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c030/sd_flustered.webp -right -next;
+나비아:아쉬워! 복사해도 원본이 그대로 남으니까 잘못이라고 느끼기 어려운 거야. 주인은 분명히 있어.;
+label:q1_end;
+
+; ===== 왜 따로 윤리가 필요한가 =====
+studyBoard:특성^왜 문제가 되나|익명성^이름이 드러나지 않아 책임감이 약해짐|비대면성^상대의 표정이 보이지 않아 상처를 알아채지 못함|시간과 공간을 넘음^한 번의 잘못이 넓게, 오래 퍼짐|새로움^아직 정해진 규칙이 없는 일이 생김 -title=사이버 공간의 특성과 윤리 -kind=table -note=무어(J. Moor): 새 기술이 생겼는데 어떻게 할지 정한 규칙이 없는 상태 = 정책의 공백;
+changeFigure:c028/sd_explain.webp -right -next;
+푸리나:가면을 쓰면 배우는 대담해지지. 무대에서는 멋진 일이지만, 가면 뒤에서 남을 욕하면 그건 비겁한 거야.;
+changeFigure:c028/sd_thinking.webp -right -next;
+푸리나:…나는 아주 오래 가면을 쓰고 살아 봤거든. 그래서 알아. 가면을 써도 한 일은 내가 한 일이야.;
+changeFigure:c029/sd_explain.webp -left -next;
+느비예트:이름을 가리고 저지른 일도 책임은 사라지지 않습니다. 이 점을 익명성과 함께 꼭 기억하십시오.;
+changeFigure:c030/sd_thinking.webp -right -next;
+나비아:그럼 새로운 기술은? 규칙이 없는 일은 어떻게 판단해?;
+느비예트:무어라는 학자가 그 상태를 「정책의 공백」이라 불렀습니다. 바로 그때 기준이 되어 줄 원칙이 필요합니다.;
+studyBoard:close;
+
+; ===== 정보통신윤리의 원칙 =====
+studyBoard:학자^원칙|세버슨 (R. Severson)^지적 재산권 존중, 사생활 존중, 공정한 표시, 해악 금지|스피넬로 (R. Spinello)^자율성, 해악 금지, 선행, 정의 -title=정보통신윤리의 기본 원칙 -kind=table -note=두 학자 모두에게 있는 원칙 = 해악 금지 -visual=et_w01/rules -exam=사례에 맞는 원칙 찾기;
+느비예트:해악 금지는 남에게 해를 끼치지 말라는 원칙입니다. 모든 원칙 가운데 가장 먼저 지켜야 할 바탕입니다.;
+changeFigure:c028/sd_explain.webp -right -next;
+푸리나:공정한 표시는 물건을 팔 때 성능이나 문제점을 속이지 않는 거야. 과장 광고는 무대 밖으로 퇴장!;
+changeFigure:c030/sd_explain.webp -right -next;
+나비아:자율성은 스스로 정할 권리를 존중하기, 선행은 남에게 도움이 되기, 정의는 공평하게 나누기지?;
+느비예트:그렇습니다. 바이러스를 퍼뜨린 자는 해악 금지를, 결함을 숨기고 앱을 판 자는 공정한 표시를 어긴 것입니다.;
+studyBoard:원칙^뜻^보기|존중^자신과 다른 사람을 소중히 대함^친구 사진은 허락을 받고 올림|책임^내 행동의 결과를 헤아리고 감당함^틀린 소식을 퍼뜨렸다면 바로잡음|정의^누구나 공평하게 누리게 함^화면을 읽어 주는 기능을 갖춤|해악 금지^남에게 해를 끼치지 않음^악성 코드와 욕설을 퍼뜨리지 않음 -title=학교에서 자주 쓰는 네 원칙 -kind=table -note=존중은 나와 남 모두에게, 책임은 앞으로 생길 결과에까지;
+changeFigure:c028/sd_happy.webp -right -next;
+푸리나:존중, 책임, 정의, 해악 금지! 네 막짜리 연극이라고 생각하면 금방 외워져!;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+느비예트:판결을 내려 보십시오. 앱에 오류가 있는 줄 알면서 이를 숨기고 「완벽하다」고 광고해 팔았습니다. 세버슨의 어느 원칙을 어겼습니까?;
+choose:사생활 존중:q2_wrong|지적 재산권 존중:q2_wrong|공정한 표시:q2_right|자율성:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c029/sd_happy.webp -left -next;
+느비예트:옳은 판결입니다. 제품에 대해 알려야 할 것을 정직하게 밝히는 것이 공정한 표시입니다.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c029/sd_flustered.webp -left -next;
+느비예트:답은 공정한 표시입니다. 자율성은 스피넬로의 원칙이니 학자와 짝을 지어 두십시오.;
+label:q2_end;
+
+; ===== PAPA =====
+studyBoard:쟁점^묻는 것|사생활 (Privacy)^나에 관한 어떤 정보를 밝혀야 하고, 무엇을 지킬 수 있는가|정확성 (Accuracy)^정보가 맞는지 누가 책임지는가|재산권 (Property)^정보는 누구의 것인가|접근성 (Accessibility)^누가 어떤 조건에서 정보를 얻을 수 있는가 -title=메이슨(R. Mason)의 네 가지 쟁점 PAPA -kind=table -note=네 낱말의 첫 글자를 이으면 PAPA -visual=et_w01/papa -exam=네 쟁점의 이름과 뜻;
+changeFigure:c030/sd_explain.webp -right -next;
+나비아:사건 수첩 네 장이라고 생각해! 새 사건이 생기면 이 네 가지를 하나씩 물어보는 거지.;
+나비아:예를 들어 학교가 얼굴 인식 출입문을 달았어. 얼굴 정보가 꼭 필요할까? 이건 사생활이야.;
+changeFigure:c028/sd_explain.webp -right -next;
+푸리나:엉뚱한 사람을 침입자로 잡으면 누가 책임져? 이건 정확성!;
+changeFigure:c029/sd_explain.webp -left -next;
+느비예트:모은 얼굴 정보는 학교의 것입니까, 학생의 것입니까. 이것이 재산권입니다.;
+changeFigure:c030/sd_explain.webp -right -next;
+나비아:얼굴을 못 읽는 친구는 어떻게 들어와? 이게 접근성! 하나의 사건에서 네 가지가 다 나왔어.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c028/sd_explain.webp -right -next;
+푸리나:자, 다음 막! 화면을 읽어 주는 기능이 없어서 시각 장애가 있는 관객이 예매를 못 했어. PAPA 가운데 어느 쟁점이지?;
+getUserInput:q3_ans -title=영어도 괜찮아 -answer=접근성|Accessibility|accessibility|접근 -right=q3_right -wrong=q3_wrong -hint=「들어갈 수 있는가」를 묻는 쟁점;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c028/sd_happy.webp -right -next;
+푸리나:브라보! 완벽한 연기, 아니, 정답이야! 모두가 볼 수 있어야 진짜 무대지!;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c028/sd_surprised.webp -right -next;
+푸리나:에, 에엣?! 접근성이야! 누가 정보에 다가갈 수 있는지를 묻는 쟁점이거든.;
+label:q3_end;
+
+; ===== 교육과정 속의 디지털 문화 =====
+studyBoard:범주^내용 요소|지식·이해^디지털 사회와 직업, 디지털 윤리, 개인 정보와 저작권|과정·기능^직업의 변화 탐구하기, 지켜야 하는 윤리 토론하기, 나와 다른 사람을 보호하는 방법 탐구하기|가치·태도^변화가 삶과 진로에 미치는 영향력 탐색, 함께 살아가기 위한 윤리적인 태도 -title=2022 개정 중학교 정보 「디지털 문화」 영역 -kind=table -note=내용 요소의 낱말을 그대로 써야 점수를 받음 -exam=2026학년도에 빈칸으로 나왔어요;
+changeFigure:c029/sd_explain.webp -left -next;
+느비예트:이것은 그대가 가르칠 내용의 근거입니다. 학교에서는 「정보통신윤리」 대신 「디지털 윤리」라는 말을 씁니다.;
+changeFigure:c030/sd_explain.webp -right -next;
+나비아:고등학교는 조금 달라. 「디지털 사회와 진로」, 그리고 「정보 보호와 보안」이야.;
+changeFigure:c028/sd_thinking.webp -right -next;
+푸리나:중학교는 개인 정보와 저작권, 고등학교는 보호와 보안. 헷갈리지 않게 나란히 외워야겠네.;
+studyBoard:개정^영역 이름^관련 역량|2015^정보문화 (정보사회, 정보윤리)^정보문화소양|2022^디지털 문화^디지털 문화 소양 -title=교육과정마다 바뀐 이름 -kind=table -note=2015 정보문화소양의 하위 요소 = 정보윤리의식, 정보보호능력, 정보기술활용능력 -exam=하위 요소의 이름;
+느비예트:예전 교육과정의 이름도 시험에 나왔습니다. 정보문화소양의 세 하위 요소는 판결문처럼 정확히 적으십시오.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+느비예트:2022 개정 중학교 「디지털 문화」 영역의 지식·이해 요소입니다. 디지털 사회와 직업, 디지털 윤리, 그리고 남은 하나는 무엇입니까?;
+choose:정보 보호와 보안:q4_wrong|디지털 사회와 진로:q4_wrong|사이버 윤리:q4_wrong|개인 정보와 저작권:q4_right;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c029/sd_happy.webp -left -next;
+느비예트:정확합니다. 정보 보호와 보안, 디지털 사회와 진로는 고등학교의 요소입니다.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c029/sd_flustered.webp -left -next;
+느비예트:개인 정보와 저작권입니다. 정보 보호와 보안은 고등학교, 사이버 윤리는 2015 개정의 말입니다.;
+label:q4_end;
+
+; ===== 퀴즈 5 =====
+changeFigure:c030/sd_explain.webp -right -next;
+나비아:마지막 사건! 새 기술이 나왔는데 어떻게 해야 할지 정한 규칙이 아직 없는 상태를 무어는 뭐라고 불렀지?;
+getUserInput:q5_ans -title=「정책의 ○○」에 들어갈 말 -answer=공백|정책의 공백|정책 공백|policy vacuum|진공|정책의 진공 -right=q5_right -wrong=q5_wrong -hint=비어 있다는 뜻의 두 글자;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c030/sd_happy.webp -right -next;
+나비아:역시 내 파트너! 법이 비어 있을 때도 원칙이 있으면 길을 잃지 않아.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c030/sd_flustered.webp -right -next;
+나비아:「공백」이야! 규칙이 비어 있으니까 원칙으로 판단해야 해. 이게 윤리를 배우는 까닭이야.;
+label:q5_end;
+
+; ===== 마무리 =====
+studyBoard:주제^열쇠말|정보의 특성^쉬운 복제, 빠른 확산, 오래 남음|원칙^세버슨 넷, 스피넬로 넷, 존중·책임·정의·해악 금지|쟁점^사생활, 정확성, 재산권, 접근성|교육과정^디지털 윤리, 개인 정보와 저작권 -title=오늘의 정리 -kind=table -note=서술형 열쇠말: 익명성, 책임, 해악 금지, 공정한 표시;
+changeFigure:c028/sd_happy.webp -right -next;
+푸리나:퀴즈는 5문제 중에 {score}문제 맞혔어! 첫 공연치고는 훌륭한걸?;
+changeFigure:c029/sd_explain.webp -left -next;
+느비예트:원칙이 서로 부딪칠 때는 어떻게 해야 하는가. 다음 시간에는 그 답을 찾은 철학자들을 법정에 부르겠습니다.;
+studyBoard:close;
+changeFigure:c030/happy.webp -right -next;
+나비아:그럼 오늘은 여기까지! 마카롱 먹으면서 축하하자, 파트너!;
+setVar:lesson_et_w01=score -global;
+end;

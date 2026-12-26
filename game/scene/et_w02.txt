@@ -1,0 +1,152 @@
+; 정보통신윤리 2주차 윤리 이론과 도덕성 발달 (2022 개정 교육과정, 현행 법 조문, 기출과 대조함)
+; 지역: r10 폰타인 / 수업 id: et_w02
+; 등장인물: c029 느비예트, c117 클로린드, c030 나비아
+setVar:score=0;
+changeBg:r10.webp -next;
+
+; ===== 도입 =====
+changeFigure:c029/basic.webp -left -next;
+느비예트:개정하겠습니다. 오늘의 물음은 이것입니다. 「좋은 결과를 위해서라면 거짓말을 해도 되는가.」;
+changeFigure:c117/basic.webp -right -next;
+클로린드:클로린드다. 결투 대리인을 맡고 있지. 오늘은 판단의 기준을 가르는 일을 돕겠다.;
+changeFigure:c030/happy.webp -right -next;
+나비아:나도 왔어, 파트너! 클로린드랑은 어릴 때부터 친구거든. 자, 사건 파일부터 펼쳐 볼까?;
+studyBoard:한 학생이 사이버 폭력의 증거를 찾으려고|가해 학생의 계정에 몰래 들어가 대화를 저장했다|덕분에 피해 학생을 도울 수 있었다|이 학생의 행동은 옳은가? -title=사건 파일: 친구의 비밀번호 -kind=note -note=옳다고 답해도, 그르다고 답해도 「왜」가 있어야 윤리적 판단;
+changeFigure:c030/sd_thinking.webp -right -next;
+나비아:결과는 좋았지만 방법이 걸려. 남의 계정에 몰래 들어간 거잖아.;
+changeFigure:c029/sd_explain.webp -left -next;
+느비예트:같은 사건이라도 무엇을 기준으로 삼느냐에 따라 판결이 갈립니다. 네 가지 이론을 차례로 부르겠습니다.;
+studyBoard:close;
+
+; ===== 공리주의와 의무론 =====
+studyBoard:비교^공리주의^의무론|기준^행동의 결과, 행복의 양^마땅히 지켜야 할 도덕 법칙|대표 학자^벤담, 밀^칸트|열쇠말^최대 다수의 최대 행복^사람을 수단이 아니라 목적으로|약한 점^적은 수의 희생을 눈감기 쉬움^의무끼리 부딪치면 답하기 어려움 -title=공리주의와 의무론 -kind=table -note=결과를 보면 공리주의, 행위 그 자체를 보면 의무론 -visual=et_w02/scales -exam=이론과 주장을 바르게 짝짓기;
+느비예트:공리주의는 그 행동으로 모두의 행복이 얼마나 늘었는지를 셉니다. 많은 이가 행복해지면 옳다는 것이지요.;
+changeFigure:c117/sd_explain.webp -right -next;
+클로린드:의무론은 다르다. 결과가 아무리 좋아도 해서는 안 되는 일은 해서는 안 된다. 원칙대로 처리하지.;
+changeFigure:c030/sd_explain.webp -right -next;
+나비아:그러니까 아까 사건은, 공리주의라면 「피해자를 도왔으니 옳다」, 의무론이라면 「몰래 들어간 것부터 잘못」이네!;
+느비예트:칸트는 사람을 언제나 목적으로 대하고, 단지 수단으로만 쓰지 말라고 하였습니다. 존엄성이 나오면 의무론입니다.;
+studyBoard:주장^어느 이론|개발자에게 값을 치르면 결국 모두에게 이익이 된다^공리주의|남의 노력을 허락 없이 쓰는 것은 그 자체로 그르다^의무론 -title=저작권으로 연습하기 -kind=table -note=「존엄」과 「의무」는 의무론, 「유익」과 「행복」은 공리주의의 낱말;
+changeFigure:c030/sd_surprised.webp -right -next;
+나비아:어? 둘 다 「불법 복제는 안 된다」는 결론인데, 까닭이 완전히 다르네?;
+changeFigure:c117/sd_explain.webp -right -next;
+클로린드:그게 함정이다. 결론이 아니라 까닭을 읽어라. 「결과적으로 모두에게」라는 말이 보이면 공리주의다.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+클로린드:판별해라. 「개인의 기록을 팔면 많은 사람이 편해진다 해도, 사람을 돈벌이의 도구로만 써서는 안 된다.」 어느 이론이지?;
+choose:공리주의:q1_wrong|의무론:q1_right|덕윤리:q1_wrong|책임윤리:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c117/sd_happy.webp -right -next;
+클로린드:…괜찮은 판단이야. 「도구로만 쓰지 마라」는 사람을 목적으로 대하라는 말이지.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c117/sd_flustered.webp -right -next;
+클로린드:의무론이다. 많은 사람의 편리함이 이유가 되지 못한다고 했다. 결과를 따지지 않은 거다.;
+label:q1_end;
+
+; ===== 덕윤리와 책임윤리 =====
+studyBoard:비교^덕윤리^책임윤리|물음^나는 어떤 사람이 되어야 하는가^앞으로 생길 결과까지 책임질 수 있는가|대표 학자^아리스토텔레스, 매킨타이어^요나스|중심^행위보다 행위자의 성품^과거의 잘못만이 아니라 미래에 대한 책임|정보 사회에서^자율성, 존중, 책임 같은 덕을 기름^개발자가 기술의 영향을 미리 헤아림 -title=덕윤리와 책임윤리 -kind=table -note=보는 곳: 공리주의는 결과, 의무론은 행위, 덕윤리는 사람, 책임윤리는 미래 -visual=et_w02/four -exam=2011학년도에 네 이론이 함께 나왔어요;
+changeFigure:c029/sd_explain.webp -left -next;
+느비예트:덕윤리는 「무엇을 할까」보다 「어떤 사람이 될까」를 먼저 묻습니다. 보는 이가 없어도 바르게 행동하는 성품입니다.;
+changeFigure:c030/sd_explain.webp -right -next;
+나비아:아무도 안 보는 익명 게시판에서야말로 필요한 거네. 규칙을 다 적어 둘 수는 없으니까.;
+느비예트:책임윤리는 앞날을 봅니다. 기술의 힘이 커졌으니, 아직 일어나지 않은 피해까지 미리 살피라는 것입니다.;
+changeFigure:c117/sd_thinking.webp -right -next;
+클로린드:총을 만든 자가 「쏜 건 내가 아니다」라고만 해서는 안 된다는 뜻이군.;
+changeFigure:c030/sd_explain.webp -right -next;
+나비아:얼굴을 합성하는 앱을 만든다면, 나쁘게 쓰일 길을 먼저 막아 두는 거! 그게 책임윤리구나.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+나비아:이번엔 파트너 차례! 「새 인공지능을 내놓기 전에, 다음 세대에 생길 수 있는 피해까지 미리 살피고 대비해야 한다.」 어느 이론이야?;
+choose:덕윤리:q2_wrong|공리주의:q2_wrong|의무론:q2_wrong|책임윤리:q2_right;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c030/sd_happy.webp -right -next;
+나비아:정답! 「미리」, 「다음 세대」, 「생길 수 있는」. 다 미래를 가리키는 단서였어.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c030/sd_flustered.webp -right -next;
+나비아:책임윤리야! 이미 한 일이 아니라 앞으로 일어날 수 있는 일까지 책임지는 거거든.;
+label:q2_end;
+
+; ===== 콜버그 =====
+changeFigure:c029/explain.webp -left -next;
+느비예트:다음은 사람의 도덕성이 어떻게 자라는가입니다. 콜버그는 「왜 그렇게 해야 하는지」의 까닭을 여섯 단계로 나누었습니다.;
+studyBoard:수준^단계^옳다고 여기는 까닭|인습 이전^1 벌과 복종^혼나지 않으려고|인습 이전^2 도구적 상대주의^나에게 이익이 되니까, 받은 만큼 돌려주려고|인습^3 대인 관계의 조화^착한 사람으로 보이려고|인습^4 법과 질서^법과 규칙을 지켜야 하니까|인습 이후^5 사회 계약^모두가 합의한 약속이니까, 필요하면 고칠 수 있음|인습 이후^6 보편적 윤리 원리^사람의 존엄 같은 원리와 양심에 따라 -title=콜버그의 도덕성 발달 단계 -kind=table -note=인습 = 사회에서 널리 지켜 온 규칙과 기대 -visual=et_w02/stairs -exam=반응을 읽고 단계 이름 쓰기;
+changeFigure:c117/sd_explain.webp -right -next;
+클로린드:숫자만 외우지 마라. 한 가지 상황에 여섯 가지 까닭을 붙여 보면 저절로 외워진다.;
+changeFigure:c030/sd_explain.webp -right -next;
+나비아:좋아, 내가 상황을 줄게! 「게시판에 친구 험담을 올리지 않는다.」 왜?;
+changeFigure:c117/sd_explain.webp -right -next;
+클로린드:1단계. 들키면 혼나니까. 2단계. 내가 안 올려야 그 애도 내 험담을 안 하니까.;
+changeFigure:c029/sd_explain.webp -left -next;
+느비예트:3단계는 다른 이가 나를 나쁘게 볼까 걱정하는 것이고, 4단계는 명예훼손이 법에 어긋나기 때문입니다.;
+changeFigure:c030/sd_explain.webp -right -next;
+나비아:5단계는 우리가 함께 정한 약속이니까. 6단계는 법이 없더라도 사람의 존엄을 해치는 일이니까!;
+changeFigure:c117/sd_thinking.webp -right -next;
+클로린드:「남들이 나를 어떻게 볼까」는 3단계, 「선생님께 혼날까」는 1단계다. 둘 다 눈치 같아도 까닭이 다르다.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+느비예트:한 학생이 말합니다. 「그 애가 내 사진을 퍼뜨렸으니 나도 똑같이 돌려줄 거야.」 콜버그의 몇 단계입니까?;
+getUserInput:q3_ans -title=숫자로 -answer=2|2단계|이|도구적 상대주의|도구적 상대주의 단계 -right=q3_right -wrong=q3_wrong -hint=주고받는 이익을 따지는 단계;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c029/sd_happy.webp -left -next;
+느비예트:옳습니다. 눈에는 눈, 받은 만큼 돌려준다는 생각이 도구적 상대주의입니다.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c029/sd_flustered.webp -left -next;
+느비예트:2단계 도구적 상대주의입니다. 벌이 무서운 것도, 남의 눈을 살핀 것도 아니라 주고받음을 따졌습니다.;
+label:q3_end;
+
+; ===== 퀴즈 4 =====
+changeFigure:c117/sd_explain.webp -right -next;
+클로린드:이어서 간다. 「모르는 사람이 올린 노래라도, 허락 없이 퍼뜨리는 건 저작권법 위반이라 안 돼.」 어느 단계지?;
+choose:벌과 복종:q4_wrong|대인 관계의 조화:q4_wrong|법과 질서:q4_right|보편적 윤리 원리:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c117/sd_happy.webp -right -next;
+클로린드:정확하다. 법에 정해져 있으니 지킨다. 그게 4단계다.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c117/sd_flustered.webp -right -next;
+클로린드:법과 질서다. 「벌을 받을까 봐」라고 했다면 1단계였겠지. 까닭을 끝까지 읽어라.;
+label:q4_end;
+
+; ===== 레스트 =====
+studyBoard:요소^뜻^단체 대화방의 따돌림이라면|도덕적 민감성^도덕 문제임을 알아차림^「이건 장난이 아니라 폭력이야」|도덕적 판단력^무엇이 옳은지 가림^「말리는 것이 옳아」|도덕적 동기화^다른 욕심보다 옳은 일을 앞세움^「나까지 따돌려지는 게 겁나지만 그래도」|도덕적 품성^끝까지 해내는 힘^증거를 남기고 선생님께 알림 -title=레스트(J. Rest)의 도덕적 행동의 네 요소 -kind=table -note=알면서도 하지 못하는 까닭을 어느 요소가 빠졌는지로 설명함;
+changeFigure:c030/sd_thinking.webp -right -next;
+나비아:옳은 걸 알아도 못 할 때가 있지. …나도 그랬어. 그럴 땐 용기를 탓하기보다 뭐가 빠졌는지 찾는 거구나.;
+changeFigure:c029/sd_explain.webp -left -next;
+느비예트:그렇습니다. 문제인 줄 몰랐다면 민감성을, 알고도 겁을 냈다면 동기와 품성을 기르도록 도와야 합니다.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c030/sd_explain.webp -right -next;
+나비아:마지막! 단체 대화방에서 한 명만 놀리는데도 「그냥 장난 아냐?」라며 문제인 줄도 몰랐어. 레스트의 어느 요소가 부족한 거지?;
+choose:도덕적 민감성:q5_right|도덕적 판단력:q5_wrong|도덕적 동기화:q5_wrong|도덕적 품성:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c030/sd_happy.webp -right -next;
+나비아:딱 맞았어! 알아차리는 게 첫걸음이야. 못 알아차리면 판단도 시작되지 않으니까.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c030/sd_flustered.webp -right -next;
+나비아:도덕적 민감성이야! 무엇이 옳은지 따지기 전에, 도덕 문제라는 것부터 알아차려야 하거든.;
+label:q5_end;
+
+; ===== 마무리 =====
+studyBoard:이론^한 줄|공리주의^결과가 모두의 행복을 늘리는가|의무론^마땅히 지켜야 할 법칙인가|덕윤리^바른 성품을 지닌 사람의 행동인가|책임윤리^앞날의 결과까지 책임질 수 있는가 -title=오늘의 정리 -kind=table -note=서술형은 「이론 이름 + 그 이론의 기준 + 사례의 낱말」로 씀;
+changeFigure:c029/sd_explain.webp -left -next;
+느비예트:5문제 중 {score}문제입니다. 기준이 서면 어떤 사건 앞에서도 흔들리지 않습니다.;
+changeFigure:c117/sd_basic.webp -right -next;
+클로린드:다음은 개인정보다. 네 이름과 얼굴을 누가 가져가는지, 직접 확인해 보도록.;
+studyBoard:close;
+changeFigure:c030/happy.webp -right -next;
+나비아:수고했어, 파트너! 오늘 마카롱은 네 가지 맛이야. 이론마다 하나씩!;
+setVar:lesson_et_w02=score -global;
+end;

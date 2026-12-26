@@ -1,0 +1,169 @@
+; 정보통신윤리 6주차 저작물의 이용과 CCL (2022 개정 교육과정, 현행 법 조문, 기출과 대조함)
+; 지역: r10 폰타인 / 수업 id: et_w06
+; 등장인물: c126 에스코피에, c028 푸리나, c121 프레미네
+setVar:score=0;
+changeBg:r10.webp -next;
+
+; ===== 도입 =====
+changeFigure:c126/basic.webp -left -next;
+에스코피에:왔어? 오늘은 남의 재료를 쓰는 법이야. 허락을 받는 게 기본이고, 허락 없이 쓸 수 있는 예외가 있지.;
+changeFigure:c121/basic.webp -right -next;
+프레미네:저, 저기… 프레미네예요. 바닷속 그림책을 만들고 있는데요, 어디까지 써도 되는지 몰라서 왔어요.;
+changeFigure:c121/thinking.webp -right -next;
+프레미네:인터넷에서 찾은 펭귄 사진을 넣고 싶은데… 페르도 걱정된대요.;
+changeFigure:c126/explain.webp -left -next;
+에스코피에:좋은 자세야. 모르면 묻는 요리사가 사고를 안 내거든. 하나씩 맛을 보자.;
+studyBoard:close;
+
+; ===== 허락 없이 쓸 수 있는 경우 =====
+studyBoard:경우^조건|학교교육 목적 (제25조)^수업 목적, 공표된 저작물의 일부분|시사보도 (제26조)^보도 과정에서 보이거나 들리는 것, 정당한 범위|인용 (제28조)^보도·비평·교육·연구 등, 정당한 범위, 공정한 관행|사적 이용을 위한 복제 (제30조)^영리 목적이 아님, 개인이나 가정 안에서|공정한 이용 (제35조의5)^네 가지를 따져서 판단 -title=저작재산권의 제한: 허락 없이 쓸 수 있는 경우 -kind=table -note=저작재산권만 제한됨. 이름을 밝히고 함부로 바꾸지 않을 의무(인격권)는 그대로 -visual=et_w06/door -exam=조건을 하나라도 빼면 안 돼요;
+changeFigure:c126/sd_explain.webp -left -next;
+에스코피에:다섯 개의 문이야. 문마다 열쇠가 달라. 조건이 하나라도 안 맞으면 문은 열리지 않아.;
+changeFigure:c121/sd_explain.webp -right -next;
+프레미네:제가 집에서 혼자 보려고 사진을 저장하는 건… 사적 이용이라 괜찮은 거지요?;
+에스코피에:그래. 하지만 그걸 그림책에 넣어 누리집에 올리면 「개인이나 가정」을 벗어나. 그 문은 닫혀.;
+changeFigure:c028/sd_explain.webp -right -next;
+푸리나:비평도 있어! 연극 평론가가 내 대사 두 줄을 옮겨 적고 자기 생각을 길게 쓰는 건 인용이야!;
+changeFigure:c126/sd_thinking.webp -left -next;
+에스코피에:자기 글이 주인공이고 남의 글이 곁들임이어야 해. 남의 글이 접시를 다 채우면 인용이 아니라 베끼기지.;
+studyBoard:살필 것^물음|이용의 목적 및 성격^돈을 벌려고? 새로운 뜻을 더했나?|저작물의 종류 및 용도^사실을 적은 글인가, 창작이 짙은 작품인가?|이용된 부분의 비중과 중요성^얼마나 많이, 핵심까지 썼나?|현재 시장이나 가치에 미치는 영향^원래 작품이 덜 팔리게 되나? -title=공정한 이용을 따지는 네 가지 (제35조의5) -kind=table -note=네 가지를 함께 살펴 판단함. 하나만으로 정해지지 않음;
+changeFigure:c121/sd_explain.webp -right -next;
+프레미네:목적, 종류, 비중, 시장…. 페르의 태엽 네 개라고 생각하면 외워져요.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+프레미네:저… 문제 낼게요. 공표된 글을 집에서 혼자 공부하려고 한 부 베꼈어요. 허락 없이도 할 수 있는 근거는요?;
+choose:시사보도를 위한 이용:q1_wrong|공공저작물의 자유이용:q1_wrong|학교교육 목적의 이용:q1_wrong|사적 이용을 위한 복제:q1_right;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c121/sd_happy.webp -right -next;
+프레미네:맞아요! 영리 목적이 아니고, 혼자 보는 거니까요. 페르도 잘했다고 하네요.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c121/sd_flustered.webp -right -next;
+프레미네:사적 이용을 위한 복제예요. 학교 수업이 아니라 집에서 혼자 쓰는 거였어요.;
+label:q1_end;
+
+; ===== 수업에서 쓰기 =====
+studyBoard:물음^답|누가^학교의 교사, 수업에 필요한 경우 학생|무엇을^이미 공표된 저작물|얼마나^일부분. 짧은 시나 사진처럼 나누기 어려우면 전부도 가능|어떻게^복제, 배포, 공연, 전시, 공중송신|보상금은^고등학교 이하의 학교는 내지 않음|출처는^밝혀야 함 (제37조) -title=수업 목적의 이용 (제25조) -kind=table -note=학생도 수업에 필요하면 복제하거나 전송할 수 있음 (제5항) -visual=et_w06/lesson -exam=2016학년도에 저촉 여부와 이유를 썼어요;
+changeFigure:c126/sd_explain.webp -left -next;
+에스코피에:이게 교사의 문이야. 인터넷 사진을 내려받아 편집해 수업 자료로 썼다면? 저작권법에 저촉되지 않아.;
+에스코피에:이유까지 써야 만점이지. 「공표된 저작물을 수업 목적으로, 필요한 범위에서 이용했으므로.」 외워 둬.;
+changeFigure:c028/sd_thinking.webp -right -next;
+푸리나:그럼 그 자료를 내 누리집에 올려서 온 세상이 보게 하는 것도 돼?;
+에스코피에:안 돼! 수업을 듣는 학생에게만이야. 아무나 볼 수 있게 두면 수업 목적을 넘어.;
+changeFigure:c121/sd_explain.webp -right -next;
+프레미네:고쳐 쓰는 것도… 학교교육에 어쩔 수 없는 정도의 표현만 바꿀 수 있어요. 본질적인 내용은 안 되고요.;
+studyBoard:조치^하는 일|접근제한 조치^로그인해서 수업을 듣는 학생만 들어오게 함|복제방지 조치^내려받기나 복사를 막음|경고 문구 표시^「수업 외 사용과 무단 배포를 금합니다」 -title=온라인 수업에서 해야 할 저작물 보호 조치 -kind=table -note=근거: 제25조 제12항 「복제방지조치 등 필요한 조치」 -visual=et_w06/guard -exam=2021학년도에 보호 조치를 썼어요;
+changeFigure:c028/sd_explain.webp -right -next;
+푸리나:관객석으로 치면 표 검사, 촬영 금지, 안내 방송이네! 셋 다 있어야 공연이 안전하지.;
+에스코피에:온라인 교실에 가입을 승인받아야 들어가게 하는 것, 그게 접근제한 조치야.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+에스코피에:간을 맞춰 봐. 온라인 교실에 올린 강의 자료에 「수업을 듣는 학생만 로그인해서 볼 수 있게」 했어. 무슨 조치지?;
+choose:복제방지 조치:q2_wrong|접근제한 조치:q2_right|경고 문구 표시:q2_wrong|법정손해배상:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c126/sd_happy.webp -left -next;
+에스코피에:간이 딱 맞네. 들어올 사람을 가리는 게 접근제한이야.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c126/sd_flustered.webp -left -next;
+에스코피에:접근제한 조치야. 복제방지는 들어온 사람이 복사하지 못하게 막는 거고.;
+label:q2_end;
+
+; ===== CCL =====
+changeFigure:c028/happy.webp -right -next;
+푸리나:자, 이제 내가 제일 좋아하는 막! 만든 사람이 미리 허락을 걸어 두는 멋진 약속이 있어.;
+studyBoard:표시^이름^지킬 조건|BY^저작자 표시^만든 사람의 이름과 출처를 밝힘|NC^비영리^돈을 버는 데 쓰지 않음|ND^변경 금지^고치거나 새 작품을 만들지 않음|SA^동일조건변경허락^고쳐도 되지만 똑같은 CCL을 붙임 -title=CCL (Creative Commons License) -kind=table -note=CCL = 저작물 이용 허락 표시. 저작권을 버린 것이 아님 -visual=et_w06/ccl -exam=2017, 2021학년도에 나온 표시예요;
+changeFigure:c028/sd_explain.webp -right -next;
+푸리나:모두에게 이용을 허락하되 조건을 붙이는 표시야. 하나하나 물어보러 다니지 않아도 되지!;
+changeFigure:c121/sd_explain.webp -right -next;
+프레미네:BY는 이름표, NC는 돈에 빗금, ND는 등호, SA는 둥글게 도는 화살표 모양이에요.;
+changeFigure:c126/sd_thinking.webp -left -next;
+에스코피에:함정이 있어. ND와 SA는 한 접시에 못 담아. 고치지 말라면서 고친 뒤의 조건을 붙일 수는 없잖아?;
+studyBoard:조합^돈을 버는 데^고치기|BY^가능^가능|BY-SA^가능^가능, 같은 표시를 붙임|BY-ND^가능^불가능|BY-NC^불가능^가능|BY-NC-SA^불가능^가능, 같은 표시를 붙임|BY-NC-ND^불가능^불가능 -title=여섯 가지 조합 -kind=table -note=BY는 여섯 가지 모두에 들어 있음. ND와 SA는 함께 쓰지 않음;
+changeFigure:c126/sd_explain.webp -left -next;
+에스코피에:NC가 보이면 장사 금지, ND가 보이면 손질 금지. 두 가지만 확인하면 여섯 접시가 다 읽혀.;
+changeFigure:c121/sd_happy.webp -right -next;
+프레미네:찾던 펭귄 사진에 BY-NC가 붙어 있었어요! 그림책은 공짜로 나눌 거니까, 이름만 밝히면 되겠네요.;
+changeFigure:c126/sd_happy.webp -left -next;
+에스코피에:잘 읽었어. 사진을 오려서 써도 돼. ND가 없으니까.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c028/sd_explain.webp -right -next;
+푸리나:앙코르 문제! 「만든 사람을 밝히고, 돈을 버는 데 쓰지 말고, 고치지도 말 것.」 알맞은 CCL은?;
+choose:BY-SA:q3_wrong|BY-NC-SA:q3_wrong|BY-NC-ND:q3_right|BY-ND:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c028/sd_happy.webp -right -next;
+푸리나:완벽해! 이름표에 돈 금지, 손질 금지까지. 여섯 가지 가운데 가장 까다로운 표시야!;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c028/sd_flustered.webp -right -next;
+푸리나:BY-NC-ND야! NC가 비영리, ND가 변경 금지. BY-ND만으로는 돈을 버는 걸 못 막아!;
+label:q3_end;
+
+; ===== 소프트웨어 라이선스 =====
+studyBoard:종류^허락의 내용|상용 소프트웨어^값을 치르고 정해진 조건 안에서 사용|셰어웨어^기간이나 기능을 제한해 먼저 써 보게 함|프리웨어^값을 받지 않고 쓰게 함. 고치거나 팔 권리까지 주는 것은 아님|오픈 소스 소프트웨어^소스 코드를 공개하고, 라이선스 조건을 지키면 고치고 나눌 수 있음 -title=소프트웨어의 이용 허락 -kind=table -note=공짜라고 해서 저작권이 없는 것은 아님 -exam=2020학년도에 소프트웨어의 종류를 물었어요;
+changeFigure:c121/sd_explain.webp -right -next;
+프레미네:오픈 소스는… 「마음대로」가 아니라 「조건을 지키면」이에요. 그 조건을 적은 것이 라이선스고요.;
+changeFigure:c126/sd_explain.webp -left -next;
+에스코피에:학교에서 프로그램을 복제하는 건 제25조가 아니라 제101조의3을 따로 봐야 해. 프로그램만의 규정이 있거든.;
+에스코피에:GPL은 그 소스로 만든 프로그램을 나누어 줄 때 소스도 공개하라고 해. MIT는 저작권 표시와 허락 문구만 남기면 되고.;
+
+; ===== 보호 기술 =====
+studyBoard:기술^하는 일|DRM (디지털 저작권 관리)^허락받은 사람과 기기에서만 열리게 함|디지털 워터마크^눈에 띄지 않게 저작권자의 정보를 숨겨 둠|핑거프린팅^사는 사람의 정보를 숨겨, 누가 퍼뜨렸는지 찾음 -title=저작권을 지키는 기술 -kind=table -note=이런 보호 조치를 함부로 뚫는 것도 저작권법 위반 (제104조의2) -visual=et_w06/mark;
+에스코피에:워터마크는 만든 사람의 도장, 핑거프린팅은 산 사람의 지문이야. 헷갈리지 마.;
+changeFigure:c028/sd_thinking.webp -right -next;
+푸리나:불법으로 퍼진 영상에서 지문을 꺼내면, 누가 새어 나가게 했는지 알 수 있는 거구나. 소름 돋아!;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c121/sd_explain.webp -right -next;
+프레미네:저, 저기… 파일마다 산 사람의 정보를 몰래 넣어서, 퍼졌을 때 누가 퍼뜨렸는지 찾는 기술은요?;
+getUserInput:q4_ans -title=여섯 글자의 외래어 -answer=핑거프린팅|핑거프린트|디지털 핑거프린팅|fingerprinting|Fingerprinting -right=q4_right -wrong=q4_wrong -hint=「지문을 남긴다」는 뜻의 영어;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c121/sd_happy.webp -right -next;
+프레미네:맞아요! 손가락 자국처럼 산 사람마다 다르게 남아요. 페르가 박수 치네요.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c121/sd_flustered.webp -right -next;
+프레미네:핑거프린팅이에요. 워터마크는 만든 사람의 정보를 넣는 거고요.;
+label:q4_end;
+
+; ===== 침해하면 =====
+studyBoard:책임^내용|막아 달라 (제123조)^침해의 정지와 예방을 청구|물어 달라 (제125조의2)^저작물마다 1천만원 이하, 영리 목적의 고의는 5천만원 이하의 법정손해배상|벌 (제136조)^저작재산권 침해는 7년 이하의 징역 또는 1억원 이하의 벌금|고소 (제140조)^원칙은 피해자가 고소해야 처벌. 영리 목적이나 상습이면 고소가 없어도 됨 -title=저작권을 침해하면 -kind=table -note=저작권위원회 = 등록과 분쟁 조정, 저작권보호원 = 침해 예방과 단속 지원;
+changeFigure:c126/sd_explain.webp -left -next;
+에스코피에:숫자는 자주 바뀌니까 순서를 기억해. 멈추게 하고, 물어내게 하고, 심하면 벌을 받게 해.;
+changeFigure:c028/sd_explain.webp -right -next;
+푸리나:내 대본을 베낀 사람은 사과하고 글을 내렸어. 이름도 바로잡았고. …그거면 됐어. 이번엔 용서해 줄게!;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+에스코피에:마지막 접시야. 오픈 소스 소프트웨어를 옳게 설명한 건?;
+choose:저작권이 없어서 누구나 마음대로 판다:q5_wrong|소스 코드를 볼 수 없지만 값이 싸다:q5_wrong|정해진 기간에만 공짜로 쓴다:q5_wrong|소스가 공개되어 있고 라이선스 조건을 지키면 고쳐 쓸 수 있다:q5_right;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c126/sd_happy.webp -left -next;
+에스코피에:훌륭해. 「공개」와 「조건」, 두 재료를 다 챙겼네.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c126/sd_flustered.webp -left -next;
+에스코피에:저작권은 그대로 있어. 소스를 공개하고, 라이선스 조건을 지키면 고쳐 쓰게 해 주는 거야.;
+label:q5_end;
+
+; ===== 마무리 =====
+studyBoard:주제^열쇠말|제한^수업 목적, 인용, 사적 복제, 공정한 이용|보호 조치^접근제한, 복제방지, 경고 문구|CCL^BY 저작자 표시, NC 비영리, ND 변경 금지, SA 동일조건변경허락|기술^DRM, 워터마크, 핑거프린팅 -title=오늘의 정리 -kind=table -note=수업 이용의 이유는 「공표된 저작물 + 수업 목적 + 일부분」으로 씀;
+changeFigure:c126/sd_basic.webp -left -next;
+에스코피에:5문제 중 {score}문제. 채점은 냉정하게 했어. 틀린 건 레시피처럼 다시 따라 해 봐.;
+changeFigure:c121/sd_happy.webp -right -next;
+프레미네:그림책에 사진 출처를 다 적었어요. 다 되면… 첫 장은 신입생님께 보여 드릴게요.;
+studyBoard:close;
+changeFigure:c028/happy.webp -right -next;
+푸리나:다음 무대의 주인공은 마술사 남매야! 눈을 크게 떠. 이번엔 속이는 사람들이 나오거든!;
+setVar:lesson_et_w06=score -global;
+end;

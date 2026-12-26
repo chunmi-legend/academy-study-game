@@ -1,0 +1,166 @@
+; 정보통신윤리 5주차 저작물과 저작권 (2022 개정 교육과정, 현행 법 조문, 기출과 대조함)
+; 지역: r10 폰타인 / 수업 id: et_w05
+; 등장인물: c028 푸리나, c029 느비예트, c126 에스코피에
+setVar:score=0;
+changeBg:r10.webp -next;
+
+; ===== 도입 =====
+changeFigure:c028/surprised.webp -left -next;
+푸리나:큰일이야, 큰일! 누가 내 새 연극 대본을 통째로 베껴서 자기가 썼다고 올렸어!;
+changeFigure:c029/basic.webp -right -next;
+느비예트:진정하십시오. 먼저 그 대본이 법의 보호를 받는 저작물인지부터 가려야 합니다.;
+changeFigure:c126/basic.webp -right -next;
+에스코피에:에스코피에야. 드보르 호텔에서 수석 셰프를 했지. 요리도 표절 시비가 많은 세계거든. 대충 넘어갈 생각은 마.;
+changeFigure:c028/explain.webp -left -next;
+푸리나:좋아! 오늘의 무대는 「물의 딸」 표절 사건! 막을 올려라!;
+studyBoard:close;
+
+; ===== 저작물 =====
+studyBoard:조건^뜻^여기에 들지 않는 것|인간의 사상 또는 감정^사람이 생각하고 느낀 것^기계나 동물이 스스로 만든 것|표현^글, 그림, 소리로 나타낸 것^머릿속의 아이디어, 원리, 방법|창작성^남의 것을 베끼지 않고 스스로 만든 것^남의 것을 그대로 옮긴 것 -title=저작물 (저작권법 제2조) -kind=table -note=저작물 = 인간의 사상 또는 감정을 표현한 창작물 -visual=et_w05/idea -exam=2017학년도에 정의를 읽고 이름을 썼어요;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:정의를 한 문장으로 외우십시오. 「인간의 사상 또는 감정을 표현한 창작물」. 시험이 이 문장을 그대로 씁니다.;
+changeFigure:c126/sd_explain.webp -right -next;
+에스코피에:요리로 볼까? 「딸기와 초콜릿을 함께 쓴다」는 아이디어라 보호받지 않아. 내가 공들여 쓴 요리책의 글과 사진은 보호받지.;
+changeFigure:c028/sd_explain.webp -left -next;
+푸리나:「물에서 태어난 소녀가 사람을 구한다」는 줄거리의 씨앗은 누구나 쓸 수 있어. 하지만 내 대사와 장면을 베끼면 안 돼!;
+studyBoard:종류^보기|어문^소설, 시, 논문, 강연|음악, 연극, 미술^노래, 무용, 그림, 조각|건축, 사진, 영상, 도형^건물 설계, 사진, 영화, 지도|컴퓨터프로그램^소스 코드로 표현된 명령 -title=저작물의 예 (제4조) -kind=table -note=수준이 높고 낮음, 유명하고 아니고는 상관없음;
+에스코피에:학생이 숙제로 그린 그림도 저작물이야. 잘 그렸는지는 묻지 않아. 스스로 만들었는지를 묻지.;
+studyBoard:보호받지 못하는 것^까닭|헌법, 법률, 조약, 조례, 규칙^누구나 알아야 하는 규칙|고시, 공고, 훈령, 법원의 판결^널리 알려야 하는 글|사실의 전달에 불과한 시사보도^사실 자체는 누구의 것도 아님 -title=보호받지 못하는 저작물 (제7조) -kind=table -note=사실을 전하기만 하는 시사보도는 보호받지 못함 -exam=2010학년도에 시사보도를 물었어요;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:제가 내린 판결문도 여기에 듭니다. 누구나 읽고 옮겨 적을 수 있지요.;
+changeFigure:c028/sd_thinking.webp -left -next;
+푸리나:「어제 비가 왔다」는 짧은 사실 기사는 보호를 못 받지만, 기자의 분석이 담긴 글은 보호를 받는 거네?;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c126/sd_explain.webp -right -next;
+에스코피에:재료를 골라내 봐. 저작권법의 보호를 받지 못하는 건?;
+choose:중학생이 쓴 짧은 시:q1_wrong|직접 찍은 풍경 사진:q1_wrong|법원의 판결문:q1_right|스스로 짠 게임의 소스 코드:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c126/sd_happy.webp -right -next;
+에스코피에:흠, 제대로 골랐네. 법률과 판결문은 누구나 알아야 하니 자유롭게 쓸 수 있어.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c126/sd_flustered.webp -right -next;
+에스코피에:판결문이야. 시와 사진, 소스 코드는 누가 만들었든 스스로 만든 것이면 보호를 받아.;
+label:q1_end;
+
+; ===== 권리의 발생과 저작자 =====
+studyBoard:물음^답|언제 생기나^창작한 때부터|등록해야 하나^하지 않아도 생김. 등록하면 분쟁 때 증명하기 쉬움|ⓒ 표시가 있어야 하나^없어도 보호됨|누구의 것인가^저작물을 창작한 사람 = 저작자 -title=저작권은 언제 생기나 (제10조) -kind=table -note=무방식주의 = 어떤 절차나 형식도 필요 없음;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:특허는 등록해야 생기지만, 저작권은 창작한 때 바로 생깁니다. 등록은 증명을 쉽게 해 줄 뿐입니다.;
+changeFigure:c028/sd_happy.webp -left -next;
+푸리나:그럼 내 대본은 내가 마지막 마침표를 찍은 순간부터 내 거였던 거네! 하핫!;
+느비예트:회사의 이름으로 나온 업무상저작물은 다릅니다. 따로 정한 것이 없으면 만든 직원이 아니라 회사가 저작자입니다.;
+
+; ===== 저작인격권과 저작재산권 =====
+studyBoard:갈래^권리^성격|저작인격권^공표권, 성명표시권, 동일성유지권^넘겨줄 수도, 물려줄 수도 없음|저작재산권^복제권, 공연권, 공중송신권, 전시권, 배포권, 대여권, 2차적저작물작성권^팔거나 나누어 줄 수 있음 -title=저작권의 두 갈래 -kind=table -note=인격권은 저작자에게만 속해 넘길 수 없음 (일신전속), 재산권은 넘길 수 있음 -visual=et_w05/tree -exam=권리의 이름과 갈래 짝짓기;
+changeFigure:c028/sd_explain.webp -left -next;
+푸리나:인격권 셋은 내 마음을 지키는 권리야. 세상에 내놓을지 말지는 공표권, 내 이름을 밝히는 건 성명표시권!;
+푸리나:그리고 내 작품을 멋대로 바꾸지 못하게 하는 동일성유지권! 결말을 바꿔 버리면 그건 내 연극이 아니잖아!;
+changeFigure:c126/sd_explain.webp -right -next;
+에스코피에:재산권은 돈이 되는 권리지. 베끼기, 무대에 올리기, 인터넷에 올리기, 전시하기, 나눠 주기, 빌려주기, 고쳐 만들기.;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:앞의 말로 바꾸면 복제, 공연, 공중송신, 전시, 배포, 대여, 2차적저작물 작성입니다. 모두 일곱입니다.;
+studyBoard:방법^뜻^보기|방송^여러 사람이 같은 때에 받음^텔레비전|전송^각자 원하는 때와 곳에서 받음^누리집에 올린 파일, 다시 보기|디지털음성송신^같은 때에 듣는 디지털 소리^인터넷 음악 방송 -title=공중송신권 뜯어보기 -kind=table -note=누리집이나 동영상 서비스에 올리는 일 = 전송;
+changeFigure:c126/sd_thinking.webp -right -next;
+에스코피에:수익이 없어도 남의 노래를 영상에 넣어 올리면 전송이야. 돈을 벌었는지가 아니라, 허락을 받았는지를 봐.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+푸리나:이 사건은 무슨 권리일까? 내 연극을 올려도 좋다고 허락했더니, 허락도 없이 슬픈 결말을 우스운 결말로 바꿔 버렸어!;
+choose:공표권:q2_wrong|동일성유지권:q2_right|성명표시권:q2_wrong|배포권:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c028/sd_happy.webp -left -next;
+푸리나:브라보! 내용과 형식, 제목까지 지키는 권리가 동일성유지권이야. 내 결말은 소중하니까!;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c028/sd_flustered.webp -left -next;
+푸리나:동일성유지권이야! 이름은 밝혔으니 성명표시권은 아니고, 이미 세상에 나왔으니 공표권도 아니지.;
+label:q2_end;
+
+; ===== 2차적저작물 =====
+studyBoard:물음^답|무엇인가^원저작물을 번역, 편곡, 변형, 각색, 영상제작 등의 방법으로 만든 창작물|보호받나^독자적인 저작물로 보호됨|원저작자의 권리는^그대로 남아 있음. 만들어 쓰려면 원저작자의 허락이 필요함|비슷한 말^편집저작물: 재료를 고르고 늘어놓은 방법에 창작성이 있는 것 -title=2차적저작물 (제5조) -kind=table -note=원저작물을 바탕으로 했지만 새로운 창작이 더해진 것 -visual=et_w05/second -exam=2016학년도에 개념을 서술했어요;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:소설을 영화로, 외국 시를 우리말로 옮긴 것이 2차적저작물입니다. 새 창작이 있으니 따로 보호됩니다.;
+changeFigure:c126/sd_explain.webp -right -next;
+에스코피에:원작자의 권리도 그대로 살아 있어. 그러니 번역된 책을 연극으로 올리려면 원작자와 번역자, 둘 다에게 허락을 받아야 하지.;
+changeFigure:c126/sd_thinking.webp -right -next;
+에스코피에:답안에는 「원저작물을 바탕으로」와 「창작이 더해진」, 두 재료가 다 들어가야 만점이야. 하나라도 빠지면 다시 써.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:판결을 도와주십시오. 외국 소설을 우리말로 번역한 책은 무엇에 해당하며, 보호를 받습니까?;
+choose:2차적저작물이며 독자적인 저작물로 보호된다:q3_right|원저작물의 복제물이므로 보호되지 않는다:q3_wrong|편집저작물이며 원저작자의 권리는 사라진다:q3_wrong|업무상저작물이며 나라의 것이다:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c029/sd_happy.webp -right -next;
+느비예트:옳습니다. 다만 원저작자의 권리에는 영향을 주지 않는다는 점도 함께 기억하십시오.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c029/sd_flustered.webp -right -next;
+느비예트:2차적저작물입니다. 번역에는 번역자의 창작이 들어가므로 독자적인 저작물로 보호됩니다.;
+label:q3_end;
+
+; ===== 보호기간 =====
+studyBoard:저작물^기간|보통의 저작물 (제39조)^저작자가 살아 있는 동안 + 사망한 뒤 70년|함께 만든 저작물^마지막으로 사망한 저작자의 사망 뒤 70년|무명, 업무상저작물, 영상저작물^공표한 때부터 70년|저작인접권 (실연, 음반)^70년 (방송은 50년) -title=저작재산권의 보호기간 -kind=table -note=계산은 사망하거나 공표한 다음 해 1월 1일부터 -visual=et_w05/years -exam=70년과 50년을 나누기;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:저작인접권은 창작자가 아니라 널리 전하는 이의 권리입니다. 노래하는 가수, 음반을 만든 회사, 방송사가 여기에 듭니다.;
+changeFigure:c028/sd_explain.webp -left -next;
+푸리나:노래 한 곡에 주인이 여럿인 거야. 작사가와 작곡가의 저작권, 가수와 음반 회사의 저작인접권!;
+느비예트:1990년에 세상을 떠난 작가의 글은 다음 해인 1991년부터 세어 2060년 끝까지 보호됩니다.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+느비예트:계산해 보십시오. 저작자가 2000년에 사망하였습니다. 저작재산권은 몇 년의 마지막 날까지 이어집니까?;
+getUserInput:q4_ans -title=네 자리 연도 -answer=2070|2070년 -right=q4_right -wrong=q4_wrong -hint=다음 해부터 70년을 셉니다. 2001년이 첫 번째 해입니다.;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c029/sd_happy.webp -right -next;
+느비예트:정확합니다. 2001년부터 70년을 세면 2070년 12월 31일에 끝납니다.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c029/sd_flustered.webp -right -next;
+느비예트:2070년입니다. 2001년을 첫해로 세면 일흔 번째 해가 2070년이 됩니다.;
+label:q4_end;
+
+; ===== 헷갈리는 사례 =====
+studyBoard:물음^생각할 점|돈을 벌지 않는 커버 댄스 영상^음악과 안무 모두 저작물. 영리가 아니어도 허락이 필요|30초도 안 되는 짧은 음원^「몇 초까지는 괜찮다」는 규정은 없음|애국가^저작권이 국민에게 기증되어 자유롭게 쓸 수 있음|인공지능이 만든 그림^사람의 창작이 없으면 저작물로 보기 어려움 -title=누구의 것일까 -kind=table -note=2026학년도: 인공지능 그림의 ( ) 은 누구에게 있을까 → 저작권 -exam=2026학년도 수업 자료에 나온 물음이에요;
+changeFigure:c028/sd_surprised.webp -left -next;
+푸리나:30초는 괜찮다는 거, 진짜인 줄 알았는데! 에, 에엣?! 그런 규칙은 없다고?!;
+changeFigure:c126/sd_explain.webp -right -next;
+에스코피에:소문으로 요리하지 마. 법에는 「몇 초」라는 말이 없어. 얼마나 짧은지보다 어떻게 쓰였는지를 따지지.;
+changeFigure:c029/sd_explain.webp -right -next;
+느비예트:저작물은 「인간의」 사상이나 감정을 표현한 것입니다. 인공지능이 홀로 만든 그림이 문제가 되는 까닭이지요.;
+changeFigure:c028/sd_thinking.webp -left -next;
+푸리나:사람이 구도를 잡고 고쳐 그렸다면, 그 사람이 더한 부분은 따로 따져 봐야겠네.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c126/sd_explain.webp -right -next;
+에스코피에:마지막 접시야. 「돈을 안 벌었으니 유행가를 배경으로 쓴 춤 영상을 올려도 된다」는 말, 어디가 상했지?;
+choose:춤은 저작물이 될 수 없다:q5_wrong|영리가 아니어도 허락 없이 올리면 공중송신권을 침해할 수 있다:q5_right|노래는 30초가 넘을 때만 보호된다:q5_wrong|노래는 공표되면 보호가 끝난다:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c126/sd_happy.webp -right -next;
+에스코피에:그래, 그 맛이야! 돈을 벌었는지보다 허락을 받았는지가 먼저지.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c126/sd_flustered.webp -right -next;
+에스코피에:허락이 빠졌어. 음악도 안무도 저작물이고, 올리는 순간 전송이 되니까 공중송신권을 건드리는 거야.;
+label:q5_end;
+
+; ===== 마무리 =====
+studyBoard:주제^열쇠말|저작물^인간의 사상 또는 감정을 표현한 창작물|발생^창작한 때부터, 절차가 필요 없음|인격권^공표권, 성명표시권, 동일성유지권|재산권^복제, 공연, 공중송신, 전시, 배포, 대여, 2차적저작물작성|기간^사망한 뒤 70년 -title=오늘의 정리 -kind=table -note=조문은 2026년 10월 29일에 시행된 저작권법 기준;
+changeFigure:c028/sd_happy.webp -left -next;
+푸리나:5문제 중에 {score}문제! 네 덕분에 내 대본이 저작물이라는 걸 당당히 말할 수 있게 됐어!;
+changeFigure:c029/sd_basic.webp -right -next;
+느비예트:표절한 자에게는 재판을 받게 하겠습니다. 다음에는 허락 없이도 쓸 수 있는 경우를 살피겠습니다.;
+studyBoard:close;
+changeFigure:c126/basic.webp -right -next;
+에스코피에:배고프지? 남이 만든 걸 소중히 여기는 사람한테는 디저트를 하나 더 주지.;
+setVar:lesson_et_w05=score -global;
+end;

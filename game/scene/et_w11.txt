@@ -1,0 +1,168 @@
+; 정보통신윤리 11주차 윤리 수업의 방법과 모의시험 (2022 개정 교육과정, 현행 법 조문, 기출과 대조함)
+; 지역: r10 폰타인 / 수업 id: et_w11
+; 등장인물: c029 느비예트, c028 푸리나, c030 나비아, c126 에스코피에
+setVar:score=0;
+changeBg:r10.webp -next;
+
+; ===== 도입 =====
+:에피클레스 오페라 하우스의 막이 올랐다. 객석에는 그동안 만난 얼굴들이 가득하다.;
+changeFigure:c028/happy.webp -right -next;
+푸리나:신사 숙녀 여러분! 오늘의 주연 배우를 소개하지! 바로 너, 신입생이야!;
+changeFigure:c029/basic.webp -left -next;
+느비예트:마지막 심리를 시작하겠습니다. 오늘 그대는 피고도 증인도 아닌, 가르치는 이의 자리에 섭니다.;
+changeFigure:c030/happy.webp -right -next;
+나비아:떨지 마, 파트너! 아는 걸 가르칠 수 있으면 진짜로 아는 거래. 같이 해 보자!;
+studyBoard:close;
+
+; ===== 윤리 수업의 방법 =====
+studyBoard:방법^하는 일^어울리는 주제|역할놀이^다른 사람의 처지가 되어 연기하고 느낌을 나눔^사이버 폭력, 인공지능 사회의 구성원|딜레마 토론^어려운 선택을 두고 까닭을 견줌^자율주행 자동차|가치 명료화^자신이 소중히 여기는 것을 스스로 찾아 분명히 함^나의 화면 사용 규칙|사례 탐구^실제 사건을 조사하고 따짐^개인정보 유출, 저작권 분쟁 -title=정보통신윤리를 가르치는 방법 -kind=table -note=규칙을 외우게 하는 데서 그치지 않고, 스스로 판단하고 실천하게 함 -visual=et_w11/choose -exam=활동을 읽고 방법의 이름 쓰기;
+changeFigure:c029/sd_explain.webp -left -next;
+느비예트:수업의 목표가 공감이면 역할놀이, 판단력이면 딜레마 토론, 자기 돌아보기면 가치 명료화를 고르십시오.;
+changeFigure:c028/sd_explain.webp -right -next;
+푸리나:역할놀이라면 내가 전문가지! 가해자, 피해자, 지켜본 사람. 모두 한 번씩 되어 봐야 마음이 보여.;
+studyBoard:차례^하는 일|준비^문제 상황을 이해하고, 역할과 관찰자를 정함|시연^역할에 따라 행동하고, 관찰자는 느낌과 관점을 살핌|토론과 성찰^겪은 것과 본 것을 이야기함|재시연^역할을 바꾸어 다시 해 보고 다시 토론함|일반화^우리 생활에서 실천할 방법을 찾음 -title=역할놀이의 흐름과 다시 하기 -kind=table -note=재시연 = 토론에서 나온 생각을 바탕으로 역할을 바꾸어 다시 해 봄 -visual=et_w11/roleplay -exam=2023학년도에 토론 다음 활동을 썼어요;
+푸리나:토론만 하고 막을 내리면 안 돼. 다른 배우에게 역할을 맡기고 다시 한 번! 그게 재시연이야.;
+changeFigure:c126/sd_explain.webp -right -next;
+에스코피에:답안은 이렇게 써. 「새로운 관점을 얻도록 역할을 바꾸어 재시연한다.」;
+에스코피에:방법과 까닭. 두 재료가 다 들어가야 완성된 접시야.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c028/sd_explain.webp -right -next;
+푸리나:앙코르! 역할놀이에서 시연을 하고 토론까지 마쳤어. 새로운 관점을 얻도록 역할을 바꾸어 다시 해 보는 활동은?;
+getUserInput:q1_ans -title=세 글자 -answer=재시연|재연|역할 바꾸어 재시연|다시 시연 -right=q1_right -wrong=q1_wrong -hint=「시연」 앞에 「다시」라는 뜻의 한 글자;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c028/sd_happy.webp -right -next;
+푸리나:브라보! 막이 다시 오를 때 비로소 상대의 마음이 보이는 법이지!;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c028/sd_flustered.webp -right -next;
+푸리나:재시연이야! 그러고 나서 한 번 더 토론하는 것까지가 한 묶음이야.;
+label:q1_end;
+
+; ===== 딜레마 토론과 가치 명료화 =====
+studyBoard:차례^교사가 할 일|딜레마를 내놓음^정답이 하나가 아닌 상황을 고름|처음 입장을 정함^찬성이나 반대와 「까닭」을 적게 함|모둠과 전체 토론^「왜 그렇게 생각하니?」를 묻고, 다른 까닭을 만나게 함|다시 생각함^입장과 까닭이 바뀌었는지 적게 함 -title=딜레마 토론의 차례 -kind=table -note=콜버그: 지금보다 한 단계 높은 까닭을 만나면 도덕적 판단이 자람 (+1 전략) -visual=et_w11/plus;
+changeFigure:c029/sd_explain.webp -left -next;
+느비예트:교사가 정답을 말하는 순간 토론은 끝납니다. 교사는 까닭을 묻는 이이지, 판결을 내리는 이가 아닙니다.;
+changeFigure:c030/sd_thinking.webp -right -next;
+나비아:「혼나니까 안 돼」라고 하는 친구에게 「주고받는 것도 생각해 봐」라는 까닭을 만나게 하는 거지? 딱 한 계단만 위로!;
+studyBoard:과정^하위 단계|선택^자유롭게, 여러 가지 가운데서, 결과를 헤아린 뒤에|존중^소중히 여기고, 다른 사람 앞에서 떳떳이 말함|행동^실제로 행하고, 되풀이하여 습관으로 만듦 -title=가치 명료화의 세 과정 (래스) -kind=table -note=고르고, 아끼고, 행동한다 -exam=세 과정의 이름;
+changeFigure:c030/sd_explain.webp -right -next;
+나비아:「나는 밤 10시에 휴대 전화를 끄겠다」를 스스로 고르고, 친구들 앞에서 말하고, 매일 지키는 거야.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+나비아:추리해 봐, 파트너! 학생들이 「로봇은 누구를 먼저 구해야 하나」를 토론하고, 앞뒤로 까닭을 적었어. 무슨 방법이지?;
+choose:가치 명료화:q2_wrong|역할놀이:q2_wrong|딜레마 토론:q2_right|시범·실습:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c030/sd_happy.webp -right -next;
+나비아:정답! 결론보다 까닭이 어떻게 바뀌었는지를 보는 수업이야.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c030/sd_flustered.webp -right -next;
+나비아:딜레마 토론이야! 정답이 하나가 아닌 상황과, 까닭을 두 번 적은 게 단서였어.;
+label:q2_end;
+
+; ===== 모의 재판 =====
+changeFigure:c029/basic.webp -left -next;
+느비예트:이제 사건을 하나 올리겠습니다. 그동안 배운 모든 법과 원칙을 꺼내십시오.;
+studyBoard:① 학생회가 온라인 졸업 앨범을 만들었다|② 이름, 사진과 함께 생일과 주소까지 실었다|③ 배경 음악으로 유행가를 허락 없이 넣었다|④ 한 학생의 얼굴을 인공지능으로 우습게 합성했다|⑤ 앨범은 누구나 볼 수 있게 공개되었다 -title=사건 파일: 졸업 앨범 사건 -kind=note -note=한 사건에 개인정보, 저작권, 사이버 폭력, 인공지능 윤리가 모두 들어 있음;
+changeFigure:c030/sd_explain.webp -right -next;
+나비아:자, 하나씩! 앨범에 생일과 주소가 꼭 필요해? 아니지. 최소 수집에 어긋나!;
+changeFigure:c028/sd_explain.webp -right -next;
+푸리나:유행가를 넣어 공개했으니 공중송신권! 졸업 앨범은 수업도 아니니 제25조로도 못 빠져나가.;
+changeFigure:c029/sd_explain.webp -left -next;
+느비예트:얼굴을 본인의 뜻에 반해 합성하였습니다. 초상권을 침해하였고, 괴롭힘이라면 사이버 폭력입니다.;
+changeFigure:c126/sd_thinking.webp -right -next;
+에스코피에:채점은 이렇게 해. 「무엇이」, 「어느 규칙에」, 「왜」 어긋나는지. 세 가지가 다 있어야 한 접시야.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c126/sd_explain.webp -right -next;
+에스코피에:채점 시간이야. 이 사건에서 ③의 유행가가 문제가 되는 까닭을 가장 잘 쓴 답안은?;
+choose:노래가 너무 길어서 저작권법에 어긋난다:q3_wrong|돈을 벌었으므로 저작권법에 어긋난다:q3_wrong|노래는 저작물이 아니므로 괜찮다:q3_wrong|공표된 노래라도 수업 목적이 아니고 허락 없이 공개해 공중송신권을 침해했다:q3_right;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c126/sd_happy.webp -right -next;
+에스코피에:완벽한 한 접시야. 예외에 들지 않는 까닭과 침해한 권리의 이름까지 다 담았어.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c126/sd_flustered.webp -right -next;
+에스코피에:마지막 답이야. 돈을 벌었는지는 상관없어. 허락이 있었는지, 예외에 드는지를 따지는 거야.;
+label:q3_end;
+
+; ===== 퀴즈 4 =====
+changeFigure:c029/sd_explain.webp -left -next;
+느비예트:이어서 묻겠습니다. ④의 피해 학생이 앨범을 올린 사이트에 정보통신망법 제44조의2에 따라 요청할 수 있는 것은 무엇입니까?;
+choose:해당 정보의 삭제:q4_right|가해 학생의 전학:q4_wrong|사이트의 폐쇄:q4_wrong|노래의 저작권 등록:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c029/sd_happy.webp -left -next;
+느비예트:옳습니다. 침해받은 사실을 소명하여 삭제나 반박 내용의 게재를 요청할 수 있습니다.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c029/sd_flustered.webp -left -next;
+느비예트:해당 정보의 삭제, 또는 반박 내용의 게재입니다. 잊힐 권리와 이어지는 조항이었습니다.;
+label:q4_end;
+
+; ===== 수업 설계 =====
+studyBoard:살필 것^보기|실제 사례^학생이 겪을 만한 일로, 이름과 학교는 가림|안전한 분위기^피해 경험을 억지로 말하게 하지 않음|스스로 정하는 규칙^민주적으로 논의해 우리 반 약속 만들기|실천의 평가^관찰 기록, 자기 점검표, 실천 일지 -title=윤리 수업을 설계할 때 -kind=table -note=성취기준의 서술어를 보고 방법과 평가를 고름: 토론하기, 탐구하기, 실천하기 -exam=수업 의도를 서술하기;
+changeFigure:c030/sd_thinking.webp -right -next;
+나비아:사례를 보여 주다가 우리 반 친구의 상처를 건드릴 수도 있어. 이름을 가리고, 힘들면 쉬어도 된다고 말해 주자.;
+changeFigure:c029/sd_explain.webp -left -next;
+느비예트:윤리는 시험지로만 잴 수 없습니다. 자기 점검표와 실천 기록으로 행동의 변화를 함께 살피십시오.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+느비예트:마지막 물음입니다. 「친구들과 정한 온라인 약속을 2주 동안 지키고 스스로 기록하게 하였다.」 이 평가가 주로 살피는 것은 무엇입니까?;
+choose:법조문을 외운 양:q5_wrong|타자 속도:q5_wrong|가치와 태도의 실천:q5_right|프로그램의 실행 시간:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c029/sd_happy.webp -left -next;
+느비예트:정확합니다. 아는 것에서 그치지 않고 삶에서 행하는 것, 그것이 이 과목의 끝이자 시작입니다.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c029/sd_flustered.webp -left -next;
+느비예트:가치와 태도의 실천입니다. 교육과정도 「실천한다」는 말로 성취기준을 맺고 있습니다.;
+label:q5_end;
+
+; ===== 마무리와 폰타인 인장 (마지막 수업) =====
+studyBoard:주제^지키려는 것|개인정보 보호법^나를 알아볼 수 있는 정보와 나의 결정|저작권법^만든 사람의 마음과 노력|정보통신망법^모두가 안심하고 쓰는 연결|인공지능 윤리^마지막 판단을 하는 사람의 존엄 -title=폰타인에서 배운 것 -kind=table -note=법의 이름보다 「누구의 무엇을 지키는가」를 먼저 떠올리기;
+changeFigure:c029/sd_explain.webp -left -next;
+느비예트:5문제 중 {score}문제입니다. 판결을 내리겠습니다.;
+studyBoard:close;
+jumpLabel:seal_ok -when=score>=3;
+changeFigure:c029/thinking.webp -left -next;
+느비예트:이번에는 {score}문제였습니다. 인장을 받으려면 다섯 문제 가운데 셋 이상을 맞혀야 합니다.;
+changeFigure:c028/explain.webp -right -next;
+푸리나:괜찮아, 괜찮아! 나도 500년 동안 매일 대사를 틀릴까 봐 떨었는걸. 다시 무대에 서면 돼!;
+changeFigure:c029/basic.webp -left -next;
+느비예트:다시 심리를 청할 권리는 언제나 그대에게 있습니다. 기다리고 있겠습니다.;
+jumpLabel:lesson_end;
+label:seal_ok;
+changeFigure:c029/basic.webp -left -next;
+changeFigure:c030/basic.webp -right -next;
+jumpLabel:seal_all -when=best_et_w01>=3&&best_et_w02>=3&&best_et_w03>=3&&best_et_w04>=3&&best_et_w05>=3&&best_et_w06>=3&&best_et_w07>=3&&best_et_w08>=3&&best_et_w09>=3&&best_et_w10>=3;
+느비예트:이 심리는 통과입니다. 다만 앞선 수업 가운데 아직 통과하지 못한 것이 남아 있습니다.;
+changeFigure:c030/explain.webp -right -next;
+나비아:지도에서 「통과」 표시가 없는 수업을 찾아봐, 파트너! 전부 통과하면 인장이 찍힐 거야!;
+jumpLabel:lesson_end;
+label:seal_all;
+changeFigure:c029/happy.webp -left -next;
+느비예트:법과 정의의 이름으로 판결합니다. 그대는 폰타인의 배움을 모두 마쳤습니다.;
+changeFigure:c028/happy.webp -right -next;
+푸리나:하핫! 기립 박수! 이 대스타 푸리나 님이 인정한 주연 배우의 탄생이야!;
+:인장첩의 여섯 번째 칸에 폰타인 인장이 찍혔다.;
+changeFigure:c030/happy.webp -right -next;
+나비아:약속한 특대 마카롱 탑이야! 네 뒤엔 언제나 가시 장미회가 있다는 거, 잊지 마, 파트너!;
+changeFigure:c126/happy.webp -right -next;
+에스코피에:디저트는 내가 만들었어. 남기면 화낼 거야. …수고했어.;
+changeFigure:c028/explain.webp -right -next;
+푸리나:다음 무대는 얼음의 나라 스네즈나야! 배운 것을 가르치는 법, 교과교육론을 배우는 곳이래.;
+changeFigure:c029/basic.webp -left -next;
+느비예트:창밖에 비가 그쳤군요. 부디 살펴 가십시오. 그대의 판단이 언제나 사람을 향하기를 바랍니다.;
+label:lesson_end;
+setVar:lesson_et_w11=score -global;
+end;

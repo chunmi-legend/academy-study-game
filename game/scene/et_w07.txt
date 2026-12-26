@@ -1,0 +1,167 @@
+; 정보통신윤리 7주차 사이버 범죄와 정보보안 (2022 개정 교육과정, 현행 법 조문, 기출과 대조함)
+; 지역: r10 폰타인 / 수업 id: et_w07
+; 등장인물: c119 리니, c120 리넷, c123 슈브르즈
+setVar:score=0;
+changeBg:r10.webp -next;
+
+; ===== 도입 =====
+changeFigure:c119/happy.webp -left -next;
+리니:신사 숙녀 여러분, 주목해 주세요! 지금부터 마술사 리니가 여러분의 비밀번호를 맞혀 보겠습니다!;
+changeFigure:c120/basic.webp -right -next;
+리넷:…오빠, 그거 범죄야. 절전 모드 해제.;
+changeFigure:c123/basic.webp -right -next;
+슈브르즈:특별 순찰대 대장 슈브르즈다. 마침 잘됐군. 오늘은 그 「속임수」를 샅샅이 파헤친다.;
+changeFigure:c119/explain.webp -left -next;
+리니:마술의 비밀은 시선 유도에 있지. 사기꾼도 똑같아! 급한 마음을 만들어서 진짜를 못 보게 하는 거야.;
+changeFigure:c120/explain.webp -right -next;
+리넷:사람의 마음을 속여 정보를 빼내는 것. 그걸 사회공학이라고 해. 한 줄 끝.;
+studyBoard:close;
+
+; ===== 피싱 가족 =====
+studyBoard:이름^낚는 방법|피싱 (Phishing)^이메일이나 메신저로 가짜 사이트에 꾀어 개인정보를 빼냄|스미싱 (Smishing)^문자(SMS)의 링크를 누르게 해 악성 앱을 깔거나 결제하게 함|파밍 (Pharming)^올바른 주소를 쳐도 가짜 사이트로 가게 만듦|보이스피싱^전화로 기관이나 가족을 흉내 냄 -title=속여서 정보를 빼내는 수법 -kind=table -note=피싱 = 개인정보 (Private data) + 낚시 (Fishing) -visual=et_w07/fishing -exam=2023학년도에 뜻을 읽고 이름을 썼어요;
+changeFigure:c119/sd_explain.webp -left -next;
+리니:미끼를 던지고 물기를 기다리는 게 피싱! 「계정이 잠겼습니다. 1시간 안에 누르세요!」가 대표 미끼지.;
+changeFigure:c120/sd_explain.webp -right -next;
+리넷:문자로 오면 스미싱. SMS와 피싱을 합친 말이야.;
+리니:제일 무서운 건 파밍이야. 네가 주소를 정확히 쳤는데도 무대가 통째로 바뀌어 있거든!;
+changeFigure:c123/sd_explain.webp -right -next;
+슈브르즈:파밍은 악성 코드로 컴퓨터의 주소 설정을 바꾸거나, 주소를 알려 주는 DNS를 속인다. 사용자는 잘못한 게 없지.;
+슈브르즈:셋을 가르는 단서는 이거다. 「링크를 눌렀나」면 피싱, 「문자로 왔나」면 스미싱, 「바른 주소인데도」면 파밍.;
+studyBoard:질문^확인할 것|누가 보냈나^보낸 주소와 전화번호가 진짜인지|왜 급한가^겁을 주거나 서두르게 하는지|무엇을 달라는가^비밀번호, 인증번호, 카드 번호|어디로 가는가^링크 대신 직접 주소를 치거나 공식 앱으로 확인 -title=속임수를 알아채는 네 가지 질문 -kind=table -note=누르기 전에 멈추고, 다른 길로 확인함;
+changeFigure:c119/sd_thinking.webp -left -next;
+리니:인증번호는 절대로 말하지 마! 진짜 은행은 관객에게 카드 비밀을 묻지 않거든.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c120/sd_explain.webp -right -next;
+리넷:…퀴즈. 은행 주소를 정확히 쳤는데 가짜 은행 화면이 떴어. 이 수법은?;
+choose:스미싱:q1_wrong|피싱:q1_wrong|파밍:q1_right|보이스피싱:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c120/sd_happy.webp -right -next;
+리넷:…정답이에요. 박수. 「바른 주소인데도」가 단서.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c120/sd_flustered.webp -right -next;
+리넷:파밍이야. 링크를 누른 게 아니라, 길 안내가 바뀐 거니까.;
+label:q1_end;
+
+; ===== 악성 코드 =====
+studyBoard:이름^하는 짓|컴퓨터 바이러스^다른 파일에 붙어서 자신을 복제함|웜^붙을 파일이 없어도 네트워크를 타고 스스로 복제하여 퍼짐|트로이 목마^쓸모 있는 프로그램인 척 숨어 있음. 스스로 복제하지 않음|랜섬웨어^파일을 암호화해 못 쓰게 하고 풀어 주는 대가로 돈을 요구함|스파이웨어^몰래 정보를 모아 밖으로 보냄 -title=악성 코드의 종류 -kind=table -note=바이러스는 다른 파일에 붙고, 웜은 스스로 퍼지고, 트로이 목마는 퍼지지 않고 숨음 -visual=et_w07/worm -exam=2018학년도에 설명을 읽고 이름을 썼어요;
+changeFigure:c119/sd_explain.webp -left -next;
+리니:상자를 잠그고 「열쇠 값을 내놔라」 하는 게 랜섬웨어! 랜섬은 몸값이라는 뜻이야.;
+changeFigure:c123/sd_explain.webp -right -next;
+슈브르즈:돈을 줘도 풀어 준다는 보장이 없다. 답은 하나, 평소의 백업이다. 떼어 놓은 곳에 정기적으로 복사해 둬라.;
+changeFigure:c120/sd_thinking.webp -right -next;
+리넷:바이러스는 붙을 곳이 필요하고, 웜은 혼자서도 다녀. …나는 웜보다 절전 모드가 좋아.;
+리니:트로이 목마는 선물 상자 속의 자객! 무료 게임이라고 받았는데 뒷문이 열리는 거지. 그 문이 백도어야.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c123/sd_explain.webp -right -next;
+슈브르즈:신고가 들어왔다. 컴퓨터의 문서가 모두 암호화되고 「돈을 보내면 풀어 준다」는 창이 떴다. 이 악성 코드의 이름은?;
+getUserInput:q2_ans -title=네 글자 -answer=랜섬웨어|ransomware|Ransomware|랜섬 웨어 -right=q2_right -wrong=q2_wrong -hint=「몸값」이라는 뜻의 영어로 시작;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c123/sd_happy.webp -right -next;
+슈브르즈:정확하군. 신고부터 하고, 네트워크를 끊고, 백업에서 되살린다. 이게 순서다.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c123/sd_flustered.webp -right -next;
+슈브르즈:랜섬웨어다. 몸값을 뜻하는 랜섬과 소프트웨어를 합친 말이지.;
+label:q2_end;
+
+; ===== 공격 =====
+studyBoard:이름^하는 짓|스푸핑 (Spoofing)^주소 등을 꾸며 다른 사람이나 컴퓨터인 척함|스니핑 (Sniffing)^오가는 자료를 몰래 엿봄|서비스 거부 (DoS)^한 곳에서 요청을 쏟아부어 서비스를 멈춤|분산 서비스 거부 (DDoS)^감염시킨 여러 컴퓨터로 한꺼번에 공격함 -title=네트워크를 노리는 공격 -kind=table -note=스푸핑은 속이기, 스니핑은 엿듣기 -visual=et_w07/ddos;
+changeFigure:c119/sd_explain.webp -left -next;
+리니:스푸핑은 변장, 스니핑은 엿듣기! 발음이 비슷하니까 「속일 스푸, 냄새 맡을 스니」로 외워.;
+changeFigure:c123/sd_explain.webp -right -next;
+슈브르즈:디도스의 무서운 점은 네 컴퓨터도 공범이 될 수 있다는 거다. 감염되면 나도 모르게 공격에 동원된다.;
+changeFigure:c120/sd_explain.webp -right -next;
+리넷:그런 컴퓨터를 좀비 PC, 그 무리를 봇넷이라고 해. …좀비, 싫어.;
+studyBoard:close;
+
+; ===== 정보보안 =====
+studyBoard:목표^뜻^깨진 보기|기밀성^허락된 사람만 볼 수 있음^명단이 새어 나감|무결성^함부로 바뀌지 않음^성적이 몰래 고쳐짐|가용성^필요할 때 쓸 수 있음^디도스로 누리집이 멈춤 -title=정보보안의 세 목표 -kind=table -note=고등학교 [12정05-03]: 정보보안의 필요성을 알고 보안 기술로 디지털 윤리를 실천 -visual=et_w07/cia -exam=깨진 목표를 사례에서 찾기;
+changeFigure:c123/sd_explain.webp -right -next;
+슈브르즈:사건을 만나면 무엇이 깨졌는지부터 적어라. 봤으면 기밀성, 바꿨으면 무결성, 못 쓰게 했으면 가용성.;
+리니:랜섬웨어는? 파일은 그 자리에 있는데 열 수가 없지. 그래서 먼저 깨지는 건 가용성이야!;
+studyBoard:방법^까닭|길고 서로 다른 비밀번호^한 곳이 뚫려도 다른 곳은 안전|두 가지 이상으로 확인 (다중 인증)^비밀번호를 알아도 못 들어옴|접근 권한 관리^꼭 필요한 사람에게만 필요한 만큼|백신과 최신 업데이트^알려진 약점을 막음|백업^잃어버려도 되살림 -title=지키는 방법 -kind=table -note=교육과정의 보기: 개인의 암호 설정, 접근 권한 관리, 백신 프로그램 -exam=2023학년도 활동지에 나온 방법이에요;
+changeFigure:c120/sd_explain.webp -right -next;
+리넷:확인하는 재료는 세 가지. 아는 것은 비밀번호, 가진 것은 휴대 전화, 나 자신은 지문. 서로 다른 둘을 쓰면 튼튼.;
+changeFigure:c123/sd_thinking.webp -right -next;
+슈브르즈:비밀번호 두 개를 쓰는 건 다중 인증이 아니다. 둘 다 「아는 것」이니까. 자주 나오는 함정이지.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c123/sd_explain.webp -right -next;
+슈브르즈:판단해라. 누군가 학교 서버에 들어가 친구의 점수를 몰래 고쳐 놓았다. 보안의 어느 목표가 깨졌지?;
+choose:무결성:q3_right|가용성:q3_wrong|기밀성:q3_wrong|익명성:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c123/sd_happy.webp -right -next;
+슈브르즈:좋다. 바뀌면 안 되는 것이 바뀌었다. 무결성이다.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c123/sd_flustered.webp -right -next;
+슈브르즈:무결성이다. 엿본 것은 기밀성, 못 쓰게 한 것은 가용성, 바꾼 것이 무결성.;
+label:q3_end;
+
+; ===== 법의 심판 =====
+studyBoard:금지하는 일^벌|권한 없이 또는 권한을 넘어 침입 (제48조 제1항)^5년 이하의 징역 또는 5천만원 이하의 벌금|악성 프로그램의 전달·유포 (제2항)^7년 이하 또는 7천만원 이하|대량의 자료를 보내 장애를 일으킴 (제3항)^5년 이하 또는 5천만원 이하|속이는 행위로 정보를 수집 (제49조의2)^3년 이하 또는 3천만원 이하|타인의 정보 훼손, 비밀 침해·도용·누설 (제49조)^5년 이하 또는 5천만원 이하 -title=정보통신망법이 금지하는 일 -kind=table -note=호기심이나 장난이었다는 말은 통하지 않음. 침입은 미수도 처벌 (제71조 제2항) -exam=행위와 조항의 내용 짝짓기;
+changeFigure:c123/sd_explain.webp -right -next;
+슈브르즈:친구의 계정에 몰래 들어가 보기만 해도 침입이다. 비밀번호가 쉬웠다는 건 변명이 되지 않아.;
+changeFigure:c119/sd_flustered.webp -left -next;
+리니:어라, 그럼 아까 내 마술도 위험했네? 관객의 허락을 받고 하는 거니까 봐줘!;
+슈브르즈:선생님의 계정을 빌린 학생이 다른 반 성적까지 열어 봤다면? 허락된 권한을 넘은 거다. 이것도 침입이지.;
+changeFigure:c120/sd_explain.webp -right -next;
+리넷:해킹 실력을 좋은 데 쓰는 사람도 있어. 허락을 받고 약점을 찾아 알려 주는 화이트 해커. 차이는, 허락.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c119/sd_explain.webp -left -next;
+리니:자, 카드를 골라 봐! 학교 누리집을 멈추려고 친구들과 한꺼번에 수만 번 접속하는 프로그램을 돌렸어. 이건 뭘까?;
+choose:허락이 필요 없는 정상적인 접속:q4_wrong|저작권법 위반:q4_wrong|스미싱:q4_wrong|정보통신망에 장애를 일으키는 금지 행위:q4_right;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c119/sd_happy.webp -left -next;
+리니:대성공! 장난으로 시작해도 무대가 멈추면 범죄야. 제48조 제3항이지.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c119/sd_flustered.webp -left -next;
+리니:정보통신망법이 금지하는 장애 유발이야! 대량의 신호나 자료를 보내 운영을 방해한 거니까.;
+label:q4_end;
+
+; ===== 피해를 입으면 =====
+studyBoard:차례^할 일|멈추기^더 누르지 않고, 네트워크를 끊음|알리기^보호자와 선생님, 은행, 경찰(112), 118|남기기^문자와 화면을 지우지 말고 저장|바꾸기^다른 기기에서 비밀번호를 바꿈 -title=피해를 입었을 때 -kind=table -note=한국인터넷진흥원 118 = 해킹, 스팸, 개인정보 침해 상담;
+changeFigure:c123/sd_explain.webp -right -next;
+슈브르즈:부끄러워서 숨기는 사이에 피해가 커진다. 속은 사람이 아니라 속인 사람이 잘못한 거다. 바로 신고해.;
+changeFigure:c119/sd_thinking.webp -left -next;
+리니:맞아. 최고의 마술사도 속을 때가 있거든. 속았다는 걸 말할 수 있는 게 진짜 용기야.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c120/sd_explain.webp -right -next;
+리넷:…마지막 퀴즈. 수상한 문자의 링크를 눌러서 모르는 앱이 깔렸어. 알맞은 행동은?;
+choose:문자를 지우고 아무에게도 말하지 않는다:q5_wrong|답장을 보내 따진다:q5_wrong|네트워크를 끊고, 문자는 남겨 둔 채 보호자와 118에 알린다:q5_right|같은 문자를 친구에게도 보내 본다:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c120/sd_happy.webp -right -next;
+리넷:…박수. 멈추고, 알리고, 남기고, 바꾸기. 네 개만 기억해.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c120/sd_flustered.webp -right -next;
+리넷:끊고 알리는 게 먼저. 문자는 증거니까 지우지 마.;
+label:q5_end;
+
+; ===== 마무리 =====
+studyBoard:주제^열쇠말|속임수^피싱, 스미싱(문자), 파밍(바른 주소인데도)|악성 코드^바이러스, 웜, 트로이 목마, 랜섬웨어, 스파이웨어|보안의 목표^기밀성, 무결성, 가용성|법^침입, 악성 프로그램 유포, 장애 유발, 속여서 수집 금지 -title=오늘의 정리 -kind=table -note=조문은 2026년 10월 2일에 시행된 정보통신망법 기준;
+changeFigure:c120/sd_basic.webp -right -next;
+리넷:5문제 중 {score}문제. …수고했어요. 절전 모드로.;
+changeFigure:c123/sd_basic.webp -right -next;
+슈브르즈:다음 시간에도 나와라. 이번엔 화면 속의 말이 사람을 어떻게 다치게 하는지 다룬다. 끝나면 감자튀김을 사지.;
+studyBoard:close;
+changeFigure:c119/happy.webp -left -next;
+리니:그럼 마지막 마술! 하나, 둘, 셋! 네 비밀번호가 더 길어졌습니다! …집에 가서 직접 바꾸는 거야, 알았지?;
+setVar:lesson_et_w07=score -global;
+end;

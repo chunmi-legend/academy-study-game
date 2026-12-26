@@ -1,0 +1,155 @@
+; 정보통신윤리 9주차 정보 격차와 디지털 과의존 (2022 개정 교육과정, 현행 법 조문, 기출과 대조함)
+; 지역: r10 폰타인 / 수업 id: et_w09
+; 등장인물: c124 시그윈, c118 라이오슬리, c121 프레미네
+setVar:score=0;
+changeBg:r10.webp -next;
+
+; ===== 도입 =====
+changeFigure:c124/basic.webp -left -next;
+시그윈:어서 오세요, 메로피드 요새의 수간호사 시그윈이에요. 먼저 얼굴부터 볼까요? 어머, 눈이 조금 충혈됐네요.;
+changeFigure:c118/basic.webp -right -next;
+라이오슬리:어젯밤에도 화면을 오래 본 모양인데. 시그윈의 특제 셰이크를 마시게 될지도 몰라. …각오해 둬.;
+changeFigure:c121/basic.webp -right -next;
+프레미네:저도 왔어요…. 오늘은 두 가지를 배운대요. 너무 못 쓰는 문제랑, 너무 많이 쓰는 문제요.;
+changeFigure:c124/explain.webp -left -next;
+시그윈:맞아요. 하나는 정보에 닿지 못해 생기는 아픔이고, 하나는 정보에서 떨어지지 못해 생기는 아픔이랍니다.;
+studyBoard:close;
+
+; ===== 정보 격차 =====
+studyBoard:단계^뜻^뒤처지면|접근의 격차^기기와 인터넷을 쓸 수 있는가^집에 컴퓨터가 없음|역량의 격차^다룰 줄 아는가^무인 주문기 앞에서 멈춤|활용의 격차^삶에 도움이 되게 쓰는가^배움에 쓰지 못하고 영상만 봄 -title=정보 격차 (Digital Divide) -kind=table -note=기기가 있느냐에서 끝나지 않고, 얼마나 잘 활용하느냐로 이어짐 -visual=et_w09/gap -exam=2004학년도에 정보소외계층을 물었어요;
+changeFigure:c124/sd_explain.webp -left -next;
+시그윈:정보 격차란, 정보 기기와 정보에 다가가고 활용하는 정도가 사람이나 집단마다 달라 생기는 차이예요.;
+changeFigure:c118/sd_explain.webp -right -next;
+라이오슬리:요새에서 나온 사람들도 그래. 오래 갇혀 있다 나오니 표 한 장 사는 것도 다 기계더라고. 막막해하지.;
+changeFigure:c121/sd_explain.webp -right -next;
+프레미네:기계를 나눠 주기만 하면 되는 줄 알았는데… 쓰는 법을 모르면 여전히 못 쓰는 거네요.;
+시그윈:특히 살펴야 할 분들이 있어요. 장애인, 나이 드신 분, 저소득층, 농어민. 정보 취약 계층이라고 한답니다.;
+studyBoard:단계^방법|접근^기기와 통신 요금 지원, 공공장소의 무료 인터넷|역량^찾아가는 교육, 눈높이에 맞춘 설명|활용^생활에 필요한 서비스 만들기, 계속 도와주는 사람|설계^누구나 쓸 수 있는 화면 (정보 접근성) -title=정보 격차를 줄이는 방법 -kind=table -note=서술형은 「누구에게, 무엇을, 왜」의 꼴로 -exam=해소 방안을 두 가지 쓰기;
+changeFigure:c118/sd_thinking.webp -right -next;
+라이오슬리:격차를 그냥 두면 정보를 못 얻고, 그래서 돈과 기회도 못 얻고, 그래서 또 기기를 못 사지. 빙빙 도는 감옥이야.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c118/sd_explain.webp -right -next;
+라이오슬리:문제를 내지. 할머니께 휴대 전화를 사 드렸지만 화면 여는 법을 몰라 쓰지 못하셔. 어느 격차가 남은 거지?;
+choose:역량의 격차:q1_right|접근의 격차:q1_wrong|저작권의 격차:q1_wrong|기밀성의 격차:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c118/sd_happy.webp -right -next;
+라이오슬리:그래. 기계는 손에 있는데 다루는 법이 없는 거지. 이제 필요한 건 교육이야.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c118/sd_flustered.webp -right -next;
+라이오슬리:역량의 격차야. 기기는 이미 생겼으니 접근은 풀렸거든. 남은 건 다루는 힘이지.;
+label:q1_end;
+
+; ===== 정보 접근성 =====
+studyBoard:원칙^뜻^보기|인식의 용이성^누구나 알아볼 수 있음^그림에 설명 글, 영상에 자막|운용의 용이성^누구나 조작할 수 있음^마우스 없이 키보드만으로|이해의 용이성^누구나 이해할 수 있음^쉬운 말, 틀린 곳을 알려 줌|견고성^어떤 기기로도 이용할 수 있음^화면을 읽어 주는 기기와도 맞음 -title=웹 접근성의 네 원칙 -kind=table -note=장애나 나이와 관계없이 누구나 정보를 이용할 수 있게 함 -visual=et_w09/access -exam=원칙과 보기 짝짓기;
+changeFigure:c124/sd_explain.webp -left -next;
+시그윈:보고 듣고 알아채는 것이 인식, 움직이고 누르는 것이 운용이에요. 그다음이 이해, 마지막이 튼튼함이지요.;
+changeFigure:c121/sd_explain.webp -right -next;
+프레미네:그림에 붙이는 설명 글을 대체 텍스트라고 해요. 화면을 읽어 주는 기기가 그 글을 소리로 들려줘요.;
+changeFigure:c121/sd_thinking.webp -right -next;
+프레미네:색깔로만 표시하면 색을 구별하기 어려운 분은 몰라요. 「빨간 버튼」 말고 글씨도 함께 써 주세요….;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c121/sd_explain.webp -right -next;
+프레미네:저… 눈이 보이지 않는 분도 알 수 있게 사진에 설명 글을 붙였어요. 웹 접근성의 어느 원칙일까요?;
+choose:견고성:q2_wrong|운용의 용이성:q2_wrong|인식의 용이성:q2_right|이해의 용이성:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c121/sd_happy.webp -right -next;
+프레미네:맞아요! 볼 수 없으면 들어서 알아챌 수 있게요. 페르도 좋대요.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c121/sd_flustered.webp -right -next;
+프레미네:인식의 용이성이에요. 우선 거기 무엇이 있는지 알아챌 수 있어야 하니까요.;
+label:q2_end;
+
+; ===== 과의존 =====
+changeFigure:c124/basic.webp -left -next;
+시그윈:이번에는 반대쪽 병실로 가 볼까요? 화면에서 떨어지지 못하는 분들이 계신 곳이에요.;
+studyBoard:특징^뜻^모습|현저성^삶에서 가장 중요한 일이 됨^밥보다 화면이 먼저|조절 실패^스스로 줄이지 못함^「10분만」이 두 시간|문제적 결과^몸과 마음, 관계에 문제가 생기는데도 계속함^잠이 모자라고 자꾸 다툼 -title=스마트폰 과의존의 세 가지 특징 -kind=table -note=교육과정의 말: 스마트폰 중독, 인터넷 중독, 게임 과몰입 -visual=et_w09/three -exam=2027학년도에 빈칸으로 나왔어요;
+changeFigure:c124/sd_explain.webp -left -next;
+시그윈:많이 쓴다고 모두 과의존은 아니에요. 세 가지가 함께 나타나는지를 봐야 한답니다.;
+changeFigure:c118/sd_explain.webp -right -next;
+라이오슬리:일 때문에 종일 화면을 봐도 끄고 싶을 때 끄면 괜찮아. 끄고 싶은데 못 끄는 게 문제지.;
+changeFigure:c124/sd_thinking.webp -left -next;
+시그윈:교육과정에서는 스마트폰 중독, 인터넷 중독, 게임 과몰입이라고 써요. 게임에는 「중독」 대신 「과몰입」이 붙지요?;
+changeFigure:c124/sd_explain.webp -left -next;
+시그윈:시험에서는 그 자리에 꼭 그 낱말을 써야 해요. 스마트폰은 중독, 게임은 과몰입. 처방전처럼 정확하게요!;
+studyBoard:말^뜻^이렇게 말해요|내성^같은 양으로는 만족하지 못해 점점 늘어남^「전에는 한 시간이면 됐는데」|금단^쓰지 못하면 불안하고 초조함^「없으니까 손이 떨려」|일상생활 장애^공부와 일, 관계가 무너짐^「또 지각했어」 -title=중독을 알아보는 말 -kind=table -note=골드버그의 인터넷 중독 진단에 나오는 요인 -visual=et_w09/tolerance -exam=2011학년도에 내성을 물었어요;
+시그윈:내성과 금단을 헷갈리는 분이 많아요. 더 많이 필요해지면 내성, 없을 때 괴로우면 금단이에요.;
+라이오슬리:홍차로 치면, 한 잔으로 안 돼서 석 잔을 마시면 내성. 떨어졌다고 짜증이 나면 금단. …흠, 내 얘기 같은데?;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+시그윈:증상을 들어 볼까요? 「휴대 전화를 집에 두고 온 날은 온종일 불안하고 짜증이 나요.」 무엇일까요?;
+choose:내성:q3_wrong|금단:q3_right|현저성:q3_wrong|정보 격차:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c124/sd_happy.webp -left -next;
+시그윈:정확한 진단이에요! 쓰지 못할 때 괴로운 것이 금단이랍니다.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c124/sd_flustered.webp -left -next;
+시그윈:금단이에요. 점점 더 많이 써야 만족한다면 그때가 내성이고요.;
+label:q3_end;
+
+; ===== 퀴즈 4 =====
+changeFigure:c118/sd_explain.webp -right -next;
+라이오슬리:하나 더. 「전에는 게임을 한 시간만 해도 즐거웠는데, 이제는 네 시간을 해도 모자라.」 이건 뭐지?;
+getUserInput:q4_ans -title=두 글자 -answer=내성|tolerance|내성 현상 -right=q4_right -wrong=q4_wrong -hint=약을 오래 먹으면 잘 듣지 않게 되는 것과 같은 말;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c118/sd_happy.webp -right -next;
+라이오슬리:맞아. 같은 시간으로는 효과가 떨어져 점점 늘어나는 거야. 2011학년도 시험이 바로 이걸 물었지.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c118/sd_flustered.webp -right -next;
+라이오슬리:내성이야. 못 하게 됐을 때 괴로운 게 금단이고.;
+label:q4_end;
+
+; ===== 왜 멈추지 못하나 =====
+studyBoard:까닭^모습|끝이 없는 화면^아래로 내려도 계속 나오는 글, 자동 재생|언제 나올지 모르는 상^뽑기, 알림, 좋아요|도피^힘든 일을 잊으려고 들어감|놓칠까 봐 두려움^나만 모르는 이야기가 생길까 불안함 -title=왜 멈추기 어려울까 -kind=table -note=의지가 약해서만이 아니라, 멈추기 어렵게 만든 설계의 영향도 있음;
+changeFigure:c118/sd_explain.webp -right -next;
+라이오슬리:끝이 없는 복도를 만들어 놓고 「네 의지가 약하다」고만 하는 건 비겁해. 만든 쪽의 책임도 함께 물어야지.;
+changeFigure:c121/sd_thinking.webp -right -next;
+프레미네:저도 힘들 때 바닷속으로 숨어요. …그런데 거기서 나올 수 있으니까 쉬는 거라고, 누나가 말해 줬어요.;
+changeFigure:c124/sd_happy.webp -left -next;
+시그윈:좋은 말이네요. 돌아올 수 있으면 쉼이고, 돌아올 수 없으면 도피예요.;
+studyBoard:누가^실천 방안|개인^쓴 시간을 기록하기, 잠자기 한 시간 전에 끄기, 알림 줄이기|개인^화면 밖의 즐거움 찾기, 가족과 규칙 정하기|학교^자기 점검표로 진단, 규칙을 함께 정하기, 상담|사회^스마트쉼센터 같은 상담 기관, 이용 시간 관리 기능 제공 -title=예방과 치료의 실천 방안 -kind=table -note=성취기준 [9정05-02] 해설: 사례를 분석하고 개인과 사회의 실천 방안을 세움 -exam=개인과 사회로 나누어 쓰기;
+changeFigure:c124/sd_explain.webp -left -next;
+시그윈:억지로 빼앗으면 금단만 심해져요. 스스로 기록하고, 조금씩 줄이고, 그 자리를 다른 즐거움으로 채우는 거예요.;
+시그윈:진단은 벌을 주려는 게 아니랍니다. 고위험, 잠재적 위험, 일반. 필요한 도움을 나누려고 보는 거예요.;
+changeFigure:c118/sd_happy.webp -right -next;
+라이오슬리:그래서 요새에는 산책 시간이 있어. 규칙은 우리가 함께 정했고. 신기하게도 그렇게 정한 건 잘 지키더군.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+시그윈:마지막 처방이에요. 게임 과몰입을 줄이는 방법 가운데 「사회의 실천 방안」은 무엇일까요?;
+choose:내 사용 시간을 공책에 적는다:q5_wrong|잠자기 전에 알림을 끈다:q5_wrong|친구와 운동을 한다:q5_wrong|상담 기관을 세우고 이용 시간 관리 기능을 마련한다:q5_right;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c124/sd_happy.webp -left -next;
+시그윈:훌륭해요! 혼자 이겨 내라고만 하지 않고, 사회가 함께 돕는 방법이지요.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c124/sd_flustered.webp -left -next;
+시그윈:상담 기관과 제도를 마련하는 일이에요. 나머지는 개인이 스스로 할 수 있는 실천이랍니다.;
+label:q5_end;
+
+; ===== 마무리 =====
+studyBoard:주제^열쇠말|정보 격차^접근, 역량, 활용|정보 접근성^인식, 운용, 이해, 견고성|과의존^현저성, 조절 실패, 문제적 결과|중독의 증상^내성(점점 더), 금단(없으면 불안)|실천^개인과 사회로 나누어 -title=오늘의 정리 -kind=table -note=중학교 [9정05-01], [9정05-02]와 이어지는 내용;
+changeFigure:c124/sd_basic.webp -left -next;
+시그윈:5문제 중에 {score}문제예요. 자, 특제 셰이크 한 잔 받으세요. 몸에는 정말 좋답니다!;
+changeFigure:c118/sd_flustered.webp -right -next;
+라이오슬리:…나는 홍차가 있어서. 응, 정말 아쉽네. 신입생, 힘내.;
+changeFigure:c121/sd_basic.webp -right -next;
+프레미네:다음은 마술사 형이래요. 스스로 판단하는 기계 이야기라고… 페르도 궁금하대요.;
+studyBoard:close;
+changeFigure:c124/happy.webp -left -next;
+시그윈:오늘 밤은 화면을 끄고 푹 주무세요. 그게 오늘의 숙제예요.;
+setVar:lesson_et_w09=score -global;
+end;

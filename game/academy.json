@@ -1021,7 +1021,152 @@
         "저작권",
         "사이버 윤리와 관련 법규"
       ],
-      "lessons": [],
+      "lessons": [
+        {
+          "id": "et_w01",
+          "title": "1주차 정보사회와 정보통신윤리의 원칙",
+          "scene": "et_w01.txt",
+          "study": "et_w01.json",
+          "quizzes": 5,
+          "characters": [
+            "c029",
+            "c028",
+            "c030"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "et_w02",
+          "title": "2주차 윤리 이론과 도덕성 발달",
+          "scene": "et_w02.txt",
+          "study": "et_w02.json",
+          "quizzes": 5,
+          "characters": [
+            "c029",
+            "c117",
+            "c030"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "et_w03",
+          "title": "3주차 개인정보와 처리의 원칙",
+          "scene": "et_w03.txt",
+          "study": "et_w03.json",
+          "quizzes": 5,
+          "characters": [
+            "c117",
+            "c125",
+            "c120"
+          ],
+          "exam": 1
+        },
+        {
+          "id": "et_w04",
+          "title": "4주차 정보주체의 권리와 잊힐 권리",
+          "scene": "et_w04.txt",
+          "study": "et_w04.json",
+          "quizzes": 5,
+          "characters": [
+            "c125",
+            "c122",
+            "c029"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "et_w05",
+          "title": "5주차 저작물과 저작권",
+          "scene": "et_w05.txt",
+          "study": "et_w05.json",
+          "quizzes": 5,
+          "characters": [
+            "c028",
+            "c029",
+            "c126"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "et_w06",
+          "title": "6주차 저작물의 이용과 CCL",
+          "scene": "et_w06.txt",
+          "study": "et_w06.json",
+          "quizzes": 5,
+          "characters": [
+            "c126",
+            "c028",
+            "c121"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "et_w07",
+          "title": "7주차 사이버 범죄와 정보보안",
+          "scene": "et_w07.txt",
+          "study": "et_w07.json",
+          "quizzes": 5,
+          "characters": [
+            "c119",
+            "c120",
+            "c123"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "et_w08",
+          "title": "8주차 사이버 폭력과 허위조작정보",
+          "scene": "et_w08.txt",
+          "study": "et_w08.json",
+          "quizzes": 5,
+          "characters": [
+            "c123",
+            "c118",
+            "c122"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "et_w09",
+          "title": "9주차 정보 격차와 디지털 과의존",
+          "scene": "et_w09.txt",
+          "study": "et_w09.json",
+          "quizzes": 5,
+          "characters": [
+            "c124",
+            "c118",
+            "c121"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "et_w10",
+          "title": "10주차 인공지능 윤리",
+          "scene": "et_w10.txt",
+          "study": "et_w10.json",
+          "quizzes": 5,
+          "characters": [
+            "c119",
+            "c030",
+            "c029"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "et_w11",
+          "title": "11주차 윤리 수업의 방법과 모의시험",
+          "scene": "et_w11.txt",
+          "study": "et_w11.json",
+          "quizzes": 5,
+          "characters": [
+            "c029",
+            "c028",
+            "c030",
+            "c126"
+          ],
+          "exam": 2
+        }
+      ],
       "chapter": 6,
       "story": "정의와 재판의 나라. 법정에서 옳고 그름을 가리듯, 정보 사회의 윤리와 법을 배운다."
     },

@@ -1,0 +1,152 @@
+; 정보통신윤리 3주차 개인정보와 처리의 원칙 (2022 개정 교육과정, 현행 법 조문, 기출과 대조함)
+; 지역: r10 폰타인 / 수업 id: et_w03
+; 등장인물: c117 클로린드, c125 에밀리, c120 리넷
+setVar:score=0;
+changeBg:r10.webp -next;
+
+; ===== 도입 =====
+changeFigure:c117/basic.webp -left -next;
+클로린드:왔나. 오늘은 네 이름과 얼굴, 발자국을 누가 가져가는지 확인한다.;
+changeFigure:c125/basic.webp -right -next;
+에밀리:반가워요, 저는 에밀리랍니다. 향수를 만들고, 사건 현장을 정리하는 일도 하지요.;
+changeFigure:c125/explain.webp -right -next;
+에밀리:향기는 사람이 떠난 뒤에도 남는답니다. 인터넷에 남은 기록도 그래요. 그걸 디지털 발자국이라고 부르지요.;
+changeFigure:c120/basic.webp -right -next;
+리넷:…리넷. 절전 모드로 듣고 있어. 정의는 내가 한 줄로 말해 줄게.;
+studyBoard:close;
+
+; ===== 개인정보란 =====
+studyBoard:갈래^보기|그것만으로 알아볼 수 있는 정보^성명, 주민등록번호, 얼굴이 나온 영상|다른 정보와 쉽게 결합하면 알아볼 수 있는 정보^생일 + 학교 + 반|가명처리한 정보 (가명정보)^이름을 「학생 017」로 바꾼 성적 자료 -title=개인정보 (개인정보 보호법 제2조) -kind=table -note=세 조건: 살아 있는 사람 + 그 사람에 관한 정보 + 누구인지 알아볼 수 있음 -visual=et_w03/combine -exam=개인정보인지 아닌지 가려내기;
+changeFigure:c120/sd_explain.webp -right -next;
+리넷:개인정보는, 살아 있는 개인을 알아볼 수 있는 정보. 끝.;
+changeFigure:c117/sd_explain.webp -left -next;
+클로린드:「살아 있는」을 놓치지 마라. 이미 세상을 떠난 사람의 정보나 회사의 매출은 원칙적으로 여기에 들지 않는다.;
+changeFigure:c125/sd_explain.webp -right -next;
+에밀리:생일만으로는 누구인지 모르지요. 하지만 학교와 반, 번호까지 모이면 한 사람의 향기가 또렷해진답니다.;
+에밀리:그래서 「쉽게 결합하여 알아볼 수 있는가」를 봐요. 드는 시간과 비용, 기술까지 따져서 판단하지요.;
+studyBoard:용어^뜻^학교 누리집이라면|정보주체^그 정보의 주인인 사람^학생|개인정보처리자^업무를 위해 개인정보 파일을 다루는 기관이나 사람^학교|개인정보 보호위원회^개인정보 보호를 맡은 국가 기관^법을 어기면 조사함 -title=사람들의 이름 -kind=table -note=처리 = 수집, 저장, 이용, 제공, 공개, 파기까지 모든 다루는 일;
+changeFigure:c120/sd_explain.webp -right -next;
+리넷:주인은 정보주체. 맡아서 다루는 쪽은 개인정보처리자. …바꿔 쓰면 감점.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+클로린드:가려내라. 개인정보 보호법에서 말하는 개인정보가 아닌 것은?;
+choose:얼굴이 찍힌 교실 영상:q1_wrong|이름과 함께 적힌 전화번호:q1_wrong|여러 학교의 평균 성적만 모은 통계표:q1_right|생일과 학교, 반을 함께 적은 명단:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c117/sd_happy.webp -left -next;
+클로린드:정확하다. 평균만으로는 누구 한 사람도 알아볼 수 없지.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c117/sd_flustered.webp -left -next;
+클로린드:통계표다. 나머지는 그것만으로, 또는 합쳐서 한 사람을 알아볼 수 있다.;
+label:q1_end;
+
+; ===== 보호 원칙 =====
+studyBoard:원칙^한 줄 뜻|수집 제한^적법하고 정당하게, 알리거나 동의를 받고 모음|정보 정확성^정확하고 완전하고 최신으로 유지|목적 명확화^모을 때 무엇에 쓸지 분명히 함|이용 제한^밝힌 목적 밖으로 쓰지 않음|안전성 확보^잃어버리거나 새지 않게 지킴|공개^어떻게 다루는지 알림|개인 참가^주인이 자기 정보를 보고 고칠 수 있음|책임^다루는 쪽이 원칙을 지킬 책임을 짐 -title=OECD 개인정보 보호 8원칙 (1980) -kind=table -note=우리 법 제3조의 보호 원칙도 여기에 뿌리를 두고 있음 -visual=et_w03/flow;
+changeFigure:c125/sd_explain.webp -right -next;
+에밀리:여덟 가지 향료라고 생각해 보세요. 모으는 향이 셋, 쓰고 지키는 향이 둘, 주인과 책임의 향이 셋이랍니다.;
+changeFigure:c117/sd_explain.webp -left -next;
+클로린드:모을 때는 수집 제한, 목적 명확화, 정보 정확성. 쓰고 지킬 때는 이용 제한, 안전성 확보. 나머지 셋은 공개, 개인 참가, 책임이다.;
+changeFigure:c120/sd_thinking.webp -right -next;
+리넷:설문으로 받은 전화번호를 광고에 썼다면… 이용 제한 위반. 목적 밖이니까.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c120/sd_explain.webp -right -next;
+리넷:…퀴즈. 이벤트 경품을 보내려고 받은 주소를, 말도 없이 가게 홍보물 보내는 데 썼어. 8원칙 가운데 어긴 것은?;
+choose:정보 정확성:q2_wrong|이용 제한:q2_right|안전성 확보:q2_wrong|개인 참가:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c120/sd_happy.webp -right -next;
+리넷:…정답이에요. 박수. 처음 밝힌 목적 밖으로 썼으니까.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c120/sd_flustered.webp -right -next;
+리넷:이용 제한이야. 새어 나간 게 아니라, 다른 데 쓴 거니까.;
+label:q2_end;
+
+; ===== 수집과 동의 =====
+studyBoard:근거^보기|정보주체의 동의^동아리 가입 신청|법률의 규정, 법령상 의무^학교생활기록부 작성|계약의 체결과 이행^물건을 보내려고 받은 주소|급박한 생명, 신체, 재산의 이익^쓰러진 학생의 보호자 연락처 확인|공중위생 등 공공의 안전을 위해 긴급할 때^감염병 대응 -title=수집할 수 있는 경우 (제15조) -kind=table -note=동의는 여러 근거 가운데 하나. 동의가 없어도 되는 경우가 있음;
+changeFigure:c117/sd_explain.webp -left -next;
+클로린드:흔한 오해를 자르겠다. 「동의가 없으면 무조건 불법」은 틀렸다. 법에 정한 다른 근거도 있다.;
+changeFigure:c125/sd_explain.webp -right -next;
+에밀리:하지만 어느 경우든 꼭 필요한 만큼만 받아야 해요. 이걸 최소 수집이라고 한답니다. (제16조);
+클로린드:최소한이었다는 것은 모은 쪽이 증명한다. 꼭 필요하지 않은 정보에 동의하지 않았다고 서비스를 거부해서도 안 된다.;
+studyBoard:수집·이용 동의 (제15조)^제3자 제공 동의 (제17조)|수집·이용 목적^제공받는 자|수집하는 항목^제공받는 자의 이용 목적|보유·이용 기간^제공하는 항목|동의를 거부할 권리와 불이익^제공받는 자의 보유·이용 기간|(네 가지)^동의를 거부할 권리와 불이익 (다섯 가지) -title=동의를 받을 때 알려야 할 것 -kind=table -note=받는 자가 하나 더 있으면 「제공」의 다섯 가지 -exam=빠진 항목을 찾아 쓰기;
+에밀리:목적, 항목, 기간, 거부권. 네 가지 향을 순서대로 맡아 보세요. 목, 항, 기, 거!;
+클로린드:다른 곳에 넘길 때는 「누구에게」가 맨 앞에 붙는다. 그래서 다섯 가지다. 그리고 수집 동의와 따로 받는다.;
+changeFigure:c120/sd_thinking.webp -right -next;
+리넷:거부할 수 있다는 말이 없는 동의서. …그거, 자주 보이는 함정이야.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c125/sd_explain.webp -right -next;
+에밀리:이 동의서를 보세요. 「목적은 대회 신청, 항목은 이름과 학번, 기간은 대회가 끝날 때까지.」 빠진 것은 무엇일까요?;
+choose:제공받는 자:q3_wrong|수집하는 사람의 이름:q3_wrong|정보주체의 주소:q3_wrong|동의를 거부할 권리와 불이익:q3_right;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c125/sd_happy.webp -right -next;
+에밀리:훌륭해요. 거절할 수 있다는 걸 알아야 진짜 동의가 되는 거랍니다.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c125/sd_flustered.webp -right -next;
+에밀리:거부할 권리와 그에 따른 불이익이에요. 제공받는 자는 다른 곳에 넘길 때 필요하답니다.;
+label:q3_end;
+
+; ===== 특별히 조심할 정보 =====
+studyBoard:종류^보기^규칙|민감정보 (제23조)^사상·신념, 노동조합·정당, 정치적 견해, 건강, 성생활^원칙적으로 금지, 별도 동의나 법령|고유식별정보 (제24조)^여권번호, 운전면허번호, 외국인등록번호^원칙적으로 금지, 별도 동의나 법령|주민등록번호 (제24조의2)^주민등록번호^동의를 받아도 안 됨, 법령 등의 근거가 있어야 함|아동의 정보 (제22조의2)^만 14세 미만^법정대리인의 동의 -title=더 엄격하게 다루는 정보 -kind=table -note=민감정보와 고유식별정보는 다른 동의와 「따로」 동의를 받거나 법령의 근거가 있어야 함;
+changeFigure:c117/sd_explain.webp -left -next;
+클로린드:가장 많이 틀리는 줄이 셋째 줄이다. 주민등록번호는 본인이 좋다고 해도 모을 수 없다. 법령의 근거가 있어야 한다.;
+changeFigure:c125/sd_explain.webp -right -next;
+에밀리:건강 정보는 가장 진한 향이에요. 보건실 기록이 새면 되돌릴 수 없으니 따로 동의를 받고 단단히 잠근답니다.;
+changeFigure:c120/sd_explain.webp -right -next;
+리넷:만 14세 미만이면 보호자 동의. 중학교 1학년은 섞여 있으니까, 나이를 확인.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+클로린드:확실히 답해라. 만 몇 세 미만 아동의 개인정보를 동의받아 처리할 때 법정대리인의 동의가 필요하지?;
+getUserInput:q4_ans -title=숫자만 -answer=14|14세|만14세|만 14세|14세 미만 -right=q4_right -wrong=q4_wrong -hint=중학교 1학년 무렵의 나이;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c117/sd_happy.webp -left -next;
+클로린드:좋아. 만 14세. 법정대리인은 보통 부모를 말한다.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c117/sd_flustered.webp -left -next;
+클로린드:만 14세 미만이다. 학교에서 앱에 가입시킬 때 바로 쓰이는 조항이니 외워 둬라.;
+label:q4_end;
+
+; ===== 보관과 파기 =====
+studyBoard:단계^지킬 것|수집^필요한 만큼만, 알리고 동의|이용·제공^밝힌 목적 안에서만|보관^암호화와 접근 권한 관리|파기 (제21조)^필요 없어지면 지체 없이, 되살릴 수 없게 -title=개인정보의 한살이 -kind=table -note=파기 = 되살릴 수 없게 없앰. 보관해야 하면 다른 정보와 분리 -visual=et_w03/life;
+changeFigure:c117/sd_explain.webp -left -next;
+클로린드:목적을 이뤘거나 기간이 지났으면 지체 없이 파기한다. 「혹시 몰라서」는 이유가 되지 않는다.;
+changeFigure:c125/sd_explain.webp -right -next;
+에밀리:파일을 휴지통에 넣는 건 향수병 뚜껑을 덮은 것뿐이에요. 다시 열리지 않게 완전히 지워야 한답니다.;
+클로린드:다른 법에 따라 남겨야 한다면, 그 정보만 떼어 따로 보관해라.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+에밀리:마지막 문제랍니다. 대회가 끝나 참가자 명단이 필요 없어졌어요. 다른 법에 보관하라는 규정도 없지요. 알맞은 처리는요?;
+choose:되살릴 수 없게 지체 없이 파기한다:q5_right|내년 대회를 위해 그대로 둔다:q5_wrong|이름만 남기고 5년 동안 보관한다:q5_wrong|다른 동아리에 넘겨준다:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c125/sd_happy.webp -right -next;
+에밀리:완벽한 마무리예요. 향기도 흔적도 남기지 않는 것, 그게 현장 정리의 기본이랍니다.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c125/sd_flustered.webp -right -next;
+에밀리:지체 없이 파기해야 해요. 처음에 밝힌 목적과 기간이 끝났으니 더 가지고 있을 까닭이 없답니다.;
+label:q5_end;
+
+; ===== 마무리 =====
+studyBoard:주제^열쇠말|정의^살아 있는 개인, 알아볼 수 있음, 쉽게 결합|수집^최소 수집, 목적·항목·기간·거부권|제공^제공받는 자를 더해 다섯 가지|특별^민감정보, 고유식별정보, 주민등록번호, 만 14세 미만|파기^지체 없이, 복구할 수 없게 -title=오늘의 정리 -kind=table -note=조문은 2026년 9월 11일에 시행된 개인정보 보호법 기준;
+changeFigure:c117/sd_basic.webp -left -next;
+클로린드:5문제 중 {score}문제다. 다음에는 주인이 직접 나서는 권리를 다룬다.;
+changeFigure:c125/sd_happy.webp -right -next;
+에밀리:잊히고 싶은 향기를 지우는 법도 알려 드릴게요. 기대해 주세요.;
+studyBoard:close;
+changeFigure:c120/basic.webp -right -next;
+리넷:…절전 모드로 돌아갈게. 수고했어요.;
+setVar:lesson_et_w03=score -global;
+end;
