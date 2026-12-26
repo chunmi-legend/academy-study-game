@@ -3,13 +3,13 @@
 ; 등장인물: c086 리사, c092 레이저
 setVar:score=0;
 changeBg:r03.webp -next;
-:기사단 도서관. 천장까지 닿은 서가 사이로 홍차 향이 번진다.;
+:기사단 도서관. 천장까지 닿은 서가 사이로 홍차 향이 번지고, 탁자 위에는 동풍의 용 드발린과 사풍 수호자에 관한 낡은 고서가 펼쳐져 있다.;
 changeFigure:c086/happy.webp -left -next;
-리사:어머, 귀염둥이~ 어서 와. 사서 리사란다. 책 반납 기한은 꼭 지켜야 해, 알겠지?;
+리사:어머, 귀염둥이~ 어서 와. 사서 리사란다. 마침 사풍 수호자와 동풍의 용 드발린의 옛 기록을 찾아 두었어. 차 한 잔 마시고 천천히 할까? 아, 책 반납 기한은 꼭 지켜야 해, 알겠지?;
 changeFigure:c092/basic.webp -right -next;
-레이저:나… 레이저. 리사에게 글, 배운다. 너도 배운다. 같이.;
+레이저:나… 레이저. 울프 영지에서 왔다. 리사에게 글, 배운다. 바람, 이상한 냄새 난다. 너도 배운다. 같이.;
 changeFigure:c086/basic.webp -left -next;
-리사:후후, 오늘은 이 넓은 도서관에서 필요한 것만 골라 담는 법과, 글 속에서 낱말을 찾는 법을 가르쳐 줄게.;
+리사:후후, 드발린의 흔적을 고서 속에서 찾아내듯 오늘은 이 넓은 도서관에서 필요한 것만 골라 담는 법과, 글 속에서 낱말을 찾는 법을 가르쳐 줄게.;
 
 ; ===== 2.6 다차원 배열의 표현 =====
 changeFigure:c086/explain.webp -left -next;
@@ -23,8 +23,6 @@ changeFigure:c092/sd_thinking.webp -right -next;
 레이저:앞에 있는 줄, 전부 센다. 그리고 옆으로 j. 이해했다.;
 리사:3차원이면 a[i][j][k]의 자리는 i × u₁ × u₂ + j × u₂ + k. u₁과 u₂는 둘째와 셋째 차원의 크기란다.;
 studyBoard:close;
-
-; ===== 퀴즈 1 =====
 
 ; ===== 퀴즈 1 =====
 changeFigure:c086/sd_basic.webp -left -next;
@@ -68,8 +66,6 @@ changeFigure:c086/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
-
-; ===== 퀴즈 2 =====
 changeFigure:c086/sd_basic.webp -left -next;
 리사:어떤 희소 행렬에서 0이 아닌 값의 개수가 열 0부터 차례로 3, 1, 0, 2, 4개야. 시작 위치는 1부터 세고.;
 getUserInput:q2_ans -title=빠른 전치에서 열 4의 시작 위치는? (숫자만) -answer=7 -right=q2_right -wrong=q2_wrong -hint=앞에 있는 열들의 개수를 모두 더해 보세요;
@@ -99,7 +95,7 @@ studyBoard:함수^하는 일|strlen(s)^길이 (널 문자 제외)|strcpy(d, s)^s
 changeFigure:c092/sd_thinking.webp -right -next;
 레이저:「bird」, 글자 넷. 칸은 다섯. 마지막은… 끝 표시.;
 changeFigure:c086/sd_explain.webp -left -next;
-리사:그럼 긴 글에서 낱말, 즉 패턴을 찾으려면? 글의 자리마다 처음부터 맞춰 보면 돼. 하지만 길이가 n과 m일 때 최악의 경우 O(n × m)이야.;
+리사:그럼 긴 고서에서 「드발린」 같은 낱말, 즉 패턴을 찾으려면? 글의 자리마다 처음부터 맞춰 보면 돼. 하지만 길이가 n과 m일 때 최악의 경우 O(n × m)이야.;
 studyBoard:close;
 changeFigure:c086/basic.webp -left -next;
 리사:틀릴 때마다 처음으로 돌아가는 건 귀찮잖니? 크누스, 모리스, 프랫 세 사람도 그렇게 생각했나 봐. 그래서 KMP란다.;
@@ -122,8 +118,6 @@ changeFigure:c086/sd_basic.webp -left -next;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
-
-; ===== 퀴즈 3 =====
 changeFigure:c086/sd_explain.webp -left -next;
 리사:패턴 aabaaab의 실패 함수를 구해 볼까? 방금 본 정의대로, 없으면 음수 1이야.;
 choose:−1, 0, −1, 0, 1, 0, 1:q3_wrong|−1, 0, −1, 0, 1, 2, 3:q3_wrong|−1, 0, −1, 0, 1, 1, 2:q3_right|0, 1, 0, 1, 2, 2, 3:q3_wrong;
@@ -140,8 +134,6 @@ changeFigure:c086/sd_explain.webp -left -next;
 리사:aabaaa는 머리 aa와 꼬리 aa가 같아서 1, aabaaab는 aab끼리 같아서 2야. 0, 1, 0, 1, 2, 2, 3은 길이로 적은 값이고.;
 
 ; ===== 퀴즈 4 =====
-
-; ===== 퀴즈 4 =====
 changeFigure:c092/sd_basic.webp -right -next;
 레이저:패턴, abcabd. f는 음수 1, 음수 1, 음수 1, 0, 1, 음수 1. j가 5일 때 어긋났다.;
 getUserInput:q4_ans -title=KMP에서 다음에 비교할 패턴의 위치 j는? (숫자만) -answer=2 -right=q4_right -wrong=q4_wrong -hint=f(j − 1) + 1을 계산하세요;
@@ -156,8 +148,6 @@ changeFigure:c092/sd_basic.webp -right -next;
 label:q4_end;
 changeFigure:c086/sd_explain.webp -left -next;
 리사:어긋난 자리는 5번이지만 맞은 건 4번까지야. 그래서 f(4) + 1, 1에 1을 더해 2. 글의 위치 i는 움직이지 않고.;
-
-; ===== 퀴즈 5 =====
 
 ; ===== 퀴즈 5 =====
 changeFigure:c086/sd_basic.webp -left -next;
@@ -182,6 +172,6 @@ changeFigure:c086/explain.webp -left -next;
 changeFigure:c092/happy.webp -right -next;
 레이저:퀴즈, 5문제 중에 {score}문제 맞혔다. 고기 준다. 너, 내 루피칼.;
 changeFigure:c086/happy.webp -left -next;
-리사:다음 시간엔 우리 꼬마 불꽃 기사가 스택과 큐를 가르친대. 후후, 귀마개를 챙겨 가는 게 좋을지도?;
+리사:드발린과 사풍 수호자의 옛 기록은 단장 대행에게 전해 둘게. 다음 시간엔 우리 꼬마 불꽃 기사가 스택과 큐를 가르친대. 후후, 귀마개를 챙겨 가는 게 좋을지도?;
 setVar:lesson_ds_w04=score -global;
 end;

@@ -3,11 +3,11 @@
 ; 등장인물: c091 노엘, c105 프루네
 setVar:score=0;
 changeBg:r03.webp -next;
-:정리가 절반쯤 끝난 도서 창고. 커다란 모자를 쓴 누군가가 책더미 꼭대기에 서서 망토를 휘날린다.;
+:평화를 되찾은 몬드의 기사단 도서 창고. 정리가 절반쯤 끝난 책더미 꼭대기에 커다란 모자를 쓴 누군가가 불쑥 난입해 망토를 휘날린다.;
 changeFigure:c105/happy.webp -right -next;
 프루네:들어랏! 마녀 사냥꾼 프루네의 진언을! 이 책더미는 사악한 마녀의 저주가 틀림없다!;
 changeFigure:c091/basic.webp -left -next;
-노엘:저, 프루네 님, 지진 때문이랍니다. 위험하니 내려와 주세요. 오늘은 저와 함께 남은 책을 정리하시기로 하셨지요?;
+노엘:저, 프루네 님, 지난 폭풍의 여파로 책장이 쓰러진 것이랍니다. 위험하니 내려와 주세요. 오늘은 저와 함께 남은 책을 깔끔하게 정리하시기로 하셨지요?;
 changeFigure:c105/explain.webp -right -next;
 프루네:흥, 알고 있다! 가장 큰 놈부터 차례로 심판하는 정렬, 그게 바로 히프 정렬이다!;
 
@@ -160,7 +160,7 @@ changeFigure:c091/explain.webp -left -next;
 changeFigure:c105/happy.webp -right -next;
 프루네:두목부터 잡으면 히프, 끝자리부터 나누면 기수, 작은 놈부터 합치면 허프만! 외웠느냐!;
 changeFigure:c091/happy.webp -left -next;
-노엘:퀴즈는 5문제 중에 {score}문제 맞히셨습니다! 덕분에 창고가 반짝반짝해졌어요!;
+노엘:퀴즈는 5문제 중에 {score}문제 맞히셨습니다! 폭풍 뒤 어지럽던 창고가 덕분에 반짝반짝해졌어요!;
 changeFigure:c105/basic.webp -right -next;
 프루네:다음은 도서관이다! 그 사서는… 이, 이 프루네를 꼬마라고 부르니 조심해라! 꼬마라고 부르지 마!;
 setVar:lesson_ds_w16=score -global;

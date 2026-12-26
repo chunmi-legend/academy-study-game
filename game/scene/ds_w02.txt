@@ -3,13 +3,13 @@
 ; 등장인물: c011 다이루크, c085 케이아
 setVar:score=0;
 changeBg:r03.webp -next;
-:해가 진 다운 와이너리. 오크 통이 늘어선 탁자 위에 포도 주스 세 잔이 놓인다.;
+:풍마룡의 습격으로 몬드성 상공이 한바탕 소란스러웠던 날 저녁, 다운 와이너리. 오크 통이 늘어선 탁자 위에 포도 주스 세 잔이 놓인다.;
 changeFigure:c011/basic.webp -left -next;
-다이루크:앉아. 포도 주스 한 잔 주지. 오늘은 프로그램이 얼마나 낭비하는지 재는 법이다.;
+다이루크:앉아. 포도 주스 한 잔 주지. 풍마룡 소동이 터졌는데도 기사단은 아직 회의만 거듭하고 있더군. 오늘은 프로그램이 얼마나 낭비하는지 재는 법이다.;
 changeFigure:c085/happy.webp -right -next;
-케이아:어라, 신입생. 이 친구 얼굴 보고 긴장하지는 마. 낭비라는 말만 나오면 원래 저래.;
+케이아:어라, 신입생. 이 친구 얼굴 보고 너무 긴장하지 말라고. 사풍 수호자 신전 대응 준비로 바쁜 기사단 얘기랑 낭비 얘기만 나오면 원래 저래.;
 changeFigure:c011/explain.webp -left -next;
-다이루크:기사단이 비효율적인 건 재는 법을 몰라서지. 쓸데없는 과정은 줄여라. 그러려면 먼저 셀 줄 알아야 한다.;
+다이루크:기사단은 역시 비효율적이군. 재는 법을 몰라서지. 쓸데없는 과정은 줄여라. 그러려면 먼저 셀 줄 알아야 한다.;
 
 ; ===== 1.5 성능 분석과 성능 측정 =====
 studyBoard:^성능 분석^성능 측정|무엇을^시간과 공간을 추산^실제 실행 시간을 잼|컴퓨터^상관없음^의존함|쓰임^알고리즘끼리 비교^느린 코드 부분 찾기 -title=성능을 보는 두 가지 방법 (1.5) -kind=table -note=분석은 종이 위에서, 측정은 컴퓨터 위에서;
@@ -43,8 +43,6 @@ studyBoard:문장^빈도|for (i = 0\; i < rows\; i++)^rows + 1|for (j = 0\; j < 
 changeFigure:c085/sd_happy.webp -right -next;
 케이아:식에 2 × rows가 남네? 행이 많을수록 손해니까, 바깥 루프를 짧은 쪽으로 두라는 뜻이군.;
 studyBoard:close;
-
-; ===== 퀴즈 1 =====
 
 ; ===== 퀴즈 1 =====
 changeFigure:c085/sd_explain.webp -right -next;
@@ -81,8 +79,6 @@ changeFigure:c085/sd_explain.webp -right -next;
 케이아:그러니까 3n + 2는 O(n²)은 되지만 Θ(n²)은 안 돼. 아래에서 받쳐 줄 수가 없거든. 참 거짓 문제의 단골 함정이야.;
 다이루크:다항식이라면 가장 높은 차수만 남기고 계수는 버려라. 쓸데없는 건 전부 쳐내는 거다.;
 studyBoard:close;
-
-; ===== 퀴즈 2 =====
 
 ; ===== 퀴즈 2 =====
 케이아:이건 비밀인데 말이야, 이 문제 틀리는 사람이 꽤 많아. 다음 중 거짓인 걸 골라 봐.;
@@ -127,8 +123,6 @@ changeFigure:c011/sd_basic.webp -left -next;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
-
-; ===== 퀴즈 3 =====
 다이루크:i가 n에서 시작해, 0보다 큰 동안 돌고, 돌 때마다 i를 2로 나눈다. 그 안에 0부터 n 미만까지 도는 j 루프가 있다.;
 changeFigure:c085/sd_explain.webp -right -next;
 케이아:전체 시간 복잡도는?;
@@ -144,8 +138,6 @@ changeFigure:c011/sd_basic.webp -left -next;
 label:q3_end;
 changeFigure:c011/sd_explain.webp -left -next;
 다이루크:바깥은 절반씩 줄어드니 약 log n번, 안쪽은 언제나 n번. 겹쳤으니 곱해서 O(n log n)이다.;
-
-; ===== 퀴즈 4 =====
 
 ; ===== 퀴즈 4 =====
 changeFigure:c085/sd_explain.webp -right -next;
@@ -171,8 +163,6 @@ changeFigure:c085/sd_explain.webp -right -next;
 studyBoard:close;
 
 ; ===== 퀴즈 5 =====
-
-; ===== 퀴즈 5 =====
 케이아:마지막이야. 시간이 정확히 n²에 비례하는 프로그램이 있어. n이 1000일 때 2초 걸렸지. n이 3000이면?;
 choose:6초:q5_wrong|18초:q5_right|9초:q5_wrong|54초:q5_wrong;
 label:q5_right;
@@ -194,7 +184,7 @@ changeFigure:c011/explain.webp -left -next;
 changeFigure:c085/happy.webp -right -next;
 케이아:퀴즈는 5문제 중에 {score}문제 맞혔어! 내 함정을 이만큼 피하다니, 기병대로 올 생각 없어?;
 changeFigure:c011/basic.webp -left -next;
-다이루크:다음은 배열과 구조체다. 기사단의 메이드와 연금술 연구원이 가르치지. 둘 다 정리만큼은 확실하다.;
-케이아:그럼 난 2차나 갈까. 아, 신입생은 주스로!;
+다이루크:사풍 수호자 신전의 이상 기운은 내가 따로 살피지. 다음은 배열과 구조체다. 기사단의 메이드와 연금술 연구원이 가르치지. 둘 다 정리만큼은 확실하다.;
+케이아:어이쿠, 기사단 몫까지 챙겨 주시겠다? 그럼 난 사풍 신전 보고를 올리고 2차나 갈까. 아, 신입생은 주스로!;
 setVar:lesson_ds_w02=score -global;
 end;
