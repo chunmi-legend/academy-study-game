@@ -6,13 +6,13 @@ changeBg:r10.webp -next;
 
 ; ===== 도입 =====
 changeFigure:c119/happy.webp -left -next;
-리니:신사 숙녀 여러분, 주목해 주세요! 지금부터 마술사 리니가 여러분의 비밀번호를 맞혀 보겠습니다!;
+리니:신사 숙녀 여러분, 주목해 주세요! 지금부터 오페라 하우스의 마술사 리니가 여러분의 비밀번호를 맞혀 보겠습니다!;
 changeFigure:c120/basic.webp -right -next;
 리넷:…오빠, 그거 범죄야. 절전 모드 해제.;
 changeFigure:c123/basic.webp -right -next;
-슈브르즈:특별 순찰대 대장 슈브르즈다. 마침 잘됐군. 오늘은 그 「속임수」를 샅샅이 파헤친다.;
+슈브르즈:특별 순찰대 대장 슈브르즈다. 수사 기록에 늘 올라오는 사건이지. 오늘은 그 「속임수」와 사이버 범죄를 샅샅이 파헤친다.;
 changeFigure:c119/explain.webp -left -next;
-리니:마술의 비밀은 시선 유도에 있지. 사기꾼도 똑같아! 급한 마음을 만들어서 진짜를 못 보게 하는 거야.;
+리니:오페라 하우스 무대의 바꿔치기 마술도 비밀은 시선 유도에 있지. 사기꾼도 똑같아! 급한 마음을 만들어서 진짜를 못 보게 하는 거야.;
 changeFigure:c120/explain.webp -right -next;
 리넷:사람의 마음을 속여 정보를 빼내는 것. 그걸 사회공학이라고 해. 한 줄 끝.;
 studyBoard:close;
@@ -23,7 +23,7 @@ changeFigure:c119/sd_explain.webp -left -next;
 리니:미끼를 던지고 물기를 기다리는 게 피싱! 「계정이 잠겼습니다. 1시간 안에 누르세요!」가 대표 미끼지.;
 changeFigure:c120/sd_explain.webp -right -next;
 리넷:문자로 오면 스미싱. SMS와 피싱을 합친 말이야.;
-리니:제일 무서운 건 파밍이야. 네가 주소를 정확히 쳤는데도 무대가 통째로 바뀌어 있거든!;
+리니:제일 무서운 건 파밍이야. 네가 주소를 정확히 쳤는데도 무대가 통째로 바꿔치기돼 있거든!;
 changeFigure:c123/sd_explain.webp -right -next;
 슈브르즈:파밍은 악성 코드로 컴퓨터의 주소 설정을 바꾸거나, 주소를 알려 주는 DNS를 속인다. 사용자는 잘못한 게 없지.;
 슈브르즈:셋을 가르는 단서는 이거다. 「링크를 눌렀나」면 피싱, 「문자로 왔나」면 스미싱, 「바른 주소인데도」면 파밍.;
@@ -39,7 +39,7 @@ choose:스미싱:q1_wrong|피싱:q1_wrong|파밍:q1_right|보이스피싱:q1_wro
 label:q1_right;
 setVar:score=score+1;
 changeFigure:c120/sd_happy.webp -right -next;
-리넷:…정답이에요. 박수. 「바른 주소인데도」가 단서.;
+리넷:…정답이야. 박수. 「바른 주소인데도」가 단서.;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c120/sd_flustered.webp -right -next;
@@ -64,7 +64,7 @@ getUserInput:q2_ans -title=네 글자 -answer=랜섬웨어|ransomware|Ransomware
 label:q2_right;
 setVar:score=score+1;
 changeFigure:c123/sd_happy.webp -right -next;
-슈브르즈:정확하군. 신고부터 하고, 네트워크를 끊고, 백업에서 되살린다. 이게 순서다.;
+슈브르즈:정확하군. 신고부터 하고, 네트워크를 끊고, 백업에서 되살린다. 이게 수사 현장의 순서다.;
 jumpLabel:q2_end;
 label:q2_wrong;
 changeFigure:c123/sd_flustered.webp -right -next;
@@ -157,11 +157,11 @@ label:q5_end;
 ; ===== 마무리 =====
 studyBoard:주제^열쇠말|속임수^피싱, 스미싱(문자), 파밍(바른 주소인데도)|악성 코드^바이러스, 웜, 트로이 목마, 랜섬웨어, 스파이웨어|보안의 목표^기밀성, 무결성, 가용성|법^침입, 악성 프로그램 유포, 장애 유발, 속여서 수집 금지 -title=오늘의 정리 -kind=table -note=조문은 2026년 10월 2일에 시행된 정보통신망법 기준;
 changeFigure:c120/sd_basic.webp -right -next;
-리넷:5문제 중 {score}문제. …수고했어요. 절전 모드로.;
+리넷:5문제 중 {score}문제. …수고했어. 절전 모드로.;
 changeFigure:c123/sd_basic.webp -right -next;
-슈브르즈:다음 시간에도 나와라. 이번엔 화면 속의 말이 사람을 어떻게 다치게 하는지 다룬다. 끝나면 감자튀김을 사지.;
+슈브르즈:특별 순찰대 수사 브리핑은 여기까지다. 다음 시간에도 나와라. 이번엔 화면 속의 말이 사람을 어떻게 다치게 하는지 다룬다. 끝나면 감자튀김을 사지.;
 studyBoard:close;
 changeFigure:c119/happy.webp -left -next;
-리니:그럼 마지막 마술! 하나, 둘, 셋! 네 비밀번호가 더 길어졌습니다! …집에 가서 직접 바꾸는 거야, 알았지?;
+리니:그럼 피날레 마술! 하나, 둘, 셋! 자, 네 비밀번호가 더 길어졌을걸? …농담이야, 집에 가서 직접 바꾸는 거야, 알았지?;
 setVar:lesson_et_w07=score -global;
 end;

@@ -8,11 +8,11 @@ changeBg:r10.webp -next;
 changeFigure:c117/basic.webp -left -next;
 클로린드:왔나. 오늘은 네 이름과 얼굴, 발자국을 누가 가져가는지 확인한다.;
 changeFigure:c125/basic.webp -right -next;
-에밀리:반가워요, 저는 에밀리랍니다. 향수를 만들고, 사건 현장을 정리하는 일도 하지요.;
+에밀리:반가워요, 저는 에밀리랍니다. 폰타인에서 향수를 만들고, 사건 현장의 미세한 흔적을 정리하는 일도 하지요.;
 changeFigure:c125/explain.webp -right -next;
-에밀리:향기는 사람이 떠난 뒤에도 남는답니다. 인터넷에 남은 기록도 그래요. 그걸 디지털 발자국이라고 부르지요.;
+에밀리:향기는 사람이 떠난 뒤에도 남는답니다. 전설의 꽃 아우구스트처럼 아주 작은 잔향에도 진실이 숨어 있듯, 인터넷에 남은 기록도 그래요. 그걸 디지털 발자국이라고 부르지요.;
 changeFigure:c120/basic.webp -right -next;
-리넷:…리넷. 절전 모드로 듣고 있어. 정의는 내가 한 줄로 말해 줄게.;
+리넷:…절전 모드 해제. 나는 리넷이야. 정의는 내가 한 줄로 짚어 줄게.;
 studyBoard:close;
 
 ; ===== 개인정보란 =====
@@ -49,7 +49,7 @@ changeFigure:c125/sd_explain.webp -right -next;
 changeFigure:c117/sd_explain.webp -left -next;
 클로린드:모을 때는 수집 제한, 목적 명확화, 정보 정확성. 쓰고 지킬 때는 이용 제한, 안전성 확보. 나머지 셋은 공개, 개인 참가, 책임이다.;
 changeFigure:c120/sd_thinking.webp -right -next;
-리넷:설문으로 받은 전화번호를 광고에 썼다면… 이용 제한 위반. 목적 밖이니까.;
+리넷:설문으로 받은 전화번호를 광고에 썼다면… 이용 제한 위반이야. 목적 밖이니까.;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
@@ -59,7 +59,7 @@ choose:정보 정확성:q2_wrong|이용 제한:q2_right|안전성 확보:q2_wron
 label:q2_right;
 setVar:score=score+1;
 changeFigure:c120/sd_happy.webp -right -next;
-리넷:…정답이에요. 박수. 처음 밝힌 목적 밖으로 썼으니까.;
+리넷:…정답이야. 박수. 처음 밝힌 목적 밖으로 썼으니까.;
 jumpLabel:q2_end;
 label:q2_wrong;
 changeFigure:c120/sd_flustered.webp -right -next;
@@ -101,7 +101,7 @@ changeFigure:c117/sd_explain.webp -left -next;
 changeFigure:c125/sd_explain.webp -right -next;
 에밀리:건강 정보는 가장 진한 향이에요. 보건실 기록이 새면 되돌릴 수 없으니 따로 동의를 받고 단단히 잠근답니다.;
 changeFigure:c120/sd_explain.webp -right -next;
-리넷:만 14세 미만이면 보호자 동의. 중학교 1학년은 섞여 있으니까, 나이를 확인.;
+리넷:만 14세 미만이면 보호자 동의야. 중학교 1학년은 섞여 있으니까, 나이를 확인해.;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====
@@ -142,11 +142,11 @@ label:q5_end;
 ; ===== 마무리 =====
 studyBoard:주제^열쇠말|정의^살아 있는 개인, 알아볼 수 있음, 쉽게 결합|수집^최소 수집, 목적·항목·기간·거부권|제공^제공받는 자를 더해 다섯 가지|특별^민감정보, 고유식별정보, 주민등록번호, 만 14세 미만|파기^지체 없이, 복구할 수 없게 -title=오늘의 정리 -kind=table -note=조문은 2026년 9월 11일에 시행된 개인정보 보호법 기준;
 changeFigure:c117/sd_basic.webp -left -next;
-클로린드:5문제 중 {score}문제다. 다음에는 주인이 직접 나서는 권리를 다룬다.;
+클로린드:5문제 중 {score}문제다. 다음에는 주인이 직접 나서는 권리를 최고 심판관과 함께 다룬다.;
 changeFigure:c125/sd_happy.webp -right -next;
-에밀리:잊히고 싶은 향기를 지우는 법도 알려 드릴게요. 기대해 주세요.;
+에밀리:잊히고 싶은 향기를 지우는 법도 아주 깔끔하게 알려 드릴게요. 기대해 주세요.;
 studyBoard:close;
 changeFigure:c120/basic.webp -right -next;
-리넷:…절전 모드로 돌아갈게. 수고했어요.;
+리넷:…절전 모드로 돌아갈게. 오늘도 수고했어.;
 setVar:lesson_et_w03=score -global;
 end;

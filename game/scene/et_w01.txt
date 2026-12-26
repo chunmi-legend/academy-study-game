@@ -5,12 +5,12 @@ setVar:score=0;
 changeBg:r10.webp -next;
 
 ; ===== 도착 =====
-:물길을 따라 달리던 배가 멈췄다. 사방에서 물소리가 들리는 정의의 나라, 폰타인이다.;
+:수상 버스가 물길을 가르다 천천히 멈춰 섰다. 사방에서 맑은 물소리가 울려 퍼지는 정의의 나라, 폰타인이다.;
 :주머니 속 편지에는 이렇게 적혀 있었다. 「몬드의 바람을 기억해. 자유로운 곳일수록 지켜야 할 약속이 필요하거든.」;
 changeFigure:c028/happy.webp -right -next;
 푸리나:하핫! 이 대스타 푸리나 님이 친히 마중을 나오셨다고! 폰타인에 온 걸 환영해, 신입생!;
 changeFigure:c028/explain.webp -right -next;
-푸리나:여기는 에피클레스 오페라 하우스. 이 나라에서는 재판도 무대 위에서 열리지!;
+푸리나:여기는 에피클레스 오페라 하우스! 수많은 공개 심판과 「죄인의 원무곡」이 막을 올렸던 이 나라에선, 재판마저 화려한 무대 위에서 열리지!;
 changeFigure:c029/basic.webp -left -next;
 느비예트:어서 오십시오. 폰타인의 최고 심판관, 느비예트입니다. 그대가 배울 과목은 정보통신윤리입니다.;
 changeFigure:c030/happy.webp -right -next;
@@ -57,7 +57,7 @@ studyBoard:특성^왜 문제가 되나|익명성^이름이 드러나지 않아 �
 changeFigure:c028/sd_explain.webp -right -next;
 푸리나:가면을 쓰면 배우는 대담해지지. 무대에서는 멋진 일이지만, 가면 뒤에서 남을 욕하면 그건 비겁한 거야.;
 changeFigure:c028/sd_thinking.webp -right -next;
-푸리나:…나는 아주 오래 가면을 쓰고 살아 봤거든. 그래서 알아. 가면을 써도 한 일은 내가 한 일이야.;
+푸리나:…나는 500년 동안이나 가면을 쓰고 무대에 서 봤거든. 그래서 누구보다 잘 알아. 가면을 써도 한 일은 결국 내가 한 일이야.;
 changeFigure:c029/sd_explain.webp -left -next;
 느비예트:이름을 가리고 저지른 일도 책임은 사라지지 않습니다. 이 점을 익명성과 함께 꼭 기억하십시오.;
 changeFigure:c030/sd_thinking.webp -right -next;
@@ -160,11 +160,11 @@ label:q5_end;
 ; ===== 마무리 =====
 studyBoard:주제^열쇠말|정보의 특성^쉬운 복제, 빠른 확산, 오래 남음|원칙^세버슨 넷, 스피넬로 넷, 존중·책임·정의·해악 금지|쟁점^사생활, 정확성, 재산권, 접근성|교육과정^디지털 윤리, 개인 정보와 저작권 -title=오늘의 정리 -kind=table -note=서술형 열쇠말: 익명성, 책임, 해악 금지, 공정한 표시;
 changeFigure:c028/sd_happy.webp -right -next;
-푸리나:퀴즈는 5문제 중에 {score}문제 맞혔어! 첫 공연치고는 훌륭한걸?;
+푸리나:후훗, 퀴즈는 5문제 중에 {score}문제 맞혔어! 에피클레스 오페라 하우스의 첫 공연치고는 꽤 훌륭한걸?;
 changeFigure:c029/sd_explain.webp -left -next;
 느비예트:원칙이 서로 부딪칠 때는 어떻게 해야 하는가. 다음 시간에는 그 답을 찾은 철학자들을 법정에 부르겠습니다.;
 studyBoard:close;
 changeFigure:c030/happy.webp -right -next;
-나비아:그럼 오늘은 여기까지! 마카롱 먹으면서 축하하자, 파트너!;
+나비아:그럼 오늘은 여기까지! 가시 장미회 회장으로서 보장하는 특제 마카롱 먹으면서 축하하자, 파트너!;
 setVar:lesson_et_w01=score -global;
 end;
