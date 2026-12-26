@@ -3,12 +3,12 @@
 ; 등장인물: c083 바레사, c081 이파
 setVar:score=0;
 changeBg:r02.webp -next;
-:햇살이 쏟아지는 과수원. 알록달록한 과일 바구니 사이에서 분홍 머리의 소녀가 손을 흔든다.;
+:전후 복구가 한창인 비옥한 터전의 과수원. 햇살이 쏟아지는 가운데 갓 수확한 과일 바구니가 산처럼 쌓여 있고, 그 사이에서 분홍 머리의 소녀가 수줍게 손을 흔든다.;
 changeFigure:c083/basic.webp -left -next;
-바레사:아, 오셨어요…? 기다리고 있었어요. 파이썬은 정말 다정한 언어예요. 저처럼 힘 조절이 서툰 사람도 금방 쓸 수 있어요…;
+바레사:아, 오셨어요…? 기다리고 있었어요! 전후 복구 수확을 막 끝내고 파이썬 입문 준비를 했거든요. 파이썬은 정말 다정한 언어예요. 저처럼 힘 조절이 서툰 사람도 금방 쓸 수 있어요…;
 changeFigure:c081/happy.webp -right -next;
-이파:형씨, 또 만났네! 오늘은 카쿠쿠가 과일 실컷 먹는 날이야. C에서 고생했으니 이제 좀 편해질 거라고!;
-:「편해질 거라고! 편해질 거라고!」 카쿠쿠가 망고를 굴리며 따라 한다.;
+이파:어이, 형씨, 또 만났네! 과수원 깃룡들 검진하러 왔다가 딱 마주쳤어. 오늘은 카쿠쿠가 수확 과일 실컷 먹는 날이야. C에서 고생했으니 이제 좀 편해질 거라고, 형씨!;
+:「편해질 거라고! 편해질 거라고!」 카쿠쿠가 망고를 데굴데굴 굴리며 따라 한다.;
 
 ; ===== 파이썬이라는 언어 =====
 studyBoard:a = 3              # 유형을 적지 않음|a = "mango"        # 다른 유형을 다시 넣어도 됨|print(type(a).__name__)|if a == "mango":|    print("sweet")     # 들여쓰기가 블록|x, y = 1, 2|x, y = y, x            # 한 줄로 맞바꾸기|print(x, y) -title=C와 다른 점 -kind=code -note=유형을 선언하지 않고, 세미콜론이 없고, 들여쓰기로 블록을 나눈다;
@@ -73,14 +73,14 @@ studyBoard:close;
 
 ; ===== 퀴즈 2 =====
 changeFigure:c083/sd_basic.webp -left -next;
-바레사:과일 이름으로 만든 문제예요… 번호를 천천히 붙여 보세요.;
+바레사:갓 수확한 과일 이름으로 만든 문제예요… 번호를 천천히 붙여 보세요.;
 studyBoard:s = "pineapple"|a = s[4:]|b = s[1:-5]|c = s[::-3]|print(a[0] + b + c) -title=조각내기 -kind=code -quiz=on;
 getUserInput:q2_ans -title=출력 결과는? -answer=aineepn -right=q2_right -wrong=q2_wrong -hint=b는 1번부터 뒤에서 6번째까지입니다;
 label:q2_right;
 setVar:score=score+1;
 studyBoard:s = "pineapple"|a = s[4:]|b = s[1:-5]|c = s[::-3]|print(a[0] + b + c) -title=조각내기 -kind=code;
 changeFigure:c083/sd_happy.webp -left -next;
-바레사:와아, 맞았어요…! 파인애플 하나 드릴게요!;
+바레사:와아, 맞았어요…! 열심히 해 주셨으니까 파인애플 하나 드릴게요!;
 jumpLabel:q2_end;
 label:q2_wrong;
 studyBoard:s = "pineapple"|a = s[4:]|b = s[1:-5]|c = s[::-3]|print(a[0] + b + c) -title=조각내기 -kind=code;
@@ -108,7 +108,7 @@ studyBoard:close;
 ; ===== 퀴즈 3 =====
 
 ; ===== 퀴즈 3 =====
-이파:원본이 바뀌는지 안 바뀌는지, 그게 이 병의 원인이야!;
+이파:원본이 바뀌는지 안 바뀌는지, 그게 이 병의 원인이야, 형씨!;
 studyBoard:s = "banana"|s.replace("a", "o")|t = s.replace("n", "N", 1)|print(s, t, s.find("n", 3)) -title=메서드와 원본 -kind=code -quiz=on;
 choose:bonono boNono 4:q3_wrong|banana baNana 4:q3_right|banana baNaNa 2:q3_wrong|bonono baNana 2:q3_wrong;
 label:q3_right;
@@ -130,7 +130,7 @@ studyBoard:close;
 
 ; ===== 퀴즈 4 =====
 changeFigure:c083/sd_basic.webp -left -next;
-바레사:이번에는 쪼개고 다시 잇는 문제예요.;
+바레사:이번에는 수확 상자 날짜를 쪼개고 다시 잇는 문제예요.;
 studyBoard:d = "2026/12/05"|p = d.split("/")|r = "".join(p[::-1])|print(int(p[1]) + int(r[:2]), r[4:]) -title=쪼개고 잇기 -kind=code -quiz=on;
 choose:17 122026:q4_wrong|125 2026:q4_wrong|1205 2026:q4_wrong|17 2026:q4_right;
 label:q4_right;
@@ -168,10 +168,11 @@ changeFigure:c081/sd_explain.webp -right -next;
 
 ; ===== 마무리 =====
 changeFigure:c083/explain.webp -left -next;
-바레사:끝 번호는 빼고, 문자열은 바꿀 수 없고, 몫은 아래로 내린다. 이 세 가지만 기억해 주세요.;
+바레사:끝 번호는 빼고, 문자열은 바꿀 수 없고, 몫은 아래로 내린다. 이 세 가지만 기억해 주세요. 아, 저… 수확까지 같이 하니까 배가 조금 고파서요…;
 changeFigure:c081/happy.webp -right -next;
-이파:퀴즈는 5문제 중에 {score}문제! 건강 상태 아주 좋아, 형씨!;
+이파:퀴즈는 5문제 중에 {score}문제! 파이썬 첫날부터 건강 상태 아주 좋네, 형씨!;
 changeFigure:c083/basic.webp -left -next;
-바레사:다음 시간에는 과일을 상자에 담을 거예요. 리스트예요. 옥수수 스튜도 끓여 놓을게요…!;
+바레사:다음 시간에는 수확한 과일을 상자에 담을 거예요. 리스트예요. 믹틀란 채소밭 친구도 같이 온댔으니까 옥수수 스튜도 푸짐하게 끓여 놓을게요…! 다 먹고 힘내야지!;
+:「형씨! 스튜! 형씨!」 카쿠쿠가 과일 바구니 위에서 신나게 통통 뛴다.;
 setVar:lesson_pl_w12=score -global;
 end;

@@ -3,20 +3,20 @@
 ; 등장인물: c078 시틀라리, c079 올로룬
 setVar:score=0;
 changeBg:r02.webp -next;
-:어둑한 안개가 깔린 믹틀란. 흑요석으로 꾸민 방 한구석에 두꺼운 소설책이 황급히 숨겨진다.;
+:거울과 연기 너머로 어둑한 안개가 깔린 믹틀란. 연기 주인의 대샤먼 '흑요석 할머니'의 거처 한구석에서 두꺼운 소설책이 황급히 숨겨진다.;
 changeFigure:c078/flustered.webp -left -next;
-시틀라리:누, 누가 라노벨 읽고 있었대?! 노크를 해야지, 노크를! 흠흠. 내가 믹틀란의 대샤먼 시틀라리다.;
+시틀라리:누, 누가 라노벨 읽고 있었대?! 노크를 해야지, 노크를! 흠흠. 내가 연기 주인의 대샤먼 시틀라리야. 중재자 녀석이 또 이상한 호칭을 붙여서 보낸 건 아니지?;
 changeFigure:c079/basic.webp -right -next;
-올로룬:안녕하세요, 신입생님. 올로룬이에요. 방금 딴 무 드실래요? 할머니께서 함수를 정말 잘 아세요.;
+올로룬:안녕, 신입생. 난 올로룬이야. 방금 딴 무 줄까? 할머니께서 탈혼이랑 함수를 정말 잘 다루시거든.;
 changeFigure:c078/thinking.webp -left -next;
-시틀라리:할머니라고 부르지 말랬지! …흥, 특별히 내가 친히 알려 줄 테니 딴청 피우지 마. 오늘은 함수, 그리고 되부름이야.;
+시틀라리:꼬마 녀석, 할머니라고 부르지 말랬지! …흥, 내가 친히 알려 주는데 딴청 피우지 마. 오늘은 함수, 그리고 꿈이 겹쳐지는 탈혼처럼 자기를 부르는 되부름이야.;
 
 ; ===== 함수의 정의와 호출 =====
 studyBoard:int add(int x, int y) \{      /* 정의: x, y는 형식 인자 */|  return x + y\;              /* 값을 돌려주고 끝남 */|\}|void hello(void) \{           /* 돌려주는 값이 없음 */|  printf("hi\n")\;|\}|int main(void) \{|  hello()\;|  printf("%d\n", add(3, add(1, 2)))\;   /* 3은 실인자 */|  return 0\;|\} -title=함수의 모양 -kind=code -note=돌려주는 유형 함수이름(형식 인자) \{ 몸체 \};
 changeFigure:c078/sd_explain.webp -left -next;
 시틀라리:함수는 이름 붙은 일꾼이야. 부를 때 건네는 값이 실인자, 받는 쪽 변수가 형식 인자. 결과는 return으로 돌려주지.;
 changeFigure:c079/sd_explain.webp -right -next;
-올로룬:밭일도 나눠서 하면 편하잖아요. 무 뽑는 사람, 씻는 사람, 나르는 사람. 같은 코드를 여러 번 안 써도 돼요.;
+올로룬:밭일도 나눠서 하면 편하잖아. 무 뽑는 사람, 씻는 사람, 나르는 사람. 같은 코드를 여러 번 안 써도 돼.;
 시틀라리:add(3, add(1, 2))는 안쪽부터. 안쪽이 3을 돌려주고 바깥이 6을 돌려줘. return을 만나면 그 뒤는 실행하지 않아.;
 studyBoard:close;
 studyBoard:함수를 정의보다 먼저 부르려면 위에 원형을 적는다|int add(int x, int y)\;   또는   int add(int, int)\;|돌려주는 값이 없으면 void, 인자가 없으면 괄호 안에 void|C에는 함수 안에 함수를 정의하는 문법이 없다 -title=원형 선언(prototype) -kind=note -note=원형이 없으면 컴파일러가 인자의 수와 유형을 검사하지 못한다;
@@ -39,7 +39,7 @@ jumpLabel:q1_end;
 label:q1_wrong;
 studyBoard:int f(int n) \{|  if (n > 5) return n - 3\;|  return n * 2\;|\}|/* printf("%d\n", f(f(f(4))))\; */ -title=겹친 호출 -kind=code;
 changeFigure:c079/sd_basic.webp -right -next;
-올로룬:안쪽부터 하나씩 뽑으면 돼요. f(4)는 얼마일까요?;
+올로룬:안쪽부터 하나씩 뽑으면 돼. f(4)는 얼마일까?;
 label:q1_end;
 changeFigure:c078/sd_explain.webp -left -next;
 시틀라리:f(4)는 5보다 크지 않으니 8, f(8)은 8 − 3으로 5, f(5)는 5보다 크지 않아서 10이야.;
@@ -48,7 +48,7 @@ studyBoard:close;
 ; ===== 값에 의한 호출 =====
 studyBoard:void swap(int x, int y) \{|  int t = x\;|  x = y\;|  y = t\;|\}|int main(void) \{|  int x = 10, y = 20\;|  swap(x, y)\;|  printf("%d %d\n", x, y)\;|  return 0\;|\} -title=바뀌지 않는 swap -kind=code -note=출력  10 20;
 changeFigure:c079/sd_surprised.webp -right -next;
-올로룬:어라, 분명 바꿨는데 그대로예요!;
+올로룬:어라, 할머니… 분명 바꿨는데 그대로예요!;
 studyBoard:void swap(int x, int y) \{|  int t = x\;|  x = y\;|  y = t\;|\}|int main(void) \{|  int x = 10, y = 20\;|  swap(x, y)\;|  printf("%d %d\n", x, y)\;|  return 0\;|\} -title=바뀌지 않는 swap -kind=code -note=출력  10 20 -visual=pl_w05/call;
 시틀라리:C는 값을 복사해서 넘겨. 값에 의한 호출이지. swap이 바꾼 건 자기 방에 있는 복사본뿐이야.;
 changeFigure:c078/sd_basic.webp -left -next;
@@ -61,14 +61,14 @@ studyBoard:close;
 
 ; ===== 퀴즈 2 =====
 changeFigure:c079/sd_basic.webp -right -next;
-올로룬:제가 준비한 문제예요. 진딧물이 늘어나는 수를 세어 봤어요.;
+올로룬:내가 준비한 문제야. 채소밭에 진딧물이 늘어나는 수를 세어 봤어.;
 studyBoard:int grow(int n) \{|  n = n * 3\;|  return n + 1\;|\}|int main(void) \{|  int n = 2, m\;|  grow(n)\;|  m = grow(n)\;|  printf("%d %d\n", n, m)\;|  return 0\;|\} -title=복사본과 원본 -kind=code -quiz=on;
 choose:6 7:q2_wrong|6 19:q2_wrong|2 22:q2_wrong|2 7:q2_right;
 label:q2_right;
 setVar:score=score+1;
 studyBoard:int grow(int n) \{|  n = n * 3\;|  return n + 1\;|\}|int main(void) \{|  int n = 2, m\;|  grow(n)\;|  m = grow(n)\;|  printf("%d %d\n", n, m)\;|  return 0\;|\} -title=복사본과 원본 -kind=code;
 changeFigure:c079/sd_happy.webp -right -next;
-올로룬:맞았어요! 첫 번째 결과는 받는 사람이 없어서 그냥 버려졌네요.;
+올로룬:맞았어! 첫 번째 결과는 받는 사람이 없어서 그냥 버려졌네.;
 jumpLabel:q2_end;
 label:q2_wrong;
 studyBoard:int grow(int n) \{|  n = n * 3\;|  return n + 1\;|\}|int main(void) \{|  int n = 2, m\;|  grow(n)\;|  m = grow(n)\;|  printf("%d %d\n", n, m)\;|  return 0\;|\} -title=복사본과 원본 -kind=code;
@@ -81,18 +81,18 @@ studyBoard:close;
 
 ; ===== 되부름 함수 =====
 studyBoard:long fact(int n) \{|  if (n <= 1) return 1\;          /* 멈추는 조건 */|  return n * fact(n - 1)\;        /* 더 작은 문제 */|\}|/* fact(4) */ -title=팩토리얼 -kind=code -note=되부름의 두 조각: 멈추는 조건과, 더 작은 문제로 자기를 부르기;
-시틀라리:자기가 자기를 부르는 함수, 되부름이야. 재귀라고도 하지. 두 가지만 있으면 돼. 멈추는 조건, 그리고 더 작은 문제.;
+시틀라리:자기가 자기를 부르는 함수, 되부름이야. 재귀라고도 하지. 꿈속에서 또 꿈으로 내려가는 탈혼과 같아. 두 가지만 있으면 돼. 멈추는 조건, 그리고 더 작은 문제.;
 studyBoard:long fact(int n) \{|  if (n <= 1) return 1\;          /* 멈추는 조건 */|  return n * fact(n - 1)\;        /* 더 작은 문제 */|\}|/* fact(4) */ -title=팩토리얼 -kind=code -note=되부름의 두 조각: 멈추는 조건과, 더 작은 문제로 자기를 부르기 -visual=pl_w05/fact;
 changeFigure:c079/sd_thinking.webp -right -next;
-올로룬:멈추는 조건이 없으면 어떻게 되나요?;
+올로룬:할머니, 멈추는 조건이 없으면 어떻게 되나요?;
 시틀라리:끝없이 부르다가 스택이 바닥나서 죽어. 부를 때마다 인자와 지역 변수가 스택에 쌓이니까 되부름은 메모리도 많이 먹어.;
-올로룬:fact(4)를 따라가 볼게요. 4 곱하기 fact(3)인데, fact(3)을 모르니까 멈춰서 기다려요. 3도 2도 기다리고요.;
-올로룬:fact(1)이 1을 돌려주면 그때부터 풀려요. 2, 그다음 3을 곱해 6, 4를 곱해 24. 기다리던 순서와 거꾸로네요.;
+올로룬:fact(4)를 따라가 볼게. 4 곱하기 fact(3)인데, fact(3)을 모르니까 멈춰서 기다려. 3도 2도 기다리고.;
+올로룬:fact(1)이 1을 돌려주면 그때부터 풀려. 2, 그다음 3을 곱해 6, 4를 곱해 24. 기다리던 순서와 거꾸로네.;
 studyBoard:close;
 studyBoard:void f(int n) \{|  if (n == 0) return\;|  printf("%d ", n)\;     /* 내려가면서 */|  f(n - 1)\;|  printf("[%d] ", n)\;   /* 올라오면서 */|\}|/* f(3) */ -title=부르기 전과 부른 뒤 -kind=code -note=부르기 전의 일은 내려가며, 부른 뒤의 일은 올라오며 실행된다 -exam=앞과 뒤의 실행 순서;
 시틀라리:시험에서 가장 많이 물리는 대목! 되부르는 줄보다 위에 있으면 내려가면서, 아래에 있으면 돌아오면서 실행돼.;
 changeFigure:c079/sd_explain.webp -right -next;
-올로룬:무를 뽑으러 내려갔다가 올라오는 길에 다시 만나는 거네요. 만나는 순서가 거꾸로고요.;
+올로룬:무를 뽑으러 내려갔다가 올라오는 길에 다시 만나는 거네. 만나는 순서가 거꾸로고.;
 changeFigure:c078/sd_happy.webp -left -next;
 시틀라리:비유가 이상한데… 맞긴 맞아. 교재에서는 이 성질로 한 줄을 거꾸로 출력하는 함수를 만들었어.;
 시틀라리:딱 한 번만 적어 줄게. f(3)은 내려가며 3 2 1을 찍어. 0에서 바닥을 치고 돌아와.;
@@ -115,7 +115,7 @@ jumpLabel:q3_end;
 label:q3_wrong;
 studyBoard:void bin(int n) \{|  if (n >= 2) bin(n / 2)\;|  printf("%d", n % 2)\;|\}|int main(void) \{|  bin(13)\;|  return 0\;|\} -title=2진수로 바꾸기 -kind=code;
 changeFigure:c079/sd_basic.webp -right -next;
-올로룬:내려갈 때는 아무것도 안 찍어요. 올라오면서 1, 3, 6, 13 순서로 나머지를 찍어요.;
+올로룬:내려갈 때는 아무것도 안 찍어. 올라오면서 1, 3, 6, 13 순서로 나머지를 찍거든.;
 label:q3_end;
 changeFigure:c078/sd_explain.webp -left -next;
 시틀라리:1, 3, 6, 13을 2로 나눈 나머지는 1, 1, 0, 1. 그래서 1101이야. 거꾸로 나오는 나머지를 되부름이 바로 세워 줬지.;
@@ -126,7 +126,7 @@ studyBoard:int calls = 0\;|int f(int n) \{|  calls++\;|  if (n <= 1) return n\;|
 시틀라리:두 번씩 부르니까 나무 모양으로 퍼져. f(4)의 값은 3인데 부른 횟수는 9번이나 돼.;
 studyBoard:int calls = 0\;|int f(int n) \{|  calls++\;|  if (n <= 1) return n\;|  return f(n - 1) + f(n - 2)\;|\}|int main(void) \{|  int v = f(4)\;|  printf("%d %d\n", v, calls)\;|  return 0\;|\} -title=피보나치 수 -kind=code -note=같은 계산을 되풀이하므로 n이 커지면 반복문보다 훨씬 느리다 -visual=pl_w05/fib;
 changeFigure:c079/sd_thinking.webp -right -next;
-올로룬:f(2)를 두 번이나 따로 계산했네요. 아까 딴 무를 또 따러 간 셈이에요.;
+올로룬:f(2)를 두 번이나 따로 계산했네. 아까 딴 무를 또 따러 간 셈이야.;
 시틀라리:그래서 답을 적어 두고 다시 쓰거나, 반복문으로 바꾸지. 횟수를 묻는 문제가 나오면 나무를 그려.;
 studyBoard:close;
 
@@ -156,12 +156,12 @@ studyBoard:close;
 
 ; ===== 퀴즈 5 =====
 changeFigure:c079/sd_basic.webp -right -next;
-올로룬:마지막이에요. 최대공약수를 되부름으로 구하면 이렇게 짧아져요.;
+올로룬:마지막이야. 최대공약수를 되부름으로 구하면 이렇게 짧아져.;
 getUserInput:q5_ans -title=유클리드 호제법의 되부름, gcd(a, b)의 return 뒤에 올 식은? (b가 0이면 a를 돌려줌) -answer=gcd(b, a % b)|gcd(b,a%b) -right=q5_right -wrong=q5_wrong -hint=작은 수와 나머지로 문제를 줄입니다;
 label:q5_right;
 setVar:score=score+1;
 changeFigure:c079/sd_happy.webp -right -next;
-올로룬:정답이에요! 무 하나 더 드릴게요.;
+올로룬:정답이야! 잘했어, 방금 딴 무 하나 더 줄게.;
 jumpLabel:q5_end;
 label:q5_wrong;
 changeFigure:c078/sd_basic.webp -left -next;
@@ -174,8 +174,8 @@ changeFigure:c078/sd_explain.webp -left -next;
 changeFigure:c078/explain.webp -left -next;
 시틀라리:인자는 복사되어 넘어간다. 되부름에는 멈추는 조건이 있어야 한다. 되부른 뒤의 문장은 거꾸로 실행된다. 셋 다 외웠지?;
 changeFigure:c079/basic.webp -right -next;
-올로룬:퀴즈는 5문제 중에 {score}문제 맞히셨어요. 정말 잘하셨어요.;
+올로룬:퀴즈는 5문제 중에 {score}문제 맞혔네. 정말 잘했어.;
 changeFigure:c078/basic.webp -left -next;
-시틀라리:다음 시간도 여기로 와. 변수가 언제 태어나고 언제 죽는지 알려 줄 테니까. …기, 기다리는 건 절대 아니야!;
+시틀라리:다음 시간도 여기로 와. 밤의 신의 나라 지맥이 흔들리는 요즘, 변수가 언제 태어나고 언제 사라지는지 알아 두어야 하니까. …기, 기다리는 건 절대 아니야!;
 setVar:lesson_pl_w05=score -global;
 end;

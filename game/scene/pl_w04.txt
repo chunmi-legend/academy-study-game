@@ -3,13 +3,13 @@
 ; 등장인물: c080 차스카, c007 말라니
 setVar:score=0;
 changeBg:r02.webp -next;
-:바람이 세찬 절벽 위, 틀라로칸의 공중 활주로. 커다란 총에 올라탄 여인이 소리 없이 착지한다.;
+:바람이 세찬 절벽 위, 꽃깃회 틀라로칸의 공중 활주로. 커다란 총에 올라탄 여인이 소리 없이 착지한다.;
 changeFigure:c080/basic.webp -left -next;
-차스카:차스카. 중재자다. 다툼이 나면 양쪽 말을 듣고 어느 길로 갈지 정하는 게 내 일이지.;
+차스카:차스카. 꽃깃회의 분쟁 중재자다. 다툼이 나면 양쪽 말을 듣고 어느 길로 갈지 정하는 게 내 일이지. 밤의 신의 나라로 향하는 갈림길 앞에서도 판단이 흔들려선 안 돼.;
 changeFigure:c007/happy.webp -right -next;
-말라니:그래서 오늘은 갈림길 전문가를 모셨지! 그리고 되풀이는 이 몸, 파도타기 달인한테 맡겨!;
+말라니:야호! 그래서 오늘은 갈림길 전문가를 모셨지! 밤의 신의 나라에서 길을 잘못 들면 큰일이잖아? 그리고 되풀이는 나, 파도타기 달인한테 맡겨!;
 changeFigure:c080/explain.webp -left -next;
-차스카:프로그램도 같다. 조건을 보고 갈라지고, 될 때까지 되풀이하고. 흐름을 정하는 문장이 제어 구조다.;
+차스카:프로그램도 같다. 조건을 보고 갈림길을 택하고, 될 때까지 되풀이하고. 흐름을 정하는 문장이 제어 구조다.;
 
 ; ===== if와 else =====
 studyBoard:int a = -1, b = 5, z = 0\;|if (a > 0)|  if (b > 0) z = 1\;|else z = 2\;              /* 들여쓰기에 속지 말 것 */|printf("%d\n", z)\;|if (a > 0) \{|  if (b > 0) z = 1\;|\} else z = 2\;|printf("%d\n", z)\; -title=else의 짝은 누구일까 -kind=code -note=else는 가장 가까운, 아직 짝이 없는 if에 붙는다;
@@ -43,7 +43,7 @@ jumpLabel:q1_end;
 label:q1_wrong;
 studyBoard:int a = 3, b = 0, r = 1\;|if (a > 1)|  if (b) r = 10\;|  else if (a == 3) r += 4\;|  else r = 20\;|printf("%d\n", r)\; -title=짝 찾기 -kind=code;
 changeFigure:c080/sd_basic.webp -left -next;
-차스카:진정해. 위에서부터 조건 하나씩만 보면 된다.;
+차스카:진정해. 총구를 내리고 위에서부터 조건 하나씩만 보면 된다.;
 label:q1_end;
 changeFigure:c080/sd_explain.webp -left -next;
 차스카:a는 1보다 크니 안으로 들어간다. b가 0이라 거짓, 다음 조건 a == 3이 참이므로 r은 1 + 4로 5다.;
@@ -88,7 +88,7 @@ changeFigure:c007/sd_explain.webp -right -next;
 차스카:while (--i)는 줄인 값으로 판단한다. 만약 i가 0에서 시작했다면 −1, −2로 내려가 멈추지 않지. 그래서 > 0까지 써 두는 게 안전하다.;
 studyBoard:close;
 studyBoard:int c, lines = 0, chars = 0\;|while ((c = getchar()) != EOF) \{   /* 읽고, 넣고, 비교 */|  chars++\;|  if (c == '\n') lines++\;|\}|printf("%d %d\n", chars, lines)\; -title=입력을 끝까지 읽는 관용구 -kind=code -note=EOF는 −1. 그래서 c를 char가 아니라 int로 선언한다;
-차스카:대입에 괄호를 씌운 이유를 알겠나. !=가 =보다 먼저라서, 괄호가 없으면 비교 결과가 c에 들어간다.;
+차스카:대입에 괄호를 씌운 이유를 알겠지. !=가 =보다 먼저라서, 괄호가 없으면 비교 결과가 c에 들어간다.;
 말라니:그럼 A를 쳤을 때 c에는 뭐가 들어가는데?;
 차스카:A와 EOF가 다르다는 비교가 참이니 1. 65가 아니라 1이 들어간다. 무엇을 쳐도 c는 1뿐이고, 글자는 사라지지.;
 말라니:ab하고 cd를 두 줄로 치면 글자는 줄 바꿈까지 6개, 줄은 2개! 파일이 끝날 때까지 쭉 타는 거야!;
@@ -193,10 +193,10 @@ studyBoard:close;
 
 ; ===== 마무리 =====
 changeFigure:c080/explain.webp -left -next;
-차스카:else는 가까운 if에, break는 가까운 되풀이에. for는 조건이 거짓이 될 때 끝난다. 흐름은 표를 그려서 따라가라.;
+차스카:else는 가까운 if에, break는 가까운 되풀이에. for는 조건이 거짓이 될 때 끝난다. 밤의 신의 나라 갈림길처럼 흐름이 복잡할수록 표를 그려서 따라가라.;
 changeFigure:c007/happy.webp -right -next;
-말라니:퀴즈는 5문제 중에 {score}문제 맞혔어! 이번 파도도 멋졌다!;
+말라니:퀴즈는 5문제 중에 {score}문제 맞혔어! 이번 파도도 완전 멋졌지!;
 changeFigure:c080/basic.webp -left -next;
-차스카:다음은 함수다. 함정이 많은 곳이니 어르신께 배우는 게 낫겠군. …어르신이라고 부르지는 마라.;
+차스카:다음은 함수다. 연기 주인 쪽의 함정이 많은 영역이니 흑요석 할머니께 배우는 게 낫겠군. …본인 앞에서는 절대 나이나 할머니라고 부르지 마라.;
 setVar:lesson_pl_w04=score -global;
 end;

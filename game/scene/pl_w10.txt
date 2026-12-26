@@ -3,13 +3,13 @@
 ; 등장인물: c077 실로닌, c076 카치나
 setVar:score=0;
 changeBg:r02.webp -next;
-:나나치카얀의 대장간. 비트가 둥둥 울리는 가운데, 커다란 표범 귀를 쫑긋하며 장인이 소파에서 몸을 일으킨다.;
+:불꽃이 튀는 나나치카얀의 대장간. 비트가 둥둥 울리고 모루 위엔 고대 이름 「투마이니」를 새길 틀 설계도가 놓여 있다. 커다란 표범 귀를 쫑긋하며 장인이 소파에서 몸을 일으킨다.;
 changeFigure:c077/basic.webp -left -next;
-실로닌:하아… 또 일거리야? 불의 신께서 보냈다고? 뭐, 앉아. 난 실로닌. 이름을 새기고 물건을 만들지.;
+실로닌:하아… 또 일거리야? 불의 신께서 보냈다고? 마침 심연 결전에 쓸 고대 이름 「투마이니」의 틀을 단조하는 중이거든. 뭐, 앉아. 난 실로닌. 이름을 새기고 물건을 만들지.;
 changeFigure:c076/happy.webp -right -next;
-카치나:실로닌 언니! 저도 왔어요! 오늘은 구조체를 배우는 날이에요!;
+카치나:실로닌 언니! 저도 도우러 왔어요! 오늘은 여러 재료를 하나로 묶는 구조체를 배우는 날이거든요!;
 changeFigure:c077/explain.webp -left -next;
-실로닌:구조체라면 내 일이랑 똑같네. 재료가 여러 개여도 완성품은 하나. 설계도 그리고, 찍어 내고, 조립하면 끝이야.;
+실로닌:구조체라면 고대 이름 틀을 짜는 내 일이랑 똑같네. 재료가 여러 개여도 완성품은 하나야. 설계도만 정확하면 찍어 내고 조립해서 금방 끝나지.;
 
 ; ===== 구조체의 정의와 사용 =====
 studyBoard:struct student \{            /* student: 구조체 택(태그) */|  char name[20]\;|  int  kor, eng\;|  float ave\;|\}\;|int main(void) \{|  struct student s = \{"Kachina", 87, 90\}\;|  s.ave = (s.kor + s.eng) / 2.0\;|  struct student t = s\;     /* 통째로 복사됨 */|  t.kor = 0\;|  printf("%s %.1f %d\n", s.name, s.ave, s.kor)\;|  return 0\;|\} -title=서로 다른 유형을 하나로 묶기 -kind=code -note=정의는 설계도, 변수를 선언해야 메모리가 생긴다;
@@ -29,7 +29,7 @@ studyBoard:close;
 
 ; ===== 퀴즈 1 =====
 changeFigure:c077/sd_basic.webp -left -next;
-실로닌:가볍게 하나. 복사본이랑 원본, 어느 쪽을 두드린 건지 봐.;
+실로닌:가볍게 하나 두드려 볼까. 복사본이랑 원본, 어느 쪽 틀을 건드린 건지 봐.;
 studyBoard:struct item \{ int n\; int p\; \}\;|struct item f(struct item a, struct item *b) \{|  a.n += b->p\;|  b->n *= 2\;|  return a\;|\}|int main(void) \{|  struct item x = \{1, 2\}, y = \{3, 4\}, z\;|  z = f(x, &y)\;|  printf("%d %d %d\n", x.n, y.n, z.n)\;|  return 0\;|\} -title=구조체 추적 -kind=code -quiz=on;
 choose:5 6 5:q1_wrong|1 3 5:q1_wrong|1 6 5:q1_right|5 3 1:q1_wrong;
 label:q1_right;
@@ -44,7 +44,7 @@ changeFigure:c076/sd_basic.webp -right -next;
 카치나:x는 값으로 갔으니까 안 바뀌어요. 바뀐 건 y뿐이에요!;
 label:q1_end;
 changeFigure:c077/sd_explain.webp -left -next;
-실로닌:a는 x의 복사본이라 5가 되어 z로 돌아오고, x는 1 그대로. y는 주소로 갔으니 6이 되지.;
+실로닌:a는 x의 복사본이라 5가 되어 z로 돌아오고, x는 1 그대로야. y는 주소로 갔으니 6이 되지.;
 studyBoard:close;
 
 ; ===== 메모리와 정렬 =====
@@ -56,7 +56,7 @@ studyBoard:struct A \{ char c\; int i\; char d\; \}\;|struct B \{ int i\; char c
 카치나:칸을 그려 볼게요. c가 0번, 그다음 4의 배수는 4번이니까 1, 2, 3번은 빈칸. i가 4번부터 7번까지예요.;
 카치나:d가 8번이고, 전체도 4의 배수가 되어야 해서 뒤에 세 칸을 더해요. 0번부터 11번까지, 그래서 12예요!;
 changeFigure:c077/sd_happy.webp -left -next;
-실로닌:그래서 큰 부품부터 놓는 거야. 순서만 바꿔도 12가 8로 줄어. 재료 낭비는 못 참지.;
+실로닌:그래서 큰 부품부터 놓는 거야. 순서만 바꿔도 12가 8로 줄어. 대장간에서도 재료 낭비는 못 참지.;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
@@ -70,12 +70,12 @@ label:q2_right;
 setVar:score=score+1;
 studyBoard:struct S \{|  char a\;|  double b\;|  int c\;|\}\;|printf("%d\n", (int)sizeof(struct S))\; -title=빈틈 계산 -kind=code;
 changeFigure:c077/sd_happy.webp -left -next;
-실로닌:완벽해. 내 조수로 써도 되겠어.;
+실로닌:완벽해. 「투마이니」 틀 잡을 때 내 조수로 써도 되겠어.;
 jumpLabel:q2_end;
 label:q2_wrong;
 studyBoard:struct S \{|  char a\;|  double b\;|  int c\;|\}\;|printf("%d\n", (int)sizeof(struct S))\; -title=빈틈 계산 -kind=code;
 changeFigure:c076/sd_basic.webp -right -next;
-카치나:a 다음에 7칸이 비고, 끝에도 빈틈이 생겨요!;
+카치나:a 다음에 7칸이 비고, 끝에도 빈틈이 생겨요! 다시 차근차근 세어 봐요!;
 label:q2_end;
 changeFigure:c077/sd_explain.webp -left -next;
 실로닌:a가 0번, 7칸 비우고 b가 8~15번, c가 16~19번. 전체를 8의 배수로 맞추려고 끝에 4칸을 더해서 24야.;
@@ -92,8 +92,8 @@ changeFigure:c076/sd_thinking.webp -right -next;
 실로닌:작은 자리부터 앞 칸에 놓으니까 c[0]부터 44, 43, 42, 41. 글자로는 D, C, B, A. 거꾸로 선 것처럼 보이지.;
 studyBoard:close;
 studyBoard:struct flag \{ unsigned on : 1\; unsigned mode : 3\; \}\;|enum day \{ MON, TUE, WED = 5, THU \}\;|int main(void) \{|  struct flag f = \{1, 6\}\;|  f.mode += 3\;        /* 9는 3비트에 넘침 */|  printf("%d %d\n", f.on, f.mode)\;|  printf("%d %d %d\n", MON, TUE, THU)\;|  return 0\;|\} -title=비트 필드와 열거형 -kind=code -note=비트 필드: 콜론 뒤가 비트 수. 열거형: 0부터 1씩, 값을 주면 거기서부터 이어짐;
-실로닌:비트 필드는 몇 비트만 쓸지 정하는 거. 3비트면 0부터 7까지라, 9를 넣으면 8이 떨어져 나가고 1만 남아.;
-실로닌:열거형은 정수에 이름을 새기는 거야. 0부터 하나씩 늘고, 중간에 5라고 새기면 다음은 6.;
+실로닌:비트 필드는 몇 비트만 쓸지 정하는 거야. 3비트면 0부터 7까지라, 9를 넣으면 8이 떨어져 나가고 1만 남아.;
+실로닌:열거형은 정수에 이름을 새기는 거야. 고대 이름 각인처럼 0부터 하나씩 늘고, 중간에 5라고 새기면 다음은 6이 되지.;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
@@ -107,7 +107,7 @@ label:q3_right;
 setVar:score=score+1;
 studyBoard:union v \{ int n\; char s[8]\; \}\;|struct w \{ union v a\; union v b[2]\; \}\;|printf("%d ", (int)sizeof(union v))\;|printf("%d\n", (int)sizeof(struct w))\; -title=겹친 구조 -kind=code;
 changeFigure:c077/sd_happy.webp -left -next;
-실로닌:척 보면 아는구나. 편해서 좋다.;
+실로닌:척 보면 아는구나. 편해서 좋네.;
 jumpLabel:q3_end;
 label:q3_wrong;
 studyBoard:union v \{ int n\; char s[8]\; \}\;|struct w \{ union v a\; union v b[2]\; \}\;|printf("%d ", (int)sizeof(union v))\;|printf("%d\n", (int)sizeof(struct w))\; -title=겹친 구조 -kind=code;
@@ -121,7 +121,7 @@ studyBoard:close;
 ; ===== 자기 참조 구조체 =====
 studyBoard:struct node \{ int data\; struct node *next\; \}\;|int main(void) \{|  struct node c = \{5, NULL\}, b = \{8, &c\}, a = \{3, &b\}\;|  struct node *head = &a, *p\;|  int sum = 0\;|  for (p = head\; p != NULL\; p = p->next)|    sum += p->data\;|  printf("%d %d\n", sum, head->next->data)\;|  return 0\;|\} -title=다음을 가리키는 구조체 -kind=code -note=자기 자신은 못 넣지만, 자기를 가리키는 포인터는 넣을 수 있다 -exam=자기 참조 구조체의 모양;
 changeFigure:c077/sd_explain.webp -left -next;
-실로닌:부품 중 하나가 자기와 같은 종류를 가리키는 거야. 사슬처럼 이으면 연결 리스트가 되지.;
+실로닌:부품 중 하나가 자기와 같은 종류를 가리키는 거야. 고대 이름의 계보가 사슬처럼 이어지듯 연결 리스트가 되지.;
 studyBoard:struct node \{ int data\; struct node *next\; \}\;|int main(void) \{|  struct node c = \{5, NULL\}, b = \{8, &c\}, a = \{3, &b\}\;|  struct node *head = &a, *p\;|  int sum = 0\;|  for (p = head\; p != NULL\; p = p->next)|    sum += p->data\;|  printf("%d %d\n", sum, head->next->data)\;|  return 0\;|\} -title=다음을 가리키는 구조체 -kind=code -note=자기 자신은 못 넣지만, 자기를 가리키는 포인터는 넣을 수 있다 -visual=pl_w10/list;
 changeFigure:c076/sd_basic.webp -right -next;
 카치나:p = p->next로 한 칸씩 가고, NULL이면 끝! 다음 장에서 배운다는 자료구조의 시작이네요!;
@@ -133,7 +133,7 @@ studyBoard:close;
 
 ; ===== 퀴즈 4 =====
 changeFigure:c077/sd_basic.webp -left -next;
-실로닌:사슬에 고리를 하나 끼우는 작업이야. 순서를 봐.;
+실로닌:사슬에 고리를 하나 끼우는 작업이야. 망치질하듯 순서를 봐.;
 studyBoard:struct node \{ int d\; struct node *next\; \}\;|int main(void) \{|  struct node c = \{7, NULL\}, a = \{1, &c\}\;|  struct node x = \{4, NULL\}, *p\;|  x.next = a.next\;|  a.next = &x\;|  x.next->d += x.d\;|  for (p = &a\; p\; p = p->next)|    printf("%d", p->d)\;|  return 0\;|\} -title=고리 끼우기 -kind=code -quiz=on -exam=포인터를 잇는 문제의 기본;
 getUserInput:q4_ans -title=출력 결과는? -answer=1411 -right=q4_right -wrong=q4_wrong -hint=x의 다음은 c이고, c의 값에 4가 더해집니다;
 label:q4_right;
@@ -160,7 +160,7 @@ choose:구조체는 주소로만 넘길 수 있다:q5_wrong|공용체의 구성 
 label:q5_right;
 setVar:score=score+1;
 changeFigure:c076/sd_happy.webp -right -next;
-카치나:맞았어요! 저도 이제 설계도를 그릴 수 있을 것 같아요!;
+카치나:우와, 맞았어요! 저도 이제 틀 설계도를 그릴 수 있을 것 같아요!;
 jumpLabel:q5_end;
 label:q5_wrong;
 changeFigure:c077/sd_basic.webp -left -next;
@@ -171,10 +171,10 @@ changeFigure:c077/sd_explain.webp -left -next;
 
 ; ===== 마무리 =====
 changeFigure:c077/explain.webp -left -next;
-실로닌:구조체는 묶기, 화살표는 포인터로 꺼내기, 공용체는 같이 쓰기. 나중에 자바의 클래스를 볼 때 이 설계도가 다시 나올 거야.;
+실로닌:구조체는 묶기, 화살표는 포인터로 꺼내기, 공용체는 같이 쓰기. 「투마이니」의 틀도 얼추 잡혔고, 나중에 자바의 클래스를 볼 때 이 설계도가 다시 나올 거야.;
 changeFigure:c076/happy.webp -right -next;
-카치나:퀴즈는 5문제 중에 {score}문제 맞히셨어요! 다음은 C의 마지막 수업이래요!;
+카치나:퀴즈는 5문제 중에 {score}문제 맞히셨어요! 틀려도 끝까지 파고드는 모습이 정말 대단해요. 다음은 C의 마지막 수업이래요!;
 changeFigure:c077/basic.webp -left -next;
-실로닌:하암… 난 이제 잘래. 다음 건 밖에서 해. 바람 부는 데서 수의사 형씨가 기다린다더라.;
+실로닌:하암… 난 이제 잠깐 눈 좀 붙일래. 다음 건 바람 부는 틀라로칸에서 해. 전선 부상 용들을 돌보는 용 수의사가 기다린다더라.;
 setVar:lesson_pl_w10=score -global;
 end;

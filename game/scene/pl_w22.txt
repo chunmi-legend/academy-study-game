@@ -3,13 +3,13 @@
 ; 등장인물: c081 이파, c080 차스카
 setVar:score=0;
 changeBg:r02.webp -next;
-:틀라로칸의 진료소. 붕대를 감은 새끼 깃룡들이 줄지어 앉아 있고, 카쿠쿠가 그 앞을 순찰한다.;
+:틀라로칸의 진료소. 밤의 신의 나라 결전을 앞두고 심연의 잔재를 정화한 새끼 깃룡들이 붕대를 감고 줄지어 앉아 있으며, 카쿠쿠가 그 앞을 순찰한다.;
 changeFigure:c081/happy.webp -left -next;
-이파:어서 와, 형씨! 오늘은 응급 처치야. 프로그램이 달리다 넘어졌을 때 죽지 않게 살려 내는 방법!;
+이파:어이, 형씨! 어서 와! 오늘은 밤의 신의 나라 위기 대응이랑 똑같은 응급 처치 수업이야. 프로그램이 달리다 넘어졌을 때 죽지 않게 살려 내는 방법이지!;
 changeFigure:c080/basic.webp -right -next;
-차스카:문제가 생기는 것 자체는 막을 수 없다. 중요한 것은 어디서, 누가, 어떻게 책임지느냐다.;
+차스카:전선에서 예기치 못한 위기가 생기는 것 자체는 막을 수 없어. 중요한 건 어디서, 누가, 어떻게 책임지고 복구하느냐지.;
 changeFigure:c081/explain.webp -left -next;
-이파:파이썬에서 봤던 try랑 비슷해. 그런데 자바는 더 깐깐하지. 아플지도 모른다고 미리 신고까지 해야 하거든!;
+이파:파이썬에서 봤던 try랑 비슷해, 형씨. 그런데 자바는 훨씬 깐깐하지. 아플지도 모른다고 미리 신고까지 해야 하거든!;
 
 ; ===== try, catch, finally =====
 studyBoard:static void f(int[] a, int i) \{|  try \{|    System.out.print(10 / a[i] + " ")\;|    System.out.print("ok ")\;|  \} catch (ArithmeticException e) \{|    System.out.print("zero ")\;|  \} catch (RuntimeException e) \{          // 부모는 뒤에|    System.out.print("run ")\;|  \} finally \{|    System.out.print("end / ")\;|  \}|\}|// a = \{5, 0\}일 때 f(a,0) f(a,1) f(a,9) f(null,0) -title=응급 처치의 순서 -kind=code -note=맞는 catch 하나만 실행되고, finally는 언제나 실행된다 -exam=실행 순서의 기본;
@@ -17,7 +17,7 @@ changeFigure:c081/sd_explain.webp -left -next;
 이파:예외가 나면 그 줄에서 바로 catch로 뛰어! 남은 줄은 못 해. catch는 위에서부터 맞춰 보고 처음 맞는 하나만 하지.;
 studyBoard:static void f(int[] a, int i) \{|  try \{|    System.out.print(10 / a[i] + " ")\;|    System.out.print("ok ")\;|  \} catch (ArithmeticException e) \{|    System.out.print("zero ")\;|  \} catch (RuntimeException e) \{          // 부모는 뒤에|    System.out.print("run ")\;|  \} finally \{|    System.out.print("end / ")\;|  \}|\}|// a = \{5, 0\}일 때 f(a,0) f(a,1) f(a,9) f(null,0) -title=응급 처치의 순서 -kind=code -note=맞는 catch 하나만 실행되고, finally는 언제나 실행된다 -visual=pl_w22/flow;
 changeFigure:c080/sd_explain.webp -right -next;
-차스카:자식 예외를 먼저, 부모 예외를 나중에 적는다. 부모가 앞에 있으면 뒤쪽은 영영 닿지 못해 컴파일 오류가 난다.;
+차스카:자식 예외를 먼저, 부모 예외를 나중에 적어. 부모가 앞에 있으면 뒤쪽은 영영 닿지 못해 컴파일 오류가 나지.;
 이파:네 환자를 볼까? f(a,0)은 10 나누기 5로 2, 이어서 ok. f(a,1)은 0으로 나눠서 zero.;
 이파:f(a,9)는 9번 칸이 없고, f(null,0)은 배열이 없어. 둘 다 RuntimeException의 자식이라 run! 네 번 다 end고!;
 changeFigure:c081/sd_basic.webp -left -next;
@@ -39,7 +39,7 @@ jumpLabel:q1_end;
 label:q1_wrong;
 studyBoard:int s = 0\;|int[] a = \{4, 0, 2\}\;|for (int i = 0\; i < 4\; i++) \{|  try \{|    s += 1\;|    s += 8 / a[i]\;|    s += 10\;|  \} catch (ArithmeticException e) \{|    s += 100\;|  \} catch (Exception e) \{|    s += 1000\;|  \} finally \{|    s *= 2\;|  \}|\}|System.out.println(s)\; -title=예외 추적 -kind=code;
 changeFigure:c080/sd_basic.webp -right -next;
-차스카:1을 더한 것은 예외가 나기 전이다. 바퀴마다 s를 적어라.;
+차스카:1을 더한 건 예외가 나기 전이야. 바퀴마다 s를 차근차근 적어라.;
 label:q1_end;
 changeFigure:c081/sd_explain.webp -left -next;
 이파:첫 바퀴 13의 2배 26, 둘째 127의 2배 254, 셋째 254 + 1 + 4 + 10은 269라서 538, 넷째는 1539의 2배로 3078!;
@@ -48,22 +48,22 @@ studyBoard:close;
 ; ===== 예외의 가족 =====
 studyBoard:RuntimeException의 자손: 처리하지 않아도 컴파일된다 (unchecked)|  NullPointerException, ArithmeticException, ClassCastException|  ArrayIndexOutOfBoundsException, NumberFormatException|그 밖의 Exception: 처리하거나 throws로 알려야 컴파일된다 (checked)|  IOException, FileNotFoundException, ClassNotFoundException|Error: 메모리 부족처럼 프로그램이 수습하기 어려운 것 -title=예외 클래스의 종류 -kind=note -note=확인하는 예외(checked)와 확인하지 않는 예외(unchecked) -visual=pl_w22/tree -exam=처리해야 하는 예외의 구별;
 changeFigure:c080/sd_explain.webp -right -next;
-차스카:예외도 객체이고 클래스다. 그래서 부모 유형의 catch로 자식 예외를 잡을 수 있다. 다형성이 여기서도 통한다.;
-이파:런타임 예외는 대개 내가 조심했으면 안 났을 병이야. 나머지는 아무리 조심해도 걸릴 수 있으니까 미리 대비하라는 거고!;
+차스카:예외도 객체이고 클래스야. 그래서 부모 유형의 catch로 자식 예외를 잡을 수 있지. 다형성이 여기서도 통해.;
+이파:런타임 예외는 대개 내가 조심했으면 안 났을 병이야. 나머지는 아무리 조심해도 밤의 신의 나라 안개처럼 덮칠 수 있으니까 미리 대비하라는 거고!;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
 
 ; ===== 퀴즈 2 =====
 changeFigure:c080/sd_basic.webp -right -next;
-차스카:배열을 만들지 않고 썼다. 어떤 예외가 날까?;
+차스카:배열을 만들지 않고 썼어. 어떤 예외가 날까?;
 studyBoard:int[] a = null\;|a[0] = 1\; -title=무슨 예외일까 -kind=code -quiz=on;
 choose:ArrayIndexOutOfBoundsException:q2_wrong|NullPointerException:q2_right|ClassCastException:q2_wrong|IOException:q2_wrong;
 label:q2_right;
 setVar:score=score+1;
 studyBoard:int[] a = null\;|a[0] = 1\; -title=무슨 예외일까 -kind=code;
 changeFigure:c080/sd_happy.webp -right -next;
-차스카:정확하다.;
+차스카:정확하군.;
 jumpLabel:q2_end;
 label:q2_wrong;
 studyBoard:int[] a = null\;|a[0] = 1\; -title=무슨 예외일까 -kind=code;
@@ -71,7 +71,7 @@ changeFigure:c081/sd_basic.webp -left -next;
 이파:배열이 아예 없는 거야, 형씨. 번호가 틀린 게 아니라!;
 label:q2_end;
 changeFigure:c080/sd_explain.webp -right -next;
-차스카:참조가 null인데 그것이 가리키는 곳을 쓰려고 하면 NullPointerException이다. 칸이 모자란 것과는 다르다.;
+차스카:참조가 null인데 그것이 가리키는 곳을 쓰려고 하면 NullPointerException이야. 칸이 모자란 것과는 달라.;
 studyBoard:close;
 
 ; ===== 던지기와 떠넘기기 =====
@@ -79,11 +79,11 @@ studyBoard:class LowHp extends Exception \{             // 나만의 예외|  in
 changeFigure:c081/sd_explain.webp -left -next;
 이파:throw는 예외를 던지는 문장, throws는 우리 메서드는 이런 병이 날 수 있어요, 하는 안내문! 글자 하나 차이니까 조심, 형씨!;
 studyBoard:class LowHp extends Exception \{             // 나만의 예외|  int hp\;|  LowHp(int hp) \{ super("low " + hp)\; this.hp = hp\; \}|\}|class Ride \{|  void go(int hp) throws LowHp \{|    if (hp < 30) throw new LowHp(hp)\;|    System.out.print("go ")\;|  \}|  void day(int hp) throws LowHp \{|    go(hp)\; System.out.print("home ")\;|  \}|\}|// main 안에서|try \{ new Ride().day(80)\; new Ride().day(20)\; \}|catch (LowHp e) \{ System.out.println(e.getMessage())\; \} -title=throw와 throws -kind=code -note=throw는 지금 던진다, throws는 던질 수 있다고 알린다 -visual=pl_w22/prop;
-차스카:잡지 않으면 호출한 쪽으로 넘어간다. go에서 day로, day에서 main으로. 끝까지 아무도 잡지 않으면 프로그램이 끝난다.;
+차스카:잡지 않으면 호출한 쪽으로 넘어가. go에서 day로, day에서 main으로. 전선에서 보고를 올리듯 끝까지 아무도 잡지 않으면 프로그램이 끝나지.;
 이파:day(80)은 멀쩡해서 go와 home을 찍어. day(20)은 go 안에서 넘어지고, day도 home을 못 찍고 바로 main으로 실려 가지.;
 이파:그래서 화면에는 go, home, 그리고 low 20! 받아 준 사람이 main뿐이었던 거야, 형씨!;
 changeFigure:c080/sd_basic.webp -right -next;
-차스카:예외를 만들 때는 Exception을 상속한다. 이름만으로도 무슨 일이 있었는지 알 수 있게.;
+차스카:예외를 만들 때는 Exception을 상속해. 이름만으로도 무슨 일이 있었는지 알 수 있게 말이지.;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
@@ -96,7 +96,7 @@ label:q3_right;
 setVar:score=score+1;
 studyBoard:class T \{|  void a() \{|    try \{ b()\; p("1")\; \}|    catch (RuntimeException e) \{ p("2")\; \}|    p("3")\;|  \}|  void b() \{|    try \{ Integer.parseInt("x")\; p("5")\; \}|    catch (ArithmeticException e) \{ p("6")\; \}|    finally \{ p("7")\; \}|    p("8")\;|  \}|  void p(String s) \{ System.out.print(s)\; \}|\}|// main 안에서|new T().a()\; -title=전파 추적 -kind=code;
 changeFigure:c080/sd_happy.webp -right -next;
-차스카:훌륭하다. 길을 잃지 않았군.;
+차스카:훌륭해. 목표를 놓치지 않았군.;
 jumpLabel:q3_end;
 label:q3_wrong;
 studyBoard:class T \{|  void a() \{|    try \{ b()\; p("1")\; \}|    catch (RuntimeException e) \{ p("2")\; \}|    p("3")\;|  \}|  void b() \{|    try \{ Integer.parseInt("x")\; p("5")\; \}|    catch (ArithmeticException e) \{ p("6")\; \}|    finally \{ p("7")\; \}|    p("8")\;|  \}|  void p(String s) \{ System.out.print(s)\; \}|\}|// main 안에서|new T().a()\; -title=전파 추적 -kind=code;
@@ -104,15 +104,15 @@ changeFigure:c081/sd_basic.webp -left -next;
 이파:b에는 맞는 처방이 없어. 그래도 finally는 하고 a로 넘어가는 거야!;
 label:q3_end;
 changeFigure:c080/sd_explain.webp -right -next;
-차스카:parseInt에서 바로 예외가 난다. b의 catch와는 맞지 않아 finally의 7만 찍고 a로 간다. 거기서 2, 이어서 3이다.;
+차스카:parseInt에서 바로 예외가 나. b의 catch와는 맞지 않아 finally의 7만 찍고 a로 가지. 거기서 2, 이어서 3이야.;
 studyBoard:close;
 
 ; ===== finally와 return =====
 studyBoard:class R \{|  static int f() \{|    int x = 1\;|    try \{ x = 5\; return x\; \}       // 5를 정해 둠|    finally \{ x = 9\; System.out.print("fin ")\; \}|  \}|  @SuppressWarnings("finally")|  static int g() \{|    try \{ throw new RuntimeException()\; \}|    finally \{ return 7\; \}          // 예외가 사라짐!|  \}|\}|// main 안에서|System.out.println(R.f() + " " + R.g())\; -title=return보다 finally가 먼저 -kind=code -note=finally 안에서 return을 하면 앞의 값과 예외를 덮어 버린다. 쓰지 말 것;
 changeFigure:c081/sd_explain.webp -left -next;
 이파:return을 만나면 돌려줄 값 5를 먼저 적어 두고, finally를 한 다음에 나가. 그래서 x를 9로 바꿔도 이미 늦었어, 형씨!;
-차스카:영수증을 끊은 다음에 가격표를 바꾸는 것과 같다. 손님 손에 든 영수증의 숫자는 5 그대로지.;
-차스카:finally에 return을 쓰면 예외가 소리 없이 사라진다. 증거를 없애는 짓이다. 절대 쓰지 마라.;
+차스카:영수증을 끊은 다음에 가격표를 바꾸는 것과 같아. 손님 손에 든 영수증의 숫자는 5 그대로지.;
+차스카:finally에 return을 쓰면 예외가 소리 없이 사라져. 위기 보고를 덮어 버리는 짓이야. 절대 쓰지 마라.;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====
@@ -131,7 +131,7 @@ jumpLabel:q4_end;
 label:q4_wrong;
 studyBoard:class G \{|  static String s = ""\;|  static int f(int x) \{|    try \{|      if (x == 0) throw new Exception()\;|      s += "a"\;|      return x\;|    \} catch (Exception e) \{|      s += "b"\;|      return -1\;|    \} finally \{ s += "c"\; \}|  \}|\}|// main 안에서|int r = G.f(3) + G.f(0)\;|System.out.println(G.s + r)\; -title=finally 추적 -kind=code;
 changeFigure:c080/sd_basic.webp -right -next;
-차스카:finally는 두 번 모두 실행된다.;
+차스카:finally는 두 번 모두 실행돼.;
 label:q4_end;
 changeFigure:c081/sd_explain.webp -left -next;
 이파:첫 번째는 a와 c, 3을 돌려줘. 두 번째는 b와 c, −1. 그래서 acbc에 2가 붙어!;
@@ -141,14 +141,14 @@ studyBoard:close;
 
 ; ===== 퀴즈 5 =====
 changeFigure:c080/sd_basic.webp -right -next;
-차스카:마지막이다. 컴파일되지 않는 것을 골라라. 이유까지 말할 수 있어야 한다.;
+차스카:마지막이야. 컴파일되지 않는 것을 골라라. 이유까지 말할 수 있어야 해.;
 studyBoard:void f() \{                      // (가)|  int x = 1 / 0\;|\}|void g() \{                      // (나)|  throw new RuntimeException()\;|\}|void h() \{                      // (다)|  throw new Exception()\;|\}|void k() throws Exception \{     // (라)|  throw new Exception()\;|\} -title=컴파일이 안 되는 것 -kind=code -quiz=on;
 choose:(나):q5_wrong|(다):q5_right|(가):q5_wrong|(라):q5_wrong;
 label:q5_right;
 setVar:score=score+1;
 studyBoard:void f() \{                      // (가)|  int x = 1 / 0\;|\}|void g() \{                      // (나)|  throw new RuntimeException()\;|\}|void h() \{                      // (다)|  throw new Exception()\;|\}|void k() throws Exception \{     // (라)|  throw new Exception()\;|\} -title=컴파일이 안 되는 것 -kind=code;
 changeFigure:c080/sd_happy.webp -right -next;
-차스카:깔끔한 마무리다.;
+차스카:깔끔하게 해결됐군.;
 jumpLabel:q5_end;
 label:q5_wrong;
 studyBoard:void f() \{                      // (가)|  int x = 1 / 0\;|\}|void g() \{                      // (나)|  throw new RuntimeException()\;|\}|void h() \{                      // (다)|  throw new Exception()\;|\}|void k() throws Exception \{     // (라)|  throw new Exception()\;|\} -title=컴파일이 안 되는 것 -kind=code;
@@ -156,16 +156,16 @@ changeFigure:c081/sd_basic.webp -left -next;
 이파:신고해야 하는 병인데 신고도 처방도 안 한 메서드가 있어, 형씨!;
 label:q5_end;
 changeFigure:c080/sd_explain.webp -right -next;
-차스카:Exception은 확인하는 예외라 잡거나 throws로 알려야 한다. (가)와 (나)는 런타임 예외라 컴파일은 된다.;
+차스카:Exception은 확인하는 예외라 잡거나 throws로 알려야 해. (가)와 (나)는 런타임 예외라 컴파일은 되지.;
 studyBoard:close;
 
 ; ===== 마무리 =====
 changeFigure:c081/explain.webp -left -next;
-이파:자식 먼저 잡고 부모는 나중에! finally는 언제나! 던지는 건 throw, 알리는 건 throws! 이거면 응급실 걱정 끝이야, 형씨!;
+이파:자식 먼저 잡고 부모는 나중에! finally는 언제나! 던지는 건 throw, 알리는 건 throws! 이거면 밤의 신의 나라 응급 복구도 걱정 끝이야, 형씨!;
 changeFigure:c080/basic.webp -right -next;
-차스카:퀴즈는 5문제 중에 {score}문제. 수습하는 법을 아는 사람은 쉽게 무너지지 않는다.;
+차스카:퀴즈는 5문제 중에 {score}문제. 위기를 수습할 줄 아는 사람은 전선에서도 쉽게 무너지지 않아.;
 changeFigure:c081/happy.webp -left -next;
-이파:다음은 물건을 담는 도구들이야! 바다랑 과수원 친구들이 같이 준비한다더라. 카쿠쿠도 데려갈까?;
+이파:결전이 끝나고 나면 곧 승전 축제잖아? 다음은 6부족 물자랑 명단을 담는 도구들이야! 샘물 무리 가이드랑 비옥한 터전 과수원 친구가 같이 준비한다더라. 카쿠쿠도 데려갈까?;
 :「데려가, 형씨!」 카쿠쿠가 이미 짐을 싸 놓았다.;
 setVar:lesson_pl_w22=score -global;
 end;

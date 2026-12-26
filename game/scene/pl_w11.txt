@@ -3,13 +3,13 @@
 ; 등장인물: c081 이파, c080 차스카
 setVar:score=0;
 changeBg:r02.webp -next;
-:바람의 계곡 틀라로칸. 둥근 깃룡 한 마리가 데굴데굴 굴러와 발치에 멈춘다. 「형씨! 형씨!」;
+:전투의 열기가 채 가시지 않은 바람의 계곡 틀라로칸. 전선에서 다친 깃룡들을 돌보는 진료소 앞으로 둥근 깃룡 한 마리가 데굴데굴 굴러와 발치에 멈춘다. 「어이, 형씨! 형씨!」;
 changeFigure:c081/happy.webp -left -next;
-이파:어이, 형씨! 놀랐어? 얘는 내 조수 카쿠쿠야. 난 이파, 용을 고치는 수의사지. 오늘은 버그도 고쳐 줄게!;
+이파:어이, 형씨! 놀랐어? 얘는 내 조수 카쿠쿠야. 난 이파, 꽃깃회의 용 수의사지. 방금 전선에서 다친 깃룡들 처치를 막 끝냈어. 별일 아니야, 오늘은 네 C 코드 버그도 금방 고쳐 줄게, 형씨!;
 changeFigure:c080/basic.webp -right -next;
-차스카:C의 마지막 수업이다. 컴파일하기 전에 일어나는 일, 바뀌면 안 되는 값, 프로그램이 끝나도 남는 자료를 다룬다.;
+차스카:전후 보고서 정리와 함께하는 C의 마지막 수업이다. 컴파일하기 전에 일어나는 일, 바뀌면 안 되는 값, 프로그램이 끝나도 진료 기록처럼 남는 자료를 다룬다.;
 changeFigure:c081/explain.webp -left -next;
-이파:매크로는 겉은 멀쩡한데 속이 곪은 환자가 많거든. 진찰 순서대로 가 보자고, 형씨!;
+이파:매크로는 겉은 멀쩡한데 속이 곪은 환자가 많거든. 진료 차트 쓰듯 순서대로 가 보자고, 형씨!;
 
 ; ===== 매크로 =====
 studyBoard:#define PI 3.14|#define SQ(x)   x * x|#define SQR(x)  ((x) * (x))|int main(void) \{|  printf("%d %d\n", SQ(4 + 5), SQR(4 + 5))\;|  printf("%d %d\n", 100 / SQ(5), 100 / SQR(5))\;|  return 0\;|\} -title=매크로는 글자 바꾸기 -kind=code -note=매개변수마다, 그리고 전체에 괄호를 씌운다 -exam=괄호가 없을 때의 함정;
@@ -118,13 +118,14 @@ studyBoard:close;
 ; ===== 화일 입출력 =====
 studyBoard:FILE *fp = fopen("data.txt", "w")\;|if (fp == NULL) return 1\;|fprintf(fp, "78 %d 34\n", 52)\;|fclose(fp)\;|int n, sum = 0, cnt = 0\;|fp = fopen("data.txt", "r")\;|while (fscanf(fp, "%d", &n) != EOF) \{|  sum += n\;|  cnt++\;|\}|fclose(fp)\;|printf("%d %d\n", sum, cnt)\; -title=화일에 쓰고 읽기 -kind=code -note=열기에 실패하면 NULL. 다 쓰면 반드시 fclose;
 changeFigure:c081/sd_explain.webp -left -next;
-이파:화일을 열면 FILE 구조체의 주소를 받아. 그걸 진료 차트처럼 들고 다니면서 읽고 쓰는 거지!;
+이파:화일을 열면 FILE 구조체의 주소를 받아. 전선에서 다친 깃룡 진료 차트처럼 들고 다니면서 읽고 쓰는 거지, 형씨!;
 studyBoard:FILE *fp = fopen("data.txt", "w")\;|if (fp == NULL) return 1\;|fprintf(fp, "78 %d 34\n", 52)\;|fclose(fp)\;|int n, sum = 0, cnt = 0\;|fp = fopen("data.txt", "r")\;|while (fscanf(fp, "%d", &n) != EOF) \{|  sum += n\;|  cnt++\;|\}|fclose(fp)\;|printf("%d %d\n", sum, cnt)\; -title=화일에 쓰고 읽기 -kind=code -note=열기에 실패하면 NULL. 다 쓰면 반드시 fclose -visual=pl_w11/file;
-차스카:순서는 언제나 셋. 연다, 열렸는지 확인한다, 다 쓰면 닫는다. 닫지 않으면 버퍼에 남은 자료를 잃을 수 있다.;
+차스카:순서는 언제나 셋이다. 연다, 열렸는지 확인한다, 다 쓰면 닫는다. 닫지 않으면 버퍼에 남은 전후 보고 자료를 잃을 수 있어.;
 studyBoard:close;
 studyBoard:모드^뜻^화일이 없으면^화일이 있으면|"r"^읽기^NULL^처음부터 읽음|"w"^쓰기^새로 만듦^내용을 지우고 씀|"a"^덧붙이기^새로 만듦^끝에 이어 씀|"r+"^읽고 쓰기^NULL^내용을 지우지 않음|"w+"^읽고 쓰기^새로 만듦^내용을 지움 -title=화일을 여는 모드 -kind=table -note=뒤에 b를 붙이면 이진 화일(rb, wb). 이진은 fread, fwrite로 읽고 씀 -exam=모드별 차이를 한눈에;
 changeFigure:c081/sd_flustered.webp -left -next;
-이파:"w"를 조심해, 형씨! 있던 내용이 싹 날아가. 카쿠쿠가 내 진료 기록을 그렇게 날려 먹었다니까!;
+이파:"w"를 조심해, 형씨! 있던 내용이 싹 날아가. 카쿠쿠가 내 전선 진료 기록을 그렇게 날려 먹었다니까!;
+:「별일 아니야! 별일 아니야!」 카쿠쿠가 뻔뻔하게 고개를 갸웃거린다.;
 changeFigure:c080/sd_basic.webp -right -next;
 차스카:이어서 쓰려면 "a"다. 한 글자씩은 fgetc와 fputc, 한 줄씩은 fgets와 fputs를 쓴다.;
 studyBoard:close;
@@ -155,7 +156,7 @@ studyBoard:close;
 
 ; ===== 퀴즈 5 =====
 changeFigure:c080/sd_basic.webp -right -next;
-차스카:C의 마지막 문제다. 매크로와 되풀이가 섞여 있다.;
+차스카:C의 마지막 문제다. 전후 보고를 마무리할 때처럼 목표를 놓치지 마. 매크로와 되풀이가 섞여 있다.;
 studyBoard:#define ADD(a, b) a + b|#define N 3|int main(void) \{|  int i, s = 0\;|  for (i = 0\; i < N\; i++)|    s += 2 * ADD(i, 1)\;|  printf("%d\n", s)\;|  return 0\;|\} -title=마지막 추적 -kind=code -quiz=on;
 getUserInput:q5_ans -title=출력되는 값은? (숫자만) -answer=9 -right=q5_right -wrong=q5_wrong -hint=2 * i + 1로 바뀝니다;
 label:q5_right;
@@ -175,11 +176,11 @@ studyBoard:close;
 
 ; ===== 마무리 =====
 changeFigure:c081/explain.webp -left -next;
-이파:매크로에는 괄호, const는 별표의 어느 쪽인지, 화일은 열고 확인하고 닫기! 이걸로 C 과정은 퇴원이야, 형씨!;
+이파:매크로에는 괄호, const는 별표의 어느 쪽인지, 화일은 열고 확인하고 닫기! 이걸로 전선 진료 보고도, C 과정도 완주 퇴원이야, 형씨! 다들 언젠간 멋지게 착지해야지~;
 changeFigure:c080/basic.webp -right -next;
-차스카:퀴즈는 5문제 중에 {score}문제. 힘든 비행을 잘 견뎠다.;
+차스카:퀴즈는 5문제 중에 {score}문제. 심연의 폭풍 같은 C 과정을 끝까지 잘 버텼군.;
 changeFigure:c081/happy.webp -left -next;
-이파:다음은 파이썬이야! 과수원에서 만나자고. 과일이 많으니까 배는 비우고 가, 형씨!;
-:「형씨! 형씨!」 카쿠쿠가 힘차게 날개를 파닥인다.;
+이파:전쟁이 한숨 돌렸으니 다음은 파이썬이야! 전후 복구가 한창인 비옥한 터전 과수원에서 만나자고. 과일이 산더미니까 배는 비우고 가, 형씨!;
+:「형씨! 배 비우고 가! 형씨!」 카쿠쿠가 힘차게 날개를 파닥인다.;
 setVar:lesson_pl_w11=score -global;
 end;

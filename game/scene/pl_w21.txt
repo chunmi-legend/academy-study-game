@@ -3,57 +3,57 @@
 ; 등장인물: c008 키니치, c007 말라니
 setVar:score=0;
 changeBg:r02.webp -next;
-:위칠틀란의 절벽 위 오두막. 책상에는 조항이 빽빽한 계약서가 가지런히 놓여 있다.;
+:위칠틀란의 절벽 위 오두막. 여섯 영웅의 각성 이후 6부족이 합동 작전에 쓸 공통 규약서와 계약서가 책상 위에 가지런히 놓여 있다.;
 changeFigure:c008/basic.webp -left -next;
-키니치:왔군. 오늘은 계약이다. 무엇을 할지는 약속하되, 어떻게 할지는 정하지 않는다. 그게 추상화의 핵심이야.;
+키니치:왔군. 오늘은 계약과 자격에 관한 수업이야. 무엇을 할지는 약속하되, 어떻게 할지는 각자에게 맡긴다. 그게 추상화의 핵심이지.;
 changeFigure:c007/happy.webp -right -next;
-말라니:나는 가이드니까 약속 잘 지켜! 어떤 손님이든 바다까지 데려다준다! 서핑이든 수영이든 방법은 그날 파도 따라!;
-:아쥬가 계약서 위에 올라앉는다. 「계약이라면 이 몸이 전문이지! 네 몸을 넘긴다는 조항은 어디 있나?」;
+말라니:야호! 나는 샘물 무리 가이드이자 여섯 영웅 중 한 명이니까 약속은 꼭 지켜! 6부족 공통 규약도 마찬가지잖아? 어떤 손님이든 바다까지 데려다준다! 서핑이든 수영이든 방법은 그날 파도 따라!;
+:아쥬가 계약서 위에 올라앉는다. 「이 위대한 성룡 쿠훌 아쥬 님께서 계약 전문이지! 네 몸을 넘긴다는 조항은 어디 있나?」;
 changeFigure:c008/explain.webp -left -next;
-키니치:무시해라. 부모가 다 정해 놓기 어려운 것이 있다. 도형의 넓이처럼. 그럴 때 빈칸을 남긴다.;
+키니치:닥쳐, 아쥬. 무시해. 영웅의 자격처럼 큰 틀은 정해 두되, 세부 방식은 부모가 다 정하기 어려울 때가 있어. 도형의 넓이처럼 말이지. 그럴 때 빈칸을 남긴다.;
 
 ; ===== 추상 클래스 =====
 studyBoard:abstract class Shape \{|  String name\;|  // 생성자는 있음|  Shape(String name) \{ this.name = name\; \}|  abstract double area()\;        // 몸체가 없음|  void show() \{ System.out.println(name + " " + area())\; \}|\}|class Rect extends Shape \{|  double w = 3, h = 4\;|  Rect() \{ super("rect")\; \}        // 부모의 생성자|  double area() \{ return w * h\; \}        // 빈칸 채우기|\}|// main 안에서|Shape s = new Rect()\;  s.show()\;             // 참조는 됨|// new Shape("x")\;   → 컴파일 오류 -title=빈칸을 남긴 도면 -kind=code -note=추상 메서드가 하나라도 있으면 클래스도 abstract. 객체를 만들 수 없다 -exam=부모의 흐름과 자식의 빈칸;
 changeFigure:c008/sd_explain.webp -left -next;
-키니치:area는 이름만 있고 몸이 없다. 자식은 반드시 채워야 해. 안 채우면 그 자식도 추상 클래스로 남는다.;
+키니치:area는 이름만 있고 몸이 없어. 자식은 반드시 채워야 해. 안 채우면 그 자식도 추상 클래스로 남지.;
 studyBoard:abstract class Shape \{|  String name\;|  // 생성자는 있음|  Shape(String name) \{ this.name = name\; \}|  abstract double area()\;        // 몸체가 없음|  void show() \{ System.out.println(name + " " + area())\; \}|\}|class Rect extends Shape \{|  double w = 3, h = 4\;|  Rect() \{ super("rect")\; \}        // 부모의 생성자|  double area() \{ return w * h\; \}        // 빈칸 채우기|\}|// main 안에서|Shape s = new Rect()\;  s.show()\;             // 참조는 됨|// new Shape("x")\;   → 컴파일 오류 -title=빈칸을 남긴 도면 -kind=code -note=추상 메서드가 하나라도 있으면 클래스도 abstract. 객체를 만들 수 없다 -visual=pl_w21/abs;
 changeFigure:c007/sd_explain.webp -right -next;
 말라니:show 안에서 아직 없는 area를 부르네? 실제로는 자식 게 불리니까 괜찮은 거지! 동적 바인딩!;
 말라니:끝까지 타 볼까? s.show()는 부모 것! 이름 rect를 찍고 area()를 만나면, 실제 물건 Rect의 area로 가!;
 말라니:거기서 3 곱하기 4는 12.0! 그래서 「rect 12.0」이 나오는 거야. 부모는 답을 몰라도 자식이 알아서 채워!;
-키니치:그래. 큰 흐름은 부모가 정하고 빈칸만 자식이 채우는 이 방식을 템플릿 메서드 패턴이라고도 한다.;
+키니치:그래. 큰 흐름은 부모가 정하고 빈칸만 자식이 채우는 이 방식을 템플릿 메서드 패턴이라고도 해. 여섯 영웅이 각자 방식으로 같은 의식을 치르는 것과 같지.;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
 
 ; ===== 퀴즈 1 =====
 changeFigure:c008/sd_basic.webp -left -next;
-키니치:계약 조항이다. 위반이 아닌 것을 골라라.;
+키니치:계약 조항이야. 위반이 아닌 것을 골라 봐.;
 choose:추상 클래스는 생성자를 가질 수 없다:q1_wrong|추상 메서드에는 빈 중괄호를 적는다:q1_wrong|추상 클래스 유형의 참조 변수는 만들 수 없다:q1_wrong|추상 메서드가 없는 클래스도 abstract로 선언할 수 있다:q1_right;
 label:q1_right;
 setVar:score=score+1;
 changeFigure:c008/sd_happy.webp -left -next;
-키니치:정확하다. 조항을 끝까지 읽는군.;
+키니치:정확해. 조항을 끝까지 읽는군.;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c007/sd_basic.webp -right -next;
 말라니:객체는 못 만들어도 참조 변수는 되고, 생성자는 자식이 super로 불러!;
 label:q1_end;
 changeFigure:c008/sd_explain.webp -left -next;
-키니치:객체를 못 만들게 막으려고 추상 메서드 없이 abstract만 붙이기도 한다. 추상 메서드는 중괄호 없이 세미콜론으로 끝나고.;
+키니치:객체를 못 만들게 막으려고 추상 메서드 없이 abstract만 붙이기도 해. 추상 메서드는 중괄호 없이 세미콜론으로 끝나고.;
 
 ; ===== 퀴즈 2 =====
 
 ; ===== 퀴즈 2 =====
 changeFigure:c008/sd_basic.webp -left -next;
-키니치:부모의 흐름과 자식의 빈칸. 따라가라.;
+키니치:부모의 흐름과 자식의 빈칸이야. 따라가 봐.;
 studyBoard:abstract class Hunt \{|  int run(int x) \{ return hit(ready(x)) + 1\; \}|  int ready(int x) \{ return x + 2\; \}|  abstract int hit(int x)\;|\}|class Fast extends Hunt \{|  int hit(int x) \{ return x * x\; \}|\}|class Safe extends Fast \{|  int ready(int x) \{|    return super.ready(x) - 1\;|  \}|\}|// main 안에서|System.out.println(new Fast().run(1)|    + new Safe().run(1))\; -title=템플릿 추적 -kind=code -quiz=on;
 getUserInput:q2_ans -title=출력되는 값은? (숫자만) -answer=15 -right=q2_right -wrong=q2_wrong -hint=Fast는 10, Safe는 ready만 다릅니다;
 label:q2_right;
 setVar:score=score+1;
 studyBoard:abstract class Hunt \{|  int run(int x) \{ return hit(ready(x)) + 1\; \}|  int ready(int x) \{ return x + 2\; \}|  abstract int hit(int x)\;|\}|class Fast extends Hunt \{|  int hit(int x) \{ return x * x\; \}|\}|class Safe extends Fast \{|  int ready(int x) \{|    return super.ready(x) - 1\;|  \}|\}|// main 안에서|System.out.println(new Fast().run(1)|    + new Safe().run(1))\; -title=템플릿 추적 -kind=code;
 changeFigure:c008/sd_happy.webp -left -next;
-키니치:낭비 없는 사냥이다.;
+키니치:낭비 없는 사냥이군.;
 jumpLabel:q2_end;
 label:q2_wrong;
 studyBoard:abstract class Hunt \{|  int run(int x) \{ return hit(ready(x)) + 1\; \}|  int ready(int x) \{ return x + 2\; \}|  abstract int hit(int x)\;|\}|class Fast extends Hunt \{|  int hit(int x) \{ return x * x\; \}|\}|class Safe extends Fast \{|  int ready(int x) \{|    return super.ready(x) - 1\;|  \}|\}|// main 안에서|System.out.println(new Fast().run(1)|    + new Safe().run(1))\; -title=템플릿 추적 -kind=code;
@@ -61,22 +61,22 @@ changeFigure:c007/sd_basic.webp -right -next;
 말라니:run은 부모 것 하나뿐! ready랑 hit만 자기 걸로 바뀌는 거야!;
 label:q2_end;
 changeFigure:c008/sd_explain.webp -left -next;
-키니치:Fast는 3을 제곱해 9, 1을 더해 10. Safe는 ready가 2라서 4에 1을 더해 5. 모두 15다.;
+키니치:Fast는 3을 제곱해 9, 1을 더해 10. Safe는 ready가 2라서 4에 1을 더해 5. 합치면 15야.;
 studyBoard:close;
 
 ; ===== 인터페이스 =====
 studyBoard:interface Flyable \{ int MAX = 100\; void fly()\; \}|interface Swimmable \{|  void swim()\;|  default void rest() \{ System.out.print("rest ")\; \}|\}|class Animal \{ void eat() \{ System.out.print("eat ")\; \} \}|class Duck extends Animal implements Flyable, Swimmable \{|  public void fly() \{|    System.out.print("fly" + MAX + " ")\;|  \}|  public void swim() \{ System.out.print("swim ")\; \}|\}|// main 안에서|Duck d = new Duck()\;  Flyable f = d\;   // 약속의 유형|f.fly()\;  d.swim()\;  d.rest()\;  d.eat()\;|System.out.println(d instanceof Swimmable)\; -title=할 수 있다는 약속 -kind=code -note=메서드는 저절로 public abstract, 변수는 public static final(상수) -exam=인터페이스의 기본 꼴;
-키니치:인터페이스는 약속 목록이다. implements로 받아들이면 전부 채워야 하고, 채울 때는 반드시 public을 적는다.;
+키니치:인터페이스는 6부족 공통 규약 같은 약속 목록이야. implements로 받아들이면 전부 채워야 하고, 채울 때는 반드시 public을 적는다.;
 studyBoard:interface Flyable \{ int MAX = 100\; void fly()\; \}|interface Swimmable \{|  void swim()\;|  default void rest() \{ System.out.print("rest ")\; \}|\}|class Animal \{ void eat() \{ System.out.print("eat ")\; \} \}|class Duck extends Animal implements Flyable, Swimmable \{|  public void fly() \{|    System.out.print("fly" + MAX + " ")\;|  \}|  public void swim() \{ System.out.print("swim ")\; \}|\}|// main 안에서|Duck d = new Duck()\;  Flyable f = d\;   // 약속의 유형|f.fly()\;  d.swim()\;  d.rest()\;  d.eat()\;|System.out.println(d instanceof Swimmable)\; -title=할 수 있다는 약속 -kind=code -note=메서드는 저절로 public abstract, 변수는 public static final(상수) -visual=pl_w21/intf;
 changeFigure:c007/sd_explain.webp -right -next;
-말라니:부모 클래스는 하나뿐인데 인터페이스는 몇 개든 괜찮아! 하늘도 날고 바다도 헤엄치고! 완전 자유!;
-키니치:default를 붙이면 몸체를 가진 메서드도 둘 수 있다. 자바 8부터야. 약속을 추가해도 옛 클래스가 깨지지 않게 하려는 것이지.;
+말라니:부모 클래스는 하나뿐인데 인터페이스는 몇 개든 괜찮아! 하늘도 날고 바다도 헤엄치고! 완전 자유잖아!;
+키니치:default를 붙이면 몸체를 가진 메서드도 둘 수 있어. 자바 8부터야. 약속을 추가해도 옛 클래스가 깨지지 않게 하려는 거지.;
 말라니:약속이 하나 늘어난다고 왜 깨져?;
-키니치:이미 계약한 사람이 백 명인데 조항을 하나 더 넣으면, 백 명이 모두 계약 위반이 된다. 기본 행동을 붙여 두면 위반이 아니지.;
+키니치:이미 계약한 사람이 백 명인데 조항을 하나 더 넣으면, 백 명이 모두 계약 위반이 되잖아. 기본 행동을 붙여 두면 위반이 아니지.;
 studyBoard:close;
 studyBoard:^추상 클래스^인터페이스|키워드^extends^implements|몇 개까지^하나^여러 개|필드^일반 필드를 가질 수 있음^상수만(public static final)|생성자^있음^없음|메서드^추상, 일반 모두^추상, default, static|어울리는 때^비슷한 것들의 공통 부분을 모을 때(is-a)^서로 다른 것에 같은 능력을 줄 때(can-do) -title=추상 클래스와 인터페이스 -kind=table -note=둘 다 객체를 만들 수 없고, 참조 변수의 유형으로는 쓸 수 있다 -exam=개수, 필드, 생성자 비교;
 changeFigure:c008/sd_basic.webp -left -next;
-키니치:이 표에서 문제가 나온다. 개수, 필드, 생성자. 세 줄은 외워 둬라. 투자한 만큼 돌아온다.;
+키니치:이 표에서 문제가 나와. 개수, 필드, 생성자. 세 줄은 외워 둬. 투자한 만큼 대가가 돌아오니까.;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
@@ -95,35 +95,35 @@ jumpLabel:q3_end;
 label:q3_wrong;
 studyBoard:interface Guide \{|  int FEE = 10\;                       // (가)|  void lead(String s)\;                // (나)|\}|class Surf implements Guide \{|  void lead(String s) \{ \}             // (다)|  int fee() \{ return FEE + 1\; \}       // (라)|\} -title=어긴 계약 -kind=code;
 changeFigure:c008/sd_basic.webp -left -next;
-키니치:인터페이스의 메서드는 저절로 public이다. 그걸 좁히면 어떻게 되지?;
+키니치:인터페이스의 메서드는 저절로 public이야. 그걸 좁히면 어떻게 되지?;
 label:q3_end;
 changeFigure:c008/sd_explain.webp -left -next;
-키니치:약속은 public인데 (다)는 public을 안 적어 범위가 좁아졌다. 오버라이딩 규칙 위반이야. FEE는 상수지만 읽는 건 된다.;
+키니치:약속은 public인데 (다)는 public을 안 적어 범위가 좁아졌어. 오버라이딩 규칙 위반이야. FEE는 상수지만 읽는 건 돼.;
 studyBoard:close;
 
 ; ===== 인터페이스로 갈아 끼우기 =====
 studyBoard:interface Payable \{ int pay(int price)\; \}|class Mora implements Payable \{|  public int pay(int price) \{ return price\; \}|\}|class Card implements Payable \{|  public int pay(int price) \{ return price * 9 / 10\; \}|\}|class Hunter \{|  private Payable p\;|  Hunter(Payable p) \{ this.p = p\; \}      // 밖에서 끼워 줌|  int settle(int price) \{ return p.pay(price) + 5\; \}|\}|// main 안에서|System.out.println(new Hunter(new Mora()).settle(100)|           + " " + new Hunter(new Card()).settle(100))\; -title=약속에만 기대기 -kind=code -note=구체적인 클래스가 아니라 인터페이스에 기대면 바꾸기 쉽다;
-키니치:Hunter는 Payable이라는 약속만 안다. 무엇으로 내든 상관없어. 새 방법이 생겨도 Hunter는 한 줄도 고치지 않는다.;
+키니치:Hunter는 Payable이라는 약속만 알아. 무엇으로 내든 상관없어. 새 방법이 생겨도 Hunter는 한 줄도 고치지 않지.;
 말라니:값을 넣어 볼게! Mora를 끼우면 100 그대로에 5를 더해 105. Card를 끼우면 90에 5를 더해 95!;
 말라니:settle 코드는 똑같은데 답이 달라졌어! 끼운 물건이 자기 방식대로 계산하니까!;
 studyBoard:interface Payable \{ int pay(int price)\; \}|class Mora implements Payable \{|  public int pay(int price) \{ return price\; \}|\}|class Card implements Payable \{|  public int pay(int price) \{ return price * 9 / 10\; \}|\}|class Hunter \{|  private Payable p\;|  Hunter(Payable p) \{ this.p = p\; \}      // 밖에서 끼워 줌|  int settle(int price) \{ return p.pay(price) + 5\; \}|\}|// main 안에서|System.out.println(new Hunter(new Mora()).settle(100)|           + " " + new Hunter(new Card()).settle(100))\; -title=약속에만 기대기 -kind=code -note=구체적인 클래스가 아니라 인터페이스에 기대면 바꾸기 쉽다 -visual=pl_w21/plug;
 changeFigure:c007/sd_explain.webp -right -next;
 말라니:보드만 바꿔 끼우면 새 기술이 되는 거네! 사람은 그대로고!;
 changeFigure:c008/sd_basic.webp -left -next;
-키니치:이걸 전략 패턴이라고 한다. 행동을 객체로 만들어 갈아 끼우는 것. 코드에서 알아볼 수 있어야 해.;
+키니치:이걸 전략 패턴이라고 해. 행동을 객체로 만들어 갈아 끼우는 거지. 코드에서 알아볼 수 있어야 해.;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====
 
 ; ===== 퀴즈 4 =====
-키니치:갈아 끼운 뒤의 결과를 따라가라.;
+키니치:갈아 끼운 뒤의 결과를 따라가 봐.;
 studyBoard:interface Op \{ int f(int x)\; \}|class Add implements Op \{|  public int f(int x) \{ return x + 3\; \}|\}|class Mul implements Op \{|  public int f(int x) \{ return x * 2\; \}|\}|class Both implements Op \{|  Op a, b\;|  Both(Op a, Op b) \{ this.a = a\; this.b = b\; \}|  public int f(int x) \{ return b.f(a.f(x))\; \}|\}|// main 안에서|Op p = new Both(new Add(), new Mul())\;|Op q = new Both(new Mul(), p)\;|System.out.println(p.f(1) + " " + q.f(1))\; -title=갈아 끼우기 -kind=code -quiz=on;
 choose:5 8:q4_wrong|8 16:q4_wrong|8 10:q4_right|7 10:q4_wrong;
 label:q4_right;
 setVar:score=score+1;
 studyBoard:interface Op \{ int f(int x)\; \}|class Add implements Op \{|  public int f(int x) \{ return x + 3\; \}|\}|class Mul implements Op \{|  public int f(int x) \{ return x * 2\; \}|\}|class Both implements Op \{|  Op a, b\;|  Both(Op a, Op b) \{ this.a = a\; this.b = b\; \}|  public int f(int x) \{ return b.f(a.f(x))\; \}|\}|// main 안에서|Op p = new Both(new Add(), new Mul())\;|Op q = new Both(new Mul(), p)\;|System.out.println(p.f(1) + " " + q.f(1))\; -title=갈아 끼우기 -kind=code;
 changeFigure:c008/sd_happy.webp -left -next;
-키니치:완벽하다. 구조를 꿰뚫어 봤군.;
+키니치:완벽해. 구조를 꿰뚫어 봤군.;
 jumpLabel:q4_end;
 label:q4_wrong;
 studyBoard:interface Op \{ int f(int x)\; \}|class Add implements Op \{|  public int f(int x) \{ return x + 3\; \}|\}|class Mul implements Op \{|  public int f(int x) \{ return x * 2\; \}|\}|class Both implements Op \{|  Op a, b\;|  Both(Op a, Op b) \{ this.a = a\; this.b = b\; \}|  public int f(int x) \{ return b.f(a.f(x))\; \}|\}|// main 안에서|Op p = new Both(new Add(), new Mul())\;|Op q = new Both(new Mul(), p)\;|System.out.println(p.f(1) + " " + q.f(1))\; -title=갈아 끼우기 -kind=code;
@@ -131,7 +131,7 @@ changeFigure:c007/sd_basic.webp -right -next;
 말라니:a를 먼저 타고, 그 결과로 b를 타는 거야! q의 b는 p 통째로!;
 label:q4_end;
 changeFigure:c008/sd_explain.webp -left -next;
-키니치:p는 3을 더하고 2배. 1은 8이 된다. q는 먼저 2배를 해 2, 그걸 p에 넣어 5의 2배인 10이다.;
+키니치:p는 3을 더하고 2배. 1은 8이 돼. q는 먼저 2배를 해 2, 그걸 p에 넣어 5의 2배인 10이야.;
 studyBoard:close;
 
 ; ===== 퀴즈 5 =====
@@ -145,23 +145,23 @@ label:q5_right;
 setVar:score=score+1;
 studyBoard:interface S \{|  int v()\;|  default int twice() \{ return v() * 2\; \}|\}|abstract class B implements S \{|  int n\;|  B(int n) \{ this.n = n\; \}|\}|class C extends B \{|  C(int n) \{ super(n)\; \}|  public int v() \{ return n\; \}|\}|class D extends C \{|  D(int n) \{ super(n + 1)\; \}|  public int twice() \{ return v() * v()\; \}|\}|// main 안에서|S a = new C(4), b = new D(4)\;|System.out.println(a.twice() + b.twice())\; -title=마지막 추적 -kind=code;
 changeFigure:c007/sd_happy.webp -right -next;
-말라니:최고야! 파도 끝까지 완벽하게 탔어!;
+말라니:역시 최고야! 파도 끝까지 완벽하게 탔어!;
 jumpLabel:q5_end;
 label:q5_wrong;
 studyBoard:interface S \{|  int v()\;|  default int twice() \{ return v() * 2\; \}|\}|abstract class B implements S \{|  int n\;|  B(int n) \{ this.n = n\; \}|\}|class C extends B \{|  C(int n) \{ super(n)\; \}|  public int v() \{ return n\; \}|\}|class D extends C \{|  D(int n) \{ super(n + 1)\; \}|  public int twice() \{ return v() * v()\; \}|\}|// main 안에서|S a = new C(4), b = new D(4)\;|System.out.println(a.twice() + b.twice())\; -title=마지막 추적 -kind=code;
 changeFigure:c008/sd_basic.webp -left -next;
-키니치:C는 약속에 딸린 기본 방식을 쓰고, D는 직접 다시 정의했다.;
+키니치:C는 약속에 딸린 기본 방식을 쓰고, D는 직접 다시 정의했어.;
 label:q5_end;
 changeFigure:c008/sd_explain.webp -left -next;
-키니치:C는 4의 2배로 8, D는 5의 제곱으로 25. 합은 33. 추상 클래스 B는 약속을 채우지 않고 자식에게 미뤘지.;
+키니치:C는 4의 2배로 8, D는 5의 제곱으로 25. 합은 33이야. 추상 클래스 B는 약속을 채우지 않고 자식에게 미뤘지.;
 studyBoard:close;
 
 ; ===== 마무리 =====
 changeFigure:c008/explain.webp -left -next;
-키니치:공통 부분을 모으려면 추상 클래스, 능력을 약속하려면 인터페이스. 구체적인 것보다 약속에 기대라. 그게 싸게 먹힌다.;
+키니치:공통 자격과 틀을 세우려면 추상 클래스, 6부족 공통 규약처럼 능력을 약속하려면 인터페이스. 구체적인 것보다 약속에 기대는 편이 훨씬 싸게 먹혀.;
 changeFigure:c007/happy.webp -right -next;
-말라니:퀴즈는 5문제 중에 {score}문제! 오늘 파도도 정말 즐거웠어!;
+말라니:퀴즈는 5문제 중에 {score}문제! 걱정 마, 흐름만 타면 완전 쉽잖아! 오늘 파도도 정말 즐거웠어!;
 changeFigure:c008/basic.webp -left -next;
-키니치:다음은 예외 처리다. 약속이 깨졌을 때 어떻게 수습하는지. 바람의 계곡으로 가라.;
+키니치:다음은 예외 처리야. 밤의 신의 나라 전선에서 위기가 터졌을 때 어떻게 수습하는지, 꽃깃회의 용 수의사와 중재자가 기다리고 있어. 효율적으로 끝내고 가.;
 setVar:lesson_pl_w21=score -global;
 end;

@@ -3,11 +3,11 @@
 ; 등장인물: c078 시틀라리, c079 올로룬
 setVar:score=0;
 changeBg:r02.webp -next;
-:믹틀란의 안개 속. 채소밭 한가운데서 두 사람이 무 크기를 두고 티격태격하고 있다.;
+:믹틀란의 푸른 안개 속. 흐르는 색의 벽화가 빛나는 언덕 아래 채소밭 한가운데서, 200년을 산 대샤먼과 청년이 무 크기를 두고 티격태격하고 있다.;
 changeFigure:c079/basic.webp -right -next;
-올로룬:어서 오세요. 할머니께서 상속을 가르쳐 주신대요. 저도 할머니께 많은 걸 물려받았거든요.;
+올로룬:어, 왔구나. 방금 딴 무 줄까? 오늘 할머니가 상속을 가르쳐 주신대. 200년 넘게 이어 온 연기 주인의 색과 기억처럼, 나도 할머니한테 많은 걸 물려받았거든.;
 changeFigure:c078/flustered.webp -left -next;
-시틀라리:할머니라고 부르지 말랬잖아! 흠, 흠. 상속은 재산 얘기가 아니야. 도면을 물려받는 거지.;
+시틀라리:이 녀석, 남 앞에서 흑요석 할머니라고 부르지 말랬잖아! 크흠… 뭐, 흐르는 색의 기억을 다음 세대에 잇는 건 내 전문이긴 하지만. 흥, 내가 친히 알려 주는데 딴청 피우지 마! 상속은 재산 얘기가 아니라 도면을 물려받는 거야.;
 changeFigure:c078/explain.webp -left -next;
 시틀라리:비슷한 클래스를 여러 개 쓰다 보면 똑같은 코드가 자꾸 나와. 그걸 위로 모으는 게 상속이야.;
 
@@ -17,7 +17,7 @@ changeFigure:c078/sd_explain.webp -left -next;
 시틀라리:extends 하나로 부모의 필드와 메서드를 다 가져. 자식은 자기 것만 더 적으면 돼.;
 studyBoard:class Plant \{|  String name = "plant"\;|  int age = 0\;|  void grow() \{ age++\; \}|\}|class Radish extends Plant \{|  int size = 1\;|  void pull() \{ grow()\; size += age\; \}|\}|// main 안에서|Radish r = new Radish()\;|r.grow()\;  r.grow()\;  r.pull()\;|System.out.println(r.name + " " + r.age + " " + r.size)\; -title=물려받고 더하기 -kind=code -note=class 자식 extends 부모. 부모는 하나만(단일 상속) -visual=pl_w19/tree;
 changeFigure:c079/sd_explain.webp -right -next;
-올로룬:무는 식물이다, 라고 말할 수 있어요. 이렇게 무엇은 무엇이다가 성립할 때 상속을 쓰면 좋대요.;
+올로룬:무는 식물이다, 라고 말할 수 있잖아. 이렇게 무엇은 무엇이다가 성립할 때 상속을 쓰면 좋대.;
 changeFigure:c078/sd_basic.webp -left -next;
 시틀라리:자바는 부모를 하나만 둘 수 있어. 부모를 안 적으면 Object가 부모고. private은 물려받아도 바로 못 만져.;
 studyBoard:close;
@@ -39,26 +39,26 @@ changeFigure:c078/sd_happy.webp -left -next;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c079/sd_basic.webp -right -next;
-올로룬:무엇은 무엇이다, 하고 읽어 보세요. 엔진은 자동차다… 이상하지요?;
+올로룬:무엇은 무엇이다, 하고 읽어 봐. 엔진은 자동차다… 이상하지 않아?;
 label:q1_end;
 changeFigure:c078/sd_explain.webp -left -next;
 시틀라리:삼각형은 도형이다. 이것만 뜻이 통해. 나머지는 가지고 있는 관계니까 필드로 넣어야지.;
 
 ; ===== 생성자가 불리는 순서 =====
 studyBoard:class A \{ A() \{ System.out.print("A ")\; \} \}|class B extends A \{|  B() \{ this(1)\; System.out.print("B ")\; \}|  B(int x) \{ System.out.print("b" + x + " ")\; \}|\}|class C extends B \{|  C() \{ System.out.print("C ")\; \}      // super()\; 가 숨음|  C(int x) \{ super(x)\; System.out.print("c ")\; \}|\}|// main 안에서|new C()\;|System.out.print("/ ")\;|new C(5)\; -title=조상부터 태어난다 -kind=code -note=자식 생성자의 첫 줄에 super()가 숨어 있다 -exam=숨은 super()까지 추적;
-시틀라리:자식의 생성자는 무조건 부모의 생성자부터 불러. 안 적으면 컴파일러가 super()를 몰래 넣어 줘.;
+시틀라리:자식의 생성자는 무조건 부모의 생성자부터 불러. 세월의 기억이 조상에서 후손으로 흐르듯 말이지. 안 적으면 컴파일러가 super()를 몰래 넣어 줘.;
 studyBoard:class A \{ A() \{ System.out.print("A ")\; \} \}|class B extends A \{|  B() \{ this(1)\; System.out.print("B ")\; \}|  B(int x) \{ System.out.print("b" + x + " ")\; \}|\}|class C extends B \{|  C() \{ System.out.print("C ")\; \}      // super()\; 가 숨음|  C(int x) \{ super(x)\; System.out.print("c ")\; \}|\}|// main 안에서|new C()\;|System.out.print("/ ")\;|new C(5)\; -title=조상부터 태어난다 -kind=code -note=자식 생성자의 첫 줄에 super()가 숨어 있다 -visual=pl_w19/ctor;
 changeFigure:c079/sd_thinking.webp -right -next;
-올로룬:B()에는 this(1)이 있으니까 super()가 거기에는 안 들어가고, B(int) 쪽에 숨어 있는 거네요?;
+올로룬:할머니, 그러면 B()에는 this(1)이 있으니까 super()가 거기에는 안 들어가고, B(int) 쪽에 숨어 있는 거네요?;
 changeFigure:c078/sd_happy.webp -left -next;
-시틀라리:제법인데? 맞아. this(...)와 super(...)는 둘 다 첫 줄이어야 해서 같이 쓸 수 없어. 그래서 A는 한 번만 태어나.;
-올로룬:길을 따라가 볼게요. C()가 B()를 부르고, B()가 this(1)로 B(int)를, 거기서 A()를 불러요. 여기까지는 내려가기만 해요.;
-올로룬:맨 밑에서 A를 찍고 돌아오면서 b1, B, C 순서예요. new C(5)는 B(int)로 바로 가니까 A, b5, c고요.;
+시틀라리:제법이잖아, 꼬마? 맞아. this(...)와 super(...)는 둘 다 첫 줄이어야 해서 같이 쓸 수 없어. 그래서 A는 한 번만 태어나.;
+올로룬:같이 길을 따라가 보자. C()가 B()를 부르고, B()가 this(1)로 B(int)를, 거기서 A()를 불러. 여기까지는 내려가기만 해.;
+올로룬:맨 밑에서 A를 찍고 돌아오면서 b1, B, C 순서야. new C(5)는 B(int)로 바로 가니까 A, b5, c가 되고.;
 studyBoard:close;
 studyBoard:class P \{|  int v\;|  P(int v) \{ this.v = v\; \}       // 기본 생성자가 안 생김|\}|class Q extends P \{|  Q() \{ \}                        // super()\; → P()가 없다!|\} -title=숨은 super()가 일으키는 오류 -kind=code -note=부모에 매개변수 없는 생성자가 없으면 super(...)를 직접 적는다;
 changeFigure:c078/sd_basic.webp -left -next;
 시틀라리:새카만 함정이야. 부모가 P(int)만 갖고 있으니 숨은 super()가 갈 곳이 없어. Q의 생성자 첫 줄에 super(3)처럼 적어야 해.;
-올로룬:아무것도 안 적었는데 오류라니 억울하겠어요.;
+올로룬:할머니, 아무것도 안 적었는데 오류라니 좀 억울하겠네요.;
 시틀라리:적지 않으면 「재료 없이 부모부터 만들어 줘」라는 주문이 들어가거든. 그런데 부모는 숫자 하나를 꼭 받아야 한대. 그러니 막히지.;
 studyBoard:close;
 
@@ -72,12 +72,12 @@ label:q2_right;
 setVar:score=score+1;
 studyBoard:class A \{|  A() \{ System.out.print(1)\; \}|  A(int x) \{ this()\; System.out.print(x)\; \}|\}|class B extends A \{|  B() \{ super(2)\; System.out.print(3)\; \}|  B(int x) \{ System.out.print(x)\; \}|\}|// main 안에서|new B(4)\;|new B()\; -title=생성 순서 -kind=code;
 changeFigure:c078/sd_happy.webp -left -next;
-시틀라리:와, 와아… 아니, 뭐, 당연히 맞혀야지!;
+시틀라리:와, 와아… 아니, 뭐, 이 정도면 합격이야! 당연히 맞혀야지!;
 jumpLabel:q2_end;
 label:q2_wrong;
 studyBoard:class A \{|  A() \{ System.out.print(1)\; \}|  A(int x) \{ this()\; System.out.print(x)\; \}|\}|class B extends A \{|  B() \{ super(2)\; System.out.print(3)\; \}|  B(int x) \{ System.out.print(x)\; \}|\}|// main 안에서|new B(4)\;|new B()\; -title=생성 순서 -kind=code;
 changeFigure:c079/sd_basic.webp -right -next;
-올로룬:new B(4)는 A()가 먼저라 1, 4예요. new B()는 A(2)로 가서 거기서 다시 A()로 가요.;
+올로룬:new B(4)는 A()가 먼저라 1, 4야. new B()는 A(2)로 가서 거기서 다시 A()로 가.;
 label:q2_end;
 changeFigure:c078/sd_explain.webp -left -next;
 시틀라리:앞은 1과 4. 뒤는 A(int)가 this()로 1을 찍고 2, 돌아와서 3. 이어 붙여 14123이야.;
@@ -88,10 +88,10 @@ studyBoard:class Parent \{|  int x = 1\;|  int get() \{ return x\; \}|\}|class C
 시틀라리:super.이름은 부모 쪽 것을 콕 집어 부르는 말. Parent의 get은 Parent에 적힌 x를 보니까 1을 돌려줘.;
 studyBoard:class Parent \{|  int x = 1\;|  int get() \{ return x\; \}|\}|class Child extends Parent \{|  int x = 2, y = 3\;|  int get() \{ return super.get() * 10 + x\; \}|  int sum() \{ return x + super.x + y\; \}|\}|// main 안에서|Child c = new Child()\;|System.out.println(c.get() + " " + c.sum() + " " + c.x)\;|System.out.println(((Parent) c).x)\; -title=같은 이름의 필드와 메서드 -kind=code -note=필드는 가려지고(숨김), 메서드는 다시 정의된다(오버라이딩) -visual=pl_w19/mem;
 changeFigure:c079/sd_explain.webp -right -next;
-올로룬:객체 안에 x가 두 개 들어 있군요. 어느 x가 보이는지는 코드가 적힌 클래스에 따라 달라지고요.;
+올로룬:객체 안에 x가 두 개 들어 있네. 어느 x가 보이는지는 코드가 적힌 클래스에 따라 달라지고.;
 changeFigure:c078/sd_basic.webp -left -next;
 시틀라리:필드는 참조의 유형을 따라간다! 이건 다음 시간의 메서드와 정반대니까, 별표 세 개 쳐 둬.;
-올로룬:큰 화분 속에 작은 화분이 있고, 둘 다 x라는 이름표가 달린 것 같네요. 안쪽 부모 화분은 1, 바깥 자식 화분은 2고요.;
+올로룬:큰 화분 속에 작은 화분이 있고, 둘 다 x라는 이름표가 달린 것 같아. 안쪽 부모 화분은 1, 바깥 자식 화분은 2고.;
 시틀라리:그래. Child로 부르면 바깥 이름표가, Parent로 부르면 안쪽 이름표가 보이는 거야. 화분은 그대로고.;
 studyBoard:close;
 
@@ -99,14 +99,14 @@ studyBoard:close;
 
 ; ===== 퀴즈 3 =====
 changeFigure:c079/sd_basic.webp -right -next;
-올로룬:두 개의 x가 나오는 문제예요. 어디에 적힌 코드인지 보세요.;
+올로룬:두 개의 n이 나오는 문제야. 어디에 적힌 코드인지 천천히 봐.;
 studyBoard:class P \{|  int n = 5\;|  void up() \{ n += 1\; \}|\}|class S extends P \{|  int n = 50\;|  void up2() \{ up()\; n += 10\; super.n *= 2\; \}|\}|// main 안에서|S s = new S()\;|s.up2()\;|s.up()\;|P p = s\;|System.out.println(s.n + " " + p.n)\; -title=가려진 필드 -kind=code -quiz=on;
 choose:61 12:q3_wrong|60 60:q3_wrong|60 13:q3_right|62 13:q3_wrong;
 label:q3_right;
 setVar:score=score+1;
 studyBoard:class P \{|  int n = 5\;|  void up() \{ n += 1\; \}|\}|class S extends P \{|  int n = 50\;|  void up2() \{ up()\; n += 10\; super.n *= 2\; \}|\}|// main 안에서|S s = new S()\;|s.up2()\;|s.up()\;|P p = s\;|System.out.println(s.n + " " + p.n)\; -title=가려진 필드 -kind=code;
 changeFigure:c079/sd_happy.webp -right -next;
-올로룬:맞아요. 두 개의 n을 따로 적으셨네요.;
+올로룬:맞아. 두 개의 n을 따로 잘 적었네.;
 jumpLabel:q3_end;
 label:q3_wrong;
 studyBoard:class P \{|  int n = 5\;|  void up() \{ n += 1\; \}|\}|class S extends P \{|  int n = 50\;|  void up2() \{ up()\; n += 10\; super.n *= 2\; \}|\}|// main 안에서|S s = new S()\;|s.up2()\;|s.up()\;|P p = s\;|System.out.println(s.n + " " + p.n)\; -title=가려진 필드 -kind=code;
@@ -121,7 +121,7 @@ studyBoard:close;
 studyBoard:class Crop \{|  protected int n\;        // 자식에게는 열어 둠|  Crop(int n) \{ this.n = n\; \}|  public String toString() \{ return "Crop" + n\; \}|\}|class Corn extends Crop \{|  Corn(int n) \{ super(n * 2)\; \}|  void eat() \{ n--\; \}        // 부모의 필드를 바로 씀|\}|// main 안에서|Corn c = new Corn(3)\;|c.eat()\;|System.out.println(c + "!")\;          // c.toString()|System.out.println(c instanceof Object)\; -title=모두의 조상 Object -kind=code -note=모든 클래스가 toString, equals, hashCode를 물려받는다;
 시틀라리:객체를 출력하거나 문자열에 더하면 toString이 불려. 다시 정의하지 않으면 이름과 이상한 번호만 나와.;
 changeFigure:c079/sd_explain.webp -right -next;
-올로룬:파이썬의 __str__과 같은 자리군요. equals와 hashCode도 이렇게 다시 정의할 수 있대요.;
+올로룬:파이썬의 __str__과 같은 자리구나. equals와 hashCode도 이렇게 다시 정의할 수 있대.;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====
@@ -140,7 +140,7 @@ jumpLabel:q4_end;
 label:q4_wrong;
 studyBoard:class A \{|  int a = 3\;|  A() \{ a *= 2\; \}|\}|class B extends A \{|  int b = a + 1\;|  B() \{ b += a\; a = 0\; \}|\}|// main 안에서|B o = new B()\;|System.out.println(o.a + " " + o.b)\; -title=초기화의 순서 -kind=code;
 changeFigure:c079/sd_basic.webp -right -next;
-올로룬:부모가 다 끝난 다음에 자식의 필드가 초기화되고, 그다음 자식의 생성자 몸체예요.;
+올로룬:부모가 다 끝난 다음에 자식의 필드가 초기화되고, 그다음 자식의 생성자 몸체야.;
 label:q4_end;
 changeFigure:c078/sd_explain.webp -left -next;
 시틀라리:a가 3에서 6. 그다음 b는 6 + 1로 7. 생성자 몸체에서 7 + 6으로 13, a는 0. 부모, 필드, 몸체 순서야.;
@@ -150,14 +150,14 @@ studyBoard:close;
 
 ; ===== 퀴즈 5 =====
 changeFigure:c079/sd_basic.webp -right -next;
-올로룬:마지막이에요. 빈칸에 들어갈 한 줄을 적어 주세요.;
+올로룬:마지막 문제야. 빈칸에 들어갈 한 줄을 적어 봐.;
 studyBoard:class Field \{|  int w\;|  Field(int w) \{ this.w = w\; \}|\}|class Farm extends Field \{|  int h\;|  Farm(int w, int h) \{|    /* 빈칸 */|    this.h = h\;|  \}|\} -title=빈칸 채우기 -kind=code -quiz=on;
 getUserInput:q5_ans -title=부모의 필드 w를 부모의 생성자로 초기화하는 문장은? -answer=super(w) -right=q5_right -wrong=q5_wrong -hint=부모의 생성자를 부르는 말로 시작합니다;
 label:q5_right;
 setVar:score=score+1;
 studyBoard:class Field \{|  int w\;|  Field(int w) \{ this.w = w\; \}|\}|class Farm extends Field \{|  int h\;|  Farm(int w, int h) \{|    /* 빈칸 */|    this.h = h\;|  \}|\} -title=빈칸 채우기 -kind=code;
 changeFigure:c079/sd_happy.webp -right -next;
-올로룬:정답이에요. 오늘 수확은 풍년이네요.;
+올로룬:정답이야. 오늘 수확은 풍년이네.;
 jumpLabel:q5_end;
 label:q5_wrong;
 studyBoard:class Field \{|  int w\;|  Field(int w) \{ this.w = w\; \}|\}|class Farm extends Field \{|  int h\;|  Farm(int w, int h) \{|    /* 빈칸 */|    this.h = h\;|  \}|\} -title=빈칸 채우기 -kind=code;
@@ -170,10 +170,10 @@ studyBoard:close;
 
 ; ===== 마무리 =====
 changeFigure:c078/explain.webp -left -next;
-시틀라리:무엇은 무엇이다일 때 상속. 생성자는 조상부터. 필드는 참조의 유형을 따라간다. 이 셋이 오늘의 전부야.;
+시틀라리:무엇은 무엇이다일 때 상속. 생성자는 조상부터. 필드는 참조의 유형을 따라간다. 200년 세월이 흘러도 잊지 마, 이 셋이 오늘의 전부야.;
 changeFigure:c079/basic.webp -right -next;
-올로룬:퀴즈는 5문제 중에 {score}문제 맞히셨어요. 그리고 할머니, 아까 신입생님이 맞힐 때 웃으셨어요.;
+올로룬:퀴즈는 5문제 중에 {score}문제 맞혔어. …아, 할머니, 아까 이 친구가 맞힐 때 몰래 웃으셨죠?;
 changeFigure:c078/flustered.webp -left -next;
-시틀라리:아, 안 웃었거든?! …다음은 다형성이야. 자바에서 가장 중요한 고개니까, 불의 신한테 직접 배우고 와!;
+시틀라리:누, 누가 웃었대?! 방금 건 그냥 라노벨 장면이 떠올라서… 아니, 아무것도 아니야! …다음은 다형성이야. 자바에서 가장 중요한 고개니까, 성화 경기장에서 불의 신한테 직접 배우고 와!;
 setVar:lesson_pl_w19=score -global;
 end;

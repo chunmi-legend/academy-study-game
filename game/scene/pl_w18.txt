@@ -3,24 +3,24 @@
 ; 등장인물: c080 차스카, c077 실로닌
 setVar:score=0;
 changeBg:r02.webp -next;
-:꽃깃회의 높은 절벽. 바람이 거센 둥지 앞에서 붉은 머리의 총잡이가 울타리를 손본다.;
+:꽃깃회의 높은 절벽. 깃룡들이 바람을 타고 맴도는 둥지 앞에서 붉은 머리의 중재자가 경계 울타리를 손본다.;
 changeFigure:c080/basic.webp -left -next;
-차스카:왔군. 오늘은 지키는 일이다. 누가 무엇에 손댈 수 있는지 정하지 않으면 분쟁이 생긴다.;
+차스카:왔군. 꽃깃회에서는 인간과 깃룡이 함께 살아가기 위해 넘지 말아야 할 선을 지켜. 코드도 마찬가지야. 누가 무엇에 손댈 수 있는지 정하지 않으면 분쟁이 생기지.;
 changeFigure:c077/basic.webp -right -next;
-실로닌:하아, 여기까지 올라오게 하다니… 뭐, 자물쇠는 내가 달아 줄게. 도면에 접근 권한을 적는 거야.;
+실로닌:하아… 이 높은 절벽까지 날 불러내다니. 뭐, 설계도만 정확하면 금방이지. 둥지 울타리에 자물쇠를 다는 셈 치고, 도면에 접근 권한을 적는 거야.;
 changeFigure:c080/explain.webp -left -next;
-차스카:부품을 감추고 정해진 문으로만 드나들게 한다. 그것을 캡슐화라고 한다.;
+차스카:속의 부품은 감추고, 정해진 문으로만 드나들게 해. 그것을 캡슐화라고 한다.;
 
 ; ===== 캡슐화와 접근 제어 =====
 studyBoard:class Dragon \{|  private int hp = 100\;              // 밖에서 못 만짐|  int getHp() \{ return hp\; \}         // 읽는 문|  void hit(int d) \{                  // 바꾸는 문|    if (d < 0) return\;               // 이상한 값은 거름|    hp = Math.max(0, hp - d)\;|  \}|\}|// main 안에서|Dragon d = new Dragon()\;|d.hit(-50)\;  d.hit(30)\;  d.hit(90)\;|System.out.println(d.getHp())\; -title=필드는 감추고 메서드로만 -kind=code -note=자료와 메서드를 묶고, 속은 감춘다(정보 은닉);
 changeFigure:c080/sd_explain.webp -left -next;
-차스카:hp를 누구나 바꿀 수 있다면 음수도 들어간다. 문을 하나로 줄이면 그 문만 지키면 된다.;
+차스카:hp를 누구나 바꿀 수 있다면 음수도 들어가. 문을 하나로 줄이면 그 문만 지키면 돼.;
 studyBoard:class Dragon \{|  private int hp = 100\;              // 밖에서 못 만짐|  int getHp() \{ return hp\; \}         // 읽는 문|  void hit(int d) \{                  // 바꾸는 문|    if (d < 0) return\;               // 이상한 값은 거름|    hp = Math.max(0, hp - d)\;|  \}|\}|// main 안에서|Dragon d = new Dragon()\;|d.hit(-50)\;  d.hit(30)\;  d.hit(90)\;|System.out.println(d.getHp())\; -title=필드는 감추고 메서드로만 -kind=code -note=자료와 메서드를 묶고, 속은 감춘다(정보 은닉) -visual=pl_w18/enc;
 changeFigure:c077/sd_explain.webp -right -next;
 실로닌:속을 바꿔도 문만 그대로면 쓰는 쪽은 안 고쳐도 돼. 나중에 뜯어고치기 편하다는 거, 이게 진짜 장점이야.;
 studyBoard:close;
 studyBoard:^같은 클래스^같은 패키지^다른 패키지의 자식^어디서나|private^○^×^×^×|(생략, default)^○^○^×^×|protected^○^○^○^×|public^○^○^○^○ -title=접근 제어자 -kind=table -note=좁은 순서: private < (생략) < protected < public -exam=그대로 묻기 좋은 표;
-차스카:넷이다. 아무것도 안 적으면 같은 패키지까지. protected는 거기에 자식 클래스를 더한다.;
+차스카:넷이야. 아무것도 안 적으면 같은 패키지까지. protected는 거기에 자식 클래스를 더해.;
 실로닌:집으로 치면 쉬워. private은 내 방, 생략은 같은 집 식구까지. protected는 거기에 따로 나가 사는 자식까지.;
 실로닌:public은 길 가는 아무나. 하나씩 범위가 넓어질 뿐이야. 순서만 잡으면 표는 저절로 나와.;
 changeFigure:c077/sd_basic.webp -right -next;
@@ -31,43 +31,43 @@ studyBoard:close;
 
 ; ===== 퀴즈 1 =====
 changeFigure:c080/sd_basic.webp -left -next;
-차스카:문은 하나씩만 열어라.;
+차스카:문은 하나씩만 열어. 목표를 놓치지 마.;
 choose:같은 패키지에서는 못 쓰고 자식 클래스에서만 쓰게 하는 것은 protected이다:q1_wrong|private 필드는 자식 클래스에서 바로 쓸 수 있다:q1_wrong|접근 제어자를 생략하면 같은 패키지 안에서만 쓸 수 있다:q1_right|public 메서드에서는 private 필드를 쓸 수 없다:q1_wrong;
 label:q1_right;
 setVar:score=score+1;
 changeFigure:c080/sd_happy.webp -left -next;
-차스카:정확히 겨눴군.;
+차스카:정확히 겨눴군. 깔끔하게 해결됐어.;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c077/sd_basic.webp -right -next;
 실로닌:표를 다시 봐. protected는 같은 패키지도 포함이야.;
 label:q1_end;
 changeFigure:c080/sd_explain.webp -left -next;
-차스카:private은 상속되더라도 자식이 바로 손댈 수 없다. 같은 클래스의 메서드라면 public이어도 private 필드를 쓸 수 있고.;
+차스카:private은 상속되더라도 자식이 바로 손댈 수 없어. 같은 클래스의 메서드라면 public이어도 private 필드를 쓸 수 있고.;
 
 ; ===== static =====
 studyBoard:class Rider \{|  static int count = 0\;            // 모두가 함께|  int id\;                          // 객체마다|  final int MAX = 10\;              // 바꿀 수 없음|  Rider() \{ id = ++count\; \}|  static int next() \{ return count + 1\; \}|\}|// main 안에서|Rider a = new Rider(), b = new Rider(), c = new Rider()\;|System.out.println(a.id + " " + c.id + " " + Rider.count)\;|System.out.println(Rider.next() + " " + a.next())\; -title=클래스에 하나뿐인 것 -kind=code -note=static 메서드에는 this가 없어 인스턴스 필드를 바로 쓸 수 없다 -exam=static과 인스턴스의 구별;
-차스카:static이 붙으면 객체가 아니라 클래스의 것이다. 객체를 만들지 않아도 클래스 이름으로 쓴다.;
+차스카:static이 붙으면 객체가 아니라 클래스의 것이야. 깃룡 무리 전체가 공유하는 하늘의 규율처럼, 객체를 만들지 않아도 클래스 이름으로 쓰지.;
 studyBoard:class Rider \{|  static int count = 0\;            // 모두가 함께|  int id\;                          // 객체마다|  final int MAX = 10\;              // 바꿀 수 없음|  Rider() \{ id = ++count\; \}|  static int next() \{ return count + 1\; \}|\}|// main 안에서|Rider a = new Rider(), b = new Rider(), c = new Rider()\;|System.out.println(a.id + " " + c.id + " " + Rider.count)\;|System.out.println(Rider.next() + " " + a.next())\; -title=클래스에 하나뿐인 것 -kind=code -note=static 메서드에는 this가 없어 인스턴스 필드를 바로 쓸 수 없다 -visual=pl_w18/stat;
 changeFigure:c077/sd_explain.webp -right -next;
 실로닌:main이 static인 것도 그래서야. 프로그램이 시작될 때는 아직 아무 객체도 없으니까.;
 changeFigure:c080/sd_basic.webp -left -next;
-차스카:static 메서드 안에서 id를 쓰면 컴파일 오류다. 누구의 id인지 알 수 없으니까.;
+차스카:static 메서드 안에서 id를 쓰면 컴파일 오류야. 누구의 id인지 알 수 없으니까.;
 실로닌:기수 셋이 모두 번호표를 달고 있는데, 협회 사무실에 대고 「번호가 몇이죠?」라고만 묻는 거야.;
-차스카:누구의 번호인지 물어야 답할 수 있다. a.id처럼 주인을 밝히면 된다. 전체 인원 count는 사무실도 알고 있지.;
+차스카:누구의 번호인지 물어야 답할 수 있어. a.id처럼 주인을 밝히면 돼. 전체 인원 count는 사무실도 알고 있지.;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
 
 ; ===== 퀴즈 2 =====
-차스카:모두의 것과 각자의 것. 분명하게 갈라라.;
+차스카:모두의 것과 각자의 것. 분명하게 갈라.;
 studyBoard:class K \{|  static int s = 1\;|  int k = 1\;|  K up() \{ s *= 2\; k += s\; return this\; \}|\}|// main 안에서|K a = new K(), b = new K()\;|a.up().up()\;|b.up()\;|System.out.println(a.k + " " + b.k + " "|    + K.s)\; -title=static 추적 -kind=code -quiz=on;
 choose:7 3 4:q2_wrong|7 9 8:q2_right|9 9 8:q2_wrong|7 7 8:q2_wrong;
 label:q2_right;
 setVar:score=score+1;
 studyBoard:class K \{|  static int s = 1\;|  int k = 1\;|  K up() \{ s *= 2\; k += s\; return this\; \}|\}|// main 안에서|K a = new K(), b = new K()\;|a.up().up()\;|b.up()\;|System.out.println(a.k + " " + b.k + " "|    + K.s)\; -title=static 추적 -kind=code;
 changeFigure:c080/sd_happy.webp -left -next;
-차스카:흔들림이 없군. 좋다.;
+차스카:흔들림이 없군. 좋아.;
 jumpLabel:q2_end;
 label:q2_wrong;
 studyBoard:class K \{|  static int s = 1\;|  int k = 1\;|  K up() \{ s *= 2\; k += s\; return this\; \}|\}|// main 안에서|K a = new K(), b = new K()\;|a.up().up()\;|b.up()\;|System.out.println(a.k + " " + b.k + " "|    + K.s)\; -title=static 추적 -kind=code;
@@ -75,17 +75,17 @@ changeFigure:c077/sd_basic.webp -right -next;
 실로닌:s는 하나뿐이야. a가 키운 만큼 b에게도 보여.;
 label:q2_end;
 changeFigure:c080/sd_explain.webp -left -next;
-차스카:a에서 s가 2, 4가 되어 k는 1 + 2 + 4로 7. b에서 s가 8이 되고 k는 1 + 8로 9다.;
+차스카:a에서 s가 2, 4가 되어 k는 1 + 2 + 4로 7. b에서 s가 8이 되고 k는 1 + 8로 9야.;
 studyBoard:close;
 
 ; ===== 문자열 =====
 studyBoard:String a = "wind", b = "wind"\;|String c = new String("wind"), d = new String("wind")\;|System.out.print((a == b) + " " + (a == c) + " "|    + (c == d))\;|System.out.println(" " + a.equals(c) + " " + c.equals(d))\;|String s = a.concat("s")\;         // 새 문자열|a.toUpperCase()\;                  // 결과를 버림|System.out.println(a + " " + s + " " + s.substring(1, 3))\;|System.out.println(s.length() + " " + s.charAt(0)|    + s.indexOf("d"))\; -title===와 equals -kind=code -note===는 같은 객체인지, equals는 내용이 같은지 -exam===와 equals의 결과;
 changeFigure:c077/sd_explain.webp -right -next;
 실로닌:문자열 상수는 도장처럼 하나를 돌려 써. 그래서 a == b가 true인 거지, 내용이 같아서가 아니야. 비교는 꼭 equals로.;
-차스카:같은 글이 적힌 종이 두 장을 떠올려라. equals는 글을 읽어 비교하고, ==는 같은 종이인지 묻는다.;
-차스카:new는 늘 새 종이를 꺼내 적는다. 그래서 c와 d는 글은 같아도 다른 종이, == 의 답은 false다.;
+차스카:같은 글이 적힌 종이 두 장을 떠올려 봐. equals는 글을 읽어 비교하고, ==는 같은 종이인지 묻지.;
+차스카:new는 늘 새 종이를 꺼내 적어. 그래서 c와 d는 글은 같아도 다른 종이, == 의 답은 false야.;
 studyBoard:String a = "wind", b = "wind"\;|String c = new String("wind"), d = new String("wind")\;|System.out.print((a == b) + " " + (a == c) + " "|    + (c == d))\;|System.out.println(" " + a.equals(c) + " " + c.equals(d))\;|String s = a.concat("s")\;         // 새 문자열|a.toUpperCase()\;                  // 결과를 버림|System.out.println(a + " " + s + " " + s.substring(1, 3))\;|System.out.println(s.length() + " " + s.charAt(0)|    + s.indexOf("d"))\; -title===와 equals -kind=code -note===는 같은 객체인지, equals는 내용이 같은지 -visual=pl_w18/str;
-차스카:String은 바꿀 수 없다. toUpperCase도 concat도 새 문자열을 돌려줄 뿐이니 받지 않으면 사라진다.;
+차스카:String은 바꿀 수 없어. toUpperCase도 concat도 새 문자열을 돌려줄 뿐이니 받지 않으면 사라지지.;
 changeFigure:c077/sd_basic.webp -right -next;
 실로닌:자주 이어 붙일 때는 StringBuilder를 써. 그건 자기 자신을 고치니까 새 객체를 계속 안 만들어.;
 studyBoard:close;
@@ -100,12 +100,12 @@ label:q3_right;
 setVar:score=score+1;
 studyBoard:static void f(String s, StringBuilder t) \{|  s = s + "!"\;|  t.append("!")\;|\}|// main 안에서|String s = "go"\;|StringBuilder t = new StringBuilder("go")\;|f(s, t)\;|t.insert(0, s.length()).reverse()\;|System.out.println(s + " " + t)\; -title=문자열 추적 -kind=code;
 changeFigure:c077/sd_happy.webp -right -next;
-실로닌:오, 막힘이 없네. 편하다, 편해.;
+실로닌:오, 막힘이 없네. 딱 떨어졌어. 편하다, 편해.;
 jumpLabel:q3_end;
 label:q3_wrong;
 studyBoard:static void f(String s, StringBuilder t) \{|  s = s + "!"\;|  t.append("!")\;|\}|// main 안에서|String s = "go"\;|StringBuilder t = new StringBuilder("go")\;|f(s, t)\;|t.insert(0, s.length()).reverse()\;|System.out.println(s + " " + t)\; -title=문자열 추적 -kind=code;
 changeFigure:c080/sd_basic.webp -left -next;
-차스카:넘긴 것은 참조의 복사본이다. s에 새로 대입해도 밖은 그대로.;
+차스카:넘긴 것은 참조의 복사본이야. s에 새로 대입해도 밖은 그대로지.;
 label:q3_end;
 changeFigure:c077/sd_explain.webp -right -next;
 실로닌:String의 새 문자열은 함수 안에서 사라져. StringBuilder는 go!로 고쳐지고, 앞에 2를 넣어 뒤집으면 !og2야.;
@@ -115,21 +115,21 @@ studyBoard:close;
 studyBoard:int[] a = new int[4]\;              // 0 0 0 0|for (int i = 0\; i < a.length\; i++) a[i] = i * i\;|// 줄마다 길이가 다름|int[][] m = \{ \{1\}, \{2, 3\}, \{4, 5, 6\} \}\;|int s = 0\;|for (int[] row : m)                // 원소를 꺼내는 for|  for (int v : row) s += v\;|System.out.println(a[3] + " " + s + " " + m.length|    + m[2].length)\;|int[] b = a.clone()\;               // 복사|System.out.println((a == b) + " " + Arrays.equals(a, b))\;|// a[4] = 1\;   → ArrayIndexOutOfBoundsException -title=배열도 객체 -kind=code -note=크기는 length. 만들면 0, false, null로 채워진다;
 실로닌:C랑 달리 배열이 자기 길이를 알고 있어. 넘어가면 조용히 망가지지 않고 바로 예외가 나.;
 changeFigure:c080/sd_explain.webp -left -next;
-차스카:콜론을 쓰는 for는 파이썬의 for처럼 원소를 하나씩 꺼낸다. 꺼낸 v를 바꿔도 배열은 바뀌지 않는다.;
+차스카:콜론을 쓰는 for는 파이썬의 for처럼 원소를 하나씩 꺼내. 꺼낸 v를 바꿔도 배열은 바뀌지 않아.;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====
 
 ; ===== 퀴즈 4 =====
 changeFigure:c080/sd_basic.webp -left -next;
-차스카:원소를 꺼내는 for의 함정이다.;
+차스카:원소를 꺼내는 for의 함정이야. 침착하게 노려.;
 studyBoard:int[] a = \{1, 2, 3\}\;|int[][] m = \{a, \{4, 5\}, a\}\;|for (int v : a) v *= 10\;|for (int[] r : m) r[0] += r.length\;|System.out.println(a[0] * 100 + m[1][0] * 10|    + a[2])\; -title=배열 추적 -kind=code -quiz=on;
 getUserInput:q4_ans -title=출력되는 값은? (숫자만) -answer=763 -right=q4_right -wrong=q4_wrong -hint=m[0]과 m[2]는 같은 배열입니다;
 label:q4_right;
 setVar:score=score+1;
 studyBoard:int[] a = \{1, 2, 3\}\;|int[][] m = \{a, \{4, 5\}, a\}\;|for (int v : a) v *= 10\;|for (int[] r : m) r[0] += r.length\;|System.out.println(a[0] * 100 + m[1][0] * 10|    + a[2])\; -title=배열 추적 -kind=code;
 changeFigure:c080/sd_happy.webp -left -next;
-차스카:훌륭하다. 같은 것을 두 번 지난 걸 놓치지 않았군.;
+차스카:훌륭하군. 같은 것을 두 번 지난 걸 놓치지 않았어.;
 jumpLabel:q4_end;
 label:q4_wrong;
 studyBoard:int[] a = \{1, 2, 3\}\;|int[][] m = \{a, \{4, 5\}, a\}\;|for (int v : a) v *= 10\;|for (int[] r : m) r[0] += r.length\;|System.out.println(a[0] * 100 + m[1][0] * 10|    + a[2])\; -title=배열 추적 -kind=code;
@@ -137,7 +137,7 @@ changeFigure:c077/sd_basic.webp -right -next;
 실로닌:v를 고쳐도 배열은 그대로야. 그런데 r은 참조라서 r[0]을 고치면 진짜로 바뀌어.;
 label:q4_end;
 changeFigure:c080/sd_explain.webp -left -next;
-차스카:a가 m에 두 번 들어 있어 a[0]은 1 + 3 + 3으로 7. m[1][0]은 4 + 2로 6. a[2]는 3 그대로다.;
+차스카:a가 m에 두 번 들어 있어 a[0]은 1 + 3 + 3으로 7. m[1][0]은 4 + 2로 6. a[2]는 3 그대로야.;
 studyBoard:close;
 
 ; ===== 퀴즈 5 =====
@@ -156,7 +156,7 @@ jumpLabel:q5_end;
 label:q5_wrong;
 studyBoard:class Q \{|  private int a = 1\;|  static int b = 2\;|  int f() \{ return a + b\; \}           // (가)|  static int g() \{ return b * 2\; \}    // (나)|  static int h() \{ return a + b\; \}    // (다)|  static int k(Q q) \{ return q.a\; \}   // (라)|\} -title=틀린 줄 찾기 -kind=code;
 changeFigure:c080/sd_basic.webp -left -next;
-차스카:static에는 this가 없다. 누구의 a인지 알 수 없는 줄은 어디지?;
+차스카:static에는 this가 없어. 누구의 a인지 알 수 없는 줄은 어디지?;
 label:q5_end;
 changeFigure:c077/sd_explain.webp -right -next;
 실로닌:(다)는 static인데 인스턴스 필드 a를 그냥 썼어. (라)는 q라고 주인을 알려 줬고 같은 클래스 안이니 private이어도 괜찮아.;
@@ -164,10 +164,10 @@ studyBoard:close;
 
 ; ===== 마무리 =====
 changeFigure:c080/explain.webp -left -next;
-차스카:필드는 감추고 문으로만. static은 클래스에 하나. 문자열은 equals로 비교하고 바꿀 수 없다. 이 네 가지를 지켜라.;
+차스카:필드는 감추고 문으로만. static은 클래스에 하나. 문자열은 equals로 비교하고 바꿀 수 없어. 인간과 깃룡의 공존처럼, 경계를 지켜야 모두가 안전해. 이 네 가지를 잊지 마.;
 changeFigure:c077/basic.webp -right -next;
-실로닌:퀴즈는 5문제 중에 {score}문제. 이제 도면을 물려주는 이야기로 넘어갈 차례야. 상속이지.;
+실로닌:퀴즈는 5문제 중에 {score}문제. 좋아, 깔끔하게 끝났네. 이제 도면을 대대로 물려주는 이야기로 넘어갈 차례야. 상속이지.;
 changeFigure:c080/basic.webp -left -next;
-차스카:물려받는 일이라면 믹틀란의 두 사람이 어울리겠군. 어두우니 발밑을 조심해라.;
+차스카:오랜 기억과 힘을 물려받는 일이라면 믹틀란의 흑요석 할머니와 그 손자 녀석이 딱 어울리겠군. 연기 주인의 골짜기는 어두우니 발밑을 조심해.;
 setVar:lesson_pl_w18=score -global;
 end;

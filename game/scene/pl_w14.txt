@@ -3,42 +3,42 @@
 ; 등장인물: c082 얀사, c083 바레사
 setVar:score=0;
 changeBg:r02.webp -next;
-:테테오칸의 훈련장. 바레사가 가져온 도시락 탑이 바위보다 높이 쌓여 있다.;
+:테테오칸의 훈련장. 버섯 구름이 피어오르던 들판 소동 이후 한층 단단해진 바레사가 쌓아 올린 80인분 도시락 탑이 바위보다 높이 솟아 있다.;
 changeFigure:c082/happy.webp -left -next;
-얀사:다시 왔구나! 파이썬으로 몸을 풀자! 구호는 하나, 들여쓰기는 네 칸! 줄이 어긋나면 처음부터 다시다!;
+얀사:좋아, 자세 잡고! 비옥한 터전 특훈에 다시 왔구나! 버섯 들판 소동을 딛고 기초 체력을 다질 차례야. 오늘 구호는 하나, 들여쓰기는 네 칸! 줄이 어긋나면 처음부터 다시다!;
 changeFigure:c083/basic.webp -right -next;
-바레사:코, 코치님… 도시락부터 드시면 안 될까요? 아, 아니에요! 저도 할게요!;
+바레사:코, 코치님… 그, 버섯 구름 소동 때 엄청 뛰어서 아직 배가 조금 고픈데, 도시락부터 드시면 안 될까요? 아, 아니에요! 다 먹고 힘내야지! 저도 열심히 해 볼게요!;
 changeFigure:c082/explain.webp -left -next;
-얀사:좋아! 갈림길 if, 반복 while과 for! C에서 배운 걸 파이썬 자세로 바꾸기만 하면 된다!;
+얀사:기초 체력이 탄탄해야 실전에서 안 무너져! 갈림길 if, 반복 while과 for! C에서 배운 걸 파이썬 자세로 바꾸기만 하면 돼!;
 
 ; ===== if 문 =====
 studyBoard:pocket = ["paper", "phone"]|n = 75|if "money" in pocket:|    print("taxi")|elif n >= 70 and not n % 5:|    print("bus")|else:|    pass                       # 아무 일도 안 함|print("A" if n > 80 else "B")  # 조건부 표현식|print(1 < n < 100)             # 수학처럼 이어 쓰기 -title=if, elif, else -kind=code -note=콜론을 찍고 들여쓴다. 빈 블록은 pass. switch 대신 elif를 쓴다;
 changeFigure:c082/sd_explain.webp -left -next;
-얀사:괄호 대신 콜론! 중괄호 대신 들여쓰기! 논리 연산자는 영어 단어 and, or, not!;
+얀사:괄호 대신 콜론! 중괄호 대신 들여쓰기! 논리 연산자는 영어 단어 and, or, not이야!;
 changeFigure:c083/sd_explain.webp -right -next;
 바레사:in은 바구니 안에 있는지 물어봐요. 문자열, 리스트, 튜플, 딕셔너리에 다 쓸 수 있어요.;
 changeFigure:c082/sd_basic.webp -left -next;
-얀사:1 < n < 100이 파이썬에서는 진짜로 사이에 있는지를 본다! C에서는 1 < n의 결과 0이나 1을 다시 비교했지! 잊지 마!;
+얀사:1 < n < 100이 파이썬에서는 진짜로 사이에 있는지를 봐! C에서는 1 < n의 결과 0이나 1을 다시 비교했지! 잊지 마!;
 바레사:n이 150이면… 파이썬은 150이 100보다 크니까 거짓이라고 해요.;
-얀사:C는 1 < 150이 1! 그다음 1 < 100을 보니 참! 150이 통과해 버린다! 그래서 C에서는 &&로 나눠 써야 하는 거다!;
+얀사:C는 1 < 150이 1! 그다음 1 < 100을 보니 참! 150이 통과해 버려! 그래서 C에서는 &&로 나눠 써야 하는 거야!;
 studyBoard:close;
 studyBoard:if n > 0:              if n > 0:|    print("a")             print("a")|    print("b")         print("b")|# 둘 다 if에 속함       # b는 언제나 실행||# 탭과 빈칸을 섞거나 칸 수가 어긋나면 IndentationError -title=들여쓰기가 곧 뜻이다 -kind=code -note=같은 문장이라도 들여쓴 자리에 따라 속한 블록이 달라진다;
 changeFigure:c082/sd_explain.webp -left -next;
-얀사:왼쪽은 둘 다 묶였고, 오른쪽은 b가 밖으로 나왔다! 눈으로 줄을 맞춰라! 칸 수가 어긋나면 실행조차 안 된다!;
+얀사:왼쪽은 둘 다 묶였고, 오른쪽은 b가 밖으로 나왔어! 눈으로 줄을 맞춰! 칸 수가 어긋나면 실행조차 안 된다!;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
 
 ; ===== 퀴즈 1 =====
 changeFigure:c082/sd_basic.webp -left -next;
-얀사:자세 점검! 어느 줄이 어느 블록에 속하는지 봐!;
+얀사:자세 점검! 어느 줄이 어느 블록에 속하는지 똑바로 봐!;
 studyBoard:x, r = 12, 0|if x > 10:|    r += 1|    if x % 5 == 0:|        r += 10|    else:|        r += 20|    r += 100|r += 1000|print(r) -title=들여쓰기 추적 -kind=code -quiz=on;
 getUserInput:q1_ans -title=출력되는 값은? (숫자만) -answer=1121 -right=q1_right -wrong=q1_wrong -hint=12는 5로 나누어떨어지지 않습니다;
 label:q1_right;
 setVar:score=score+1;
 studyBoard:x, r = 12, 0|if x > 10:|    r += 1|    if x % 5 == 0:|        r += 10|    else:|        r += 20|    r += 100|r += 1000|print(r) -title=들여쓰기 추적 -kind=code;
 changeFigure:c082/sd_happy.webp -left -next;
-얀사:자세가 칼 같다! 한 줄도 안 흔들렸어!;
+얀사:자세가 칼 같네! 한 줄도 안 흔들렸어!;
 jumpLabel:q1_end;
 label:q1_wrong;
 studyBoard:x, r = 12, 0|if x > 10:|    r += 1|    if x % 5 == 0:|        r += 10|    else:|        r += 20|    r += 100|r += 1000|print(r) -title=들여쓰기 추적 -kind=code;
@@ -46,30 +46,30 @@ changeFigure:c083/sd_basic.webp -right -next;
 바레사:안쪽 if가 끝나도 바깥 if 안에 있는 줄이 있어요…;
 label:q1_end;
 changeFigure:c082/sd_explain.webp -left -next;
-얀사:1을 더하고, 안쪽은 else로 20, 다시 바깥 블록에서 100, 밖에서 1000! 모두 1121!;
+얀사:1을 더하고, 안쪽은 else로 20, 다시 바깥 블록에서 100, 밖에서 1000! 모두 1121이야!;
 studyBoard:close;
 
 ; ===== while 문 =====
 studyBoard:n = 7|d = 2|while d < n:|    if n % d == 0:|        print("not prime")|        break|    d += 1|else:|    print("prime", d)        # 끝까지 돌았음|s = [1, 2, 3]|while s:                     # 빌 때까지|    print(s.pop(), end=" ") -title=while과 else -kind=code -note=else는 break 없이 끝났을 때만 실행된다 -exam=else가 실행되는 조건;
-얀사:break로 뛰쳐나가고, continue로 이번 회차만 건너뛴다! C와 같다! 단, 파이썬에는 do-while과 i++가 없어!;
+얀사:break로 뛰쳐나가고, continue로 이번 회차만 건너뛰어! C와 같지! 단, 파이썬에는 do-while과 i++가 없어!;
 changeFigure:c083/sd_thinking.webp -right -next;
-바레사:while에도 else가 있네요…? 끝까지 다 먹었을 때만 후식이 나오는 것처럼요?;
+바레사:while에도 else가 있네요…? 특훈을 끝까지 완주했을 때만 후식이 나오는 것처럼요?;
 changeFigure:c082/sd_happy.webp -left -next;
-얀사:그거다! 중간에 break로 나가면 후식은 없다! for에도 똑같이 붙일 수 있어!;
+얀사:바로 그거야! 중간에 break로 나가면 후식은 없어! for에도 똑같이 붙일 수 있지!;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
 
 ; ===== 퀴즈 2 =====
 changeFigure:c082/sd_basic.webp -left -next;
-얀사:두 번째 세트! continue 다음 줄이 실행되는지 조심해!;
+얀사:한 세트 더! continue 다음 줄이 실행되는지 조심해!;
 studyBoard:i, s = 0, 0|while i < 10:|    i += 1|    if i % 3 == 0:|        continue|    if s > 15:|        break|    s += i|else:|    s = 0|print(i, s) -title=while 추적 -kind=code -quiz=on;
 choose:10 0:q2_wrong|7 19:q2_wrong|8 19:q2_right|8 12:q2_wrong;
 label:q2_right;
 setVar:score=score+1;
 studyBoard:i, s = 0, 0|while i < 10:|    i += 1|    if i % 3 == 0:|        continue|    if s > 15:|        break|    s += i|else:|    s = 0|print(i, s) -title=while 추적 -kind=code;
 changeFigure:c082/sd_happy.webp -left -next;
-얀사:흔들림 없는 추적! 이게 근성이지!;
+얀사:흔들림 없는 추적이야! 이게 테테오칸의 근성이지!;
 jumpLabel:q2_end;
 label:q2_wrong;
 studyBoard:i, s = 0, 0|while i < 10:|    i += 1|    if i % 3 == 0:|        continue|    if s > 15:|        break|    s += i|else:|    s = 0|print(i, s) -title=while 추적 -kind=code;
@@ -77,24 +77,24 @@ changeFigure:c083/sd_basic.webp -right -next;
 바레사:3의 배수는 건너뛰어요. 1, 2, 4, 5를 더하면 12예요. 그다음은…;
 label:q2_end;
 changeFigure:c082/sd_explain.webp -left -next;
-얀사:1, 2, 4, 5로 12, 7을 더해 19! i가 8일 때 15보다 크니 break! 그래서 else는 실행되지 않는다!;
+얀사:1, 2, 4, 5로 12, 7을 더해 19! i가 8일 때 15보다 크니 break! 그래서 else는 실행되지 않아!;
 studyBoard:close;
 
 ; ===== for 문과 range =====
 studyBoard:a = [(1, 2), (3, 4)]|for x, y in a:                 # 풀어서 받기|    print(x + y, end=" ")|for c in "hi":|    print(c, end=".")|print()|for i, v in enumerate(["a", "b"]):|    print(i, v, end=" ")       # 번호와 함께 -title=하나씩 꺼내는 for -kind=code -note=for 변수 in 여러 개가 담긴 것:;
-얀사:C의 for는 숫자를 세고, 파이썬의 for는 원소를 꺼낸다! 바구니를 넘기면 알아서 끝까지 간다!;
+얀사:C의 for는 숫자를 세고, 파이썬의 for는 원소를 꺼내! 바구니를 넘기면 알아서 끝까지 간다!;
 studyBoard:a = [(1, 2), (3, 4)]|for x, y in a:                 # 풀어서 받기|    print(x + y, end=" ")|for c in "hi":|    print(c, end=".")|print()|for i, v in enumerate(["a", "b"]):|    print(i, v, end=" ")       # 번호와 함께 -title=하나씩 꺼내는 for -kind=code -note=for 변수 in 여러 개가 담긴 것: -visual=pl_w14/forin;
 changeFigure:c083/sd_happy.webp -right -next;
-바레사:과일을 하나씩 꺼내 먹는 거네요! 빌 때까지요!;
+바레사:과수원 과일을 하나씩 꺼내 먹는 거네요! 빌 때까지요!;
 studyBoard:close;
 studyBoard:s = 0|for i in range(1, 11):|    s += i|print(s)|for i in range(2, 4):          # 구구단|    for j in range(1, 10, 4):|        print(i * j, end=" ")|    print()|print(list(range(5, 0, -2)), i) -title=숫자를 만드는 range -kind=code -note=range(시작, 끝, 간격). 끝은 포함하지 않음 -exam=중첩 for와 range 추적;
-얀사:숫자를 세고 싶으면 range! 끝 숫자는 안 들어간다! 1부터 10까지면 range(1, 11)!;
+얀사:숫자를 세고 싶으면 range! 끝 숫자는 안 들어가! 1부터 10까지면 range(1, 11)이야!;
 studyBoard:s = 0|for i in range(1, 11):|    s += i|print(s)|for i in range(2, 4):          # 구구단|    for j in range(1, 10, 4):|        print(i * j, end=" ")|    print()|print(list(range(5, 0, -2)), i) -title=숫자를 만드는 range -kind=code -note=range(시작, 끝, 간격). 끝은 포함하지 않음 -visual=pl_w14/rng;
 changeFigure:c083/sd_explain.webp -right -next;
 바레사:반복이 끝나도 i는 남아 있어요. 마지막으로 꺼낸 3이요. C의 for였다면 4가 됐을 텐데요.;
 바레사:거꾸로 가는 range도 세어 볼게요. 5에서 2씩 줄면 5, 3, 1… 다음은 −1인데 끝인 0을 지났으니까 멈춰요.;
 changeFigure:c082/sd_basic.webp -left -next;
-얀사:그리고 for 안에서 i를 바꿔도 다음 회차에는 다시 다음 원소가 들어온다! C와 다른 점이야!;
+얀사:그리고 for 안에서 i를 바꿔도 다음 회차에는 다시 다음 원소가 들어와! C와 다른 점이야!;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
@@ -107,7 +107,7 @@ label:q3_right;
 setVar:score=score+1;
 studyBoard:s = 0|for i in range(5):|    s += i|    i = i + 2|    s += 1|print(s, i) -title=i를 바꿔도 될까 -kind=code;
 changeFigure:c082/sd_happy.webp -left -next;
-얀사:훌륭하다! i를 바꿔도 회차는 그대로 다섯 번!;
+얀사:훌륭해! i를 바꿔도 회차는 그대로 다섯 번이지!;
 jumpLabel:q3_end;
 label:q3_wrong;
 studyBoard:s = 0|for i in range(5):|    s += i|    i = i + 2|    s += 1|print(s, i) -title=i를 바꿔도 될까 -kind=code;
@@ -115,24 +115,24 @@ changeFigure:c083/sd_basic.webp -right -next;
 바레사:다음 회차에는 range가 다음 숫자를 새로 넣어 줘요.;
 label:q3_end;
 changeFigure:c082/sd_explain.webp -left -next;
-얀사:0부터 4까지 더해 10, 1을 다섯 번 더해 15! 마지막 회차에서 4에 2를 더했으니 i는 6!;
+얀사:0부터 4까지 더해 10, 1을 다섯 번 더해 15! 마지막 회차에서 4에 2를 더했으니 i는 6이야!;
 studyBoard:close;
 
 ; ===== 리스트 내포 =====
 studyBoard:a = [1, 2, 3, 4]|print([x * 3 for x in a if x % 2 == 0])|print([i * j for i in (2, 3) for j in (1, 5)])|print([[0] * 2 for _ in range(2)])|print(\{c: ord(c) for c in "ab"\}) -title=한 줄로 리스트 만들기 -kind=code -note=[식 for 변수 in 자료 if 조건] -exam=한 줄 코드를 읽는 순서;
-얀사:for로 꺼내고, if로 거르고, 맨 앞의 식으로 바꾼다! 읽는 순서는 for, if, 식! for가 둘이면 왼쪽이 바깥이다!;
+얀사:for로 꺼내고, if로 거르고, 맨 앞의 식으로 바꿔! 읽는 순서는 for, if, 식! for가 둘이면 왼쪽이 바깥이야!;
 바레사:첫 줄을 풀어 볼게요. 1은 홀수라 버리고, 2는 통과해서 3배인 6. 3은 버리고, 4는 12. 그래서 [6, 12]예요.;
-얀사:그거다! 빈 리스트를 놓고 for를 돌면서 if에 맞을 때만 append한 것과 똑같다!;
+얀사:바로 그거야! 빈 리스트를 놓고 for를 돌면서 if에 맞을 때만 append한 것과 똑같지!;
 studyBoard:a = [1, 2, 3, 4]|print([x * 3 for x in a if x % 2 == 0])|print([i * j for i in (2, 3) for j in (1, 5)])|print([[0] * 2 for _ in range(2)])|print(\{c: ord(c) for c in "ab"\}) -title=한 줄로 리스트 만들기 -kind=code -note=[식 for 변수 in 자료 if 조건] -visual=pl_w14/comp;
 changeFigure:c083/sd_explain.webp -right -next;
-바레사:지난번 곱하기 함정도 이걸로 풀려요. 줄마다 새 리스트를 만들어 주니까요…!;
+바레사:지난번 채소밭 수업의 곱하기 함정도 이걸로 풀려요. 줄마다 새 리스트를 만들어 주니까요…!;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====
 
 ; ===== 퀴즈 4 =====
 changeFigure:c083/sd_basic.webp -right -next;
-바레사:제가 만든 문제예요… 한 줄이지만 천천히 읽으면 괜찮아요.;
+바레사:제가 과수원 과일로 만든 문제예요… 한 줄이지만 천천히 읽으면 괜찮아요.;
 studyBoard:w = ["mango", "fig", "banana", "kiwi"]|r = [len(x) for x in w if "i" not in x]|t = [i + j for i in r for j in r if i < j]|print(r, t) -title=리스트 내포 -kind=code -quiz=on;
 choose:[5, 3, 6, 4] [11]:q4_wrong|[3, 4] [7]:q4_wrong|[5, 6] [11, 11]:q4_wrong|[5, 6] [11]:q4_right;
 label:q4_right;
@@ -144,7 +144,7 @@ jumpLabel:q4_end;
 label:q4_wrong;
 studyBoard:w = ["mango", "fig", "banana", "kiwi"]|r = [len(x) for x in w if "i" not in x]|t = [i + j for i in r for j in r if i < j]|print(r, t) -title=리스트 내포 -kind=code;
 changeFigure:c082/sd_basic.webp -left -next;
-얀사:i가 들어 있지 않은 것만 남긴다! mango와 banana!;
+얀사:i가 들어 있지 않은 것만 남겨! mango와 banana야!;
 label:q4_end;
 changeFigure:c083/sd_explain.webp -right -next;
 바레사:fig와 kiwi에는 i가 있어서 빠져요. 길이는 5와 6. 앞이 더 작은 짝은 하나뿐이라 11이에요.;
@@ -154,14 +154,14 @@ studyBoard:close;
 
 ; ===== 퀴즈 5 =====
 changeFigure:c082/sd_basic.webp -left -next;
-얀사:마지막 세트! 이중 반복과 break다! break는 안쪽 하나만 멈춘다!;
+얀사:마지막 세트! 이중 반복과 break야! break는 안쪽 하나만 멈춘다!;
 studyBoard:c = 0|for i in range(1, 5):|    for j in range(1, 5):|        if i * j > 6:|            break|        c += 1|    else:|        c += 10|print(c) -title=마지막 추적 -kind=code -quiz=on;
 getUserInput:q5_ans -title=출력되는 값은? (숫자만) -answer=20 -right=q5_right -wrong=q5_wrong -hint=i마다 안쪽이 끝까지 돌았는지 확인하세요;
 label:q5_right;
 setVar:score=score+1;
 studyBoard:c = 0|for i in range(1, 5):|    for j in range(1, 5):|        if i * j > 6:|            break|        c += 1|    else:|        c += 10|print(c) -title=마지막 추적 -kind=code;
 changeFigure:c082/sd_happy.webp -left -next;
-얀사:완주! 오늘 최고의 자세였다!;
+얀사:완주! 들판 특훈보다 멋진 최고의 자세였어!;
 jumpLabel:q5_end;
 label:q5_wrong;
 studyBoard:c = 0|for i in range(1, 5):|    for j in range(1, 5):|        if i * j > 6:|            break|        c += 1|    else:|        c += 10|print(c) -title=마지막 추적 -kind=code;
@@ -169,15 +169,15 @@ changeFigure:c083/sd_basic.webp -right -next;
 바레사:i가 1일 때는 4까지 다 돌아요. 2일 때는 2 × 4가 8이라 멈춰요…;
 label:q5_end;
 changeFigure:c082/sd_explain.webp -left -next;
-얀사:i마다 센 횟수는 4, 3, 2, 1로 10! 끝까지 돈 건 i가 1일 때뿐이라 10을 한 번 더한다!;
+얀사:i마다 센 횟수는 4, 3, 2, 1로 10! 끝까지 돈 건 i가 1일 때뿐이라 10을 한 번 더하는 거야!;
 studyBoard:close;
 
 ; ===== 마무리 =====
 changeFigure:c082/explain.webp -left -next;
-얀사:들여쓰기가 블록! range의 끝은 빠진다! else는 break가 없을 때! 세 번 복창하고 해산!;
+얀사:들여쓰기가 블록! range의 끝은 빠져! else는 break가 없을 때! 세 번 복창하고 해산하자!;
 changeFigure:c083/basic.webp -right -next;
-바레사:퀴즈는 5문제 중에 {score}문제예요. 저, 저는 도시락을 다섯 개 먹었어요…!;
+바레사:퀴즈는 5문제 중에 {score}문제예요! 저도 버섯 들판 때처럼 끝까지 버텨 냈어요… 아, 그 사이에 도시락을 다섯 개 먹었어요…!;
 changeFigure:c082/happy.webp -left -next;
-얀사:다음은 바다다! 온천 바다의 친구들이 함수라는 파도를 준비해 놨대! 수영복 챙겨라!;
+얀사:잘 버텼어! 다음은 샘물 무리의 온천 바다야! 거기 가이드랑 나무살이 용 사냥꾼이 함수라는 파도를 준비해 놨대! 수영복 챙겨 가!;
 setVar:lesson_pl_w14=score -global;
 end;

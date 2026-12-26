@@ -3,73 +3,73 @@
 ; 등장인물: c006 마비카, c076 카치나
 setVar:score=0;
 changeBg:r02.webp -next;
-:붉은 협곡 사이로 뜨거운 바람이 분다. 여섯 부족이 함께 불을 지키는 땅, 나타의 성화 경기장이다.;
-:멀리서 바퀴 소리가 가까워지더니, 불꽃을 두른 바이크가 눈앞에서 멈춘다.;
+:붉은 협곡 사이로 뜨거운 바람이 분다. 성화대의 불길이 타오르고 귀환 순례가 막을 올린 땅, 나타의 성화 경기장이다.;
+:멀리서 쌍륜의 굉음이 가까워지더니, 불꽃을 두른 바이크가 눈앞에서 멋지게 멈춰 선다.;
 changeFigure:c006/happy.webp -left -next;
-마비카:먼 길 왔구나, 신입생! 난 마비카. 이나즈마의 인장까지 두 개나 모았다며? 멋지군!;
+마비카:먼 길 왔구나, 신입생! 난 마비카야. 번개의 나라 이나즈마의 인장까지 벌써 두 개나 모았다며? 귀환 순례가 막 시작된 성화 경기장에 온 걸 환영해!;
 changeFigure:c076/basic.webp -right -next;
-카치나:아, 안녕하세요! 저는 나나치카얀의 카치나예요. 저도 오늘부터 같이 배우기로 했어요. 잘 부탁드려요!;
+카치나:아, 안녕하세요! 저는 나나치카얀의 카치나예요. 고대 이름 「우사비티」를 잇고 이번 귀환 순례에 처음 도전하는 중인데, 오늘부터 같이 배우기로 했어요. 저, 저도 할 수 있어요! 잘 부탁드려요!;
 changeFigure:c006/explain.webp -left -next;
-마비카:나타에서 배울 과목은 프로그래밍이다. C에서 불씨를 지피고, 파이썬으로 달리고, 자바로 큰 설계를 완성한다.;
+마비카:좋아, 그 기세야! 포기하지 않는 한 패배는 없어. 나타에서 배울 과목은 프로그래밍이야. C에서 불씨를 지피고, 파이썬으로 달리고, 자바로 큰 설계를 완성할 거야.;
 changeFigure:c006/basic.webp -left -next;
-마비카:나타의 방식은 하나야. 직접 부딪칠 것! 모든 코드는 결과를 먼저 예상한 다음 확인한다. 자, 불꽃을 지펴 볼까!;
+마비카:나타의 방식은 하나야. 직접 부딪칠 것! 모든 코드는 결과를 먼저 예상한 다음 확인하는 거야. 자, 불꽃을 지펴 볼까!;
 
 ; ===== C 프로그램의 구조 =====
 studyBoard:#include <stdio.h>      /* printf를 쓰기 위한 헤더 */|int main(void) \{        /* 실행은 언제나 main에서 시작 */|  printf("Hello, ")\;|  printf("Natlan!\n")\;  /* \n 은 줄 바꿈 */|  return 0\;             /* 운영체제에 0을 돌려줌 */|\} -title=첫 번째 프로그램 -kind=code -note=출력  Hello, Natlan!;
 changeFigure:c006/sd_explain.webp -left -next;
-마비카:C 프로그램은 함수의 모음이고, 실행은 main 함수에서 시작한다. 문장의 끝에는 세미콜론, 묶음은 중괄호다.;
+마비카:C 프로그램은 함수의 모음이고, 실행은 main 함수에서 시작해. 문장의 끝에는 세미콜론, 묶음은 중괄호야.;
 changeFigure:c076/sd_thinking.webp -right -next;
 카치나:printf를 두 번 썼는데 한 줄로 나왔어요!;
-마비카:좋은 눈이야. printf는 스스로 줄을 바꾸지 않는다. \n을 만났을 때만 줄이 바뀌지.;
+마비카:좋은 눈이야. printf는 스스로 줄을 바꾸지 않아. \n을 만났을 때만 줄이 바뀌지.;
 changeFigure:c006/sd_basic.webp -left -next;
-마비카:교재에는 앞에 int가 없는 main이 나온다. 옛 방식이야. 지금의 표준에서는 int main이라고 돌려주는 유형을 꼭 쓴다.;
+마비카:교재에는 앞에 int가 없는 main이 나와. 옛 방식이야. 지금의 표준에서는 int main이라고 돌려주는 유형을 꼭 써야 해.;
 studyBoard:close;
 studyBoard:전처리기: #include, #define처럼 #으로 시작하는 줄을 처리|컴파일러: C 문장을 기계어로 번역해 목적 프로그램(.obj)을 만듦|링커: 목적 프로그램과 라이브러리를 이어 실행 파일(.exe)을 만듦 -title=원시 프로그램이 실행되기까지 -kind=note -note=문법이 틀리면 컴파일 오류, 함수를 못 찾으면 링크 오류 -visual=pl_w01/build;
 changeFigure:c076/sd_basic.webp -right -next;
 카치나:바로 실행되는 게 아니라 전처리, 컴파일, 링크를 차례로 거치는 거군요.;
 changeFigure:c006/sd_explain.webp -left -next;
-마비카:그래. 한꺼번에 번역해 두니 실행이 빠르다. 한 줄씩 해석하며 실행하는 인터프리터 언어와 비교해 기억해 둬.;
+마비카:그래. 한꺼번에 번역해 두니 실행이 빨라. 한 줄씩 해석하며 실행하는 인터프리터 언어와 비교해 기억해 둬.;
 studyBoard:close;
 
 ; ===== 명칭의 규칙 =====
 studyBoard:영문자, 숫자, 밑줄(_)만 쓴다. 대문자와 소문자는 서로 다르다|숫자로 시작할 수 없다|예약어(int, for, return, struct …)는 쓸 수 없다 -title=명칭(identifier)을 짓는 규칙 -kind=note -note=예: total, _sum, Data2는 되고 2data, my-sum, int는 안 됨;
-마비카:변수와 함수의 이름을 명칭이라고 한다. 규칙은 셋뿐이지만, 하나라도 어기면 컴파일이 안 돼.;
+마비카:변수와 함수의 이름을 명칭이라고 해. 규칙은 셋뿐이지만, 하나라도 어기면 컴파일이 안 돼.;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
 
 ; ===== 퀴즈 1 =====
 changeFigure:c006/sd_basic.webp -left -next;
-마비카:몸풀기다. 다음 중 C의 변수 이름으로 쓸 수 있는 것을 골라라.;
+마비카:순례 전 몸풀기야! 다음 중 C의 변수 이름으로 쓸 수 있는 걸 골라 봐.;
 choose:3rd_team:q1_wrong|for:q1_wrong|_flame7:q1_right|sun-stone:q1_wrong;
 label:q1_right;
 setVar:score=score+1;
 changeFigure:c006/sd_happy.webp -left -next;
-마비카:좋아! 밑줄로 시작해도 되고, 숫자는 맨 앞만 아니면 된다.;
+마비카:좋아! 밑줄로 시작해도 되고, 숫자는 맨 앞만 아니면 돼.;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c076/sd_flustered.webp -right -next;
 카치나:저도 헷갈렸어요. 하나씩 규칙에 대 봐요!;
 label:q1_end;
 changeFigure:c006/sd_explain.webp -left -next;
-마비카:3rd_team은 숫자로 시작하고, for는 예약어, sun-stone의 줄표는 빼기로 읽힌다. 남는 건 _flame7뿐이야.;
+마비카:3rd_team은 숫자로 시작하고, for는 예약어, sun-stone의 줄표는 빼기로 읽혀. 남는 건 _flame7뿐이야.;
 
 ; ===== 정수 데이터 유형 =====
 studyBoard:유형^크기^나타내는 범위|char^1바이트^−128 ~ 127|unsigned char^1바이트^0 ~ 255|short int^2바이트^−32768 ~ 32767|unsigned short^2바이트^0 ~ 65535|int (Turbo C)^2바이트^−32768 ~ 32767|int (지금)^4바이트^−2147483648 ~ 2147483647 -title=정수 데이터 유형 -kind=table -note=교재의 Turbo C는 int가 2바이트. 지금의 컴파일러는 대개 4바이트 -exam=범위를 묻는 코드의 바탕;
-마비카:데이터 유형은 메모리를 몇 바이트 쓰고, 그 비트를 어떻게 읽을지 정하는 약속이다.;
+마비카:데이터 유형은 메모리를 몇 바이트 쓰고, 그 비트를 어떻게 읽을지 정하는 약속이야.;
 changeFigure:c076/sd_thinking.webp -right -next;
 카치나:n비트면 부호가 있을 때 −2의 n−1제곱부터 2의 n−1제곱 빼기 1까지네요. 이나즈마에서 배운 2의 보수예요!;
 changeFigure:c006/sd_happy.webp -left -next;
-마비카:정확해! 그리고 중요한 점. int의 크기는 컴파일러마다 다르다. 문제를 풀 때는 조건에 적힌 크기를 먼저 확인해라.;
+마비카:정확해! 그리고 중요한 점이 있어. int의 크기는 컴파일러마다 달라. 문제를 풀 때는 조건에 적힌 크기를 먼저 확인해.;
 studyBoard:close;
 studyBoard:short boxes = 1500, kilogram = 30\;|short total\;                  /* 2바이트 정수 */|total = boxes * kilogram\;     /* 45000은 범위를 벗어남 */|printf("%d\n", total)\; -title=넘치면 어떻게 될까? -kind=code -note=출력  -20536 -exam=넘친 값을 구하는 방법;
 changeFigure:c076/sd_surprised.webp -right -next;
 카치나:사과 1500상자에 30킬로그램씩인데, 답이 음수가 나왔어요!;
 studyBoard:short boxes = 1500, kilogram = 30\;|short total\;                  /* 2바이트 정수 */|total = boxes * kilogram\;     /* 45000은 범위를 벗어남 */|printf("%d\n", total)\; -title=넘치면 어떻게 될까? -kind=code -note=출력  -20536 -visual=pl_w01/over;
 changeFigure:c006/sd_explain.webp -left -next;
-마비카:오버플로다. 45000은 2바이트 정수의 한계 32767을 넘지. 맨 왼쪽 비트가 1이 되면서 음수로 읽힌 거야.;
+마비카:오버플로야. 45000은 2바이트 정수의 한계 32767을 넘지. 맨 왼쪽 비트가 1이 되면서 음수로 읽힌 거야.;
 changeFigure:c006/sd_basic.webp -left -next;
-마비카:되돌아온 값은 65536을 빼면 나온다. 45000 − 65536은 −20536. 더 큰 유형을 써야 옳은 값이 나온다.;
+마비카:되돌아온 값은 65536을 빼면 나와. 45000 − 65536은 −20536. 더 큰 유형을 써야 옳은 값이 나오지.;
 카치나:2바이트는 16비트니까 만들 수 있는 모양이 65536가지예요. 끝까지 가면 처음으로 돌아오는 둥근 트랙 같아요!;
 카치나:한 바퀴가 65536이니까, 넘친 값에서 한 바퀴를 빼면 멈춘 자리가 나오는 거네요. 32767 바로 다음 칸은 −32768이고요!;
 studyBoard:close;
@@ -77,16 +77,16 @@ studyBoard:close;
 ; ===== 퀴즈 2 =====
 
 ; ===== 퀴즈 2 =====
-마비카:2바이트 정수 변수에 40000이 되는 계산 결과를 넣었다. 부호 있는 유형이다.;
+마비카:2바이트 정수 변수에 40000이 되는 계산 결과를 넣었어. 부호 있는 유형이야.;
 getUserInput:q2_ans -title=화면에 출력되는 값은? (숫자만) -answer=-25536|−25536 -right=q2_right -wrong=q2_wrong -hint=40000에서 65536을 빼 보세요;
 label:q2_right;
 setVar:score=score+1;
 changeFigure:c006/sd_happy.webp -left -next;
-마비카:멋진 한 수였어! 40000 − 65536은 −25536이다.;
+마비카:멋진 한 수였어! 40000 − 65536은 −25536이야.;
 jumpLabel:q2_end;
 label:q2_wrong;
 changeFigure:c006/sd_basic.webp -left -next;
-마비카:넘친 값은 65536만큼 어긋나서 돌아온다. 그만큼을 빼 봐.;
+마비카:넘친 값은 65536만큼 어긋나서 돌아와. 그만큼을 빼 봐.;
 label:q2_end;
 changeFigure:c076/sd_basic.webp -right -next;
 카치나:32767보다 크니까 음수가 되고, 40000에서 65536을 빼면 −25536이에요.;
@@ -94,19 +94,19 @@ changeFigure:c076/sd_basic.webp -right -next;
 ; ===== 실수와 문자 =====
 studyBoard:float  f = 123456750.12\;|double d = 123456750.12\;|printf("%f\n", f)\;|printf("%f\n", d)\; -title=실수의 정밀도 -kind=code -note=float는 유효 숫자가 약 6~7자리, double은 약 15자리;
 changeFigure:c006/sd_explain.webp -left -next;
-마비카:실수형은 float가 4바이트, double이 8바이트다. 같은 수를 넣었는데 float는 뒷자리가 달라졌지.;
+마비카:실수형은 float가 4바이트, double이 8바이트야. 같은 수를 넣었는데 float는 뒷자리가 달라졌지.;
 changeFigure:c076/sd_thinking.webp -right -next;
 카치나:담을 수 있는 자릿수가 모자라서 가까운 값으로 바뀐 거군요. 정밀한 계산에는 double을 써야겠어요.;
 studyBoard:close;
 studyBoard:char c = 'A'\;|printf("%c %d\n", c, c)\;      /* 같은 값을 문자로, 수로 */|printf("%c\n", c + 2)\;|printf("%c\n", 'g' - 32)\;     /* 소문자 - 32 = 대문자 */ -title=문자는 곧 수 -kind=code -note=출력  A 65 / C / G;
-마비카:char는 문자를 담지만 속은 1바이트 정수다. 'A'는 65, 'a'는 97, '0'은 48. 이 세 개는 외워 둬라.;
+마비카:char는 문자를 담지만 속은 1바이트 정수야. 'A'는 65, 'a'는 97, '0'은 48. 이 세 개는 꼭 외워 둬.;
 changeFigure:c076/sd_happy.webp -right -next;
 카치나:그래서 더하고 빼면 다른 글자가 되는 거네요! 소문자와 대문자는 32 차이고요.;
 studyBoard:close;
 
 ; ===== 상수 =====
 studyBoard:종류^쓰는 법^보기|10진수^그대로^75, −120|8진수^앞에 0^075 = 61|16진수^앞에 0x^0x1F = 31|실수^소수점이나 지수^3.14, 1.2e3 = 1200|문자^작은따옴표^'A', '\n', '\0'|문자열^큰따옴표^"A", "Hello" -title=상수를 쓰는 법 -kind=table -note=접미사: 123u(unsigned), 123L(long), 1.5f(float). 실수 상수는 기본이 double;
-마비카:함정은 8진수다. 앞에 붙은 0은 장식이 아니야. 075는 일흔다섯이 아니라 7 × 8 + 5, 61이지.;
+마비카:함정은 8진수야. 앞에 붙은 0은 장식이 아니야. 075는 일흔다섯이 아니라 7 × 8 + 5, 61이지.;
 changeFigure:c076/sd_flustered.webp -right -next;
 카치나:보기 좋게 자릿수를 맞추려고 0을 붙였다가는 큰일 나겠어요…;
 studyBoard:close;
@@ -114,14 +114,14 @@ studyBoard:close;
 ; ===== 퀴즈 3 =====
 
 ; ===== 퀴즈 3 =====
-마비카:진법이 섞인 덧셈이다. 앞에 붙은 글자를 놓치지 마라.;
+마비카:진법이 섞인 덧셈이야. 앞에 붙은 글자를 놓치지 마.;
 studyBoard:int a = 12\;|int b = 012\;|int c = 0x12\;|printf("%d\n", a + b + c)\; -title=상수의 진법 -kind=code -quiz=on;
 getUserInput:q3_ans -title=출력되는 값은? (숫자만) -answer=40 -right=q3_right -wrong=q3_wrong -hint=012는 8진수, 0x12는 16진수입니다;
 label:q3_right;
 setVar:score=score+1;
 studyBoard:int a = 12\;|int b = 012\;|int c = 0x12\;|printf("%d\n", a + b + c)\; -title=상수의 진법 -kind=code;
 changeFigure:c006/sd_happy.webp -left -next;
-마비카:그대로야! 12와 10과 18, 합쳐서 40이다.;
+마비카:그대로야! 12와 10과 18, 합쳐서 40이지.;
 jumpLabel:q3_end;
 label:q3_wrong;
 studyBoard:int a = 12\;|int b = 012\;|int c = 0x12\;|printf("%d\n", a + b + c)\; -title=상수의 진법 -kind=code;
@@ -129,22 +129,22 @@ changeFigure:c076/sd_basic.webp -right -next;
 카치나:012는 8 + 2로 10이에요! 0x12는 16 + 2고요. 다시 더해 봐요!;
 label:q3_end;
 changeFigure:c006/sd_explain.webp -left -next;
-마비카:같은 12처럼 보여도 10진수 12, 8진수로 10, 16진수로 18이다.;
+마비카:같은 12처럼 보여도 10진수 12, 8진수로 10, 16진수로 18이야.;
 studyBoard:close;
 
 ; ===== 문자 상수와 문자열 상수 =====
 studyBoard:printf("%d ", (int)sizeof("A"))\;       /* A 와 \0 */|printf("%d ", (int)sizeof("Hello"))\;   /* 5글자와 \0 */|printf("%d\n", (int)strlen("Hello"))\; /* \0은 세지 않음 */ -title=문자와 문자열은 다르다 -kind=code -note=출력  2 6 5;
-마비카:문자열 상수는 끝에 널 문자 \0이 자동으로 붙는다. 어디서 끝나는지 표시하는 깃발이지.;
+마비카:문자열 상수는 끝에 널 문자 \0이 자동으로 붙어. 어디서 끝나는지 표시하는 깃발이지.;
 studyBoard:printf("%d ", (int)sizeof("A"))\;       /* A 와 \0 */|printf("%d ", (int)sizeof("Hello"))\;   /* 5글자와 \0 */|printf("%d\n", (int)strlen("Hello"))\; /* \0은 세지 않음 */ -title=문자와 문자열은 다르다 -kind=code -note=출력  2 6 5 -visual=pl_w01/str;
 changeFigure:c076/sd_thinking.webp -right -next;
 카치나:그러면 "A"는 1바이트가 아니라 2바이트를 차지하네요.;
-마비카:sizeof는 차지한 크기라 널까지 세고, strlen은 글자 수라 널을 빼고 센다. 단골 함정이야.;
+마비카:sizeof는 차지한 크기라 널까지 세고, strlen은 글자 수라 널을 빼고 세. 단골 함정이야.;
 카치나:칸을 직접 그려 볼게요. H, e, l, l, o, 그리고 \0. 상자는 여섯 개예요.;
 카치나:sizeof는 상자를 다 세서 6, strlen은 \0 깃발 앞까지만 세서 5! 이제 안 헷갈려요.;
 studyBoard:close;
 studyBoard:표기^뜻^표기^뜻|\n^줄 바꿈^\t^탭|\b^한 칸 뒤로^\a^경고음|\"^큰따옴표^\0^널 문자|\\ (두 번)^역슬래시 하나^%%^printf에서 % 하나 -title=이스케이프 시퀀스 -kind=table -note=두 글자로 쓰지만 메모리에는 문자 하나로 저장됨;
 changeFigure:c006/sd_basic.webp -left -next;
-마비카:키보드로 바로 쓸 수 없는 문자는 역슬래시를 앞세워 적는다. 역슬래시 자체를 쓰려면 두 번 겹쳐 적고.;
+마비카:키보드로 바로 쓸 수 없는 문자는 역슬래시를 앞세워 적어. 역슬래시 자체를 쓰려면 두 번 겹쳐 적고.;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====
@@ -166,32 +166,32 @@ changeFigure:c076/sd_basic.webp -right -next;
 카치나:저도 처음엔 8이라고 했어요. 역슬래시로 시작하는 두 글자는 하나로 세야 해요!;
 label:q4_end;
 changeFigure:c006/sd_explain.webp -left -next;
-마비카:a, b, 줄 바꿈, c, d, 역슬래시로 여섯 글자. sizeof는 끝의 널 문자까지 더해 7이다.;
+마비카:a, b, 줄 바꿈, c, d, 역슬래시로 여섯 글자야. sizeof는 끝의 널 문자까지 더해 7이지.;
 studyBoard:close;
 
 ; ===== 변수의 선언과 초기화 =====
 studyBoard:int   j = 12.76\;     /* 소수점 아래를 버림 */|char  c = 33\;        /* 33은 '!'의 코드 */|float x = 7 / 2\;     /* 정수끼리의 나눗셈이 먼저 */|const int MAX = 100\; /* 바꿀 수 없는 변수 */|printf("%d %c %.1f %d\n", j, c, x, MAX)\; -title=넣는 순간 유형이 바뀐다 -kind=code -note=출력  12 ! 3.0 100 -exam=넣을 때 바뀌는 값;
-마비카:변수는 쓰기 전에 선언해야 한다. 초기값이 유형과 다르면 그 유형에 맞게 바뀌어 들어가. 12.76은 반올림이 아니라 12가 된다.;
+마비카:변수는 쓰기 전에 선언해야 해. 초기값이 유형과 다르면 그 유형에 맞게 바뀌어 들어가. 12.76은 반올림이 아니라 12가 돼.;
 changeFigure:c076/sd_surprised.webp -right -next;
 카치나:x는 3.5가 아니라 3.0이에요!;
-마비카:나눗셈을 할 때는 둘 다 정수였으니까. 담는 그릇이 실수라고 계산까지 실수로 하지는 않는다.;
+마비카:나눗셈을 할 때는 둘 다 정수였으니까. 담는 그릇이 실수라고 계산까지 실수로 하지는 않아.;
 카치나:그럼 3.5를 얻으려면 어떻게 써요?;
-마비카:7.0 / 2처럼 한쪽만 실수로 적으면 된다. 나누는 순간에 실수가 하나라도 있으면 3.5가 살아남아.;
+마비카:7.0 / 2처럼 한쪽만 실수로 적으면 돼. 나누는 순간에 실수가 하나라도 있으면 3.5가 살아남아.;
 changeFigure:c006/sd_basic.webp -left -next;
-마비카:초기값을 주지 않은 지역 변수에는 쓰레기 값이 들어 있다. 0이라고 믿지 마라.;
+마비카:초기값을 주지 않은 지역 변수에는 쓰레기 값이 들어 있어. 0이라고 믿지 마.;
 studyBoard:close;
 
 ; ===== 퀴즈 5 =====
 
 ; ===== 퀴즈 5 =====
-마비카:마지막이다. 부호 있는 char의 범위와, 정수로 바뀌는 순간을 떠올려라.;
+마비카:마지막이야! 부호 있는 char의 범위와, 정수로 바뀌는 순간을 떠올려 봐.;
 studyBoard:signed char a = 200\;|int b = 9.99\;|double d = 5 / 2\;|printf("%d %d %.1f\n", a, b, d)\; -title=유형에 맞춰 바뀌는 값 -kind=code -quiz=on;
 choose:200 9 2.5:q5_wrong|−56 10 2.0:q5_wrong|−56 9 2.5:q5_wrong|−56 9 2.0:q5_right;
 label:q5_right;
 setVar:score=score+1;
 studyBoard:signed char a = 200\;|int b = 9.99\;|double d = 5 / 2\;|printf("%d %d %.1f\n", a, b, d)\; -title=유형에 맞춰 바뀌는 값 -kind=code;
 changeFigure:c006/sd_happy.webp -left -next;
-마비카:셋 다 잡아냈군! 그 집중력, 마음에 든다.;
+마비카:셋 다 잡아냈네! 그 집중력, 정말 마음에 들어.;
 jumpLabel:q5_end;
 label:q5_wrong;
 studyBoard:signed char a = 200\;|int b = 9.99\;|double d = 5 / 2\;|printf("%d %d %.1f\n", a, b, d)\; -title=유형에 맞춰 바뀌는 값 -kind=code;
@@ -199,15 +199,15 @@ changeFigure:c076/sd_flustered.webp -right -next;
 카치나:하나만 놓쳐도 틀리네요. 하나씩 따로 계산해 봐요!;
 label:q5_end;
 changeFigure:c006/sd_explain.webp -left -next;
-마비카:200 − 256은 −56, 9.99는 버려서 9, 5 / 2는 정수 나눗셈이라 2가 된 다음 2.0으로 담긴다.;
+마비카:200 − 256은 −56, 9.99는 버려서 9, 5 / 2는 정수 나눗셈이라 2가 된 다음 2.0으로 담겨.;
 studyBoard:close;
 
 ; ===== 마무리 =====
 changeFigure:c006/explain.webp -left -next;
-마비카:오늘의 불씨는 셋. 유형은 크기와 해석의 약속이고, 범위를 넘으면 되돌아오고, 문자열 끝에는 널 문자가 있다.;
+마비카:오늘의 불씨는 셋이야. 유형은 크기와 해석의 약속이고, 범위를 넘으면 되돌아오고, 문자열 끝에는 널 문자가 있어.;
 changeFigure:c076/basic.webp -right -next;
-카치나:앞에 0이 붙으면 8진수라는 것도요! 틀려도 다시 파고들면 되니까, 전 오늘 배운 걸 한 번 더 쳐 볼래요!;
+카치나:앞에 0이 붙으면 8진수라는 것도요! 귀환 순례 첫 도전도, 코딩도 틀려도 다시 파고들면 되니까요. 전 오늘 배운 걸 한 번 더 쳐 볼래요!;
 changeFigure:c006/happy.webp -left -next;
-마비카:퀴즈는 5문제 중에 {score}문제를 맞혔다. 첫 싸움치고 훌륭해! 다음은 바닷가 마을 메즈틀리다. 말을 주고받는 법, 입출력을 배울 차례야.;
+마비카:퀴즈는 5문제 중에 {score}문제를 맞혔어! 귀환 순례 첫 싸움치고 훌륭해! 다음은 온천과 파도의 마을 메즈틀리야. 말을 주고받는 법, 입출력을 배워 보자!;
 setVar:lesson_pl_w01=score -global;
 end;

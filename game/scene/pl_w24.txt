@@ -3,30 +3,30 @@
 ; 등장인물: c006 마비카, c076 카치나
 setVar:score=0;
 changeBg:r02.webp -next;
-:성화 경기장의 밤. 거대한 성화가 하늘을 물들이고, 관중석에는 그동안 만난 얼굴들이 모두 모여 있다.;
+:심연의 주인 그소요토스를 격파하고 제1집행관에게 영원한 안식을 선사한 뒤, 초대 불의 신 스발란케와의 일전마저 마친 평화로운 성화 경기장의 밤. 거대한 성화가 하늘을 물들이고, 관중석에는 여섯 부족의 얼굴들이 모두 모여 있다.;
 changeFigure:c006/happy.webp -left -next;
-마비카:왔구나! 여기까지 잘 버텼다. C의 메모리, 파이썬의 자유로움, 자바의 설계까지. 오늘이 나타의 마지막 수업이야!;
+마비카:왔구나! 여기까지 정말 잘 버텨 냈어. 긴 싸움도, 초대 불의 신 스발란케와의 뜨거운 승부도 지나고 이제 나타에도 평화가 찾아왔지. C의 메모리, 파이썬의 자유로움, 자바의 설계까지. 자, 나타의 마지막 불꽃을 지펴 볼까!;
 changeFigure:c076/happy.webp -right -next;
-카치나:처음에 Hello를 찍던 게 엊그제 같아요! 저도 끝까지 함께할게요!;
+카치나:처음에 Hello를 찍던 게 엊그제 같아요! 귀환 순례 때도, 밤의 신의 나라에서도 포기하지 않고 버텼잖아요. 저도 끝까지 함께할게요!;
 changeFigure:c006/explain.webp -left -next;
-마비카:오늘은 코드를 어떻게 하면 오래 타오르게 할지를 다룬다. 고치기 쉽고, 늘리기 쉬운 설계 말이다.;
+마비카:오늘은 코드를 어떻게 하면 꺼지지 않는 성화처럼 오래 타오르게 할지 다뤄 볼 거야. 고치기 쉽고, 늘리기 쉬운 설계 말이지.;
 
 ; ===== 익명 클래스와 람다 =====
 studyBoard:interface Op \{ int f(int a)\; \}|class Calc \{|  static int twice(Op o, int x) \{ return o.f(o.f(x))\; \}|\}|// main 안에서|Op anon = new Op() \{                    // 익명 클래스|  public int f(int a) \{ return a + 1\; \}|\}\;|int k = 10\;        // 바뀌지 않는 지역 변수|Op lam = a -> a * k\;                    // 람다|System.out.println(Calc.twice(anon, 5) + " "|    + Calc.twice(lam, 5) + " " + Calc.twice(a -> -a, 5))\; -title=이름 없는 구현 -kind=code -note=메서드가 하나뿐인 인터페이스(함수형 인터페이스)는 람다로 쓴다;
 changeFigure:c006/sd_explain.webp -left -next;
-마비카:한 번 쓰고 말 구현에 이름까지 붙일 필요는 없다. 익명 클래스로 그 자리에서 만들고, 메서드가 하나뿐이면 람다로 줄여라.;
+마비카:한 번 쓰고 말 구현에 이름까지 붙일 필요는 없어. 익명 클래스로 그 자리에서 만들고, 메서드가 하나뿐이면 람다로 줄이면 돼.;
 studyBoard:interface Op \{ int f(int a)\; \}|class Calc \{|  static int twice(Op o, int x) \{ return o.f(o.f(x))\; \}|\}|// main 안에서|Op anon = new Op() \{                    // 익명 클래스|  public int f(int a) \{ return a + 1\; \}|\}\;|int k = 10\;        // 바뀌지 않는 지역 변수|Op lam = a -> a * k\;                    // 람다|System.out.println(Calc.twice(anon, 5) + " "|    + Calc.twice(lam, 5) + " " + Calc.twice(a -> -a, 5))\; -title=이름 없는 구현 -kind=code -note=메서드가 하나뿐인 인터페이스(함수형 인터페이스)는 람다로 쓴다 -visual=pl_w24/lam;
 changeFigure:c076/sd_explain.webp -right -next;
 카치나:C의 함수 포인터, 파이썬의 lambda, 자바의 람다! 세 언어가 다 같은 생각을 하고 있었네요!;
 카치나:따라가 볼게요! twice(lam, 5)는 lam을 두 번 써요. 5에 10을 곱해 50, 50에 다시 10을 곱해 500이에요.;
 카치나:anon은 1을 두 번 더해 7, 마지막 람다는 부호를 두 번 뒤집어서 다시 5가 돼요!;
 changeFigure:c006/sd_basic.webp -left -next;
-마비카:람다 안에서 쓰는 바깥 지역 변수는 값이 바뀌지 않아야 한다. 뒤에서 k를 바꾸면 컴파일 오류야.;
+마비카:람다 안에서 쓰는 바깥 지역 변수는 값이 바뀌지 않아야 해. 뒤에서 k를 바꾸면 컴파일 오류야.;
 studyBoard:close;
 studyBoard:List<Integer> a = List.of(3, 8, 5, 2)\;|int s = a.stream().filter(x -> x > 2)|         .mapToInt(x -> x * 10).sum()\;|System.out.println(s)\;|System.out.println(a.stream().map(x -> "n" + x)|         .collect(Collectors.joining(",")))\;|class Outer \{|  private int v = 3\;|  // 내부 클래스|  class Inner \{ int get() \{ return v * 2\; \} \}|\}|System.out.println(new Outer().new Inner().get())\; -title=스트림 맛보기 -kind=code -note=거르고(filter), 바꾸고(map), 모은다(sum, reduce, collect);
 카치나:파이썬의 filter와 map이랑 똑같아요! 물이 흐르듯이 이어 쓰니까 읽기도 쉬워요!;
 changeFigure:c006/sd_explain.webp -left -next;
-마비카:내부 클래스는 바깥 객체의 private 필드까지 쓸 수 있다. 바깥과 아주 가까운 부품일 때만 써라.;
+마비카:내부 클래스는 바깥 객체의 private 필드까지 쓸 수 있어. 바깥과 아주 가까운 부품일 때만 써.;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
@@ -45,19 +45,19 @@ jumpLabel:q1_end;
 label:q1_wrong;
 studyBoard:interface F \{ int go(int x)\; \}|class L \{|  static F then(F a, F b) \{|    return x -> b.go(a.go(x))\;|  \}|\}|// main 안에서|F p = x -> x + 2, q = x -> x * x\;|F r = L.then(p, q), s = L.then(q, r)\;|System.out.println(r.go(1) + " " + s.go(2))\; -title=람다 추적 -kind=code;
 changeFigure:c006/sd_basic.webp -left -next;
-마비카:r은 2를 더한 뒤 제곱. s는 제곱한 뒤 r을 거친다.;
+마비카:r은 2를 더한 뒤 제곱, s는 제곱한 뒤 r을 거쳐.;
 label:q1_end;
 changeFigure:c006/sd_explain.webp -left -next;
-마비카:r(1)은 3의 제곱 9. s(2)는 제곱해서 4, 2를 더해 6, 다시 제곱해 36이다.;
+마비카:r(1)은 3의 제곱 9. s(2)는 제곱해서 4, 2를 더해 6, 다시 제곱해 36이야.;
 studyBoard:close;
 
 ; ===== 설계 원칙 =====
 studyBoard:원칙^뜻^어긴 예|S 단일 책임^클래스가 바뀔 까닭은 하나뿐이어야 한다^계산, 출력, 저장을 한 클래스가 다 함|O 개방-폐쇄^확장에는 열리고 수정에는 닫혀야 한다^종류가 늘 때마다 if를 덧붙임|L 리스코프 치환^자식은 언제나 부모를 대신할 수 있어야 한다^부모의 약속을 자식이 깨뜨림|I 인터페이스 분리^쓰지 않는 메서드에 기대게 하지 않는다^못 나는 새에게 fly를 강요|D 의존성 역전^구체적인 것이 아니라 추상에 기댄다^필드의 유형이 Card로 고정됨 -title=객체 지향의 다섯 원칙 SOLID -kind=table -note=목표는 응집도는 높게, 결합도는 낮게 -exam=원칙의 이름과 뜻 잇기;
-마비카:다섯 개의 불씨다. 외우기만 하지 말고 지금까지 본 코드에서 찾아라. 다형성과 인터페이스가 바로 이 원칙들을 이루는 도구야.;
+마비카:다섯 개의 불씨야. 외우기만 하지 말고 지금까지 본 코드에서 찾아봐. 다형성과 인터페이스가 바로 이 원칙들을 이루는 도구지.;
 changeFigure:c076/sd_thinking.webp -right -next;
 카치나:지난번에 Payable로 받았던 게 의존성 역전이고, 새 결제 방법을 넣어도 안 고쳤으니까 개방-폐쇄네요!;
 changeFigure:c006/sd_happy.webp -left -next;
-마비카:정확하다! 하나의 좋은 설계는 여러 원칙을 함께 지키게 되지.;
+마비카:정확해! 하나의 좋은 설계는 여러 원칙을 함께 지키게 되지.;
 카치나:리스코프 치환은 아직 잘 모르겠어요…;
 마비카:「새는 난다」고 약속한 부모에게서 못 나는 새를 자식으로 뒀다고 해 봐. 날라고 시킨 쪽은 부모를 믿었다가 낭패를 보지. 그게 위반이야.;
 studyBoard:close;
@@ -66,14 +66,14 @@ studyBoard:close;
 
 ; ===== 퀴즈 2 =====
 changeFigure:c006/sd_basic.webp -left -next;
-마비카:이 코드가 어기고 있는 가장 뚜렷한 원칙은 무엇인가? 새 부족이 늘어날 때를 상상해 봐라.;
+마비카:이 코드가 어기고 있는 가장 뚜렷한 원칙은 뭘까? 새 부족이 늘어날 때를 상상해 봐.;
 studyBoard:double power(Object o) \{|  if (o instanceof Tepet)|    return 10\;|  else if (o instanceof Koho)|    return 20\;|  // 새 용이 생기면 여기에 또 추가|  return 0\;|\} -title=고치고 싶은 코드 -kind=code -quiz=on;
 choose:단일 책임 원칙:q2_wrong|인터페이스 분리 원칙:q2_wrong|리스코프 치환 원칙:q2_wrong|개방-폐쇄 원칙:q2_right;
 label:q2_right;
 setVar:score=score+1;
 studyBoard:double power(Object o) \{|  if (o instanceof Tepet)|    return 10\;|  else if (o instanceof Koho)|    return 20\;|  // 새 용이 생기면 여기에 또 추가|  return 0\;|\} -title=고치고 싶은 코드 -kind=code;
 changeFigure:c006/sd_happy.webp -left -next;
-마비카:좋아! 설계를 보는 눈이 생겼구나!;
+마비카:멋진 한 수였어! 설계를 보는 눈이 생겼구나!;
 jumpLabel:q2_end;
 label:q2_wrong;
 studyBoard:double power(Object o) \{|  if (o instanceof Tepet)|    return 10\;|  else if (o instanceof Koho)|    return 20\;|  // 새 용이 생기면 여기에 또 추가|  return 0\;|\} -title=고치고 싶은 코드 -kind=code;
@@ -81,28 +81,28 @@ changeFigure:c076/sd_basic.webp -right -next;
 카치나:새로 늘어날 때마다 이 코드를 열어서 고쳐야 해요!;
 label:q2_end;
 changeFigure:c006/sd_explain.webp -left -next;
-마비카:부모에 power를 두고 자식이 다시 정의하면 if가 사라진다. 새 용이 와도 이 코드는 닫힌 채로 있으면 돼.;
+마비카:부모에 power를 두고 자식이 다시 정의하면 if가 사라져. 새 용이 와도 이 코드는 닫힌 채로 있으면 돼.;
 studyBoard:close;
 
 ; ===== 클래스 다이어그램 =====
 studyBoard:관계^그리는 법^코드에서는|일반화(상속)^실선 + 빈 세모^extends|실체화(구현)^점선 + 빈 세모^implements|연관^실선^다른 객체를 필드로 가짐|집합^실선 + 빈 마름모^필드로 가지되 밖에서 받아 옴|합성^실선 + 찬 마름모^필드를 안에서 만들고 함께 사라짐|의존^점선 화살표^매개변수나 지역 변수로 잠깐 씀|접근 표시^+ public, \- private, # protected^밑줄은 static, 기울임은 추상 -title=UML 클래스 다이어그램 -kind=table -note=화살표의 머리는 언제나 부모나 인터페이스 쪽을 향한다 -visual=pl_w24/uml -exam=관계별 선과 머리 모양;
 changeFigure:c076/sd_explain.webp -right -next;
 카치나:그림만 보고 코드를 쓰거나, 코드를 보고 그림을 그리는 문제가 나온대요. 세모는 부모, 마름모는 전체 쪽이에요!;
-마비카:집합과 합성은 수명으로 가른다. 전체가 사라질 때 부분도 함께 사라지면 합성이다. 방은 집과 운명을 같이하지만 팀원은 아니지.;
+마비카:집합과 합성은 수명으로 갈라. 전체가 사라질 때 부분도 함께 사라지면 합성이야. 방은 집과 운명을 같이하지만 팀원은 아니지.;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
 
 ; ===== 퀴즈 3 =====
 changeFigure:c006/sd_basic.webp -left -next;
-마비카:코드를 보고 관계를 읽어라. 엔진은 어디에서 태어나는가?;
+마비카:코드를 보고 관계를 읽어 봐. 내 쌍륜처럼 엔진은 어디에서 태어나는지 잘 지켜봐.;
 studyBoard:class Engine \{ \}|class Rider \{ \}|class Bike \{|  private Engine e = new Engine()\;|  private Rider r\;|  Bike(Rider r) \{ this.r = r\; \}|\} -title=코드에서 관계 읽기 -kind=code -quiz=on;
 choose:Engine은 합성, Rider는 집합:q3_right|Engine은 집합, Rider는 합성:q3_wrong|Engine은 일반화, Rider는 연관:q3_wrong|Engine은 의존, Rider는 실체화:q3_wrong;
 label:q3_right;
 setVar:score=score+1;
 studyBoard:class Engine \{ \}|class Rider \{ \}|class Bike \{|  private Engine e = new Engine()\;|  private Rider r\;|  Bike(Rider r) \{ this.r = r\; \}|\} -title=코드에서 관계 읽기 -kind=code;
 changeFigure:c006/sd_happy.webp -left -next;
-마비카:훌륭하다! 태어나는 자리를 정확히 봤어!;
+마비카:훌륭해! 태어나는 자리를 정확히 봤어!;
 jumpLabel:q3_end;
 label:q3_wrong;
 studyBoard:class Engine \{ \}|class Rider \{ \}|class Bike \{|  private Engine e = new Engine()\;|  private Rider r\;|  Bike(Rider r) \{ this.r = r\; \}|\} -title=코드에서 관계 읽기 -kind=code;
@@ -110,12 +110,12 @@ changeFigure:c076/sd_basic.webp -right -next;
 카치나:안에서 new로 만든 건 바이크와 함께 사라지고, 밖에서 받은 건 바이크가 없어져도 남아요!;
 label:q3_end;
 changeFigure:c006/sd_explain.webp -left -next;
-마비카:엔진은 바이크 안에서 만들어져 운명을 함께하니 합성. 타는 사람은 밖에서 왔으니 집합이다.;
+마비카:엔진은 바이크 안에서 만들어져 운명을 함께하니 합성. 타는 사람은 밖에서 왔으니 집합이야.;
 studyBoard:close;
 
 ; ===== 디자인 패턴 =====
 studyBoard:interface Watcher \{ void see(int fire)\; \}|class Flame \{|  private List<Watcher> list = new ArrayList<>()\;|  private int fire = 0\;|  void add(Watcher w) \{ list.add(w)\; \}|  void light(int n) \{|    fire += n\;|    for (Watcher w : list) w.see(fire)\;   // 모두에게 알림|  \}|\}|// main 안에서|Flame f = new Flame()\;|f.add(x -> System.out.print("see" + x + " "))\;|f.light(5)\;|f.add(x -> System.out.print("log" + x * 2 + " "))\;|f.light(1)\; -title=관찰자 패턴 -kind=code -note=바뀐 일을 등록된 모두에게 알린다. 전략, 템플릿 메서드와 함께 자주 나온다;
-마비카:성화는 누가 지켜보는지 모른다. Watcher라는 약속만 알지. 그래서 누가 와도 성화의 코드는 바뀌지 않아.;
+마비카:성화는 누가 지켜보는지 몰라. Watcher라는 약속만 알지. 그래서 여섯 부족 누가 와도 성화의 코드는 바뀌지 않아.;
 studyBoard:interface Watcher \{ void see(int fire)\; \}|class Flame \{|  private List<Watcher> list = new ArrayList<>()\;|  private int fire = 0\;|  void add(Watcher w) \{ list.add(w)\; \}|  void light(int n) \{|    fire += n\;|    for (Watcher w : list) w.see(fire)\;   // 모두에게 알림|  \}|\}|// main 안에서|Flame f = new Flame()\;|f.add(x -> System.out.print("see" + x + " "))\;|f.light(5)\;|f.add(x -> System.out.print("log" + x * 2 + " "))\;|f.light(1)\; -title=관찰자 패턴 -kind=code -note=바뀐 일을 등록된 모두에게 알린다. 전략, 템플릿 메서드와 함께 자주 나온다 -visual=pl_w24/obs;
 changeFigure:c076/sd_explain.webp -right -next;
 카치나:등록하고, 바뀌면 목록을 돌면서 알리고! 저도 소식 받는 목록에 넣어 주세요!;
@@ -142,24 +142,24 @@ jumpLabel:q4_end;
 label:q4_wrong;
 studyBoard:class Fire \{|  private static Fire one = null\;|  private int n = 0\;|  private Fire() \{ \}|  static Fire get() \{|    if (one == null) one = new Fire()\;|    one.n++\;|    return one\;|  \}|  int count() \{ return n\; \}|\}|// main 안에서|Fire a = Fire.get(), b = Fire.get()\;|System.out.println(a.count() + " "|    + (a == b))\; -title=무슨 패턴일까 -kind=code;
 changeFigure:c006/sd_basic.webp -left -next;
-마비카:생성자를 private으로 막고, 만들어 둔 하나만 돌려준다.;
+마비카:생성자를 private으로 막고, 만들어 둔 하나만 돌려주지.;
 label:q4_end;
 changeFigure:c006/sd_explain.webp -left -next;
-마비카:a와 b는 같은 객체다. 그래서 n은 두 번 늘어 2이고, ==도 true. 하나뿐인 것을 모두가 함께 쓰는 거지.;
+마비카:a와 b는 같은 객체야. 그래서 n은 두 번 늘어 2이고, ==도 true. 하나뿐인 것을 모두가 함께 쓰는 거지.;
 studyBoard:close;
 
 ; ===== 퀴즈 5 =====
 
 ; ===== 퀴즈 5 =====
 changeFigure:c006/sd_basic.webp -left -next;
-마비카:나타의 마지막 시험이다. 지금까지 배운 모든 불꽃을 하나로 합쳐라!;
+마비카:나타의 마지막 시험이야. 지금까지 배운 모든 불꽃을 하나로 합쳐 봐!;
 studyBoard:abstract class U \{|  static int sum = 0\;|  int p\;|  U(int p) \{ this.p = p\; sum += hit()\; \}|  int hit() \{ return p\; \}|\}|class V extends U \{|  int k = 2\;|  V(int p) \{ super(p + 1)\; sum += hit()\; \}|  int hit() \{ return p * k\; \}|\}|// main 안에서|U a = new V(3), b = new U(5) \{ \}\;|System.out.println(U.sum + " " + a.hit())\; -title=마지막 시험 -kind=code -quiz=on;
 getUserInput:q5_ans -title=출력 결과는? (띄어쓰기로 구분) -answer=13 8 -right=q5_right -wrong=q5_wrong -hint=부모의 생성자가 도는 동안 k는 0입니다;
 label:q5_right;
 setVar:score=score+1;
 studyBoard:abstract class U \{|  static int sum = 0\;|  int p\;|  U(int p) \{ this.p = p\; sum += hit()\; \}|  int hit() \{ return p\; \}|\}|class V extends U \{|  int k = 2\;|  V(int p) \{ super(p + 1)\; sum += hit()\; \}|  int hit() \{ return p * k\; \}|\}|// main 안에서|U a = new V(3), b = new U(5) \{ \}\;|System.out.println(U.sum + " " + a.hit())\; -title=마지막 시험 -kind=code;
 changeFigure:c006/sd_happy.webp -left -next;
-마비카:해냈다! 네 불꽃이 성화보다 뜨겁구나!;
+마비카:해냈어! 네 불꽃이 성화보다 뜨겁구나!;
 jumpLabel:q5_end;
 label:q5_wrong;
 studyBoard:abstract class U \{|  static int sum = 0\;|  int p\;|  U(int p) \{ this.p = p\; sum += hit()\; \}|  int hit() \{ return p\; \}|\}|class V extends U \{|  int k = 2\;|  V(int p) \{ super(p + 1)\; sum += hit()\; \}|  int hit() \{ return p * k\; \}|\}|// main 안에서|U a = new V(3), b = new U(5) \{ \}\;|System.out.println(U.sum + " " + a.hit())\; -title=마지막 시험 -kind=code;
@@ -167,30 +167,30 @@ changeFigure:c076/sd_basic.webp -right -next;
 카치나:부모 생성자에서 부른 hit은 V의 것이에요. 그런데 k는 아직 0이에요!;
 label:q5_end;
 changeFigure:c006/sd_explain.webp -left -next;
-마비카:V를 만들 때 처음 hit은 4 × 0으로 0, k가 2가 된 뒤 8. 익명 클래스는 5를 더해 13. a.hit()은 8이다.;
+마비카:V를 만들 때 처음 hit은 4 × 0으로 0, k가 2가 된 뒤 8. 익명 클래스는 5를 더해 13. a.hit()은 8이야.;
 studyBoard:close;
 
 ; ===== 마무리 =====
 changeFigure:c006/explain.webp -left -next;
-마비카:C에서 기계의 속을, 파이썬에서 표현의 자유를, 자바에서 함께 만드는 설계를 배웠다. 세 불꽃은 하나로 이어져 있어.;
+마비카:C에서 기계의 속을, 파이썬에서 표현의 자유를, 자바에서 함께 만드는 설계를 배웠어. 세 불꽃은 하나로 이어져 있지.;
 changeFigure:c076/basic.webp -right -next;
 카치나:퀴즈는 5문제 중에 {score}문제 맞히셨어요!;
 jumpLabel:seal_ok -when=score>=3;
 changeFigure:c006/basic.webp -left -next;
-마비카:아직 불씨가 조금 약하구나. 괜찮다, 꺼진 게 아니야. 한 번 더 보고 오면 반드시 타오른다.;
-카치나:저도 몇 번이나 다시 도전했어요! 같이 한 번 더 해 봐요! 인장은 여기서 기다리고 있을게요!;
+마비카:아직 불씨가 조금 약하구나. 포기하지 않는 한 패배는 없어! 세 문제 이상 맞히면 인장을 찍어 줄게. 한 번 찍힌 인장은 안 지워지니까 다시 도전해 봐.;
+카치나:저도 몇 번이나 다시 도전했어요! 틀려도 다시 파고들면 되니까요! 인장은 여기서 기다리고 있을게요!;
 jumpLabel:lesson_end;
 label:seal_ok;
 changeFigure:c006/happy.webp -left -next;
-마비카:훌륭하다! 너는 나타의 시련을 끝까지 견뎌 냈다. 이 불꽃을 받아라. 여섯 부족이 모두 너를 인정했다!;
+마비카:훌륭해! 너는 나타의 시련을 끝까지 견뎌 냈어. 그소요토스를 넘어 평화를 되찾은 이 성화의 불꽃을 받아. 여섯 부족이 모두 너를 인정했어!;
 :인장첩의 세 번째 칸에 나타 인장이 찍혔다.;
 changeFigure:c076/happy.webp -right -next;
-카치나:와아! 세 번째 인장이에요! 다음은 어디로 가세요?;
+카치나:와아! 세 번째 인장이에요! 정말 대단해요! 다음은 어디로 가세요?;
 changeFigure:c006/explain.webp -left -next;
-마비카:바람과 자유의 도시 몬드다. 거기서는 자료구조와 알고리즘을 배운다. 오늘까지 익힌 포인터와 클래스가 네 날개가 될 거야.;
+마비카:바람과 자유의 도시 몬드야. 거기서는 자료구조와 알고리즘을 배워. 오늘까지 익힌 포인터와 클래스가 네 날개가 될 거야.;
 changeFigure:c076/basic.webp -right -next;
 카치나:연결 리스트도 트리도 포인터가 있어야 하니까요! 꼭 편지하세요!;
 label:lesson_end;
-:성화의 불빛을 등지고 길을 나선다. 등 뒤에서 북소리와 환호가 오래도록 울린다.;
+:평화를 되찾은 성화의 불빛을 등지고 길을 나선다. 등 뒤에서 여섯 부족의 북소리와 환호가 오래도록 울린다.;
 setVar:lesson_pl_w24=score -global;
 end;

@@ -3,13 +3,14 @@
 ; 등장인물: c077 실로닌, c081 이파
 setVar:score=0;
 changeBg:r02.webp -next;
-:나나치카얀의 대장간. 벽에 걸린 설계도들이 비트에 맞춰 가볍게 흔들린다.;
+:나나치카얀의 대장간. 벽에 걸린 설계도들이 비트에 맞춰 가볍게 흔들리고, 둥근 깃룡 카쿠쿠가 모루 옆에 내려앉는다.;
 changeFigure:c077/basic.webp -left -next;
-실로닌:또 왔네. 뭐, 파이썬 마지막이라며? 오늘은 클래스야. 설계도 하나로 물건을 잔뜩 찍어 내는 이야기. 편하지?;
+실로닌:하아… 또 일거리야? 뭐, 파이썬 마지막 수업이라며? 오늘은 클래스야. 설계도 하나로 물건을 잔뜩 찍어 내는 이야기. 설계도만 정확하면 금방이지.;
 changeFigure:c081/happy.webp -right -next;
-이파:형씨! 난 물건이 고장 났을 때를 맡았어! 예외 처리 말이야. 미리 처방해 두면 프로그램이 안 죽는다고!;
+이파:어이, 형씨! 난 물건이나 용이 고장 났을 때를 맡았어! 예외 처리 말이야. 별일 아니야, 미리 처방해 두면 프로그램이 안 죽는다고!;
+:카쿠쿠가 곁에서 날개를 파닥이며 따라 외친다. 「어이, 형씨! 별일 아니야!」;
 changeFigure:c077/explain.webp -left -next;
-실로닌:구조체 기억나? 자료만 묶었잖아. 클래스는 자료에다가 그 자료를 다루는 함수까지 같이 묶은 거야.;
+실로닌:구조체 기억나? 자료만 묶었잖아. 클래스는 자료에다가 그 자료를 다루는 함수까지 같이 묶은 거야. 「산의 기원」 사건 때도 느꼈지만, 각자 고유한 이름과 본질을 설계도에 똑바로 새기는 게 중요해.;
 
 ; ===== 클래스와 객체 =====
 studyBoard:class Tool:|    maker = "Xilonen"             # 모두가 함께 쓰는 변수|    def __init__(self, name):     # 만들 때 불림|        self.name = name          # 객체마다 따로|        self.n = 0|    def use(self, k=1):|        self.n += k|        return self.n|a, b = Tool("axe"), Tool("saw")|a.use()\; a.use(3)|print(a.name, a.n, b.n, b.maker)|print(Tool.use(b, 5))             # b.use(5)와 같음 -title=설계도와 물건 -kind=code -note=클래스 안의 함수를 메서드라고 한다. 첫 인자 self는 자기 자신 -exam=클래스를 읽는 기본 꼴;
@@ -18,9 +19,9 @@ changeFigure:c077/sd_explain.webp -left -next;
 이파:그러니까 a.use(3)은 Tool.use(a, 3)과 같은 말이라는 거지? a가 self, 3이 k!;
 실로닌:그래. 그래서 안쪽의 self.n은 a의 n이 돼. b.use(5)라고 부르면 이번에는 b의 n이 되고.;
 studyBoard:class Tool:|    maker = "Xilonen"             # 모두가 함께 쓰는 변수|    def __init__(self, name):     # 만들 때 불림|        self.name = name          # 객체마다 따로|        self.n = 0|    def use(self, k=1):|        self.n += k|        return self.n|a, b = Tool("axe"), Tool("saw")|a.use()\; a.use(3)|print(a.name, a.n, b.n, b.maker)|print(Tool.use(b, 5))             # b.use(5)와 같음 -title=설계도와 물건 -kind=code -note=클래스 안의 함수를 메서드라고 한다. 첫 인자 self는 자기 자신 -visual=pl_w16/cls;
-실로닌:self.name은 물건마다 새기는 이름이고, maker는 설계도에 적힌 거라 모두가 같이 봐.;
+실로닌:self.name은 물건마다 새기는 고유한 고대 이름 같은 거고, maker는 설계도에 적힌 거라 모두가 같이 봐. 함부로 남의 이름을 덧씌우면 안 되는 것처럼, 객체마다 자기 self를 지켜야 해.;
 changeFigure:c081/sd_explain.webp -right -next;
-이파:__init__은 태어날 때 받는 첫 진찰이야. 만드는 순간 저절로 불려서 초기값을 넣어 주지. 생성자라고 해, 형씨!;
+이파:__init__은 아기 용이 태어날 때 받는 첫 진찰이야. 만드는 순간 저절로 불려서 초기값을 넣어 주지. 생성자라고 해, 형씨!;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
@@ -34,7 +35,7 @@ label:q1_right;
 setVar:score=score+1;
 studyBoard:class Box:|    total = 0|    def __init__(self, v):|        self.v = v|        Box.total += v|    def add(self, o):|        self.v += o.v|        return self|p, q = Box(3), Box(4)|r = p.add(q).add(q)|print(p.v, q.v, r is p, Box.total) -title=객체 추적 -kind=code;
 changeFigure:c077/sd_happy.webp -left -next;
-실로닌:깔끔해. 손댈 데가 없네.;
+실로닌:좋아, 딱 떨어졌네. 손댈 데가 없어.;
 jumpLabel:q1_end;
 label:q1_wrong;
 studyBoard:class Box:|    total = 0|    def __init__(self, v):|        self.v = v|        Box.total += v|    def add(self, o):|        self.v += o.v|        return self|p, q = Box(3), Box(4)|r = p.add(q).add(q)|print(p.v, q.v, r is p, Box.total) -title=객체 추적 -kind=code;
@@ -47,11 +48,11 @@ studyBoard:close;
 
 ; ===== 상속과 오버라이딩 =====
 studyBoard:class Tool:|    def __init__(self, name):|        self.name = name|    def use(self): return self.name + " used"|    def show(self): return "[" + self.use() + "]"|class Drill(Tool):|    def __init__(self, name, rpm):|        super().__init__(name)         # 부모의 생성자|        self.rpm = rpm|    def use(self): return self.name + " spins"|d = Drill("drill", 900)|print(d.use(), d.show(), d.rpm)|print(isinstance(d, Tool), Drill.__bases__[0].__name__) -title=물려받고 고쳐 쓰기 -kind=code -note=class 자식(부모): -exam=상속과 오버라이딩;
-실로닌:괄호 안에 부모를 적으면 전부 물려받아. 마음에 안 드는 것만 같은 이름으로 다시 정의해. 그게 메서드 오버라이딩.;
+실로닌:괄호 안에 부모를 적으면 전부 물려받아. 마음에 안 드는 것만 같은 이름으로 다시 정의해. 그게 메서드 오버라이딩이야.;
 studyBoard:class Tool:|    def __init__(self, name):|        self.name = name|    def use(self): return self.name + " used"|    def show(self): return "[" + self.use() + "]"|class Drill(Tool):|    def __init__(self, name, rpm):|        super().__init__(name)         # 부모의 생성자|        self.rpm = rpm|    def use(self): return self.name + " spins"|d = Drill("drill", 900)|print(d.use(), d.show(), d.rpm)|print(isinstance(d, Tool), Drill.__bases__[0].__name__) -title=물려받고 고쳐 쓰기 -kind=code -note=class 자식(부모): -visual=pl_w16/inh;
 changeFigure:c081/sd_thinking.webp -right -next;
 이파:어라, 부모의 show를 불렀는데 안에서는 자식의 use가 나왔네?;
-실로닌:self가 드릴이니까. 이름은 언제나 진짜 물건의 설계도부터 찾아. 자바에서 이걸 아주 깊게 다룰 거야.;
+실로닌:self가 드릴이니까. 이름은 언제나 진짜 물건의 설계도부터 찾아. 산의 기원을 이어받되 자기만의 방식을 새기는 셈이지. 자바에서 이걸 아주 깊게 다룰 거야.;
 이파:차근차근 진찰해 볼까? d.show()는 드릴에 show가 없으니까 부모 걸 써. 그런데 self는 여전히 d야.;
 이파:그 안의 self.use()는 d에게 묻는 거지. 드릴에게 use가 있으니까 그걸 쓰는 거고, 형씨!;
 changeFigure:c077/sd_basic.webp -left -next;
@@ -68,7 +69,7 @@ studyBoard:close;
 
 ; ===== 퀴즈 2 =====
 changeFigure:c077/sd_basic.webp -left -next;
-실로닌:물려받은 것과 고쳐 쓴 것이 섞여 있어.;
+실로닌:물려받은 것과 고쳐 쓴 것이 섞여 있어. 설계도 잘 보고 따라가.;
 studyBoard:class A:|    def f(self): return 1|    def g(self): return self.f() * 10|class B(A):|    def f(self): return 2|    def h(self): return super().f() + self.g()|print(A().g() + B().h()) -title=상속 추적 -kind=code -quiz=on;
 getUserInput:q2_ans -title=출력되는 값은? (숫자만) -answer=31 -right=q2_right -wrong=q2_wrong -hint=B의 객체에서 부르는 self.f()는 B의 f입니다;
 label:q2_right;
@@ -113,12 +114,12 @@ changeFigure:c077/sd_explain.webp -left -next;
 ; ===== 예외 처리 =====
 studyBoard:def f(a, i):|    try:|        r = 10 // a[i]|    except ZeroDivisionError as e:|        return "zero"|    except (IndexError, TypeError):|        return "index"|    else:|        return r|    finally:|        print("end", end=" ")       # 반드시 실행|print(f([5, 0], 0), f([5, 0], 1), f([5, 0], 2)) -title=try, except, else, finally -kind=code -note=위에서부터 맞는 except 하나만 실행된다;
 changeFigure:c081/sd_explain.webp -right -next;
-이파:아픈 곳에 try를 두르고, 증상마다 except로 처방해! 오류가 나면 try의 남은 문장은 건너뛰어!;
+이파:이제 용 수의사 차례지! 아픈 곳에 try를 두르고, 증상마다 except로 처방해! 오류가 나면 try의 남은 문장은 건너뛰어! 별일 아니야, 금방 고쳐 줄게, 형씨!;
 studyBoard:def f(a, i):|    try:|        r = 10 // a[i]|    except ZeroDivisionError as e:|        return "zero"|    except (IndexError, TypeError):|        return "index"|    else:|        return r|    finally:|        print("end", end=" ")       # 반드시 실행|print(f([5, 0], 0), f([5, 0], 1), f([5, 0], 2)) -title=try, except, else, finally -kind=code -note=위에서부터 맞는 except 하나만 실행된다 -visual=pl_w16/exc;
 changeFigure:c077/sd_thinking.webp -left -next;
 실로닌:파일이나 연장은 쓰고 나면 꼭 제자리에 둬야지. 그게 finally야. return이 있어도 그 전에 실행돼.;
 실로닌:그래서 이 코드는 end가 세 번 먼저 찍혀. print는 세 함수가 다 끝난 다음에야 결과를 찍으니까.;
-이파:그 뒤에 2, zero, index가 나오는 거야. 10을 5로 나눠 2, 0으로 나눠 zero, 2번 칸은 없어서 index!;
+이파:그 뒤에 2, zero, index가 나오는 거야. 10을 5로 나눠 2, 0으로 나눠 zero, 2번 칸은 없어서 index! 다들 언젠간 착지해야지~;
 이파:일부러 오류를 낼 때는 raise! 자식이 꼭 만들어야 하는 메서드에 raise NotImplementedError를 적어 두기도 해, 형씨!;
 studyBoard:close;
 
@@ -126,14 +127,14 @@ studyBoard:close;
 
 ; ===== 퀴즈 4 =====
 changeFigure:c081/sd_basic.webp -right -next;
-이파:응급실이야, 형씨! 환자가 지나간 길을 순서대로 따라가 봐!;
+이파:응급실이야, 형씨! 다친 용을 돌보듯 환자가 지나간 길을 순서대로 따라가 봐!;
 studyBoard:s = ""|for x in ["4", "a", "0"]:|    try:|        s += str(8 // int(x))|        s += "T"|    except ValueError:|        s += "V"|    except ZeroDivisionError:|        s += "Z"|    else:|        s += "E"|    finally:|        s += "F"|print(s) -title=예외 추적 -kind=code -quiz=on;
 getUserInput:q4_ans -title=출력 결과는? -answer=2TEFVFZF -right=q4_right -wrong=q4_wrong -hint=int("a")는 ValueError입니다;
 label:q4_right;
 setVar:score=score+1;
 studyBoard:s = ""|for x in ["4", "a", "0"]:|    try:|        s += str(8 // int(x))|        s += "T"|    except ValueError:|        s += "V"|    except ZeroDivisionError:|        s += "Z"|    else:|        s += "E"|    finally:|        s += "F"|print(s) -title=예외 추적 -kind=code;
 changeFigure:c081/sd_happy.webp -right -next;
-이파:대단해, 형씨! 세 환자 모두 살렸어!;
+이파:대단해, 형씨! 세 환자 모두 건강하게 살렸어!;
 jumpLabel:q4_end;
 label:q4_wrong;
 studyBoard:s = ""|for x in ["4", "a", "0"]:|    try:|        s += str(8 // int(x))|        s += "T"|    except ValueError:|        s += "V"|    except ZeroDivisionError:|        s += "Z"|    else:|        s += "E"|    finally:|        s += "F"|print(s) -title=예외 추적 -kind=code;
@@ -154,14 +155,14 @@ studyBoard:close;
 
 ; ===== 퀴즈 5 =====
 changeFigure:c077/sd_basic.webp -left -next;
-실로닌:마지막. 설계도의 변수랑 물건의 변수, 이게 헷갈리면 큰일 나.;
+실로닌:마지막이야. 설계도의 변수랑 물건의 변수, 이게 헷갈리면 이름 각인도 엉망이 돼.;
 studyBoard:class C:|    n = 1|    a = []|    def f(self):|        self.n += 1|        self.a.append(self.n)|x, y = C(), C()|x.f()\; x.f()\; y.f()|print(x.n, C.n, y.a) -title=클래스 변수와 객체 변수 -kind=code -quiz=on -exam=클래스 변수와 객체 변수;
 choose:3 1 [2, 3, 2]:q5_right|3 1 [2]:q5_wrong|4 4 [2, 3, 4]:q5_wrong|3 3 [2, 3, 2]:q5_wrong;
 label:q5_right;
 setVar:score=score+1;
 studyBoard:class C:|    n = 1|    a = []|    def f(self):|        self.n += 1|        self.a.append(self.n)|x, y = C(), C()|x.f()\; x.f()\; y.f()|print(x.n, C.n, y.a) -title=클래스 변수와 객체 변수 -kind=code;
 changeFigure:c077/sd_happy.webp -left -next;
-실로닌:완벽해. 이걸 맞히면 파이썬은 졸업이야.;
+실로닌:좋아, 딱 떨어졌네. 이걸 맞히면 파이썬은 완전히 졸업이야.;
 jumpLabel:q5_end;
 label:q5_wrong;
 studyBoard:class C:|    n = 1|    a = []|    def f(self):|        self.n += 1|        self.a.append(self.n)|x, y = C(), C()|x.f()\; x.f()\; y.f()|print(x.n, C.n, y.a) -title=클래스 변수와 객체 변수 -kind=code;
@@ -174,10 +175,10 @@ studyBoard:close;
 
 ; ===== 마무리 =====
 changeFigure:c077/explain.webp -left -next;
-실로닌:클래스는 설계도, 객체는 물건, self는 그 물건 자신. 자바로 가면 이 설계도가 훨씬 엄격해져.;
+실로닌:클래스는 설계도, 객체는 물건, self는 그 물건 자신. 이름 각인 윤리처럼 각자의 경계를 지키는 게 핵심이야. 자바로 가면 이 설계도가 훨씬 엄격해져.;
 changeFigure:c081/happy.webp -right -next;
-이파:퀴즈는 5문제 중에 {score}문제! 파이썬도 건강하게 퇴원이야, 형씨!;
+이파:퀴즈는 5문제 중에 {score}문제! 파이썬 전 과정도 건강하게 퇴원이야, 형씨! 카쿠쿠도 축하한대!;
 changeFigure:c077/basic.webp -left -next;
-실로닌:쉬고 와. 다음은 자바야. 처음부터 끝까지 설계도 얘기니까… 뭐, 이번엔 나도 좀 진지하게 할게.;
+실로닌:잠깐 낮잠이라도 자고 와. 다음은 자바야. 고대 이름 단조만큼이나 처음부터 끝까지 설계도 얘기니까… 뭐, 다음엔 나도 어린 전사랑 같이 좀 진지하게 해 볼게.;
 setVar:lesson_pl_w16=score -global;
 end;

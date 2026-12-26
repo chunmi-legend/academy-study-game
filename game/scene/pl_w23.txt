@@ -3,11 +3,11 @@
 ; 등장인물: c007 말라니, c083 바레사
 setVar:score=0;
 changeBg:r02.webp -next;
-:온천 바닷가의 노점. 과일이 담긴 바구니와 조개를 꿴 줄이 나란히 놓여 있다.;
+:온천 바닷가의 승전 축제 준비 노점. 6부족으로 보낼 과일 바구니와 참가자 명단, 조개를 꿴 장식 줄이 나란히 놓여 있다.;
 changeFigure:c007/happy.webp -left -next;
-말라니:어서 와! 오늘은 바레사랑 같이 가게를 열었어! 물건을 담는 그릇이 많아서 고르는 재미가 있을걸!;
+말라니:야호! 어서 와! 심연을 물리친 승전 축제를 앞두고 오늘은 바레사랑 같이 6부족 물자랑 명단을 정리하고 있어! 물건을 담는 그릇이 많아서 고르는 재미가 있을걸!;
 changeFigure:c083/basic.webp -right -next;
-바레사:아, 안녕하세요… 과일마다 어울리는 바구니가 달라요. 순서대로 담는 것, 겹치지 않게 담는 것, 이름표로 찾는 것…;
+바레사:아, 안녕하세요… 축제 음식 준비하다 보니 배가 조금 고파서요… 과일마다, 부족 물자마다 어울리는 바구니가 달라요. 순서대로 담는 것, 겹치지 않게 담는 것, 이름표로 찾는 것…;
 changeFigure:c007/explain.webp -left -next;
 말라니:파이썬의 리스트랑 딕셔너리 기억나지? 자바에서는 컬렉션이라고 불러. 대신 무엇을 담을지 꼭 적어 줘야 해!;
 
@@ -56,7 +56,7 @@ changeFigure:c007/sd_basic.webp -left -next;
 말라니:숫자 값을 지우고 싶으면 Integer.valueOf(7)처럼 상자에 담아서 넘겨! 그러면 번호가 아니라 물건으로 봐 줘!;
 studyBoard:close;
 studyBoard:Set<String> s = new TreeSet<>()\;|System.out.print(s.add("kiwi") + " " + s.add("fig")|    + " ")\;|// 중복은 false|System.out.println(s.add("kiwi") + " " + s)\;|Map<String, Integer> m = new TreeMap<>()\;|for (String w : "b a c a b a".split(" "))|  m.put(w, m.getOrDefault(w, 0) + 1)\;        // 개수 세기|System.out.println(m + " " + m.get("z"))\;|for (Map.Entry<String, Integer> e : m.entrySet())|  System.out.print(e.getKey() + e.getValue() + " ")\;|System.out.println(m.containsKey("a") + " " + m.size())\; -title=Set과 Map -kind=code -note=Hash는 순서를 보장하지 않고, Tree는 정렬된 순서를 지킨다 -exam=개수 세기의 대표 코드;
-바레사:Set은 같은 걸 또 넣으면 false를 돌려주고 안 담아요. Map은 같은 열쇠로 넣으면 앞의 값이 바뀌고요.;
+바레사:Set은 같은 걸 또 넣으면 false를 돌려주고 안 담아요. 6부족 축제 명단에서 중복을 거를 때 딱이에요! Map은 같은 열쇠로 넣으면 앞의 값이 바뀌고요.;
 changeFigure:c007/sd_explain.webp -left -next;
 말라니:getOrDefault는 파이썬의 get(k, 0)이랑 똑같아! 없는 열쇠를 get으로 찾으면 null이 나와!;
 studyBoard:close;
@@ -65,7 +65,7 @@ studyBoard:close;
 
 ; ===== 퀴즈 2 =====
 changeFigure:c083/sd_basic.webp -right -next;
-바레사:과일 바구니 정리예요… 하나씩 적어 보세요.;
+바레사:축제용 과일 바구니 정리예요… 하나씩 적어 보세요.;
 studyBoard:List<Integer> a = new ArrayList<>()\;|for (int i = 1\; i <= 5\; i++) a.add(i * i)\;|a.remove(2)\;|a.add(1, 7)\;|a.remove(Integer.valueOf(25))\;|int s = 0\;|for (int x : a) s = s * 2 + x\;|System.out.println(s + " " + a.size())\; -title=리스트 추적 -kind=code -quiz=on;
 getUserInput:q2_ans -title=출력 결과는? (띄어쓰기로 구분) -answer=60 4 -right=q2_right -wrong=q2_wrong -hint=남는 것은 1, 7, 4, 16입니다;
 label:q2_right;
@@ -164,10 +164,10 @@ changeFigure:c083/sd_explain.webp -right -next;
 
 ; ===== 마무리 =====
 changeFigure:c007/explain.webp -left -next;
-말라니:List는 순서, Set은 중복 없이, Map은 열쇠로! 담을 유형은 꺾쇠에! 이것만 알면 어떤 파도든 담을 수 있어!;
+말라니:List는 순서, Set은 중복 없이, Map은 열쇠로! 담을 유형은 꺾쇠에! 이것만 알면 6부족 승전 축제 물자도, 어떤 파도든 깔끔하게 담을 수 있어!;
 changeFigure:c083/basic.webp -right -next;
-바레사:퀴즈는 5문제 중에 {score}문제 맞히셨어요. 망고는 서비스예요…!;
+바레사:퀴즈는 5문제 중에 {score}문제 맞히셨어요. 비옥한 터전 특제 망고는 서비스예요…! 다 먹고 힘내야지!;
 changeFigure:c007/happy.webp -left -next;
-말라니:다음은 드디어 마지막 수업이야! 성화 경기장으로 가! 모두가 기다리고 있어!;
+말라니:다음은 드디어 나타의 마지막 수업이야! 모든 싸움을 끝내고 평화를 되찾은 성화 경기장에서 불의 신과 씩씩한 나나치카얀 전사가 기다리고 있어! 어서 가 봐!;
 setVar:lesson_pl_w23=score -global;
 end;
