@@ -55,7 +55,8 @@
           "characters": [
             "c001",
             "c002"
-          ]
+          ],
+          "exam": 1
         },
         {
           "id": "network_w02",
@@ -66,7 +67,8 @@
           "characters": [
             "c021",
             "c001"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "network_w03",
@@ -77,7 +79,8 @@
           "characters": [
             "c051",
             "c054"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "network_w04",
@@ -88,7 +91,8 @@
           "characters": [
             "c059",
             "c053"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "network_w05",
@@ -99,7 +103,8 @@
           "characters": [
             "c057",
             "c050"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "network_w06",
@@ -110,7 +115,8 @@
           "characters": [
             "c056",
             "c045"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "network_w07",
@@ -121,7 +127,8 @@
           "characters": [
             "c043",
             "c044"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "network_w08",
@@ -132,7 +139,8 @@
           "characters": [
             "c049",
             "c060"
-          ]
+          ],
+          "exam": 1
         },
         {
           "id": "network_w09",
@@ -143,7 +151,8 @@
           "characters": [
             "c052",
             "c055"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "network_w10",
@@ -154,7 +163,8 @@
           "characters": [
             "c061",
             "c046"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "network_w11",
@@ -165,7 +175,8 @@
           "characters": [
             "c058",
             "c060"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "network_w12",
@@ -176,7 +187,8 @@
           "characters": [
             "c047",
             "c048"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "network_w13",
@@ -187,7 +199,8 @@
           "characters": [
             "c052",
             "c001"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "network_w14",
@@ -198,7 +211,8 @@
           "characters": [
             "c044",
             "c045"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "network_w15",
@@ -209,7 +223,8 @@
           "characters": [
             "c002",
             "c051"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "network_w16",
@@ -220,7 +235,8 @@
           "characters": [
             "c055",
             "c047"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "network_w17",
@@ -231,7 +247,8 @@
           "characters": [
             "c054",
             "c043"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "network_w18",
@@ -242,7 +259,8 @@
           "characters": [
             "c055",
             "c021"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "network_w19",
@@ -254,7 +272,8 @@
             "c021",
             "c001",
             "c002"
-          ]
+          ],
+          "exam": 2
         }
       ],
       "chapter": 1,
@@ -279,7 +298,12 @@
           "scene": "ca_w01.txt",
           "study": "ca_w01.json",
           "quizzes": 5,
-          "characters": ["c014", "c065", "c074"]
+          "characters": [
+            "c014",
+            "c065",
+            "c074"
+          ],
+          "exam": 3
         },
         {
           "id": "ca_w02",
@@ -287,7 +311,12 @@
           "scene": "ca_w02.txt",
           "study": "ca_w02.json",
           "quizzes": 5,
-          "characters": ["c014", "c073", "c063"]
+          "characters": [
+            "c014",
+            "c073",
+            "c063"
+          ],
+          "exam": 2
         },
         {
           "id": "ca_w03",
@@ -295,7 +324,12 @@
           "scene": "ca_w03.txt",
           "study": "ca_w03.json",
           "quizzes": 5,
-          "characters": ["c071", "c070", "c069"]
+          "characters": [
+            "c071",
+            "c070",
+            "c069"
+          ],
+          "exam": 3
         },
         {
           "id": "ca_w04",
@@ -303,7 +337,12 @@
           "scene": "ca_w04.txt",
           "study": "ca_w04.json",
           "quizzes": 5,
-          "characters": ["c064", "c068", "c073"]
+          "characters": [
+            "c064",
+            "c068",
+            "c073"
+          ],
+          "exam": 2
         },
         {
           "id": "ca_w05",
@@ -311,7 +350,11 @@
           "scene": "ca_w05.txt",
           "study": "ca_w05.json",
           "quizzes": 5,
-          "characters": ["c012", "c013"]
+          "characters": [
+            "c012",
+            "c013"
+          ],
+          "exam": 2
         },
         {
           "id": "ca_w06",
@@ -319,7 +362,11 @@
           "scene": "ca_w06.txt",
           "study": "ca_w06.json",
           "quizzes": 5,
-          "characters": ["c072", "c071"]
+          "characters": [
+            "c072",
+            "c071"
+          ],
+          "exam": 3
         },
         {
           "id": "ca_w07",
@@ -327,7 +374,12 @@
           "scene": "ca_w07.txt",
           "study": "ca_w07.json",
           "quizzes": 5,
-          "characters": ["c062", "c013", "c012"]
+          "characters": [
+            "c062",
+            "c013",
+            "c012"
+          ],
+          "exam": 3
         },
         {
           "id": "ca_w08",
@@ -335,7 +387,11 @@
           "scene": "ca_w08.txt",
           "study": "ca_w08.json",
           "quizzes": 5,
-          "characters": ["c066", "c067"]
+          "characters": [
+            "c066",
+            "c067"
+          ],
+          "exam": 2
         },
         {
           "id": "ca_w09",
@@ -343,7 +399,11 @@
           "scene": "ca_w09.txt",
           "study": "ca_w09.json",
           "quizzes": 5,
-          "characters": ["c062", "c069"]
+          "characters": [
+            "c062",
+            "c069"
+          ],
+          "exam": 2
         },
         {
           "id": "ca_w10",
@@ -351,7 +411,11 @@
           "scene": "ca_w10.txt",
           "study": "ca_w10.json",
           "quizzes": 5,
-          "characters": ["c073", "c068"]
+          "characters": [
+            "c073",
+            "c068"
+          ],
+          "exam": 3
         },
         {
           "id": "ca_w11",
@@ -359,7 +423,12 @@
           "scene": "ca_w11.txt",
           "study": "ca_w11.json",
           "quizzes": 5,
-          "characters": ["c063", "c013", "c012"]
+          "characters": [
+            "c063",
+            "c013",
+            "c012"
+          ],
+          "exam": 3
         }
       ],
       "chapter": 2,
@@ -385,7 +454,8 @@
           "characters": [
             "c006",
             "c076"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "pl_w02",
@@ -396,7 +466,8 @@
           "characters": [
             "c007",
             "c076"
-          ]
+          ],
+          "exam": 1
         },
         {
           "id": "pl_w03",
@@ -407,7 +478,8 @@
           "characters": [
             "c008",
             "c076"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "pl_w04",
@@ -418,7 +490,8 @@
           "characters": [
             "c080",
             "c007"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "pl_w05",
@@ -429,7 +502,8 @@
           "characters": [
             "c078",
             "c079"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "pl_w06",
@@ -440,7 +514,8 @@
           "characters": [
             "c078",
             "c079"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "pl_w07",
@@ -451,7 +526,8 @@
           "characters": [
             "c008",
             "c076"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "pl_w08",
@@ -462,7 +538,8 @@
           "characters": [
             "c082",
             "c083"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "pl_w09",
@@ -473,7 +550,8 @@
           "characters": [
             "c082",
             "c078"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "pl_w10",
@@ -484,7 +562,8 @@
           "characters": [
             "c077",
             "c076"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "pl_w11",
@@ -495,7 +574,8 @@
           "characters": [
             "c081",
             "c080"
-          ]
+          ],
+          "exam": 1
         },
         {
           "id": "pl_w12",
@@ -506,7 +586,8 @@
           "characters": [
             "c083",
             "c081"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "pl_w13",
@@ -517,7 +598,8 @@
           "characters": [
             "c083",
             "c079"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "pl_w14",
@@ -528,7 +610,8 @@
           "characters": [
             "c082",
             "c083"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "pl_w15",
@@ -539,7 +622,8 @@
           "characters": [
             "c007",
             "c008"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "pl_w16",
@@ -550,7 +634,8 @@
           "characters": [
             "c077",
             "c081"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "pl_w17",
@@ -561,7 +646,8 @@
           "characters": [
             "c077",
             "c076"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "pl_w18",
@@ -572,7 +658,8 @@
           "characters": [
             "c080",
             "c077"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "pl_w19",
@@ -583,7 +670,8 @@
           "characters": [
             "c078",
             "c079"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "pl_w20",
@@ -594,7 +682,8 @@
           "characters": [
             "c006",
             "c082"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "pl_w21",
@@ -605,7 +694,8 @@
           "characters": [
             "c008",
             "c007"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "pl_w22",
@@ -616,7 +706,8 @@
           "characters": [
             "c081",
             "c080"
-          ]
+          ],
+          "exam": 1
         },
         {
           "id": "pl_w23",
@@ -627,7 +718,8 @@
           "characters": [
             "c007",
             "c083"
-          ]
+          ],
+          "exam": 1
         },
         {
           "id": "pl_w24",
@@ -638,7 +730,8 @@
           "characters": [
             "c006",
             "c076"
-          ]
+          ],
+          "exam": 2
         }
       ],
       "chapter": 3,
@@ -666,7 +759,8 @@
             "c010",
             "c087",
             "c009"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "ds_w02",
@@ -677,7 +771,8 @@
           "characters": [
             "c011",
             "c085"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "ds_w03",
@@ -688,7 +783,8 @@
           "characters": [
             "c093",
             "c091"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "ds_w04",
@@ -699,7 +795,8 @@
           "characters": [
             "c086",
             "c092"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "ds_w05",
@@ -710,7 +807,8 @@
           "characters": [
             "c010",
             "c095"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "ds_w06",
@@ -721,7 +819,8 @@
           "characters": [
             "c096",
             "c089"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "ds_w07",
@@ -732,7 +831,8 @@
           "characters": [
             "c088",
             "c098"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "ds_w08",
@@ -743,7 +843,8 @@
           "characters": [
             "c101",
             "c009"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "ds_w09",
@@ -755,7 +856,8 @@
             "c097",
             "c095",
             "c102"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "ds_w10",
@@ -766,7 +868,8 @@
           "characters": [
             "c084",
             "c104"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "ds_w11",
@@ -777,7 +880,8 @@
           "characters": [
             "c094",
             "c090"
-          ]
+          ],
+          "exam": 1
         },
         {
           "id": "ds_w12",
@@ -788,7 +892,8 @@
           "characters": [
             "c087",
             "c009"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "ds_w13",
@@ -799,7 +904,8 @@
           "characters": [
             "c100",
             "c099"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "ds_w14",
@@ -810,7 +916,8 @@
           "characters": [
             "c010",
             "c084"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "ds_w15",
@@ -821,7 +928,8 @@
           "characters": [
             "c091",
             "c089"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "ds_w16",
@@ -832,7 +940,8 @@
           "characters": [
             "c091",
             "c105"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "ds_w17",
@@ -843,7 +952,8 @@
           "characters": [
             "c086",
             "c105"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "ds_w18",
@@ -854,7 +964,8 @@
           "characters": [
             "c103",
             "c102"
-          ]
+          ],
+          "exam": 1
         },
         {
           "id": "ds_w19",
@@ -865,7 +976,8 @@
           "characters": [
             "c097",
             "c093"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "ds_w20",
@@ -877,7 +989,8 @@
             "c086",
             "c010",
             "c009"
-          ]
+          ],
+          "exam": 2
         }
       ],
       "chapter": 4,
@@ -933,7 +1046,8 @@
             "c003",
             "c132",
             "c004"
-          ]
+          ],
+          "exam": 1
         },
         {
           "id": "ie_w02",
@@ -944,7 +1058,8 @@
           "characters": [
             "c133",
             "c134"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "ie_w03",
@@ -956,7 +1071,8 @@
             "c133",
             "c134",
             "c128"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "ie_w04",
@@ -968,7 +1084,8 @@
             "c004",
             "c131",
             "c003"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "ie_w05",
@@ -979,7 +1096,8 @@
           "characters": [
             "c004",
             "c131"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "ie_w06",
@@ -990,7 +1108,8 @@
           "characters": [
             "c134",
             "c132"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "ie_w07",
@@ -1001,7 +1120,8 @@
           "characters": [
             "c128",
             "c133"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "ie_w08",
@@ -1012,7 +1132,8 @@
           "characters": [
             "c128",
             "c130"
-          ]
+          ],
+          "exam": 1
         },
         {
           "id": "ie_w09",
@@ -1023,7 +1144,8 @@
           "characters": [
             "c127",
             "c129"
-          ]
+          ],
+          "exam": 2
         },
         {
           "id": "ie_w10",
@@ -1034,7 +1156,8 @@
           "characters": [
             "c129",
             "c130"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "ie_w11",
@@ -1045,7 +1168,8 @@
           "characters": [
             "c127",
             "c005"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "ie_w12",
@@ -1056,7 +1180,8 @@
           "characters": [
             "c134",
             "c131"
-          ]
+          ],
+          "exam": 3
         },
         {
           "id": "ie_w13",
@@ -1068,7 +1193,8 @@
             "c003",
             "c004",
             "c005"
-          ]
+          ],
+          "exam": 3
         }
       ],
       "chapter": 7,

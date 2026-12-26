@@ -12,7 +12,7 @@ changeFigure:c007/explain.webp -left -next;
 말라니:걱정 마, 흐름만 타면 완전 쉬워! 내보내는 파도가 printf, 들어오는 파도가 scanf야. 하나씩 타 보자!;
 
 ; ===== printf의 형식 =====
-studyBoard:형식^출력하는 모습^보기 (값)^결과|%d^부호 있는 10진 정수^−7^−7|%u^부호 없는 10진 정수^65535^65535|%o^8진수^100^144|%x, %X^16진수^250^fa, FA|%f^소수점 표기^2.5^2.500000|%e^지수 표기^1234.5^1.234500e+03|%c^문자 하나^65^A|%s^문자열^"wave"^wave -title=출력 형식 문자 -kind=table -note=l을 앞에 붙이면 long(%ld), h는 short(%hd);
+studyBoard:형식^출력하는 모습^보기 (값)^결과|%d^부호 있는 10진 정수^−7^−7|%u^부호 없는 10진 정수^65535^65535|%o^8진수^100^144|%x, %X^16진수^250^fa, FA|%f^소수점 표기^2.5^2.500000|%e^지수 표기^1234.5^1.234500e+03|%c^문자 하나^65^A|%s^문자열^"wave"^wave -title=출력 형식 문자 -kind=table -note=l을 앞에 붙이면 long(%ld), h는 short(%hd) -exam=형식 문자를 한눈에 정리;
 changeFigure:c007/sd_explain.webp -left -next;
 말라니:퍼센트로 시작하는 게 형식 지정자야. 뒤에 적은 값이 순서대로 그 자리에 쏙쏙 들어가!;
 changeFigure:c076/sd_thinking.webp -right -next;
@@ -20,7 +20,7 @@ changeFigure:c076/sd_thinking.webp -right -next;
 changeFigure:c007/sd_happy.webp -left -next;
 말라니:맞아! 그리고 100을 %o로 찍으면 144야. 앞에 0이 붙지는 않아. 값은 같고 모습만 달라지는 거지!;
 studyBoard:close;
-studyBoard:printf("[%5d]\n", 42)\;|printf("[%-5d]\n", 42)\;|printf("[%05d]\n", 42)\;|printf("[%2d]\n", 12345)\;      /* 칸이 모자라면 무시 */|printf("[%8.3f]\n", 3.14159)\;  /* 전체 8칸, 소수 3자리 */|printf("[%.2f]\n", 2.678)\;     /* 반올림 */ -title=칸수와 자릿수 -kind=code -note=전체 칸수.소수 자릿수. 음수 칸수는 왼쪽 맞춤;
+studyBoard:printf("[%5d]\n", 42)\;|printf("[%-5d]\n", 42)\;|printf("[%05d]\n", 42)\;|printf("[%2d]\n", 12345)\;      /* 칸이 모자라면 무시 */|printf("[%8.3f]\n", 3.14159)\;  /* 전체 8칸, 소수 3자리 */|printf("[%.2f]\n", 2.678)\;     /* 반올림 */ -title=칸수와 자릿수 -kind=code -note=전체 칸수.소수 자릿수. 음수 칸수는 왼쪽 맞춤 -exam=칸수를 세는 연습;
 changeFigure:c007/sd_explain.webp -left -next;
 말라니:숫자로 자리를 예약하는 거야. %5d면 다섯 칸을 맡아 두고 오른쪽부터 채워. 마이너스를 붙이면 왼쪽부터!;
 studyBoard:printf("[%5d]\n", 42)\;|printf("[%-5d]\n", 42)\;|printf("[%05d]\n", 42)\;|printf("[%2d]\n", 12345)\;      /* 칸이 모자라면 무시 */|printf("[%8.3f]\n", 3.14159)\;  /* 전체 8칸, 소수 3자리 */|printf("[%.2f]\n", 2.678)\;     /* 반올림 */ -title=칸수와 자릿수 -kind=code -note=전체 칸수.소수 자릿수. 음수 칸수는 왼쪽 맞춤 -visual=pl_w02/width;
@@ -30,6 +30,8 @@ changeFigure:c007/sd_happy.webp -left -next;
 말라니:그치! 칸수는 최소 약속이라 값이 더 길면 넘쳐서 나와. 데이터가 잘리는 일은 없으니까 안심해!;
 changeFigure:c007/sd_explain.webp -left -next;
 말라니:%8.3f의 8은 소수점까지 포함한 전체 칸수야. 여기서 다들 한 번씩 파도에 휩쓸리더라.;
+카치나:세어 볼게요! 소수 3자리로 반올림하면 3.142, 점까지 다섯 글자예요.;
+카치나:맡아 둔 자리는 여덟 칸이니까 앞에 빈칸이 세 개 생기네요. 8 빼기 5!;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
@@ -103,6 +105,8 @@ changeFigure:c007/sd_explain.webp -left -next;
 말라니:입력은 버퍼라는 물웅덩이에 고여 있다가 하나씩 퍼 올려져. 안 읽은 건 그대로 남아서 다음 scanf가 가져가!;
 changeFigure:c076/sd_thinking.webp -right -next;
 카치나:123.456을 %d 두 번으로 읽으면, 첫 번째는 123에서 멈추고 두 번째는 점을 못 읽어서 실패하네요.;
+말라니:웅덩이를 들여다보면 이래! 처음엔 123.456, 첫 번째 %d가 123을 퍼 가면 .456이 남아.;
+말라니:점은 정수의 첫 글자가 될 수 없으니까 두 번째는 빈손! 읽은 게 하나뿐이라 scanf는 1을 돌려줘.;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
@@ -127,7 +131,7 @@ changeFigure:c076/sd_explain.webp -right -next;
 studyBoard:close;
 
 ; ===== 문자를 읽을 때의 함정 =====
-studyBoard:char c1, c2\;|printf("first: ")\;|scanf("%c", &c1)\;      /* A 를 치고 Enter */|printf("second: ")\;|scanf("%c", &c2)\;      /* 기다리지 않고 지나감 */|printf("%d %d\n", c1, c2)\;   /* 65 10 */ -title=두 번째 입력이 사라진다! -kind=code -note=해결: getchar()로 줄 바꿈을 버리거나 scanf(" %c", &c2)처럼 앞에 공백을 둔다 -visual=pl_w02/buf;
+studyBoard:char c1, c2\;|printf("first: ")\;|scanf("%c", &c1)\;      /* A 를 치고 Enter */|printf("second: ")\;|scanf("%c", &c2)\;      /* 기다리지 않고 지나감 */|printf("%d %d\n", c1, c2)\;   /* 65 10 */ -title=두 번째 입력이 사라진다! -kind=code -note=해결: getchar()로 줄 바꿈을 버리거나 scanf(" %c", &c2)처럼 앞에 공백을 둔다 -visual=pl_w02/buf -exam=버퍼에 남은 줄 바꿈;
 changeFigure:c076/sd_surprised.webp -right -next;
 카치나:어라? 두 번째는 칠 틈도 없이 지나갔어요!;
 changeFigure:c007/sd_explain.webp -left -next;
@@ -138,6 +142,8 @@ studyBoard:close;
 studyBoard:char com[20], name[20]\;|/* 입력: 486DX,GRACE lee */|scanf("%[^,],%s", com, name)\;|printf("%s / %s\n", com, name)\; -title=문자열 입력의 여러 형식 -kind=code -note=[^,]는 쉼표가 아닌 글자들을 읽으라는 뜻;
 changeFigure:c007/sd_explain.webp -left -next;
 말라니:대괄호를 쓰면 읽을 글자의 모임을 정할 수 있어. 꺾쇠 모자가 붙으면 그 글자를 만나기 전까지!;
+말라니:천천히 타 보자! %[^,]가 4, 8, 6, D, X까지 담고, 쉼표를 보면 딱 멈춰.;
+말라니:형식에 적힌 쉼표가 그 쉼표를 치우고, 이제 %s 차례! GRACE를 읽다가 빈칸에서 멈춰.;
 changeFigure:c076/sd_basic.webp -right -next;
 카치나:%s는 공백에서 멈추니까 lee는 안 읽혔어요. 한 줄을 통째로 읽으려면 %[^\n]을 쓰면 되겠네요!;
 studyBoard:close;

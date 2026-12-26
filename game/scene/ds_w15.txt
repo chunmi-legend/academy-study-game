@@ -48,10 +48,12 @@ changeFigure:c091/sd_explain.webp -left -next;
 노엘:앞에서부터 네 권 2, 3, 7, 9가 정리되고, 마지막 5는 아직 제자리입니다.;
 
 ; ===== 7.3 퀵 정렬 =====
-studyBoard:i = left\; j = right + 1\; pivot = a[left].key\;|do {|    do i++\; while (a[i].key < pivot)\;     /* 왼쪽에서 큰 것을 찾음 */|    do j--\; while (a[j].key > pivot)\;     /* 오른쪽에서 작은 것을 찾음 */|    if (i < j) SWAP(a[i], a[j], temp)\;|} while (i < j)\;|SWAP(a[left], a[j], temp)\;                /* 피벗을 제자리로 */|quickSort(a, left, j-1)\;  quickSort(a, j+1, right)\; -title=퀵 정렬 (프로그램 7.6) -kind=code -note=평균 O(n log n), 최악 O(n²). 안정적이지 않음 -visual=ds_w15/quick;
+studyBoard:i = left\; j = right + 1\; pivot = a[left].key\;|do {|    do i++\; while (a[i].key < pivot)\;     /* 왼쪽에서 큰 것을 찾음 */|    do j--\; while (a[j].key > pivot)\;     /* 오른쪽에서 작은 것을 찾음 */|    if (i < j) SWAP(a[i], a[j], temp)\;|} while (i < j)\;|SWAP(a[left], a[j], temp)\;                /* 피벗을 제자리로 */|quickSort(a, left, j-1)\;  quickSort(a, j+1, right)\; -title=퀵 정렬 (프로그램 7.6) -kind=code -note=평균 O(n log n), 최악 O(n²). 안정적이지 않음 -visual=ds_w15/quick -exam=빈칸으로 나온 분할 코드;
 changeFigure:c089/sd_explain.webp -right -next;
 베넷:책 한 권을 기준, 그러니까 피벗으로 골라. 그보다 작은 건 왼쪽, 큰 건 오른쪽으로 보내는 거야. 그러면 기준 책은 자리가 확정!;
 노엘:양쪽에서 잘못 놓인 책을 한 권씩 찾아 맞바꿉니다. 두 손이 엇갈리면 피벗을 j 자리로 옮기고, 양쪽을 따로 정리해요.;
+베넷:5, 8, 2, 7, 3으로 해 볼게! 왼손은 5보다 큰 8, 오른손은 작은 3에서 멈춰. 바꾸면 5, 3, 2, 7, 8!;
+베넷:더 가면 왼손은 7, 오른손은 2에서 엇갈려. 오른손 자리는 작은 쪽의 맨 끝이니까, 5와 2를 바꾸면 2, 3, 5, 7, 8이야!;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
@@ -72,10 +74,12 @@ changeFigure:c091/sd_basic.webp -left -next;
 label:q2_end;
 changeFigure:c091/sd_explain.webp -left -next;
 노엘:45와 22를 바꾸면 30, 12, 22, 8, 50, 45, 35. 다음에 i는 50, j는 8에서 엇갈리니 30과 8을 맞바꿉니다.;
-studyBoard:고르게 반으로 나뉠 때: T(n) = cn + 2T(n/2) → O(n log n)|한쪽으로 치우칠 때: T(n) = cn + T(n − 1) → O(n²)|피벗이 맨 앞이면 이미 정렬된 입력이 최악의 경우|세 값의 중간값(median of three): 처음, 가운데, 마지막 값 중 중간을 피벗으로 -title=퀵 정렬의 시간과 피벗 (7.3) -kind=note -note=스택 공간: 고르게 나뉘면 O(log n), 최악 O(n);
+studyBoard:고르게 반으로 나뉠 때: T(n) = cn + 2T(n/2) → O(n log n)|한쪽으로 치우칠 때: T(n) = cn + T(n − 1) → O(n²)|피벗이 맨 앞이면 이미 정렬된 입력이 최악의 경우|세 값의 중간값(median of three): 처음, 가운데, 마지막 값 중 중간을 피벗으로 -title=퀵 정렬의 시간과 피벗 (7.3) -kind=note -note=스택 공간: 고르게 나뉘면 O(log n), 최악 O(n) -exam=최악이 되는 까닭;
 changeFigure:c089/sd_thinking.webp -right -next;
 베넷:이미 정리된 책이 최악이라고?! 하나씩만 떨어져 나가니까 그렇구나… 이 불운, 왠지 남 얘기 같지 않아.;
 노엘:그래서 처음, 가운데, 마지막 책을 보고 중간 번호를 피벗으로 고르기도 합니다. 평균으로는 내부 정렬 중 가장 빠른 방법이에요.;
+노엘:책이 8권이면 8, 4, 2, 1로 세 번 나뉩니다. 나눌 때마다 한 층에서 살펴보는 책은 모두 합쳐 8권쯤이고요.;
+노엘:그러니 8 × 3, 약 24번이지요. 한 권씩만 떨어져 나가면 여덟 층 가까이 되니 훨씬 오래 걸립니다.;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
@@ -102,10 +106,12 @@ studyBoard:결정 트리: 내부 노드 = 키 비교 한 번, 리프 = 정렬 �
 노엘:비교 한 번의 답은 둘 중 하나입니다. n!가지 순서를 모두 구별하려면 적어도 log₂(n!)번은 물어봐야 하지요.;
 changeFigure:c089/sd_explain.webp -right -next;
 베넷:스무고개랑 같네! 질문 하나에 후보가 반으로 주니까. 그래서 아무리 똑똑한 방법도 n log n보다 빨라질 수는 없구나.;
+노엘:책이 세 권이면 순서는 여섯 가지입니다. 질문 두 번으로는 네 가지까지만 구별되니 모자라지요.;
+노엘:세 번이면 여덟 가지까지 구별할 수 있습니다. 그래서 세 권을 확실히 정렬하려면 적어도 세 번은 비교해야 해요.;
 studyBoard:close;
 
 ; ===== 7.5 합병 정렬 =====
-studyBoard:합병: 정렬된 두 조각의 맨 앞끼리 비교해 작은 것을 차례로 옮김. O(두 길이의 합)|반복 합병 정렬: 길이 1, 2, 4, …로 이웃한 조각을 합침 → 패스 ⌈log₂ n⌉번|순환 합병 정렬: 반으로 나누어 각각 정렬한 뒤 합침|자연 합병 정렬: 입력에 이미 있는 정렬된 구간(런)부터 합침 -title=합병 정렬 (7.5) -kind=note -note=최선, 평균, 최악 모두 O(n log n). 안정적. 추가 공간 O(n) -visual=ds_w15/merge;
+studyBoard:합병: 정렬된 두 조각의 맨 앞끼리 비교해 작은 것을 차례로 옮김. O(두 길이의 합)|반복 합병 정렬: 길이 1, 2, 4, …로 이웃한 조각을 합침 → 패스 ⌈log₂ n⌉번|순환 합병 정렬: 반으로 나누어 각각 정렬한 뒤 합침|자연 합병 정렬: 입력에 이미 있는 정렬된 구간(런)부터 합침 -title=합병 정렬 (7.5) -kind=note -note=최선, 평균, 최악 모두 O(n log n). 안정적. 추가 공간 O(n) -visual=ds_w15/merge -exam=합병 정렬의 세 성질;
 노엘:이미 정리된 두 줄이 있으면, 맨 앞의 두 권만 비교하면서 한 줄로 만들 수 있습니다. 이 일을 반복하는 거예요.;
 노엘:패스마다 모든 책을 한 번씩 옮기니 O(n), 패스는 ⌈log₂ n⌉번. 어떤 입력이든 O(n log n)입니다.;
 changeFigure:c089/sd_basic.webp -right -next;

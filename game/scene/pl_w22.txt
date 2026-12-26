@@ -12,12 +12,14 @@ changeFigure:c081/explain.webp -left -next;
 이파:파이썬에서 봤던 try랑 비슷해. 그런데 자바는 더 깐깐하지. 아플지도 모른다고 미리 신고까지 해야 하거든!;
 
 ; ===== try, catch, finally =====
-studyBoard:static void f(int[] a, int i) \{|  try \{|    System.out.print(10 / a[i] + " ")\;|    System.out.print("ok ")\;|  \} catch (ArithmeticException e) \{|    System.out.print("zero ")\;|  \} catch (RuntimeException e) \{          // 부모는 뒤에|    System.out.print("run ")\;|  \} finally \{|    System.out.print("end / ")\;|  \}|\}|// a = \{5, 0\}일 때 f(a,0) f(a,1) f(a,9) f(null,0) -title=응급 처치의 순서 -kind=code -note=맞는 catch 하나만 실행되고, finally는 언제나 실행된다;
+studyBoard:static void f(int[] a, int i) \{|  try \{|    System.out.print(10 / a[i] + " ")\;|    System.out.print("ok ")\;|  \} catch (ArithmeticException e) \{|    System.out.print("zero ")\;|  \} catch (RuntimeException e) \{          // 부모는 뒤에|    System.out.print("run ")\;|  \} finally \{|    System.out.print("end / ")\;|  \}|\}|// a = \{5, 0\}일 때 f(a,0) f(a,1) f(a,9) f(null,0) -title=응급 처치의 순서 -kind=code -note=맞는 catch 하나만 실행되고, finally는 언제나 실행된다 -exam=실행 순서의 기본;
 changeFigure:c081/sd_explain.webp -left -next;
 이파:예외가 나면 그 줄에서 바로 catch로 뛰어! 남은 줄은 못 해. catch는 위에서부터 맞춰 보고 처음 맞는 하나만 하지.;
 studyBoard:static void f(int[] a, int i) \{|  try \{|    System.out.print(10 / a[i] + " ")\;|    System.out.print("ok ")\;|  \} catch (ArithmeticException e) \{|    System.out.print("zero ")\;|  \} catch (RuntimeException e) \{          // 부모는 뒤에|    System.out.print("run ")\;|  \} finally \{|    System.out.print("end / ")\;|  \}|\}|// a = \{5, 0\}일 때 f(a,0) f(a,1) f(a,9) f(null,0) -title=응급 처치의 순서 -kind=code -note=맞는 catch 하나만 실행되고, finally는 언제나 실행된다 -visual=pl_w22/flow;
 changeFigure:c080/sd_explain.webp -right -next;
 차스카:자식 예외를 먼저, 부모 예외를 나중에 적는다. 부모가 앞에 있으면 뒤쪽은 영영 닿지 못해 컴파일 오류가 난다.;
+이파:네 환자를 볼까? f(a,0)은 10 나누기 5로 2, 이어서 ok. f(a,1)은 0으로 나눠서 zero.;
+이파:f(a,9)는 9번 칸이 없고, f(null,0)은 배열이 없어. 둘 다 RuntimeException의 자식이라 run! 네 번 다 end고!;
 changeFigure:c081/sd_basic.webp -left -next;
 이파:finally는 정리 담당이야. 정상이든 예외든, 중간에 return을 만나도 꼭 하고 나가. 열었던 파일을 여기서 닫지, 형씨!;
 studyBoard:close;
@@ -44,7 +46,7 @@ changeFigure:c081/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== 예외의 가족 =====
-studyBoard:RuntimeException의 자손: 처리하지 않아도 컴파일된다 (unchecked)|  NullPointerException, ArithmeticException, ClassCastException|  ArrayIndexOutOfBoundsException, NumberFormatException|그 밖의 Exception: 처리하거나 throws로 알려야 컴파일된다 (checked)|  IOException, FileNotFoundException, ClassNotFoundException|Error: 메모리 부족처럼 프로그램이 수습하기 어려운 것 -title=예외 클래스의 종류 -kind=note -note=확인하는 예외(checked)와 확인하지 않는 예외(unchecked) -visual=pl_w22/tree;
+studyBoard:RuntimeException의 자손: 처리하지 않아도 컴파일된다 (unchecked)|  NullPointerException, ArithmeticException, ClassCastException|  ArrayIndexOutOfBoundsException, NumberFormatException|그 밖의 Exception: 처리하거나 throws로 알려야 컴파일된다 (checked)|  IOException, FileNotFoundException, ClassNotFoundException|Error: 메모리 부족처럼 프로그램이 수습하기 어려운 것 -title=예외 클래스의 종류 -kind=note -note=확인하는 예외(checked)와 확인하지 않는 예외(unchecked) -visual=pl_w22/tree -exam=처리해야 하는 예외의 구별;
 changeFigure:c080/sd_explain.webp -right -next;
 차스카:예외도 객체이고 클래스다. 그래서 부모 유형의 catch로 자식 예외를 잡을 수 있다. 다형성이 여기서도 통한다.;
 이파:런타임 예외는 대개 내가 조심했으면 안 났을 병이야. 나머지는 아무리 조심해도 걸릴 수 있으니까 미리 대비하라는 거고!;
@@ -73,11 +75,13 @@ changeFigure:c080/sd_explain.webp -right -next;
 studyBoard:close;
 
 ; ===== 던지기와 떠넘기기 =====
-studyBoard:class LowHp extends Exception \{             // 나만의 예외|  int hp\;|  LowHp(int hp) \{ super("low " + hp)\; this.hp = hp\; \}|\}|class Ride \{|  void go(int hp) throws LowHp \{|    if (hp < 30) throw new LowHp(hp)\;|    System.out.print("go ")\;|  \}|  void day(int hp) throws LowHp \{|    go(hp)\; System.out.print("home ")\;|  \}|\}|// main 안에서|try \{ new Ride().day(80)\; new Ride().day(20)\; \}|catch (LowHp e) \{ System.out.println(e.getMessage())\; \} -title=throw와 throws -kind=code -note=throw는 지금 던진다, throws는 던질 수 있다고 알린다;
+studyBoard:class LowHp extends Exception \{             // 나만의 예외|  int hp\;|  LowHp(int hp) \{ super("low " + hp)\; this.hp = hp\; \}|\}|class Ride \{|  void go(int hp) throws LowHp \{|    if (hp < 30) throw new LowHp(hp)\;|    System.out.print("go ")\;|  \}|  void day(int hp) throws LowHp \{|    go(hp)\; System.out.print("home ")\;|  \}|\}|// main 안에서|try \{ new Ride().day(80)\; new Ride().day(20)\; \}|catch (LowHp e) \{ System.out.println(e.getMessage())\; \} -title=throw와 throws -kind=code -note=throw는 지금 던진다, throws는 던질 수 있다고 알린다 -exam=throw와 throws의 차이;
 changeFigure:c081/sd_explain.webp -left -next;
 이파:throw는 예외를 던지는 문장, throws는 우리 메서드는 이런 병이 날 수 있어요, 하는 안내문! 글자 하나 차이니까 조심, 형씨!;
 studyBoard:class LowHp extends Exception \{             // 나만의 예외|  int hp\;|  LowHp(int hp) \{ super("low " + hp)\; this.hp = hp\; \}|\}|class Ride \{|  void go(int hp) throws LowHp \{|    if (hp < 30) throw new LowHp(hp)\;|    System.out.print("go ")\;|  \}|  void day(int hp) throws LowHp \{|    go(hp)\; System.out.print("home ")\;|  \}|\}|// main 안에서|try \{ new Ride().day(80)\; new Ride().day(20)\; \}|catch (LowHp e) \{ System.out.println(e.getMessage())\; \} -title=throw와 throws -kind=code -note=throw는 지금 던진다, throws는 던질 수 있다고 알린다 -visual=pl_w22/prop;
 차스카:잡지 않으면 호출한 쪽으로 넘어간다. go에서 day로, day에서 main으로. 끝까지 아무도 잡지 않으면 프로그램이 끝난다.;
+이파:day(80)은 멀쩡해서 go와 home을 찍어. day(20)은 go 안에서 넘어지고, day도 home을 못 찍고 바로 main으로 실려 가지.;
+이파:그래서 화면에는 go, home, 그리고 low 20! 받아 준 사람이 main뿐이었던 거야, 형씨!;
 changeFigure:c080/sd_basic.webp -right -next;
 차스카:예외를 만들 때는 Exception을 상속한다. 이름만으로도 무슨 일이 있었는지 알 수 있게.;
 studyBoard:close;
@@ -107,6 +111,7 @@ studyBoard:close;
 studyBoard:class R \{|  static int f() \{|    int x = 1\;|    try \{ x = 5\; return x\; \}       // 5를 정해 둠|    finally \{ x = 9\; System.out.print("fin ")\; \}|  \}|  @SuppressWarnings("finally")|  static int g() \{|    try \{ throw new RuntimeException()\; \}|    finally \{ return 7\; \}          // 예외가 사라짐!|  \}|\}|// main 안에서|System.out.println(R.f() + " " + R.g())\; -title=return보다 finally가 먼저 -kind=code -note=finally 안에서 return을 하면 앞의 값과 예외를 덮어 버린다. 쓰지 말 것;
 changeFigure:c081/sd_explain.webp -left -next;
 이파:return을 만나면 돌려줄 값 5를 먼저 적어 두고, finally를 한 다음에 나가. 그래서 x를 9로 바꿔도 이미 늦었어, 형씨!;
+차스카:영수증을 끊은 다음에 가격표를 바꾸는 것과 같다. 손님 손에 든 영수증의 숫자는 5 그대로지.;
 차스카:finally에 return을 쓰면 예외가 소리 없이 사라진다. 증거를 없애는 짓이다. 절대 쓰지 마라.;
 studyBoard:close;
 

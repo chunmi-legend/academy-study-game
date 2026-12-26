@@ -26,6 +26,8 @@ studyBoard:c: 고정 공간. 코드, 단순 변수, 상수처럼 입력과 관�
 changeFigure:c085/sd_surprised.webp -right -next;
 케이아:어라, 같은 합을 구하는데 순환 쪽은 12000바이트나 써? 반복은 0인데?;
 다이루크:호출할 때마다 매개변수와 돌아갈 주소를 쌓아 두기 때문이다. 순환은 읽기 쉽지만 공짜가 아니야.;
+케이아:매개변수 둘에 돌아갈 주소 하나, 4바이트짜리 쪽지가 세 장이라 12바이트군.;
+케이아:그런데 천 번을 부르는 동안 아무도 먼저 끝나지 않으니, 쪽지 묶음이 천 개나 쌓이는 거고. 그래서 12000이야.;
 studyBoard:close;
 
 ; ===== 1.5.2 시간 복잡도와 단계 수 =====
@@ -65,13 +67,15 @@ changeFigure:c011/sd_explain.webp -left -next;
 ; ===== 1.5.3 점근 표기법 =====
 changeFigure:c011/explain.webp -left -next;
 다이루크:그런데 단계 수를 정확히 세는 것 자체가 낭비다. 한 단계의 무게가 저마다 다르니까. 커질 때의 모양만 보면 된다.;
-studyBoard:f(n) = O(g(n))|⇔ 모든 n ≥ n₀에 대해 f(n) ≤ c × g(n)인|   두 양의 상수 c와 n₀가 존재한다|예) 3n + 2 ≤ 4n (n ≥ 2)  →  3n + 2 = O(n),  c = 4, n₀ = 2 -title=빅오의 정의 (1.5.3) -kind=formula -note=서술형 필수: 「두 양의 상수 c와 n₀가 존재」 -visual=ds_w02/bigo;
+studyBoard:f(n) = O(g(n))|⇔ 모든 n ≥ n₀에 대해 f(n) ≤ c × g(n)인|   두 양의 상수 c와 n₀가 존재한다|예) 3n + 2 ≤ 4n (n ≥ 2)  →  3n + 2 = O(n),  c = 4, n₀ = 2 -title=빅오의 정의 (1.5.3) -kind=formula -note=서술형 필수: 「두 양의 상수 c와 n₀가 존재」 -visual=ds_w02/bigo -exam=서술형 정의 문장;
 changeFigure:c011/sd_explain.webp -left -next;
 다이루크:빅오는 상한이다. 어느 지점부터는 g의 몇 배 아래에 언제까지나 머문다는 약속이지.;
+케이아:칠판의 3n + 2와 4n을 겨뤄 볼까? n이 1이면 5 대 4로 약속이 깨져. n이 2면 8 대 8, 3이면 11 대 12.;
+케이아:그러니까 2부터는 4n이 늘 위에 있는 거지. 몇 배인지 정하는 게 c, 언제부터인지 정하는 게 n₀야.;
 changeFigure:c085/sd_thinking.webp -right -next;
 케이아:약속치고는 헐렁한걸? 3n + 2가 n² 아래에 있는 것도 맞잖아. 그럼 O(n²)이라고 해도 돼?;
 다이루크:틀린 말은 아니다. 하지만 쓸모가 없어. g는 되도록 작게 잡아야 한다. 그래서 O(n)이라고 쓴다.;
-studyBoard:표기^뜻^조건 (n ≥ n₀)|O(g(n)) 빅오^상한^f(n) ≤ c × g(n)|Ω(g(n)) 오메가^하한^f(n) ≥ c × g(n)|Θ(g(n)) 세타^상한이면서 하한^c₁ × g(n) ≤ f(n) ≤ c₂ × g(n) -title=세 가지 점근 표기 -kind=table -note=다항식이면 최고차항만 남기고 계수를 버림: 10n² + 4n + 2 = Θ(n²);
+studyBoard:표기^뜻^조건 (n ≥ n₀)|O(g(n)) 빅오^상한^f(n) ≤ c × g(n)|Ω(g(n)) 오메가^하한^f(n) ≥ c × g(n)|Θ(g(n)) 세타^상한이면서 하한^c₁ × g(n) ≤ f(n) ≤ c₂ × g(n) -title=세 가지 점근 표기 -kind=table -note=다항식이면 최고차항만 남기고 계수를 버림: 10n² + 4n + 2 = Θ(n²) -exam=세 표기법의 구별;
 다이루크:오메가는 하한, 세타는 위아래를 모두 잡은 것이다. 셋 중 세타가 가장 정확하지.;
 changeFigure:c085/sd_explain.webp -right -next;
 케이아:그러니까 3n + 2는 O(n²)은 되지만 Θ(n²)은 안 돼. 아래에서 받쳐 줄 수가 없거든. 참 거짓 문제의 단골 함정이야.;
@@ -107,9 +111,11 @@ studyBoard:close;
 ; ===== 코드에서 복잡도 읽기 =====
 changeFigure:c011/explain.webp -left -next;
 다이루크:이제 코드를 보고 바로 읽어 내는 훈련이다. 임용에서 가장 자주 나오는 모양이지.;
-studyBoard:코드의 모양^도는 횟수^복잡도|for (i = 0\; i < n\; i++)^n^O(n)|for (i = 1\; i < n\; i = i * 2)^약 log₂ n^O(log n)|이중 루프, 둘 다 n까지^n × n^O(n²)|이중 루프, 안쪽이 j < i^n(n − 1) / 2^O(n²)|바깥 n, 안쪽은 두 배씩^n × log n^O(n log n) -title=루프의 모양과 복잡도 -kind=table -note=이어진 부분은 더하고(큰 것만 남김), 겹친 부분은 곱함;
+studyBoard:코드의 모양^도는 횟수^복잡도|for (i = 0\; i < n\; i++)^n^O(n)|for (i = 1\; i < n\; i = i * 2)^약 log₂ n^O(log n)|이중 루프, 둘 다 n까지^n × n^O(n²)|이중 루프, 안쪽이 j < i^n(n − 1) / 2^O(n²)|바깥 n, 안쪽은 두 배씩^n × log n^O(n log n) -title=루프의 모양과 복잡도 -kind=table -note=이어진 부분은 더하고(큰 것만 남김), 겹친 부분은 곱함 -exam=코드에서 복잡도 읽기;
 changeFigure:c085/sd_explain.webp -right -next;
 케이아:i가 두 배씩 뛰거나 n이 절반씩 줄면 로그. 이것만 알아도 절반은 먹고 들어가.;
+케이아:n이 32라고 해 봐. i는 1, 2, 4, 8, 16. 다음은 32라서 끝. 고작 다섯 바퀴야.;
+다이루크:n을 64로 두 배 늘려도 여섯 바퀴다. 데이터가 두 배가 될 때 일이 하나만 늘어나는 것, 그것이 로그다.;
 changeFigure:c011/sd_explain.webp -left -next;
 다이루크:안쪽이 i까지만 도는 이중 루프를 조심해라. 0 + 1 + 2 + … + (n − 1)이라 절반이지만, 계수를 버리면 여전히 O(n²)이다.;
 studyBoard:알고리즘^최선^최악|순차 탐색^O(1) 첫 칸에서 찾음^O(n) 끝에 있거나 없음|이원 탐색^O(1) 가운데에서 찾음^O(log n)|선택 정렬^O(n²)^O(n²) -title=최선, 최악, 평균 -kind=table -note=따로 말이 없으면 보통 최악의 경우로 분석;

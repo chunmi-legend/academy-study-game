@@ -22,6 +22,8 @@ changeFigure:c101/sd_explain.webp -left -next;
 studyBoard:close;
 studyBoard:1단계: 쌍 (i, j)를 읽을 때마다 seq[i]의 리스트에 j, seq[j]의 리스트에 i를 넣는다|2단계: 아직 출력하지 않은 가장 작은 i를 고른다|   seq[i]의 리스트를 따라가며 새로 만난 j를 출력하고 스택에 넣는다|   스택에서 하나씩 꺼내 그 리스트도 똑같이 따라간다. 스택이 비면 한 부류가 끝 -title=동치 부류를 찾는 알고리즘 (4.6) -kind=note -note=n: 객체의 수, m: 쌍의 수. 시간과 공간 모두 O(m + n) -visual=ds_w08/equiv;
 달리아:객체마다 「나와 직접 쌍인 이들」의 명단을 연결 리스트로 만들고, 명단에서 명단으로 따라가면 한집안이 모두 드러납니다.;
+벤티:0번의 명단에는 4와 11이 적혀 있어. 둘을 적고, 4의 명단을 보니 7이 새로 나오네? 7도 적고!;
+벤티:11의 명단에서는 2가 나와. 7과 2의 명단에는 이제 새 얼굴이 없어. 그래서 0, 2, 4, 7, 11이 한집안이야!;
 changeFigure:c009/sd_thinking.webp -right -next;
 벤티:표로 만들면 안 돼? n명이면 n × n 칸을 그리고 동그라미 치면 되잖아.;
 달리아:친척이 몇 안 되는데 큰 표를 그리면 빈칸투성이가 되시지요. 쌍이 m개면 노드는 2m개면 충분합니다.;
@@ -55,6 +57,8 @@ changeFigure:c009/sd_explain.webp -right -next;
 벤티:노드 하나가 오른쪽 친구, 아래쪽 친구 둘의 손을 잡고 있네! 바둑판 위에서 추는 춤 같아~;
 changeFigure:c101/sd_explain.webp -left -next;
 달리아:행을 따라가면 right, 열을 따라가면 down입니다. 0인 칸은 아예 노드가 없으니 공간이 아껴지지요.;
+달리아:3행 4열에 값이 5개라고 해 보시지요. 헤더 0, 1, 2번은 행과 열이 함께 쓰고, 3번은 열만 씁니다.;
+달리아:그러니 헤더는 넷이면 됩니다. 값 다섯과 전체의 대표 하나를 더하면 노드는 모두 열 개이지요.;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
@@ -79,15 +83,17 @@ changeFigure:c009/thinking.webp -right -next;
 벤티:그런데 있잖아, 지나온 길을 되돌아가고 싶으면? 단순 연결 리스트는 바람처럼 앞으로만 가잖아.;
 changeFigure:c101/explain.webp -left -next;
 달리아:그래서 양손을 모두 쓰는 이중 연결 리스트가 있습니다. 왼손은 앞사람, 오른손은 뒷사람의 손을 잡지요.;
-studyBoard:typedef struct node *nodePointer\;|typedef struct node {|  nodePointer llink\;     /* 왼쪽(앞) 노드 */|  element data\;|  nodePointer rlink\;     /* 오른쪽(뒤) 노드 */|} node\;|/* 헤더 노드를 둔 원형으로 만들면, 빈 리스트는 */|/* header->llink == header  이고  header->rlink == header */ -title=이중 연결 리스트 (4.8) -kind=code -note=어느 노드에서나: ptr == ptr->llink->rlink == ptr->rlink->llink;
+studyBoard:typedef struct node *nodePointer\;|typedef struct node {|  nodePointer llink\;     /* 왼쪽(앞) 노드 */|  element data\;|  nodePointer rlink\;     /* 오른쪽(뒤) 노드 */|} node\;|/* 헤더 노드를 둔 원형으로 만들면, 빈 리스트는 */|/* header->llink == header  이고  header->rlink == header */ -title=이중 연결 리스트 (4.8) -kind=code -note=어느 노드에서나: ptr == ptr->llink->rlink == ptr->rlink->llink -exam=구조체 선언과 빈 리스트;
 changeFigure:c009/sd_explain.webp -right -next;
 벤티:왼쪽으로 갔다가 오른쪽으로 오면 제자리! 이 식이 이중 연결 리스트의 주제가야~;
 changeFigure:c101/sd_basic.webp -left -next;
 달리아:빈 리스트에서는 헤더가 자기 손을 스스로 잡고 있답니다. 쓸쓸해 보이지만, 덕분에 특별한 경우를 따로 다루지 않아도 되지요.;
 studyBoard:close;
-studyBoard:void dinsert(nodePointer node, nodePointer newnode) {   /* node의 오른쪽에 */|  newnode->llink = node\;|  newnode->rlink = node->rlink\;|  node->rlink->llink = newnode\;      /* 이 줄이 마지막 줄보다 먼저 */|  node->rlink = newnode\;|}|void ddelete(nodePointer node, nodePointer deleted) {|  if (node == deleted) return\;       /* 헤더는 지울 수 없음 */|  deleted->llink->rlink = deleted->rlink\;|  deleted->rlink->llink = deleted->llink\;|  free(deleted)\;|} -title=삽입과 삭제 (프로그램 4.26, 4.27) -kind=code -note=삽입은 링크 4개, 삭제는 링크 2개를 바꿈. 모두 O(1) -visual=ds_w08/dins;
+studyBoard:void dinsert(nodePointer node, nodePointer newnode) {   /* node의 오른쪽에 */|  newnode->llink = node\;|  newnode->rlink = node->rlink\;|  node->rlink->llink = newnode\;      /* 이 줄이 마지막 줄보다 먼저 */|  node->rlink = newnode\;|}|void ddelete(nodePointer node, nodePointer deleted) {|  if (node == deleted) return\;       /* 헤더는 지울 수 없음 */|  deleted->llink->rlink = deleted->rlink\;|  deleted->rlink->llink = deleted->llink\;|  free(deleted)\;|} -title=삽입과 삭제 (프로그램 4.26, 4.27) -kind=code -note=삽입은 링크 4개, 삭제는 링크 2개를 바꿈. 모두 O(1) -visual=ds_w08/dins -exam=빈칸으로 나온 연결 순서;
 changeFigure:c101/sd_explain.webp -left -next;
 달리아:새 노드가 양손을 먼저 잡고, 오른쪽 이웃, 왼쪽 이웃의 차례로 손을 바꿉니다. node의 rlink를 먼저 바꾸면 오른쪽 이웃을 잃으시지요.;
+벤티:왼쪽이 가, 오른쪽이 나, 새로 온 사람이 다라고 해 볼까? 먼저 다가 왼손으로 가를, 오른손으로 나를 잡아.;
+벤티:그다음 나의 왼손이 다를 잡고, 마지막에 가의 오른손이 다를 잡아. 이러면 아무도 놓치지 않지, 에헤~;
 벤티:지울 때는 두 이웃이 서로 손을 잡으면 끝! 앞사람을 찾으러 처음부터 다시 갈 필요가 없어.;
 studyBoard:close;
 
@@ -109,7 +115,7 @@ changeFigure:c101/sd_explain.webp -left -next;
 달리아:그 뒤의 node->rlink는 이미 newnode이니, newnode의 rlink가 자기 자신을 가리키게 됩니다.;
 
 ; ===== 단순 연결과 이중 연결 =====
-studyBoard:^단순 연결^단순 원형^이중 연결|움직이는 방향^한쪽^한쪽, 돌아올 수 있음^양쪽|p의 앞 노드 찾기^O(n), 처음부터^O(n), 한 바퀴^O(1)|p의 삭제^O(n)^O(n)^O(1)|노드의 링크 수^1개^1개^2개 -title=세 리스트의 비교 -kind=table -note=노드 p의 주소만 주어졌을 때의 삭제;
+studyBoard:^단순 연결^단순 원형^이중 연결|움직이는 방향^한쪽^한쪽, 돌아올 수 있음^양쪽|p의 앞 노드 찾기^O(n), 처음부터^O(n), 한 바퀴^O(1)|p의 삭제^O(n)^O(n)^O(1)|노드의 링크 수^1개^1개^2개 -title=세 리스트의 비교 -kind=table -note=노드 p의 주소만 주어졌을 때의 삭제 -exam=세 리스트의 삭제 시간;
 달리아:이중 연결의 값은 링크 하나만큼의 공간입니다. 그 대신 어느 노드든 주소만 알면 바로 지울 수 있지요.;
 changeFigure:c009/sd_happy.webp -right -next;
 벤티:그래서 양쪽에서 넣고 빼는 데크나, 앞뒤로 넘기는 노래 목록에 딱이야! 이전 곡, 다음 곡, 에헤~;

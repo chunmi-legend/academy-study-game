@@ -12,7 +12,7 @@ changeFigure:c088/explain.webp -left -next;
 바바라:저기 성가대를 보세요. 자리가 정해진 게 아니라 옆 사람의 손만 잡고 있죠? 오늘 배울 연결 리스트가 바로 저 모습이에요!;
 
 ; ===== 4.1 단순 연결 리스트 =====
-studyBoard:^배열 (순차 표현)^연결 리스트 (연결 표현)|메모리 위치^순서대로 붙어 있음^아무 데나 흩어져 있음|다음 항목 찾기^번호로 계산^링크를 따라감|i번째 읽기^O(1)^O(i), 처음부터 따라가야 함|알려진 위치에 삽입, 삭제^O(n), 뒤를 모두 이동^O(1), 링크만 바꿈|공간^미리 정한 만큼^필요할 때마다, 링크 공간이 더 듦 -title=배열과 연결 리스트 (4.1) -kind=table -note=노드(node) = 데이터 필드 + 링크 필드. 링크는 다음 노드의 주소;
+studyBoard:^배열 (순차 표현)^연결 리스트 (연결 표현)|메모리 위치^순서대로 붙어 있음^아무 데나 흩어져 있음|다음 항목 찾기^번호로 계산^링크를 따라감|i번째 읽기^O(1)^O(i), 처음부터 따라가야 함|알려진 위치에 삽입, 삭제^O(n), 뒤를 모두 이동^O(1), 링크만 바꿈|공간^미리 정한 만큼^필요할 때마다, 링크 공간이 더 듦 -title=배열과 연결 리스트 (4.1) -kind=table -note=노드(node) = 데이터 필드 + 링크 필드. 링크는 다음 노드의 주소 -exam=배열과 비교하는 서술;
 changeFigure:c098/sd_explain.webp -right -next;
 로자리아:이 표가 오늘의 절반이야. 배열은 찾기가 빠르고, 리스트는 끼우고 빼기가 빠르다. 이유까지 외워.;
 changeFigure:c088/sd_basic.webp -left -next;
@@ -22,7 +22,7 @@ changeFigure:c098/sd_thinking.webp -right -next;
 studyBoard:close;
 
 ; ===== 4.2 C에서의 체인 =====
-studyBoard:typedef struct listNode *listPointer\;|typedef struct listNode { char data[4]\; listPointer link\; } listNode\;||/* x 뒤에 새 노드 temp를 삽입 */|temp = malloc(sizeof(*temp))\;|strcpy(temp->data, "DOG")\;|temp->link = x->link\;      /* 1. 새 노드가 뒷사람의 손을 잡고 */|x->link = temp\;            /* 2. 앞사람이 새 노드의 손을 잡음 */ -title=노드의 선언과 삽입 (4.2) -kind=code -note=체인: 마지막 노드의 링크가 NULL인 단순 연결 리스트 -visual=ds_w07/insert;
+studyBoard:typedef struct listNode *listPointer\;|typedef struct listNode { char data[4]\; listPointer link\; } listNode\;||/* x 뒤에 새 노드 temp를 삽입 */|temp = malloc(sizeof(*temp))\;|strcpy(temp->data, "DOG")\;|temp->link = x->link\;      /* 1. 새 노드가 뒷사람의 손을 잡고 */|x->link = temp\;            /* 2. 앞사람이 새 노드의 손을 잡음 */ -title=노드의 선언과 삽입 (4.2) -kind=code -note=체인: 마지막 노드의 링크가 NULL인 단순 연결 리스트 -visual=ds_w07/insert -exam=두 줄의 순서가 핵심;
 changeFigure:c088/sd_explain.webp -left -next;
 바바라:자기 참조 구조로 노드를 만들어요. 새 친구가 먼저 뒷사람 손을 잡고, 그다음에 앞사람이 새 친구 손을 잡아요.;
 changeFigure:c098/sd_explain.webp -right -next;
@@ -32,6 +32,8 @@ studyBoard:void delete(listPointer *first, listPointer trail, listPointer x) {| 
 바바라:뺄 때는 앞사람이 한 명을 건너뛰어 그다음 사람의 손을 잡아요. 그래서 바로 앞 노드를 꼭 알아야 해요.;
 changeFigure:c098/sd_basic.webp -right -next;
 로자리아:first를 이중 포인터로 받는 까닭, 물어볼 만하지. 첫 노드가 지워지면 first의 값 자체를 바꿔야 하거든.;
+바바라:안내판에 「첫 번째는 A」라고 적혀 있는데 A가 떠나면, 안내판의 글씨를 고쳐야 하잖아요?;
+로자리아:함수에 글씨만 베껴 주면 베낀 종이만 고치고 끝나. 안내판이 있는 곳을 알려 줘야 진짜를 고치지. 그게 이중 포인터야.;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
@@ -72,6 +74,8 @@ studyBoard:원형 리스트: 마지막 노드의 링크가 NULL이 아니라 첫
 changeFigure:c088/sd_happy.webp -left -next;
 바바라:동그랗게 손을 잡으면 마지막 사람 옆이 바로 첫 번째 사람이에요! 그래서 last 하나만 알면 앞뒤를 모두 알 수 있어요.;
 로자리아:first를 기억하면 마지막 노드를 찾느라 한 바퀴를 돌아야 해. 원형에서는 last를 기억한다. 서술형으로 나올 만한 대목이지.;
+바바라:맨 앞에 넣어 볼까요? 새 친구가 지금 첫 번째 사람의 손을 잡아요. last의 다음 사람이니까 바로 알 수 있죠!;
+바바라:그다음 last가 새 친구의 손을 잡으면 끝이에요. 몇 명이 서 있든 딱 두 번이면 돼요!;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
@@ -93,10 +97,12 @@ changeFigure:c098/sd_explain.webp -right -next;
 로자리아:그래서 last를 기억하는 거야. last의 다음이 첫 노드니까, 두 링크만 바꾸면 끝나.;
 
 ; ===== 4.5 리스트의 뒤집기 =====
-studyBoard:listPointer invert(listPointer lead) {|  listPointer middle = NULL, trail\;|  while (lead) {|    trail = middle\;          /* 지나온 노드 */|    middle = lead\;           /* 이번에 돌릴 노드 */|    lead = lead->link\;       /* 다음 노드를 미리 잡아 둠 */|    middle->link = trail\;    /* 링크를 거꾸로 */|  }|  return middle\;|} -title=체인을 거꾸로 만들기 (프로그램 4.16) -kind=code -note=포인터 3개로 제자리에서 뒤집음. O(length) -visual=ds_w07/invert;
+studyBoard:listPointer invert(listPointer lead) {|  listPointer middle = NULL, trail\;|  while (lead) {|    trail = middle\;          /* 지나온 노드 */|    middle = lead\;           /* 이번에 돌릴 노드 */|    lead = lead->link\;       /* 다음 노드를 미리 잡아 둠 */|    middle->link = trail\;    /* 링크를 거꾸로 */|  }|  return middle\;|} -title=체인을 거꾸로 만들기 (프로그램 4.16) -kind=code -note=포인터 3개로 제자리에서 뒤집음. O(length) -visual=ds_w07/invert -exam=뒤집기 코드의 빈칸;
 로자리아:이건 코드째로 외워. 빈칸 문제로 나오기 딱 좋으니까. lead를 먼저 옮기고 나서 링크를 돌리는 순서가 핵심이야.;
 changeFigure:c088/sd_basic.webp -left -next;
 바바라:세 사람이 나란히 걸으면서, 가운데 사람이 뒤를 돌아보는 거예요. 앞사람을 미리 잡아 두지 않으면 길을 잃고요!;
+바바라:1, 2, 3번이 서 있다고 해 봐요. 첫 바퀴에는 middle이 1번에 서고, lead는 2번으로 먼저 가요.;
+바바라:그다음 1번이 잡은 손을 놓고 뒤를 봐요. 뒤에는 아무도 없으니까 NULL! 다음 바퀴엔 2번이 1번의 손을 잡고요.;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====

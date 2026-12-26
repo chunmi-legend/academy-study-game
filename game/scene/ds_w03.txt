@@ -17,10 +17,11 @@ changeFigure:c093/sd_explain.webp -left -next;
 설탕:배열은 인덱스와 값의 쌍을 모은 거예요. 인덱스를 주면 값이 나온다는 대응이 본질이고, 메모리에 붙어 있는 건 구현 방법이에요.;
 changeFigure:c091/sd_basic.webp -right -next;
 노엘:「3번 상자」라고 하면 내용물이 하나로 정해진다는 말씀이군요. 상자가 어디 놓였는지는 그다음 문제고요.;
-studyBoard:int list[5], *p\;|p = list\;          /* p = &list[0] 과 같음 */|/* 주소:  list + i   ==  &list[i]  */|/* 값:    *(list+i)  ==  list[i]   */ -title=배열의 주소 계산 (예제 2.1) -kind=code -note=i번째 원소의 주소 = 시작 주소 + i × sizeof(자료형) -visual=ds_w03/addr;
+studyBoard:int list[5], *p\;|p = list\;          /* p = &list[0] 과 같음 */|/* 주소:  list + i   ==  &list[i]  */|/* 값:    *(list+i)  ==  list[i]   */ -title=배열의 주소 계산 (예제 2.1) -kind=code -note=i번째 원소의 주소 = 시작 주소 + i × sizeof(자료형) -visual=ds_w03/addr -exam=주소와 값의 두 표기;
 설탕:배열 이름은 첫 원소의 주소예요. 거기에 i를 더하면 바이트 i개가 아니라 원소 i개만큼 건너뛰어요!;
 changeFigure:c091/sd_happy.webp -right -next;
 노엘:그래서 몇 번 상자든 한 번의 계산으로 찾아가는 것이군요. 몇 개가 있든 걸리는 시간은 똑같이 O(1)이고요.;
+설탕:1000번지에서 시작하는 int 배열이면, 2번은 1000 + 2 × 4로 1008번지예요. 백 번째든 천 번째든 곱하고 더하면 끝이에요.;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
@@ -48,6 +49,8 @@ studyBoard:int *a = malloc(n * sizeof(int))\;       /* 1차원, 쓰레기 값이
 changeFigure:c093/sd_explain.webp -left -next;
 설탕:그럴 땐 실행한 다음에 정하면 돼요. malloc은 그냥 빌려주고, calloc은 0으로 싹 비워서 빌려줘요.;
 설탕:2차원 배열은 배열의 배열이에요. 행을 가리키는 포인터 배열을 만들고, 행마다 한 줄씩 따로 빌려요. rows가 3이면 덩어리가 4개!;
+노엘:행이 셋인데 왜 덩어리는 넷인가요?;
+설탕:행의 위치를 적어 두는 안내판도 하나 필요하거든요! 안내판 하나에 행 세 줄, 그래서 malloc을 네 번 해요.;
 changeFigure:c091/sd_explain.webp -right -next;
 노엘:반납할 때는 거꾸로군요. 각 행을 먼저 free하고, 마지막에 포인터 배열을 free합니다. 정리는 순서가 중요하니까요.;
 studyBoard:close;
@@ -95,9 +98,11 @@ changeFigure:c091/sd_thinking.webp -right -next;
 노엘:천 층짜리 건물에 손님이 두 분뿐인데 방 천 개를 모두 청소하는 것과, 손님방만 적어 두는 것의 차이군요.;
 changeFigure:c093/sd_explain.webp -left -next;
 설탕:맞아요! 교재는 전역 배열 terms 하나에 여러 다항식의 항을 차례로 넣고, 시작과 끝 번호만 따로 기억해요.;
-studyBoard:1. 두 다항식의 맨 앞 항부터 지수를 비교한다|2. 지수가 큰 쪽의 항을 결과에 옮기고, 그쪽만 다음으로 간다|3. 지수가 같으면 계수를 더하고(0이 아니면 저장), 둘 다 다음으로 간다|4. 한쪽이 끝나면 남은 항을 모두 옮긴다 -title=다항식의 덧셈 padd (프로그램 2.6) -kind=note -note=항이 n개, m개이면 루프마다 적어도 한 항이 줄어 O(n + m) -visual=ds_w03/padd;
+studyBoard:1. 두 다항식의 맨 앞 항부터 지수를 비교한다|2. 지수가 큰 쪽의 항을 결과에 옮기고, 그쪽만 다음으로 간다|3. 지수가 같으면 계수를 더하고(0이 아니면 저장), 둘 다 다음으로 간다|4. 한쪽이 끝나면 남은 항을 모두 옮긴다 -title=다항식의 덧셈 padd (프로그램 2.6) -kind=note -note=항이 n개, m개이면 루프마다 적어도 한 항이 줄어 O(n + m) -visual=ds_w03/padd -exam=두 줄 훑기 O(n + m);
 changeFigure:c093/sd_happy.webp -left -next;
 설탕:두 줄을 앞에서부터 나란히 훑는 거예요! 큰 지수가 먼저 나가고, 같으면 합쳐지고! 화학 반응 같죠?;
+설탕:3x² + 1과 2x² + 5x를 더해 볼게요. 맨 앞은 둘 다 2차라서 합쳐 5x², 둘 다 한 칸씩 가요.;
+설탕:다음은 0차와 1차니까 큰 5x가 먼저 나가요. 한쪽이 끝났으니 남은 1을 옮기면 5x² + 5x + 1, 완성이에요!;
 changeFigure:c091/sd_explain.webp -right -next;
 노엘:되돌아가는 일이 한 번도 없네요. 그래서 두 다항식의 항 수를 더한 만큼이면 끝나는 것이군요.;
 changeFigure:c093/sd_explain.webp -left -next;
@@ -123,7 +128,7 @@ changeFigure:c091/sd_explain.webp -right -next;
 노엘:6 + 4 − 2 = 8개입니다. 만약 더해서 0이 되는 항이 있었다면 그만큼 더 줄어들고요.;
 
 ; ===== 배열의 한계 =====
-studyBoard:연산^시간^까닭|i번째 읽기, 바꾸기^O(1)^주소를 바로 계산|맨 뒤에 삽입^O(1)^옮길 것이 없음|중간에 삽입, 삭제^O(n)^뒤의 항목을 한 칸씩 옮김 -title=순서 리스트를 배열에 담으면 -kind=table -note=순차적 사상: 이웃한 항목을 이웃한 칸에 저장하는 것;
+studyBoard:연산^시간^까닭|i번째 읽기, 바꾸기^O(1)^주소를 바로 계산|맨 뒤에 삽입^O(1)^옮길 것이 없음|중간에 삽입, 삭제^O(n)^뒤의 항목을 한 칸씩 옮김 -title=순서 리스트를 배열에 담으면 -kind=table -note=순차적 사상: 이웃한 항목을 이웃한 칸에 저장하는 것 -exam=연결 리스트와 비교할 근거;
 changeFigure:c091/sd_flustered.webp -right -next;
 노엘:새 상자를 맨 앞에 끼우려면 뒤의 상자를 전부 한 칸씩 밀어야 합니다. 저는 괜찮지만… 보통은 힘드시겠지요?;
 changeFigure:c093/sd_explain.webp -left -next;

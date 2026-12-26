@@ -15,7 +15,7 @@ changeFigure:c095/explain.webp -right -next;
 studyBoard:연산^하는 일^빈 상태에서|push(item)^톱에 넣음^정상|pop()^톱의 원소를 꺼내 없앰^언더플로 오류|top^가장 위 원소의 위치^−1 -title=스택 (3.1) -kind=table -note=후입선출 LIFO: 마지막에 들어간 것이 먼저 나옴;
 changeFigure:c010/sd_explain.webp -left -next;
 진:클레의 말이 곧 정의입니다. 한쪽 끝, 톱에서만 넣고 빼는 순서 리스트가 스택이지요. 마지막에 넣은 것이 먼저 나옵니다.;
-studyBoard:int top = −1\;                       /* 빈 스택 */|void push(element item) {|  if (top >= MAX_STACK_SIZE-1) stackFull()\;|  stack[++top] = item\;|}|element pop() {|  if (top == −1) return stackEmpty()\;|  return stack[top--]\;|} -title=배열로 만든 스택 (프로그램 3.1, 3.2) -kind=code -note=push는 먼저 늘리고 넣고, pop은 꺼내고 나서 줄임;
+studyBoard:int top = −1\;                       /* 빈 스택 */|void push(element item) {|  if (top >= MAX_STACK_SIZE-1) stackFull()\;|  stack[++top] = item\;|}|element pop() {|  if (top == −1) return stackEmpty()\;|  return stack[top--]\;|} -title=배열로 만든 스택 (프로그램 3.1, 3.2) -kind=code -note=push는 먼저 늘리고 넣고, pop은 꺼내고 나서 줄임 -exam=++와 --의 자리;
 changeFigure:c095/sd_thinking.webp -right -next;
 클레:++가 앞에 있기도 하고 뒤에 있기도 해. 클레 헷갈려!;
 진:넣을 때는 새 자리로 먼저 올라간 뒤 넣고, 꺼낼 때는 지금 자리의 것을 집은 뒤 내려옵니다. 둘 다 한 번에 끝나니 O(1)이지요.;
@@ -45,10 +45,12 @@ studyBoard:함수를 부르면 스택 프레임(활성 레코드)을 만들어 �
 changeFigure:c095/sd_surprised.webp -right -next;
 클레:클레가 기사 언니를 부르고, 언니가 단장님을 부르면… 단장님이 먼저 끝나야 언니가 끝나고, 그다음 클레네!;
 studyBoard:close;
-studyBoard:1, 2, 3을 차례로 넣으며 아무 때나 뺄 때 나올 수 있는 순서는 5가지|123, 132, 213, 231, 321|나올 수 없는 것: 312  (3이 먼저 나오면 스택에는 아래부터 1, 2 → 2가 먼저) -title=스택으로 만들 수 있는 순서 -kind=note -note=n개로 만들 수 있는 순서의 수는 카탈란 수: 1, 2, 5, 14, 42…;
+studyBoard:1, 2, 3을 차례로 넣으며 아무 때나 뺄 때 나올 수 있는 순서는 5가지|123, 132, 213, 231, 321|나올 수 없는 것: 312  (3이 먼저 나오면 스택에는 아래부터 1, 2 → 2가 먼저) -title=스택으로 만들 수 있는 순서 -kind=note -note=n개로 만들 수 있는 순서의 수는 카탈란 수: 1, 2, 5, 14, 42… -exam=나올 수 없는 순서 찾기;
 진:꺼낼 수 있는 순서를 묻는 문제가 자주 나옵니다. 큰 수가 먼저 나왔다면, 그보다 작은 남은 수는 큰 것부터 나와야 합니다.;
 changeFigure:c095/sd_explain.webp -right -next;
 클레:3이 나왔을 때 1이랑 2는 안에 쌓여 있으니까, 위에 있는 2가 먼저! 312는 못 만들어!;
+클레:그럼 231은 어떻게 만들어?;
+진:1과 2를 넣고 2를 꺼냅니다. 이어서 3을 넣고 3을 꺼낸 뒤, 마지막으로 남은 1을 꺼내면 2, 3, 1이 됩니다.;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
@@ -77,6 +79,8 @@ changeFigure:c095/sd_happy.webp -right -next;
 클레:상자가 꽉 차면 두 배로 큰 상자! 클레도 폭탄 상자 두 배로 해 줘!;
 changeFigure:c010/sd_flustered.webp -left -next;
 진:안 됩니다. 참고로, 한 칸씩만 늘리면 매번 옮겨야 하니 n번에 O(n²)이 됩니다. 두 배라는 점이 중요합니다.;
+진:폭탄이 8개가 될 때까지 세어 보겠습니다. 두 배씩이면 1, 2, 4개를 옮겨 모두 7번입니다.;
+진:한 칸씩 늘리면 1부터 7까지 매번 옮겨 28번입니다. 개수가 커질수록 차이는 훨씬 벌어지지요.;
 studyBoard:close;
 
 ; ===== 3.3 큐 =====
@@ -87,12 +91,14 @@ changeFigure:c010/sd_explain.webp -left -next;
 진:큐는 한쪽 끝에서 넣고 반대쪽 끝에서 뺍니다. 운영체제의 작업 큐가 대표적이지요.;
 진:그런데 배열로 단순하게 만들면 문제가 생깁니다. 넣고 빼는 동안 전체가 점점 오른쪽으로 밀려, 앞이 비었는데도 가득 찬 것처럼 됩니다.;
 studyBoard:close;
-studyBoard:void addq(element item) {|  rear = (rear + 1) % MAX_QUEUE_SIZE\;|  if (front == rear) queueFull()\;        /* 가득 참 */|  queue[rear] = item\;|}|element deleteq() {|  if (front == rear) return queueEmpty()\;  /* 비었음 */|  front = (front + 1) % MAX_QUEUE_SIZE\;|  return queue[front]\;|} -title=원형 큐 (프로그램 3.7, 3.8) -kind=code -note=front는 첫 원소의 바로 앞 칸을 가리킴. 처음에는 front = rear = 0 -visual=ds_w05/circ;
+studyBoard:void addq(element item) {|  rear = (rear + 1) % MAX_QUEUE_SIZE\;|  if (front == rear) queueFull()\;        /* 가득 참 */|  queue[rear] = item\;|}|element deleteq() {|  if (front == rear) return queueEmpty()\;  /* 비었음 */|  front = (front + 1) % MAX_QUEUE_SIZE\;|  return queue[front]\;|} -title=원형 큐 (프로그램 3.7, 3.8) -kind=code -note=front는 첫 원소의 바로 앞 칸을 가리킴. 처음에는 front = rear = 0 -visual=ds_w05/circ -exam=빈칸으로 내기 좋은 코드;
 진:그래서 배열의 끝과 처음을 이어 원으로 만듭니다. 나머지 연산이 마지막 칸 다음을 0번으로 되돌려 주지요.;
 changeFigure:c095/sd_happy.webp -right -next;
 클레:빙글빙글! 끝까지 갔는데 다시 처음으로 왔어! 회전목마다!;
 진:주의할 점이 있습니다. front와 rear가 같으면 비었다는 뜻이므로, 가득 찬 상태가 그 모양이 되어서는 안 됩니다. 그래서 한 칸을 비워 둡니다.;
 진:그래서 크기가 MAX이면 원소는 최대 MAX − 1개 들어갑니다. 원소 수는 (rear − front + MAX) % MAX로 구합니다.;
+클레:네 칸짜리 회전목마에 넷이 다 타면 어떻게 돼?;
+진:rear가 0에서 네 칸을 가서 다시 0이 됩니다. front도 0이니 텅 빈 모양과 똑같지요. 그래서 셋까지만 태웁니다.;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====

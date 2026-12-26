@@ -7,7 +7,7 @@ changeBg:r02.webp -next;
 changeFigure:c077/basic.webp -left -next;
 실로닌:왔구나. 이제 자바야. 파이썬이 자유로운 스케치라면, 자바는 치수까지 다 적은 정식 도면이지.;
 changeFigure:c076/happy.webp -right -next;
-카치나:자바는 시험에 해마다 꼭 나온대요! 저도 필기 준비 다 했어요!;
+카치나:요즘 시험의 코드는 C랑 파이썬이 많대요. 그래도 객체 지향은 자바로 배워야 또렷하대요! 저도 필기 준비 다 했어요!;
 changeFigure:c077/explain.webp -left -next;
 실로닌:자바에서는 모든 코드가 클래스 안에 있어. 그러니까 객체 지향을 모르면 한 줄도 못 읽는 셈이야. 처음부터 천천히 가자.;
 
@@ -19,8 +19,10 @@ studyBoard:public class Main \{        // 화일 이름은 Main.java|  public st
 changeFigure:c076/sd_thinking.webp -right -next;
 카치나:컴파일도 하고 인터프리터도 쓰는 거네요? javac가 바이트코드로 바꾸고, JVM이 그걸 실행하니까요!;
 실로닌:맞아. 그래서 한 번 컴파일하면 어디서나 돌아가. 운영체제마다 다른 건 JVM이 떠맡거든.;
+카치나:바로 기계어로 바꾸면 안 돼요?;
+실로닌:기계어는 기종마다 다른 사투리야. 그래서 공용어로 한 번만 적어 두고, 기종마다 통역사인 JVM을 세우는 거지.;
 studyBoard:close;
-studyBoard:^C^자바|int의 크기^컴파일러마다 다름^언제나 32비트|참과 거짓^정수(0이 거짓)^boolean만 됨. if (n)은 오류|문자^1바이트^2바이트(유니코드)|포인터^있음^없음. 참조만 있음|메모리 반납^free로 직접^가비지 컬렉터가 자동으로|지역 변수^초기화 안 하면 쓰레기 값^초기화 안 하고 읽으면 컴파일 오류 -title=C와 다른 점 -kind=table -note=제어문과 연산자의 모양은 C와 거의 같다;
+studyBoard:^C^자바|int의 크기^컴파일러마다 다름^언제나 32비트|참과 거짓^정수(0이 거짓)^boolean만 됨. if (n)은 오류|문자^1바이트^2바이트(유니코드)|포인터^있음^없음. 참조만 있음|메모리 반납^free로 직접^가비지 컬렉터가 자동으로|지역 변수^초기화 안 하면 쓰레기 값^초기화 안 하고 읽으면 컴파일 오류 -title=C와 다른 점 -kind=table -note=제어문과 연산자의 모양은 C와 거의 같다 -exam=C와 비교하는 표;
 changeFigure:c077/sd_basic.webp -left -next;
 실로닌:문자열에 +를 쓰면 이어 붙여. 1 + 2 + "a"는 3a, "a" + 1 + 2는 a12. 왼쪽부터 계산하니까.;
 studyBoard:close;
@@ -47,7 +49,7 @@ changeFigure:c077/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== 클래스와 객체 =====
-studyBoard:class Tool \{|  String name\;                 // 필드(인스턴스 변수)|  int n\;                       // 0으로 시작|  void use(int k) \{ n += k\; \}  // 메서드|\}|// main 안에서|Tool a = new Tool(), b = new Tool()\;|a.name = "axe"\;|a.use(2)\;|System.out.println(a.n + " " + b.n + " " + b.name)\;|b = a\;                         // 참조를 복사|b.use(5)\;|System.out.println(a.n + " " + (a == b))\; -title=설계도에서 물건 찍어 내기 -kind=code -note=필드는 상태, 메서드는 동작. new가 힙에 객체를 만든다;
+studyBoard:class Tool \{|  String name\;                 // 필드(인스턴스 변수)|  int n\;                       // 0으로 시작|  void use(int k) \{ n += k\; \}  // 메서드|\}|// main 안에서|Tool a = new Tool(), b = new Tool()\;|a.name = "axe"\;|a.use(2)\;|System.out.println(a.n + " " + b.n + " " + b.name)\;|b = a\;                         // 참조를 복사|b.use(5)\;|System.out.println(a.n + " " + (a == b))\; -title=설계도에서 물건 찍어 내기 -kind=code -note=필드는 상태, 메서드는 동작. new가 힙에 객체를 만든다 -exam=참조 복사의 결과;
 실로닌:클래스는 도면, 객체는 찍어 낸 물건. a에 들어 있는 건 물건이 아니라 물건을 가리키는 참조야.;
 studyBoard:class Tool \{|  String name\;                 // 필드(인스턴스 변수)|  int n\;                       // 0으로 시작|  void use(int k) \{ n += k\; \}  // 메서드|\}|// main 안에서|Tool a = new Tool(), b = new Tool()\;|a.name = "axe"\;|a.use(2)\;|System.out.println(a.n + " " + b.n + " " + b.name)\;|b = a\;                         // 참조를 복사|b.use(5)\;|System.out.println(a.n + " " + (a == b))\; -title=설계도에서 물건 찍어 내기 -kind=code -note=필드는 상태, 메서드는 동작. new가 힙에 객체를 만든다 -visual=pl_w17/ref;
 changeFigure:c076/sd_explain.webp -right -next;
@@ -80,8 +82,10 @@ changeFigure:c077/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== 생성자와 this =====
-studyBoard:class Tool \{|  String name\; int n\;|  Tool() \{ this("none", 1)\; \}        // 다른 생성자를 부름|  Tool(String name) \{ this(name, 5)\; \}|  Tool(String name, int n) \{|    this.name = name\;                  // 필드 = 매개변수|    this.n = n\;|  \}|\}|// main 안에서|Tool a = new Tool(), b = new Tool("axe")\;|System.out.println(a.name + a.n + " " + b.name + b.n)\; -title=만들 때 부르는 생성자 -kind=code -note=이름은 클래스와 같고, 돌려주는 유형을 적지 않는다(void도 안 됨);
+studyBoard:class Tool \{|  String name\; int n\;|  Tool() \{ this("none", 1)\; \}        // 다른 생성자를 부름|  Tool(String name) \{ this(name, 5)\; \}|  Tool(String name, int n) \{|    this.name = name\;                  // 필드 = 매개변수|    this.n = n\;|  \}|\}|// main 안에서|Tool a = new Tool(), b = new Tool("axe")\;|System.out.println(a.name + a.n + " " + b.name + b.n)\; -title=만들 때 부르는 생성자 -kind=code -note=이름은 클래스와 같고, 돌려주는 유형을 적지 않는다(void도 안 됨) -exam=this의 두 가지 쓰임;
 실로닌:매개변수와 필드의 이름이 같으면 가까운 매개변수가 이겨. this를 붙여야 필드야. 빼먹으면 매개변수에 자기를 넣는 헛일이 되지.;
+카치나:"axe"를 넣고 name = name이라고 쓰면, 받은 쪽지의 글자를 그 쪽지에 다시 쓰는 거네요!;
+카치나:물건에는 아무것도 안 새겨져서 필드 name은 그대로 null이고요. this.name이라고 해야 물건에 새겨져요!;
 studyBoard:class Tool \{|  String name\; int n\;|  Tool() \{ this("none", 1)\; \}        // 다른 생성자를 부름|  Tool(String name) \{ this(name, 5)\; \}|  Tool(String name, int n) \{|    this.name = name\;                  // 필드 = 매개변수|    this.n = n\;|  \}|\}|// main 안에서|Tool a = new Tool(), b = new Tool("axe")\;|System.out.println(a.name + a.n + " " + b.name + b.n)\; -title=만들 때 부르는 생성자 -kind=code -note=이름은 클래스와 같고, 돌려주는 유형을 적지 않는다(void도 안 됨) -visual=pl_w17/this;
 실로닌:this(...)는 같은 클래스의 다른 생성자를 부르는 거야. 반드시 첫 줄에 있어야 하고.;
 changeFigure:c076/sd_explain.webp -right -next;
@@ -90,6 +94,8 @@ studyBoard:close;
 studyBoard:class Pr \{|  String f(int x) \{ return "int"\; \}|  String f(double x) \{ return "double"\; \}|  String f(int x, int y) \{ return "two"\; \}|  String f(String s) \{ return "str"\; \}|\}|// main 안에서|Pr p = new Pr()\;|System.out.println(p.f(3) + " " + p.f(3.0) + " "|    + p.f('a'))\;|System.out.println(p.f(1, 2) + " " + p.f("3") + " "|    + p.f(3L))\; -title=메서드 오버로딩 -kind=code -note=이름은 같고 매개변수의 수나 유형이 다르다. 돌려주는 유형만 다른 것은 안 됨;
 실로닌:같은 이름을 여러 벌 만드는 게 오버로딩. 어느 걸 부를지는 컴파일할 때 인자의 유형으로 정해.;
 실로닌:딱 맞는 게 없으면 넓은 쪽으로 자동 변환해. 문자는 int로, long은 double로. 이건 나중에 오버라이딩과 섞여서 나와.;
+카치나:p.f(3L)은 왜 int가 아니라 double이에요? 숫자는 3인데요.;
+실로닌:long은 int보다 큰 그릇이거든. 큰 걸 작은 데 부으면 넘칠 수 있으니 저절로는 안 해. 넓은 double로 가는 거지.;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====

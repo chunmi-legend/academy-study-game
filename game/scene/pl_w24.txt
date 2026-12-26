@@ -18,6 +18,8 @@ changeFigure:c006/sd_explain.webp -left -next;
 studyBoard:interface Op \{ int f(int a)\; \}|class Calc \{|  static int twice(Op o, int x) \{ return o.f(o.f(x))\; \}|\}|// main 안에서|Op anon = new Op() \{                    // 익명 클래스|  public int f(int a) \{ return a + 1\; \}|\}\;|int k = 10\;        // 바뀌지 않는 지역 변수|Op lam = a -> a * k\;                    // 람다|System.out.println(Calc.twice(anon, 5) + " "|    + Calc.twice(lam, 5) + " " + Calc.twice(a -> -a, 5))\; -title=이름 없는 구현 -kind=code -note=메서드가 하나뿐인 인터페이스(함수형 인터페이스)는 람다로 쓴다 -visual=pl_w24/lam;
 changeFigure:c076/sd_explain.webp -right -next;
 카치나:C의 함수 포인터, 파이썬의 lambda, 자바의 람다! 세 언어가 다 같은 생각을 하고 있었네요!;
+카치나:따라가 볼게요! twice(lam, 5)는 lam을 두 번 써요. 5에 10을 곱해 50, 50에 다시 10을 곱해 500이에요.;
+카치나:anon은 1을 두 번 더해 7, 마지막 람다는 부호를 두 번 뒤집어서 다시 5가 돼요!;
 changeFigure:c006/sd_basic.webp -left -next;
 마비카:람다 안에서 쓰는 바깥 지역 변수는 값이 바뀌지 않아야 한다. 뒤에서 k를 바꾸면 컴파일 오류야.;
 studyBoard:close;
@@ -50,12 +52,14 @@ changeFigure:c006/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== 설계 원칙 =====
-studyBoard:원칙^뜻^어긴 예|S 단일 책임^클래스가 바뀔 까닭은 하나뿐이어야 한다^계산, 출력, 저장을 한 클래스가 다 함|O 개방-폐쇄^확장에는 열리고 수정에는 닫혀야 한다^종류가 늘 때마다 if를 덧붙임|L 리스코프 치환^자식은 언제나 부모를 대신할 수 있어야 한다^부모의 약속을 자식이 깨뜨림|I 인터페이스 분리^쓰지 않는 메서드에 기대게 하지 않는다^못 나는 새에게 fly를 강요|D 의존성 역전^구체적인 것이 아니라 추상에 기댄다^필드의 유형이 Card로 고정됨 -title=객체 지향의 다섯 원칙 SOLID -kind=table -note=목표는 응집도는 높게, 결합도는 낮게;
+studyBoard:원칙^뜻^어긴 예|S 단일 책임^클래스가 바뀔 까닭은 하나뿐이어야 한다^계산, 출력, 저장을 한 클래스가 다 함|O 개방-폐쇄^확장에는 열리고 수정에는 닫혀야 한다^종류가 늘 때마다 if를 덧붙임|L 리스코프 치환^자식은 언제나 부모를 대신할 수 있어야 한다^부모의 약속을 자식이 깨뜨림|I 인터페이스 분리^쓰지 않는 메서드에 기대게 하지 않는다^못 나는 새에게 fly를 강요|D 의존성 역전^구체적인 것이 아니라 추상에 기댄다^필드의 유형이 Card로 고정됨 -title=객체 지향의 다섯 원칙 SOLID -kind=table -note=목표는 응집도는 높게, 결합도는 낮게 -exam=원칙의 이름과 뜻 잇기;
 마비카:다섯 개의 불씨다. 외우기만 하지 말고 지금까지 본 코드에서 찾아라. 다형성과 인터페이스가 바로 이 원칙들을 이루는 도구야.;
 changeFigure:c076/sd_thinking.webp -right -next;
 카치나:지난번에 Payable로 받았던 게 의존성 역전이고, 새 결제 방법을 넣어도 안 고쳤으니까 개방-폐쇄네요!;
 changeFigure:c006/sd_happy.webp -left -next;
 마비카:정확하다! 하나의 좋은 설계는 여러 원칙을 함께 지키게 되지.;
+카치나:리스코프 치환은 아직 잘 모르겠어요…;
+마비카:「새는 난다」고 약속한 부모에게서 못 나는 새를 자식으로 뒀다고 해 봐. 날라고 시킨 쪽은 부모를 믿었다가 낭패를 보지. 그게 위반이야.;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
@@ -81,7 +85,7 @@ changeFigure:c006/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== 클래스 다이어그램 =====
-studyBoard:관계^그리는 법^코드에서는|일반화(상속)^실선 + 빈 세모^extends|실체화(구현)^점선 + 빈 세모^implements|연관^실선^다른 객체를 필드로 가짐|집합^실선 + 빈 마름모^필드로 가지되 밖에서 받아 옴|합성^실선 + 찬 마름모^필드를 안에서 만들고 함께 사라짐|의존^점선 화살표^매개변수나 지역 변수로 잠깐 씀|접근 표시^+ public, \- private, # protected^밑줄은 static, 기울임은 추상 -title=UML 클래스 다이어그램 -kind=table -note=화살표의 머리는 언제나 부모나 인터페이스 쪽을 향한다 -visual=pl_w24/uml;
+studyBoard:관계^그리는 법^코드에서는|일반화(상속)^실선 + 빈 세모^extends|실체화(구현)^점선 + 빈 세모^implements|연관^실선^다른 객체를 필드로 가짐|집합^실선 + 빈 마름모^필드로 가지되 밖에서 받아 옴|합성^실선 + 찬 마름모^필드를 안에서 만들고 함께 사라짐|의존^점선 화살표^매개변수나 지역 변수로 잠깐 씀|접근 표시^+ public, \- private, # protected^밑줄은 static, 기울임은 추상 -title=UML 클래스 다이어그램 -kind=table -note=화살표의 머리는 언제나 부모나 인터페이스 쪽을 향한다 -visual=pl_w24/uml -exam=관계별 선과 머리 모양;
 changeFigure:c076/sd_explain.webp -right -next;
 카치나:그림만 보고 코드를 쓰거나, 코드를 보고 그림을 그리는 문제가 나온대요. 세모는 부모, 마름모는 전체 쪽이에요!;
 마비카:집합과 합성은 수명으로 가른다. 전체가 사라질 때 부분도 함께 사라지면 합성이다. 방은 집과 운명을 같이하지만 팀원은 아니지.;
@@ -115,8 +119,10 @@ studyBoard:interface Watcher \{ void see(int fire)\; \}|class Flame \{|  private
 studyBoard:interface Watcher \{ void see(int fire)\; \}|class Flame \{|  private List<Watcher> list = new ArrayList<>()\;|  private int fire = 0\;|  void add(Watcher w) \{ list.add(w)\; \}|  void light(int n) \{|    fire += n\;|    for (Watcher w : list) w.see(fire)\;   // 모두에게 알림|  \}|\}|// main 안에서|Flame f = new Flame()\;|f.add(x -> System.out.print("see" + x + " "))\;|f.light(5)\;|f.add(x -> System.out.print("log" + x * 2 + " "))\;|f.light(1)\; -title=관찰자 패턴 -kind=code -note=바뀐 일을 등록된 모두에게 알린다. 전략, 템플릿 메서드와 함께 자주 나온다 -visual=pl_w24/obs;
 changeFigure:c076/sd_explain.webp -right -next;
 카치나:등록하고, 바뀌면 목록을 돌면서 알리고! 저도 소식 받는 목록에 넣어 주세요!;
+카치나:코드도 따라가 봐요! light(5) 때는 등록한 사람이 하나라서 see5만 나와요.;
+카치나:그다음 한 명이 더 들어오고 light(1)로 불꽃이 6이 돼요. 둘 다 소식을 받아서 see6, log12가 찍혀요!;
 studyBoard:close;
-studyBoard:패턴^푸는 문제^알아보는 단서|싱글턴^객체를 하나만 만들고 싶다^private 생성자, static 필드와 getInstance|전략^방법을 갈아 끼우고 싶다^인터페이스 필드에 넣고 맡김|템플릿 메서드^흐름은 같고 일부만 다르다^부모의 흐름 안에 추상 메서드|관찰자^변화를 여럿에게 알리고 싶다^목록에 등록하고 돌며 알림|팩토리 메서드^만드는 일을 자식에게 맡기고 싶다^객체를 돌려주는 메서드를 다시 정의 -title=자주 나오는 패턴 -kind=table -note=이름보다 어떤 문제를 푸는지로 기억한다;
+studyBoard:패턴^푸는 문제^알아보는 단서|싱글턴^객체를 하나만 만들고 싶다^private 생성자, static 필드와 getInstance|전략^방법을 갈아 끼우고 싶다^인터페이스 필드에 넣고 맡김|템플릿 메서드^흐름은 같고 일부만 다르다^부모의 흐름 안에 추상 메서드|관찰자^변화를 여럿에게 알리고 싶다^목록에 등록하고 돌며 알림|팩토리 메서드^만드는 일을 자식에게 맡기고 싶다^객체를 돌려주는 메서드를 다시 정의 -title=자주 나오는 패턴 -kind=table -note=이름보다 어떤 문제를 푸는지로 기억한다 -exam=패턴을 알아보는 단서;
 changeFigure:c076/sd_basic.webp -right -next;
 카치나:싱글턴은 생성자가 private이에요! 밖에서 new를 못 하니까 언제나 하나뿐이에요!;
 studyBoard:close;

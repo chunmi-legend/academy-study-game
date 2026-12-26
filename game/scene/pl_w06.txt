@@ -20,12 +20,14 @@ changeFigure:c079/sd_explain.webp -right -next;
 changeFigure:c078/sd_basic.webp -left -next;
 시틀라리:register는 메모리 대신 레지스터에 두어 달라는 부탁이야. 레지스터에는 주소가 없으니 &를 붙일 수 없어.;
 studyBoard:close;
-studyBoard:void test(void) \{|  static int s = 0\;     /* 처음 한 번만 초기화 */|  int a = 0\;            /* 부를 때마다 새로 */|  s++\;  a++\;|  printf("%d%d ", s, a)\;|\}|int main(void) \{|  for (int i = 0\; i < 3\; i++) test()\;|  printf("\n")\;|  return 0\;|\} -title=static과 auto -kind=code -note=출력  11 21 31;
+studyBoard:void test(void) \{|  static int s = 0\;     /* 처음 한 번만 초기화 */|  int a = 0\;            /* 부를 때마다 새로 */|  s++\;  a++\;|  printf("%d%d ", s, a)\;|\}|int main(void) \{|  for (int i = 0\; i < 3\; i++) test()\;|  printf("\n")\;|  return 0\;|\} -title=static과 auto -kind=code -note=출력  11 21 31 -exam=static과 auto의 차이;
 changeFigure:c078/sd_explain.webp -left -next;
 시틀라리:static의 초기화는 프로그램이 시작될 때 딱 한 번이야. 부를 때마다 0이 되는 게 아니라고!;
 studyBoard:void test(void) \{|  static int s = 0\;     /* 처음 한 번만 초기화 */|  int a = 0\;            /* 부를 때마다 새로 */|  s++\;  a++\;|  printf("%d%d ", s, a)\;|\}|int main(void) \{|  for (int i = 0\; i < 3\; i++) test()\;|  printf("\n")\;|  return 0\;|\} -title=static과 auto -kind=code -note=출력  11 21 31 -visual=pl_w06/life;
 changeFigure:c079/sd_happy.webp -right -next;
 올로룬:그래서 s는 1, 2, 3으로 자라고 a는 매번 1이에요. 함수가 스스로 기억을 갖게 되는군요.;
+올로룬:그래도 부를 때마다 = 0이라는 줄을 지나가지 않나요?;
+시틀라리:지나가도 다시 안 해. 일기장 첫 장에 이름을 쓰는 건 처음 한 번뿐이잖아? 다음부터는 쓰던 데를 이어서 펴는 거야.;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
@@ -59,12 +61,14 @@ changeFigure:c079/sd_thinking.webp -right -next;
 changeFigure:c078/sd_basic.webp -left -next;
 시틀라리:그래. 변수 이름이 보이면 안에서 밖으로 한 겹씩 나가며 찾아. 처음 만난 선언이 주인이야.;
 studyBoard:close;
-studyBoard:int x = 1\;|void show(void) \{ printf("%d ", x)\; \}|void test(void) \{|  int x = 2\;|  show()\;|\}|int main(void) \{|  test()\;|  show()\;|  printf("\n")\;|  return 0\;|\} -title=정적 영역 규칙 -kind=code -note=함수 안의 이름은 호출한 곳이 아니라 정의된 곳에서 찾는다;
+studyBoard:int x = 1\;|void show(void) \{ printf("%d ", x)\; \}|void test(void) \{|  int x = 2\;|  show()\;|\}|int main(void) \{|  test()\;|  show()\;|  printf("\n")\;|  return 0\;|\} -title=정적 영역 규칙 -kind=code -note=함수 안의 이름은 호출한 곳이 아니라 정의된 곳에서 찾는다 -exam=정적 영역 규칙의 기본 꼴;
 changeFigure:c079/sd_surprised.webp -right -next;
 올로룬:test가 불렀으니까 test의 x인 2가 나올 줄 알았어요.;
 changeFigure:c078/sd_explain.webp -left -next;
 시틀라리:show가 적혀 있는 자리에서 바깥을 보면 뭐가 보여? 전역 x뿐이지. 그래서 1. 이걸 정적 영역 규칙이라고 해.;
 시틀라리:부른 순서를 거슬러 찾는 언어라면 2가 나와. 그쪽은 동적 영역 규칙. 둘을 비교하는 문제가 꼭 나오니까 새겨 둬!;
+올로룬:그러니까 정적은 show가 사는 집에서 이웃을 찾고, 동적은 show를 부른 사람에게 먼저 물어보는 거네요.;
+시틀라리:그래. 정적이면 show 다음 바로 전역이라 1. 동적이면 show를 부른 test에게 먼저 들르니까 2.;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
@@ -112,9 +116,11 @@ changeFigure:c078/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== 여러 파일과 extern =====
-studyBoard:/* main.c */|extern int count\;          /* 다른 파일에 있음 */|void f1(void)\;|int main(void) { f1()\; printf("%d\n", count)\; return 0\; }||/* f1.c */|int count = 10\;            /* 여기서 메모리를 만듦 */|static int secret = 7\;     /* 이 파일에서만 보임 */|void f1(void) { ++count\; } -title=파일을 나누어 쓸 때 -kind=code -note=extern은 메모리를 만들지 않는다. 다른 곳에 있는 변수를 쓰겠다는 선언일 뿐;
+studyBoard:/* main.c */|extern int count\;          /* 다른 파일에 있음 */|void f1(void)\;|int main(void) { f1()\; printf("%d\n", count)\; return 0\; }||/* f1.c */|int count = 10\;            /* 여기서 메모리를 만듦 */|static int secret = 7\;     /* 이 파일에서만 보임 */|void f1(void) { ++count\; } -title=파일을 나누어 쓸 때 -kind=code -note=extern은 메모리를 만들지 않는다. 다른 곳에 있는 변수를 쓰겠다는 선언일 뿐 -exam=extern이 문제에 나왔어요;
 시틀라리:변수를 만드는 건 정의, 있다고 알리는 건 선언. extern은 선언이야. 정의는 온 프로그램에 딱 한 번이어야 하고.;
 시틀라리:전역 변수나 함수에 static을 붙이면 그 파일 밖에서는 안 보여. 지역 변수의 static은 수명을, 전역의 static은 영역을 바꾸는 거야.;
+시틀라리:모자란 쪽을 바꾼다고 생각해. 지역 변수는 금방 죽는 게 문제니까 오래 살게 해 줘.;
+시틀라리:전역 변수는 이미 오래 사는데 아무나 보는 게 문제지? 그러니까 문을 닫아서 우리 파일만 보게 하는 거야.;
 changeFigure:c079/sd_explain.webp -right -next;
 올로룬:main.c가 extern으로 secret을 찾으면 링크할 때 못 찾았다고 하겠네요. 울타리 안의 밭이니까요.;
 changeFigure:c078/sd_basic.webp -left -next;
@@ -143,16 +149,16 @@ changeFigure:c078/sd_explain.webp -left -next;
 ; ===== 퀴즈 5 =====
 changeFigure:c078/sd_basic.webp -left -next;
 시틀라리:마지막은 종합이야. 되부름과 static과 전역이 한꺼번에 나와도 당황하지 마.;
-studyBoard:int g = 0\;|int f(int n) \{|  static int s = 1\;|  if (n == 0) return s\;|  s *= 2\;|  g += n\;|  return f(n - 1) + s\;|\}|int main(void) \{|  int r = f(2)\;|  printf("%d %d\n", r, g)\;|  return 0\;|\} -title=종합 추적 -kind=code -quiz=on;
+studyBoard:int g = 0\;|int f(int n) \{|  static int s = 1\;|  if (n == 0) return s\;|  s *= 2\;|  g += n\;|  int t = f(n - 1)\;|  return t + s\;|\}|int main(void) \{|  int r = f(2)\;|  printf("%d %d\n", r, g)\;|  return 0\;|\} -title=종합 추적 -kind=code -quiz=on;
 getUserInput:q5_ans -title=출력 결과는? (띄어쓰기로 구분) -answer=12 3 -right=q5_right -wrong=q5_wrong -hint=덧셈의 s를 읽는 때는 f(n − 1)이 끝난 뒤입니다;
 label:q5_right;
 setVar:score=score+1;
-studyBoard:int g = 0\;|int f(int n) \{|  static int s = 1\;|  if (n == 0) return s\;|  s *= 2\;|  g += n\;|  return f(n - 1) + s\;|\}|int main(void) \{|  int r = f(2)\;|  printf("%d %d\n", r, g)\;|  return 0\;|\} -title=종합 추적 -kind=code;
+studyBoard:int g = 0\;|int f(int n) \{|  static int s = 1\;|  if (n == 0) return s\;|  s *= 2\;|  g += n\;|  int t = f(n - 1)\;|  return t + s\;|\}|int main(void) \{|  int r = f(2)\;|  printf("%d %d\n", r, g)\;|  return 0\;|\} -title=종합 추적 -kind=code;
 changeFigure:c078/sd_happy.webp -left -next;
 시틀라리:대, 대단하잖아! 이건 나도 처음엔… 아, 아무것도 아니야!;
 jumpLabel:q5_end;
 label:q5_wrong;
-studyBoard:int g = 0\;|int f(int n) \{|  static int s = 1\;|  if (n == 0) return s\;|  s *= 2\;|  g += n\;|  return f(n - 1) + s\;|\}|int main(void) \{|  int r = f(2)\;|  printf("%d %d\n", r, g)\;|  return 0\;|\} -title=종합 추적 -kind=code;
+studyBoard:int g = 0\;|int f(int n) \{|  static int s = 1\;|  if (n == 0) return s\;|  s *= 2\;|  g += n\;|  int t = f(n - 1)\;|  return t + s\;|\}|int main(void) \{|  int r = f(2)\;|  printf("%d %d\n", r, g)\;|  return 0\;|\} -title=종합 추적 -kind=code;
 changeFigure:c079/sd_basic.webp -right -next;
 올로룬:s는 하나뿐이라서 모두가 마지막 값 4를 보게 돼요.;
 label:q5_end;

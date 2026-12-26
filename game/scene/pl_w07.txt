@@ -27,6 +27,8 @@ changeFigure:c008/sd_explain.webp -left -next;
 키니치:유형이 왜 필요한지 묻는 문제가 나온다. 몇 바이트를 읽고, 한 칸이 몇 바이트인지 알아야 하니까.;
 changeFigure:c076/sd_explain.webp -right -next;
 카치나:char *로 정수를 가리키면 1바이트만 읽는 거군요. 256을 넣고 읽으면 0이 나온다고 교재에 있었어요!;
+카치나:그런데 왜 하필 0이에요? 1도 아니고요.;
+키니치:1바이트는 255까지다. 256은 윗자리 바이트가 1, 아랫자리 바이트가 0이지. 보통의 PC는 아랫자리부터 두니 맨 앞의 0만 읽힌다.;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
@@ -52,7 +54,7 @@ changeFigure:c008/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== 주소를 넘기는 함수 =====
-studyBoard:void swap(int *ip, int *jp) \{|  int t = *ip\;|  *ip = *jp\;|  *jp = t\;|\}|int main(void) \{|  int x = 10, y = 20\;|  swap(&x, &y)\;          /* 주소를 넘긴다 */|  printf("%d %d\n", x, y)\;|  return 0\;|\} -title=이번에는 바뀌는 swap -kind=code -note=참조에 의한 호출의 효과. C에서는 주소라는 값을 넘겨 흉내 낸다;
+studyBoard:void swap(int *ip, int *jp) \{|  int t = *ip\;|  *ip = *jp\;|  *jp = t\;|\}|int main(void) \{|  int x = 10, y = 20\;|  swap(&x, &y)\;          /* 주소를 넘긴다 */|  printf("%d %d\n", x, y)\;|  return 0\;|\} -title=이번에는 바뀌는 swap -kind=code -note=참조에 의한 호출의 효과. C에서는 주소라는 값을 넘겨 흉내 낸다 -exam=주소를 넘기는 까닭;
 키니치:지난번 swap은 복사본만 바꿨다. 주소를 넘기면 함수가 그 주소로 찾아가 원본을 바꾼다.;
 studyBoard:void swap(int *ip, int *jp) \{|  int t = *ip\;|  *ip = *jp\;|  *jp = t\;|\}|int main(void) \{|  int x = 10, y = 20\;|  swap(&x, &y)\;          /* 주소를 넘긴다 */|  printf("%d %d\n", x, y)\;|  return 0\;|\} -title=이번에는 바뀌는 swap -kind=code -note=참조에 의한 호출의 효과. C에서는 주소라는 값을 넘겨 흉내 낸다 -visual=pl_w07/swap;
 changeFigure:c076/sd_happy.webp -right -next;
@@ -91,8 +93,10 @@ studyBoard:int a[4] = \{10, 20, 30, 40\}\;|int *p = a, *q = &a[3]\;|printf("%d %
 changeFigure:c076/sd_thinking.webp -right -next;
 카치나:교재의 Turbo C는 int가 2바이트라서 FFD2에서 FFD4로, 2씩 늘었어요. 크기는 조건을 보고 정해야겠네요!;
 studyBoard:close;
-studyBoard:식^읽는 법^바뀌는 것|*p++^지금 가리키는 값을 쓰고, p를 다음으로^p|(*p)++^가리키는 값을 쓰고, 그 값을 늘림^가리키는 값|*++p^p를 먼저 옮기고, 그곳의 값을 씀^p|++*p^가리키는 값을 먼저 늘리고 씀^가리키는 값 -title=*와 ++가 만나면 -kind=table -note=후위 ++가 가장 세고, *와 전위 ++는 같은 순위로 오른쪽부터;
+studyBoard:식^읽는 법^바뀌는 것|*p++^지금 가리키는 값을 쓰고, p를 다음으로^p|(*p)++^가리키는 값을 쓰고, 그 값을 늘림^가리키는 값|*++p^p를 먼저 옮기고, 그곳의 값을 씀^p|++*p^가리키는 값을 먼저 늘리고 씀^가리키는 값 -title=*와 ++가 만나면 -kind=table -note=후위 ++가 가장 세고, *와 전위 ++는 같은 순위로 오른쪽부터 -exam=네 가지 식을 구별;
 키니치:네 가지를 헷갈리면 다 잃는다. 별표 옆의 변수를 옮기는 건지, 값을 늘리는 건지. 괄호가 있는 쪽이 값이다.;
+카치나:상자로 해 볼게요. p가 5가 든 상자를 가리켜요. (*p)++는 5를 내주고, 그 상자 속을 6으로 바꿔요.;
+카치나:*p++는 5를 내주는 건 같지만 상자는 그대로 두고, 제가 다음 상자 앞으로 걸어가는 거예요!;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
@@ -118,12 +122,14 @@ changeFigure:c076/sd_explain.webp -right -next;
 studyBoard:close;
 
 ; ===== 포인터의 포인터 =====
-studyBoard:int i = 10, j = 20\;|int *ptr = &i\;|int **dptr = &ptr\;          /* 포인터의 주소 */|**dptr = 11\;                /* i를 바꿈 */|*dptr = &j\;                 /* ptr을 바꿈 */|printf("%d %d\n", i, *ptr)\; -title=이중 포인터 -kind=code -note=함수 안에서 포인터 자체를 바꾸고 싶으면 이중 포인터를 넘긴다;
+studyBoard:int i = 10, j = 20\;|int *ptr = &i\;|int **dptr = &ptr\;          /* 포인터의 주소 */|**dptr = 11\;                /* i를 바꿈 */|*dptr = &j\;                 /* ptr을 바꿈 */|printf("%d %d\n", i, *ptr)\; -title=이중 포인터 -kind=code -note=함수 안에서 포인터 자체를 바꾸고 싶으면 이중 포인터를 넘긴다 -exam=별의 수로 도착지 찾기;
 changeFigure:c008/sd_explain.webp -left -next;
 키니치:포인터도 변수니까 주소가 있다. 그 주소를 담는 게 이중 포인터. 별 하나면 ptr, 별 둘이면 i까지 간다.;
 studyBoard:int i = 10, j = 20\;|int *ptr = &i\;|int **dptr = &ptr\;          /* 포인터의 주소 */|**dptr = 11\;                /* i를 바꿈 */|*dptr = &j\;                 /* ptr을 바꿈 */|printf("%d %d\n", i, *ptr)\; -title=이중 포인터 -kind=code -note=함수 안에서 포인터 자체를 바꾸고 싶으면 이중 포인터를 넘긴다 -visual=pl_w07/dbl;
 changeFigure:c076/sd_basic.webp -right -next;
 카치나:줄을 잡고 있는 손을 다시 줄로 잡은 거네요! *dptr을 바꾸면 ptr이 다른 곳을 가리키게 돼요.;
+키니치:쪽지로 생각해. dptr에는 서랍의 위치가, 그 서랍 ptr 안에는 창고의 위치가, 창고 i 안에 물건이 있다.;
+키니치:별 하나는 서랍까지 간다. 별 둘은 서랍을 열고 창고까지 간다. 별의 수가 걸음 수다.;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====

@@ -19,6 +19,8 @@ changeFigure:c083/sd_explain.webp -right -next;
 바레사:in은 바구니 안에 있는지 물어봐요. 문자열, 리스트, 튜플, 딕셔너리에 다 쓸 수 있어요.;
 changeFigure:c082/sd_basic.webp -left -next;
 얀사:1 < n < 100이 파이썬에서는 진짜로 사이에 있는지를 본다! C에서는 1 < n의 결과 0이나 1을 다시 비교했지! 잊지 마!;
+바레사:n이 150이면… 파이썬은 150이 100보다 크니까 거짓이라고 해요.;
+얀사:C는 1 < 150이 1! 그다음 1 < 100을 보니 참! 150이 통과해 버린다! 그래서 C에서는 &&로 나눠 써야 하는 거다!;
 studyBoard:close;
 studyBoard:if n > 0:              if n > 0:|    print("a")             print("a")|    print("b")         print("b")|# 둘 다 if에 속함       # b는 언제나 실행||# 탭과 빈칸을 섞거나 칸 수가 어긋나면 IndentationError -title=들여쓰기가 곧 뜻이다 -kind=code -note=같은 문장이라도 들여쓴 자리에 따라 속한 블록이 달라진다;
 changeFigure:c082/sd_explain.webp -left -next;
@@ -48,7 +50,7 @@ changeFigure:c082/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== while 문 =====
-studyBoard:n = 7|d = 2|while d < n:|    if n % d == 0:|        print("not prime")|        break|    d += 1|else:|    print("prime", d)        # 끝까지 돌았음|s = [1, 2, 3]|while s:                     # 빌 때까지|    print(s.pop(), end=" ") -title=while과 else -kind=code -note=else는 break 없이 끝났을 때만 실행된다;
+studyBoard:n = 7|d = 2|while d < n:|    if n % d == 0:|        print("not prime")|        break|    d += 1|else:|    print("prime", d)        # 끝까지 돌았음|s = [1, 2, 3]|while s:                     # 빌 때까지|    print(s.pop(), end=" ") -title=while과 else -kind=code -note=else는 break 없이 끝났을 때만 실행된다 -exam=else가 실행되는 조건;
 얀사:break로 뛰쳐나가고, continue로 이번 회차만 건너뛴다! C와 같다! 단, 파이썬에는 do-while과 i++가 없어!;
 changeFigure:c083/sd_thinking.webp -right -next;
 바레사:while에도 else가 있네요…? 끝까지 다 먹었을 때만 후식이 나오는 것처럼요?;
@@ -85,11 +87,12 @@ studyBoard:a = [(1, 2), (3, 4)]|for x, y in a:                 # 풀어서 받�
 changeFigure:c083/sd_happy.webp -right -next;
 바레사:과일을 하나씩 꺼내 먹는 거네요! 빌 때까지요!;
 studyBoard:close;
-studyBoard:s = 0|for i in range(1, 11):|    s += i|print(s)|for i in range(2, 4):          # 구구단|    for j in range(1, 10, 4):|        print(i * j, end=" ")|    print()|print(list(range(5, 0, -2)), i) -title=숫자를 만드는 range -kind=code -note=range(시작, 끝, 간격). 끝은 포함하지 않음;
+studyBoard:s = 0|for i in range(1, 11):|    s += i|print(s)|for i in range(2, 4):          # 구구단|    for j in range(1, 10, 4):|        print(i * j, end=" ")|    print()|print(list(range(5, 0, -2)), i) -title=숫자를 만드는 range -kind=code -note=range(시작, 끝, 간격). 끝은 포함하지 않음 -exam=중첩 for와 range 추적;
 얀사:숫자를 세고 싶으면 range! 끝 숫자는 안 들어간다! 1부터 10까지면 range(1, 11)!;
 studyBoard:s = 0|for i in range(1, 11):|    s += i|print(s)|for i in range(2, 4):          # 구구단|    for j in range(1, 10, 4):|        print(i * j, end=" ")|    print()|print(list(range(5, 0, -2)), i) -title=숫자를 만드는 range -kind=code -note=range(시작, 끝, 간격). 끝은 포함하지 않음 -visual=pl_w14/rng;
 changeFigure:c083/sd_explain.webp -right -next;
 바레사:반복이 끝나도 i는 남아 있어요. 마지막으로 꺼낸 3이요. C의 for였다면 4가 됐을 텐데요.;
+바레사:거꾸로 가는 range도 세어 볼게요. 5에서 2씩 줄면 5, 3, 1… 다음은 −1인데 끝인 0을 지났으니까 멈춰요.;
 changeFigure:c082/sd_basic.webp -left -next;
 얀사:그리고 for 안에서 i를 바꿔도 다음 회차에는 다시 다음 원소가 들어온다! C와 다른 점이야!;
 studyBoard:close;
@@ -116,8 +119,10 @@ changeFigure:c082/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== 리스트 내포 =====
-studyBoard:a = [1, 2, 3, 4]|print([x * 3 for x in a if x % 2 == 0])|print([i * j for i in (2, 3) for j in (1, 5)])|print([[0] * 2 for _ in range(2)])|print(\{c: ord(c) for c in "ab"\}) -title=한 줄로 리스트 만들기 -kind=code -note=[식 for 변수 in 자료 if 조건];
+studyBoard:a = [1, 2, 3, 4]|print([x * 3 for x in a if x % 2 == 0])|print([i * j for i in (2, 3) for j in (1, 5)])|print([[0] * 2 for _ in range(2)])|print(\{c: ord(c) for c in "ab"\}) -title=한 줄로 리스트 만들기 -kind=code -note=[식 for 변수 in 자료 if 조건] -exam=한 줄 코드를 읽는 순서;
 얀사:for로 꺼내고, if로 거르고, 맨 앞의 식으로 바꾼다! 읽는 순서는 for, if, 식! for가 둘이면 왼쪽이 바깥이다!;
+바레사:첫 줄을 풀어 볼게요. 1은 홀수라 버리고, 2는 통과해서 3배인 6. 3은 버리고, 4는 12. 그래서 [6, 12]예요.;
+얀사:그거다! 빈 리스트를 놓고 for를 돌면서 if에 맞을 때만 append한 것과 똑같다!;
 studyBoard:a = [1, 2, 3, 4]|print([x * 3 for x in a if x % 2 == 0])|print([i * j for i in (2, 3) for j in (1, 5)])|print([[0] * 2 for _ in range(2)])|print(\{c: ord(c) for c in "ab"\}) -title=한 줄로 리스트 만들기 -kind=code -note=[식 for 변수 in 자료 if 조건] -visual=pl_w14/comp;
 changeFigure:c083/sd_explain.webp -right -next;
 바레사:지난번 곱하기 함정도 이걸로 풀려요. 줄마다 새 리스트를 만들어 주니까요…!;

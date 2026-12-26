@@ -21,7 +21,7 @@ changeFigure:c082/sd_explain.webp -right -next;
 changeFigure:c006/sd_basic.webp -left -next;
 마비카:@Override는 정말 다시 정의한 게 맞는지 컴파일러가 확인해 주는 표시다. 이름을 잘못 적으면 바로 알려 주지.;
 studyBoard:close;
-studyBoard:^오버로딩^오버라이딩|뜻^같은 이름을 여러 벌 정의^물려받은 것을 다시 정의|어디서^주로 한 클래스 안^부모와 자식 사이|매개변수^달라야 함^같아야 함|돌려주는 유형^상관없음^같거나 그 자식 유형|고르는 때^컴파일할 때(정적 바인딩)^실행할 때(동적 바인딩) -title=오버로딩과 오버라이딩 -kind=table -note=오버라이딩에서는 접근 범위를 좁힐 수 없다(public을 private으로 ×);
+studyBoard:^오버로딩^오버라이딩|뜻^같은 이름을 여러 벌 정의^물려받은 것을 다시 정의|어디서^주로 한 클래스 안^부모와 자식 사이|매개변수^달라야 함^같아야 함|돌려주는 유형^상관없음^같거나 그 자식 유형|고르는 때^컴파일할 때(정적 바인딩)^실행할 때(동적 바인딩) -title=오버로딩과 오버라이딩 -kind=table -note=오버라이딩에서는 접근 범위를 좁힐 수 없다(public을 private으로 ×) -exam=두 용어의 비교 서술;
 changeFigure:c006/sd_explain.webp -left -next;
 마비카:이름이 비슷하다고 뜻까지 섞지 마라. 하나는 여러 벌, 하나는 다시 쓰기. 고르는 때도 반대야.;
 studyBoard:close;
@@ -49,8 +49,10 @@ changeFigure:c006/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== 참조의 유형과 실제 유형 =====
-studyBoard:class P \{|  int x = 1\;|  static String s() \{ return "Ps"\; \}|  String f() \{ return "Pf" + x\; \}|\}|class C extends P \{|  int x = 2\;|  static String s() \{ return "Cs"\; \}|  String f() \{ return "Cf" + x\; \}|  void only() \{ \}|\}|// main 안에서|P p = new C()\;|System.out.println(p.x + " " + p.s() + " " + p.f())\;|// p.only()\;  → 컴파일 오류. P에는 only가 없음 -title=왼쪽을 보는 것, 오른쪽을 보는 것 -kind=code -note=필드와 static은 참조의 유형, 오버라이딩한 메서드는 실제 객체;
+studyBoard:class P \{|  int x = 1\;|  static String s() \{ return "Ps"\; \}|  String f() \{ return "Pf" + x\; \}|\}|class C extends P \{|  int x = 2\;|  static String s() \{ return "Cs"\; \}|  String f() \{ return "Cf" + x\; \}|  void only() \{ \}|\}|// main 안에서|P p = new C()\;|System.out.println(p.x + " " + p.s() + " " + p.f())\;|// p.only()\;  → 컴파일 오류. P에는 only가 없음 -title=왼쪽을 보는 것, 오른쪽을 보는 것 -kind=code -note=필드와 static은 참조의 유형, 오버라이딩한 메서드는 실제 객체 -exam=왼쪽과 오른쪽의 역할;
 마비카:왼쪽의 유형이 무엇을 부를 수 있는지 정하고, 오른쪽의 객체가 무엇이 실행되는지 정한다. 이 한 문장이 자바 시험의 심장이야.;
+얀사:리모컨으로 생각해! 왼쪽 유형은 리모컨, 오른쪽 객체는 진짜 기계! 리모컨에 없는 버튼은 누를 수 없다!;
+얀사:하지만 버튼을 눌렀을 때 움직이는 건 진짜 기계다! 그래서 부를 수 있는 건 왼쪽, 실행되는 건 오른쪽!;
 studyBoard:class P \{|  int x = 1\;|  static String s() \{ return "Ps"\; \}|  String f() \{ return "Pf" + x\; \}|\}|class C extends P \{|  int x = 2\;|  static String s() \{ return "Cs"\; \}|  String f() \{ return "Cf" + x\; \}|  void only() \{ \}|\}|// main 안에서|P p = new C()\;|System.out.println(p.x + " " + p.s() + " " + p.f())\;|// p.only()\;  → 컴파일 오류. P에는 only가 없음 -title=왼쪽을 보는 것, 오른쪽을 보는 것 -kind=code -note=필드와 static은 참조의 유형, 오버라이딩한 메서드는 실제 객체 -visual=pl_w20/rule;
 changeFigure:c082/sd_thinking.webp -right -next;
 얀사:실제로는 C인데도 only를 못 부른다고?;
@@ -85,6 +87,8 @@ studyBoard:class Saurian \{ \}|class Tepet extends Saurian \{|  void dive() \{ S
 studyBoard:class Saurian \{ \}|class Tepet extends Saurian \{|  void dive() \{ System.out.print("dive ")\; \}|\}|class Koho extends Saurian \{ \}|// main 안에서|Saurian s = new Tepet()\;              // 업캐스팅|((Tepet) s).dive()\;                   // 다운캐스팅|if (s instanceof Koho) System.out.print("koho ")\;|System.out.print((s instanceof Saurian) + " ")\;|try \{|  Koho k = (Koho) s\;                  // 컴파일은 됨!|\} catch (ClassCastException e) \{|  System.out.print("fail")\;|\} -title=올라가기와 내려가기 -kind=code -note=업캐스팅은 자동, 다운캐스팅은 (유형)을 적고 instanceof로 확인 -visual=pl_w20/cast;
 changeFigure:c082/sd_explain.webp -right -next;
 얀사:컴파일은 통과하는데 실행하다 넘어진다! 뛰기 전에 instanceof로 발밑을 확인해!;
+얀사:그런데 왜 컴파일러는 안 막아 주는 거야?;
+마비카:s는 Saurian이니 Koho가 들어 있을 수도 있지. 컴파일러는 상자 겉만 보고, 열어 보는 건 실행할 때다. 열었더니 Tepet이었던 거야.;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
@@ -110,12 +114,14 @@ changeFigure:c006/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== 오버로딩과 섞이면 =====
-studyBoard:class A \{|  String f(A x) \{ return "AA "\; \}|\}|class B extends A \{|  String f(A x) \{ return "BA "\; \}      // 오버라이딩|  String f(B x) \{ return "BB "\; \}      // 오버로딩|\}|// main 안에서|A ab = new B()\;|B b = new B()\;|System.out.println(ab.f(b) + b.f(b) + b.f(ab))\; -title=고르는 때가 다르다 -kind=code -note=어느 모양인지는 컴파일할 때, 누구의 것인지는 실행할 때;
+studyBoard:class A \{|  String f(A x) \{ return "AA "\; \}|\}|class B extends A \{|  String f(A x) \{ return "BA "\; \}      // 오버라이딩|  String f(B x) \{ return "BB "\; \}      // 오버로딩|\}|// main 안에서|A ab = new B()\;|B b = new B()\;|System.out.println(ab.f(b) + b.f(b) + b.f(ab))\; -title=고르는 때가 다르다 -kind=code -note=어느 모양인지는 컴파일할 때, 누구의 것인지는 실행할 때 -exam=두 단계로 고르는 순서;
 마비카:두 단계로 생각해라. 먼저 컴파일할 때 왼쪽 유형의 명단에서 모양을 고르고, 실행할 때 그 모양의 주인을 찾는다.;
 changeFigure:c082/sd_thinking.webp -right -next;
 얀사:ab의 명단에는 f(A)뿐이니까 b를 넘겨도 f(A)가 골라지고, 실행은 B의 f(A)! 그래서 BA!;
 changeFigure:c006/sd_happy.webp -left -next;
 마비카:바로 그거다. 인자의 유형은 변수의 유형으로 본다는 것도 잊지 마라. 마지막이 BA인 까닭이야.;
+얀사:b.f(b)도 훈련하자! 왼쪽이 B라서 명단이 둘! 넘긴 b도 B 유형이니 딱 맞는 f(B), 그래서 BB다!;
+얀사:b.f(ab)는 넘긴 변수가 A 유형! f(B)에는 못 들어가고 f(A)만 맞으니 BA! 속에 든 게 B라도 겉의 유형을 본다!;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====

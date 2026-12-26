@@ -22,12 +22,14 @@ changeFigure:c096/sd_happy.webp -left -next;
 studyBoard:close;
 
 ; ===== 3.6.2 후위 표기식의 계산 =====
-studyBoard:1. 왼쪽부터 토큰을 하나씩 읽는다|2. 피연산자이면 스택에 넣는다|3. 연산자이면 둘을 꺼내 계산하고 결과를 다시 넣는다|   op2 = pop()\;  op1 = pop()\;  push(op1 연산자 op2)\;|4. 끝까지 읽으면 스택에 남은 하나가 답이다 -title=후위 표기식 계산하기 (3.6.2) -kind=note -note=먼저 꺼낸 것이 오른쪽 피연산자. 뺄셈과 나눗셈에서 뒤집으면 틀림 -visual=ds_w06/eval;
+studyBoard:1. 왼쪽부터 토큰을 하나씩 읽는다|2. 피연산자이면 스택에 넣는다|3. 연산자이면 둘을 꺼내 계산하고 결과를 다시 넣는다|   op2 = pop()\;  op1 = pop()\;  push(op1 연산자 op2)\;|4. 끝까지 읽으면 스택에 남은 하나가 답이다 -title=후위 표기식 계산하기 (3.6.2) -kind=note -note=먼저 꺼낸 것이 오른쪽 피연산자. 뺄셈과 나눗셈에서 뒤집으면 틀림 -visual=ds_w06/eval -exam=계산 순서 네 단계;
 changeFigure:c096/sd_explain.webp -left -next;
 디오나:재료는 쌓아 두고, 섞으라는 기호가 나오면 위의 둘을 꺼내 섞어. 섞은 건 다시 올려 두고. 바텐더의 기본이야.;
 changeFigure:c089/sd_surprised.webp -right -next;
 베넷:어, 8 나누기 2인데 먼저 나온 건 2잖아! 그대로 하면 2 나누기 8이 되는 거 아냐?;
 디오나:그러니까 먼저 꺼낸 게 op2, 오른쪽이라고! 이거 바꿔 쓰는 사람이 한둘이 아니야. 덧셈만 연습하면 절대 눈치 못 채지!;
+디오나:쉬운 걸로 보여 줄게. 2 3 4 * + 야. 2, 3, 4를 쌓고 *가 오면 4와 3을 꺼내 12를 올려.;
+디오나:이제 2와 12가 있지? +가 오면 둘을 꺼내 14. 하나만 남았으니 그게 답이야. 뭐, 이 정도는 알겠지?;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
@@ -50,13 +52,13 @@ changeFigure:c096/sd_explain.webp -left -next;
 ; ===== 3.6.3 중위 표기를 후위 표기로 =====
 changeFigure:c096/explain.webp -left -next;
 디오나:이제 바꾸는 법. 손으로 할 땐 이게 제일 쉬워. 전부 괄호로 묶고, 연산자를 자기 오른쪽 괄호 자리로 옮기는 거야.;
-studyBoard:중위: a / b − c + d * e|1. 모두 괄호로 묶기: (((a / b) − c) + (d * e))|2. 연산자를 짝이 되는 오른쪽 괄호와 바꾸기: (((a b / c − (d e * +|3. 남은 괄호 지우기: a b / c − d e * + -title=손으로 바꾸는 방법 -kind=note -note=전위로 바꾸려면 연산자를 왼쪽 괄호 자리로;
+studyBoard:중위: a / b − c + d * e|1. 모두 괄호로 묶기: (((a / b) − c) + (d * e))|2. 연산자를 짝이 되는 오른쪽 괄호와 바꾸기: (((a b / c − (d e * +|3. 남은 괄호 지우기: a b / c − d e * + -title=손으로 바꾸는 방법 -kind=note -note=전위로 바꾸려면 연산자를 왼쪽 괄호 자리로 -exam=손으로 바꾸는 법;
 changeFigure:c089/sd_happy.webp -right -next;
 베넷:오, 이건 나도 되겠다! 괄호만 안 빠뜨리면… 아, 하나 빠뜨렸다! 괜찮아, 다시!;
 changeFigure:c096/sd_explain.webp -left -next;
 디오나:컴퓨터는 두 번 훑는 게 싫으니까 스택을 써. 피연산자는 바로 내보내고, 연산자는 순서를 정하려고 스택에서 기다리게 해.;
 studyBoard:close;
-studyBoard:토큰^isp (스택 안)^icp (들어올 때)|( 왼쪽 괄호^0^20|) 오른쪽 괄호^19^19|+ −^12^12|* / %^13^13|eos (수식의 끝)^0^0 -title=스택 안과 밖의 우선순위 (3.6.3) -kind=table -note=규칙: isp(톱) ≥ icp(들어올 것)인 동안 톱을 꺼내 출력한 뒤 넣음;
+studyBoard:토큰^isp (스택 안)^icp (들어올 때)|( 왼쪽 괄호^0^20|) 오른쪽 괄호^19^19|+ −^12^12|* / %^13^13|eos (수식의 끝)^0^0 -title=스택 안과 밖의 우선순위 (3.6.3) -kind=table -note=규칙: isp(톱) ≥ icp(들어올 것)인 동안 톱을 꺼내 출력한 뒤 넣음 -exam=괄호의 두 우선순위;
 디오나:우선순위가 둘이야. 스택 안에 있을 때의 isp와 들어올 때의 icp. 톱의 isp가 새로 올 것의 icp보다 크거나 같으면 톱을 먼저 내보내.;
 changeFigure:c089/sd_thinking.webp -right -next;
 베넷:대부분 둘이 똑같은데 왼쪽 괄호만 0이랑 20이네? 왜 혼자 그래?;
@@ -64,8 +66,12 @@ changeFigure:c089/sd_thinking.webp -right -next;
 studyBoard:피연산자 → 바로 출력|( → 무조건 스택에|) → ( 가 나올 때까지 모두 꺼내 출력, 괄호는 버림|연산자 → isp(톱) ≥ icp(연산자)인 동안 꺼내 출력한 뒤 자신을 넣음|끝 → 스택에 남은 것을 모두 출력 -title=a * (b + c) * d 를 후위로 -kind=note -note=출력: a b c + * d *  ·  시간은 토큰의 수에 비례해 O(n) -visual=ds_w06/conv;
 changeFigure:c089/sd_explain.webp -right -next;
 베넷:곱하기가 두 개면 앞에 온 것부터 나가는구나. 「크거나 같으면」의 같으면이 그 뜻이네!;
+베넷:나도 따라가 볼게! a를 내보내고, 곱하기랑 왼쪽 괄호를 쌓고, b 내보내고, 더하기 쌓고, c 내보내고!;
+베넷:오른쪽 괄호에서 더하기가 나와서 지금까지 a b c +. 다음 곱하기가 오면 기다리던 곱하기가 나가고, d 뒤에 마지막 곱하기!;
 changeFigure:c096/sd_happy.webp -left -next;
 디오나:맞아. 왼쪽부터 계산하는 좌결합이라서 그래. 만약 「크면」으로만 하면 a − b − c가 a − (b − c)로 바뀌어 버린다고!;
+베넷:숫자로 해 볼게! 10 − 3 − 2는 왼쪽부터 하면 7에서 2를 빼서 5야.;
+베넷:그런데 뒤를 먼저 묶으면 3 − 2가 1이고, 10 − 1은 9! 우와, 완전히 다른 답이네. 조심해야겠다!;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====

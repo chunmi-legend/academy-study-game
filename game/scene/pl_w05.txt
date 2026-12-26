@@ -53,6 +53,8 @@ studyBoard:void swap(int x, int y) \{|  int t = x\;|  x = y\;|  y = t\;|\}|int m
 시틀라리:C는 값을 복사해서 넘겨. 값에 의한 호출이지. swap이 바꾼 건 자기 방에 있는 복사본뿐이야.;
 changeFigure:c078/sd_basic.webp -left -next;
 시틀라리:이름이 같은 x라도 사는 방이 다르면 다른 변수야. 원본을 바꾸려면 주소를 넘겨야 하는데, 그건 포인터 시간에 하자.;
+올로룬:아, 제 장부를 베껴서 할머니께 드린 거랑 같네요. 할머니께서 고치셔도 제 장부는 그대로니까요.;
+시틀라리:할머니라고 하지 말랬지! …그래도 그 말이 맞아. swap은 베낀 종이만 열심히 고치고 끝난 거야.;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
@@ -84,13 +86,17 @@ studyBoard:long fact(int n) \{|  if (n <= 1) return 1\;          /* 멈추는 �
 changeFigure:c079/sd_thinking.webp -right -next;
 올로룬:멈추는 조건이 없으면 어떻게 되나요?;
 시틀라리:끝없이 부르다가 스택이 바닥나서 죽어. 부를 때마다 인자와 지역 변수가 스택에 쌓이니까 되부름은 메모리도 많이 먹어.;
+올로룬:fact(4)를 따라가 볼게요. 4 곱하기 fact(3)인데, fact(3)을 모르니까 멈춰서 기다려요. 3도 2도 기다리고요.;
+올로룬:fact(1)이 1을 돌려주면 그때부터 풀려요. 2, 그다음 3을 곱해 6, 4를 곱해 24. 기다리던 순서와 거꾸로네요.;
 studyBoard:close;
-studyBoard:void f(int n) \{|  if (n == 0) return\;|  printf("%d ", n)\;     /* 내려가면서 */|  f(n - 1)\;|  printf("[%d] ", n)\;   /* 올라오면서 */|\}|/* f(3) */ -title=부르기 전과 부른 뒤 -kind=code -note=부르기 전의 일은 내려가며, 부른 뒤의 일은 올라오며 실행된다;
+studyBoard:void f(int n) \{|  if (n == 0) return\;|  printf("%d ", n)\;     /* 내려가면서 */|  f(n - 1)\;|  printf("[%d] ", n)\;   /* 올라오면서 */|\}|/* f(3) */ -title=부르기 전과 부른 뒤 -kind=code -note=부르기 전의 일은 내려가며, 부른 뒤의 일은 올라오며 실행된다 -exam=앞과 뒤의 실행 순서;
 시틀라리:시험에서 가장 많이 물리는 대목! 되부르는 줄보다 위에 있으면 내려가면서, 아래에 있으면 돌아오면서 실행돼.;
 changeFigure:c079/sd_explain.webp -right -next;
 올로룬:무를 뽑으러 내려갔다가 올라오는 길에 다시 만나는 거네요. 만나는 순서가 거꾸로고요.;
 changeFigure:c078/sd_happy.webp -left -next;
 시틀라리:비유가 이상한데… 맞긴 맞아. 교재에서는 이 성질로 한 줄을 거꾸로 출력하는 함수를 만들었어.;
+시틀라리:딱 한 번만 적어 줄게. f(3)은 내려가며 3 2 1을 찍어. 0에서 바닥을 치고 돌아와.;
+시틀라리:그리고 올라오면서 [1] [2] [3]. 가장 늦게 부른 것이 가장 먼저 끝나니까 순서가 뒤집히는 거야.;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
@@ -116,7 +122,7 @@ changeFigure:c078/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== 되부름의 값과 호출 횟수 =====
-studyBoard:int calls = 0\;|int f(int n) \{|  calls++\;|  if (n <= 1) return n\;|  return f(n - 1) + f(n - 2)\;|\}|int main(void) \{|  int v = f(4)\;|  printf("%d %d\n", v, calls)\;|  return 0\;|\} -title=피보나치 수 -kind=code -note=같은 계산을 되풀이하므로 n이 커지면 반복문보다 훨씬 느리다;
+studyBoard:int calls = 0\;|int f(int n) \{|  calls++\;|  if (n <= 1) return n\;|  return f(n - 1) + f(n - 2)\;|\}|int main(void) \{|  int v = f(4)\;|  printf("%d %d\n", v, calls)\;|  return 0\;|\} -title=피보나치 수 -kind=code -note=같은 계산을 되풀이하므로 n이 커지면 반복문보다 훨씬 느리다 -exam=호출 나무를 그려 횟수 세기;
 시틀라리:두 번씩 부르니까 나무 모양으로 퍼져. f(4)의 값은 3인데 부른 횟수는 9번이나 돼.;
 studyBoard:int calls = 0\;|int f(int n) \{|  calls++\;|  if (n <= 1) return n\;|  return f(n - 1) + f(n - 2)\;|\}|int main(void) \{|  int v = f(4)\;|  printf("%d %d\n", v, calls)\;|  return 0\;|\} -title=피보나치 수 -kind=code -note=같은 계산을 되풀이하므로 n이 커지면 반복문보다 훨씬 느리다 -visual=pl_w05/fib;
 changeFigure:c079/sd_thinking.webp -right -next;
@@ -129,7 +135,7 @@ studyBoard:close;
 ; ===== 퀴즈 4 =====
 changeFigure:c078/sd_basic.webp -left -next;
 시틀라리:거듭제곱을 빨리 구하는 되부름이야. 한 번 부를 때마다 반으로 줄어.;
-studyBoard:int cnt = 0\;|int p(int x, int n) \{|  int h\;|  cnt++\;|  if (n == 0) return 1\;|  h = p(x, n / 2)\;|  return n % 2 ? h * h * x : h * h\;|\}|int main(void) \{|  int v = p(2, 10)\;|  printf("%d %d\n", v, cnt)\;|  return 0\;|\} -title=빠른 거듭제곱 -kind=code -quiz=on;
+studyBoard:int cnt = 0\;|int p(int x, int n) \{|  int h\;|  cnt++\;|  if (n == 0) return 1\;|  h = p(x, n / 2)\;|  return n % 2 ? h * h * x : h * h\;|\}|int main(void) \{|  int v = p(2, 10)\;|  printf("%d %d\n", v, cnt)\;|  return 0\;|\} -title=빠른 거듭제곱 -kind=code -quiz=on -exam=반씩 줄어드는 재귀;
 choose:1024 11:q4_wrong|1024 5:q4_right|512 4:q4_wrong|1024 4:q4_wrong;
 label:q4_right;
 setVar:score=score+1;

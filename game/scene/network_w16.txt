@@ -39,10 +39,12 @@ label:q1_wrong;
 changeFigure:c055/sd_flustered.webp -left -next;
 야란:이차 서버야. 일차에서 영역 전체를 복사해 두고 똑같은 권한으로 답해 주거든.;
 label:q1_end;
-studyBoard:구분^재귀 변환^반복 변환|묻는 이^물음을 받은 서버가 다음 서버에게 대신 물음^로컬 서버가 직접 하나씩 물음|돌아오는 것^최종 답^다음에 물어볼 서버의 주소|부담^위쪽 서버가 큼^로컬 서버가 큼 -title=이름을 알아내는 두 방법 -kind=table -note=로컬 서버가 답을 모를 때;
+studyBoard:구분^재귀 변환^반복 변환|묻는 이^물음을 받은 서버가 다음 서버에게 대신 물음^로컬 서버가 직접 하나씩 물음|돌아오는 것^최종 답^다음에 물어볼 서버의 주소|부담^위쪽 서버가 큼^로컬 서버가 큼 -title=이름을 알아내는 두 방법 -kind=table -note=로컬 서버가 답을 모를 때 -exam=두 변환 방식을 비교하는 표;
 changeFigure:c055/sd_explain.webp -left -next;
 야란:재귀는 부하에게 「알아 와」 하고 맡기는 거고, 반복은 「저 사람한테 물어봐」 하는 말을 따라 내가 직접 도는 거야.;
-studyBoard:① 호스트 → 로컬 서버에 묻는다|② 로컬 → 루트: 「.kr 서버에게 물어보시오」|③ 로컬 → .kr 서버: 「school.kr의 서버에게 물어보시오」|④ 로컬 → 책임 서버: 「주소는 203.0.113.80이오」|⑤ 로컬 → 호스트에 답하고, 캐시에 저장한다 -title=반복 변환의 차례 -kind=note -note=www.school.kr의 주소를 찾는다 -visual=network_w16/dns_iter;
+studyBoard:① 호스트 → 로컬 서버에 묻는다|② 로컬 → 루트: 「.kr 서버에게 물어보시오」|③ 로컬 → .kr 서버: 「school.kr의 서버에게 물어보시오」|④ 로컬 → 책임 서버: 「주소는 203.0.113.80이오」|⑤ 로컬 → 호스트에 답하고, 캐시에 저장한다 -title=반복 변환의 차례 -kind=note -note=www.school.kr의 주소를 찾는다 -visual=network_w16/dns_iter -exam=질의 순서를 쓰는 연습;
+야란:재귀로 했다면 어떨까? 로컬은 루트에게 한 번만 묻고 기다려. 루트가 .kr에게, .kr이 책임 서버에게 대신 물어보지.;
+야란:답은 온 길을 거꾸로 되짚어 책임 서버, .kr, 루트, 로컬 순으로 돌아와. 로컬은 편하고 루트는 피곤한 판이야.;
 changeFigure:c047/sd_explain.webp -right -next;
 행추:하하, 협객 소설에서 강호의 고수를 찾아 이 마을 저 마을 수소문하는 대목 같지 않아? 한번 알아낸 건 적어 두니까 다음엔 단숨에 찾을 수 있어!;
 studyBoard:유형^담은 정보|A^이름 → IPv4 주소|AAAA^이름 → IPv6 주소|NS^그 영역의 책임 서버|CNAME^별명 → 정식 이름|MX^메일 서버의 이름 -title=캐시와 자원 레코드 -kind=table -note=캐시에는 TTL(유효 시간)이 있어 낡으면 버린다;
@@ -74,6 +76,8 @@ studyBoard:종류^찾는 방법^문제점|중앙집중형^목록만 서버에 �
 studyBoard:노드 번호 = hash(노드의 IP 주소)|자료의 키 = hash(자료의 이름)|주소 공간은 0부터 2^m − 1까지의 원|자료의 위치는 키와 가까운 노드가 맡는다 -title=분산 해시 테이블 DHT -kind=note -note=노드와 자료를 같은 주소 공간에 놓는다 -visual=network_w16/dht;
 야란:사람도 물건도 같은 암호표로 번호를 매기는 거야. 번호만 알면 누가 맡았는지 바로 계산되거든.;
 studyBoard:i^목표 8 + 2\^(i−1)^맡은 노드|1^9^14|2^10^14|3^12^14|4^16^20|5^24^27 -title=코드(Chord): 노드 8의 핑거 테이블 -kind=table -note=m = 5, 노드는 3, 8, 14, 20, 27 -visual=network_w16/finger;
+행추:표를 짚어 볼까? 8에서 1, 2, 4, 8, 16칸 앞을 겨누는 거야. 그래서 목표가 9, 10, 12, 16, 24가 되지.;
+행추:9번에는 아무도 살지 않으니 시계 방향으로 처음 만나는 14번이 맡아. 10과 12도 마찬가지, 16은 20번, 24는 27번이고.;
 changeFigure:c047/sd_explain.webp -right -next;
 행추:키 k는 k와 같거나 그다음에 오는 첫 노드가 맡는데, 이걸 후임자라고 불러. 키 22라면 27번이 맡는 셈이지.;
 야란:표가 두 배씩 멀리 뛰니까 노드가 백만 개라도 스무 번쯤이면 닿아. 꽤 효율적인 정보망이지, 행추?;
@@ -97,10 +101,11 @@ changeFigure:c047/sd_explain.webp -right -next;
 studyBoard:close;
 
 ; ===== 소켓 프로그래밍 =====
-studyBoard:차례^서버^클라이언트|1^socket (만들기)^socket (만들기)|2^bind (주소 붙이기)^−|3^listen (대기)^−|4^accept (받아들이기)^connect (연결 요청)|5^recv, send^send, recv|6^close^close -title=TCP 소켓의 함수 -kind=table -note=서버는 기다리고, 클라이언트는 찾아간다 -visual=network_w16/socket;
+studyBoard:차례^서버^클라이언트|1^socket (만들기)^socket (만들기)|2^bind (주소 붙이기)^−|3^listen (대기)^−|4^accept (받아들이기)^connect (연결 요청)|5^recv, send^send, recv|6^close^close -title=TCP 소켓의 함수 -kind=table -note=서버는 기다리고, 클라이언트는 찾아간다 -visual=network_w16/socket -exam=소켓 함수의 순서;
 changeFigure:c055/sd_explain.webp -left -next;
 야란:서버는 찻집을 열고, 간판을 달고, 문을 열어 손님을 기다려. 클라이언트는 주소만 알면 찾아가면 되고.;
 행추:accept가 새 소켓을 하나 더 만드는 게 정말 기발해. 문지기는 계속 문을 지키고, 손님마다 따로 응대하는 사람이 붙는 거거든.;
+야란:손님 셋이 오면 소켓은 넷이야. 문을 지키는 처음 것 하나, 그리고 손님마다 이야기를 나누는 것 셋. 자리가 섞일 일이 없지.;
 studyBoard:서버: socket → bind → recvfrom, sendto 되풀이|클라이언트: socket → sendto → recvfrom → close|보낼 때마다 상대의 소켓 주소를 적는다 -title=UDP 소켓은 더 간단하다 -kind=note -note=연결이 없으므로 listen, accept, connect가 필요 없다;
 야란:UDP는 노크도 없이 쪽지를 쓱 밀어 넣는 방식이야. 대신 보낼 때마다 받을 사람을 적어야 하지.;
 studyBoard:close;

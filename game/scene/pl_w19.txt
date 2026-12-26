@@ -21,7 +21,7 @@ changeFigure:c079/sd_explain.webp -right -next;
 changeFigure:c078/sd_basic.webp -left -next;
 시틀라리:자바는 부모를 하나만 둘 수 있어. 부모를 안 적으면 Object가 부모고. private은 물려받아도 바로 못 만져.;
 studyBoard:close;
-studyBoard:무는 식물이다 (is-a) → class Radish extends Plant|밭에는 무가 있다 (has-a) → class Field에 Radish r\; 필드|생성자는 상속되지 않는다. private 멤버는 자식이 직접 쓸 수 없다|final 클래스는 상속할 수 없고(String이 그렇다), final 메서드는 다시 정의할 수 없다 -title=상속이냐 포함이냐 -kind=note -note=is-a는 상속, has-a는 필드로 가지는 포함(합성);
+studyBoard:무는 식물이다 (is-a) → class Radish extends Plant|밭에는 무가 있다 (has-a) → class Field에 Radish r\; 필드|생성자는 상속되지 않는다. private 멤버는 자식이 직접 쓸 수 없다|final 클래스는 상속할 수 없고(String이 그렇다), final 메서드는 다시 정의할 수 없다 -title=상속이냐 포함이냐 -kind=note -note=is-a는 상속, has-a는 필드로 가지는 포함(합성) -exam=is-a와 has-a의 구별;
 changeFigure:c078/sd_explain.webp -left -next;
 시틀라리:코드를 빌려 쓰고 싶다고 아무거나 상속하면 안 돼. 밭이 무의 자식이 되면 이상하잖아?;
 studyBoard:close;
@@ -45,17 +45,21 @@ changeFigure:c078/sd_explain.webp -left -next;
 시틀라리:삼각형은 도형이다. 이것만 뜻이 통해. 나머지는 가지고 있는 관계니까 필드로 넣어야지.;
 
 ; ===== 생성자가 불리는 순서 =====
-studyBoard:class A \{ A() \{ System.out.print("A ")\; \} \}|class B extends A \{|  B() \{ this(1)\; System.out.print("B ")\; \}|  B(int x) \{ System.out.print("b" + x + " ")\; \}|\}|class C extends B \{|  C() \{ System.out.print("C ")\; \}      // super()\; 가 숨음|  C(int x) \{ super(x)\; System.out.print("c ")\; \}|\}|// main 안에서|new C()\;|System.out.print("/ ")\;|new C(5)\; -title=조상부터 태어난다 -kind=code -note=자식 생성자의 첫 줄에 super()가 숨어 있다;
+studyBoard:class A \{ A() \{ System.out.print("A ")\; \} \}|class B extends A \{|  B() \{ this(1)\; System.out.print("B ")\; \}|  B(int x) \{ System.out.print("b" + x + " ")\; \}|\}|class C extends B \{|  C() \{ System.out.print("C ")\; \}      // super()\; 가 숨음|  C(int x) \{ super(x)\; System.out.print("c ")\; \}|\}|// main 안에서|new C()\;|System.out.print("/ ")\;|new C(5)\; -title=조상부터 태어난다 -kind=code -note=자식 생성자의 첫 줄에 super()가 숨어 있다 -exam=숨은 super()까지 추적;
 시틀라리:자식의 생성자는 무조건 부모의 생성자부터 불러. 안 적으면 컴파일러가 super()를 몰래 넣어 줘.;
 studyBoard:class A \{ A() \{ System.out.print("A ")\; \} \}|class B extends A \{|  B() \{ this(1)\; System.out.print("B ")\; \}|  B(int x) \{ System.out.print("b" + x + " ")\; \}|\}|class C extends B \{|  C() \{ System.out.print("C ")\; \}      // super()\; 가 숨음|  C(int x) \{ super(x)\; System.out.print("c ")\; \}|\}|// main 안에서|new C()\;|System.out.print("/ ")\;|new C(5)\; -title=조상부터 태어난다 -kind=code -note=자식 생성자의 첫 줄에 super()가 숨어 있다 -visual=pl_w19/ctor;
 changeFigure:c079/sd_thinking.webp -right -next;
 올로룬:B()에는 this(1)이 있으니까 super()가 거기에는 안 들어가고, B(int) 쪽에 숨어 있는 거네요?;
 changeFigure:c078/sd_happy.webp -left -next;
 시틀라리:제법인데? 맞아. this(...)와 super(...)는 둘 다 첫 줄이어야 해서 같이 쓸 수 없어. 그래서 A는 한 번만 태어나.;
+올로룬:길을 따라가 볼게요. C()가 B()를 부르고, B()가 this(1)로 B(int)를, 거기서 A()를 불러요. 여기까지는 내려가기만 해요.;
+올로룬:맨 밑에서 A를 찍고 돌아오면서 b1, B, C 순서예요. new C(5)는 B(int)로 바로 가니까 A, b5, c고요.;
 studyBoard:close;
 studyBoard:class P \{|  int v\;|  P(int v) \{ this.v = v\; \}       // 기본 생성자가 안 생김|\}|class Q extends P \{|  Q() \{ \}                        // super()\; → P()가 없다!|\} -title=숨은 super()가 일으키는 오류 -kind=code -note=부모에 매개변수 없는 생성자가 없으면 super(...)를 직접 적는다;
 changeFigure:c078/sd_basic.webp -left -next;
 시틀라리:새카만 함정이야. 부모가 P(int)만 갖고 있으니 숨은 super()가 갈 곳이 없어. Q의 생성자 첫 줄에 super(3)처럼 적어야 해.;
+올로룬:아무것도 안 적었는데 오류라니 억울하겠어요.;
+시틀라리:적지 않으면 「재료 없이 부모부터 만들어 줘」라는 주문이 들어가거든. 그런데 부모는 숫자 하나를 꼭 받아야 한대. 그러니 막히지.;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
@@ -80,13 +84,15 @@ changeFigure:c078/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== super와 가려진 필드 =====
-studyBoard:class Parent \{|  int x = 1\;|  int get() \{ return x\; \}|\}|class Child extends Parent \{|  int x = 2, y = 3\;|  int get() \{ return super.get() * 10 + x\; \}|  int sum() \{ return x + super.x + y\; \}|\}|// main 안에서|Child c = new Child()\;|System.out.println(c.get() + " " + c.sum() + " " + c.x)\;|System.out.println(((Parent) c).x)\; -title=같은 이름의 필드와 메서드 -kind=code -note=필드는 가려지고(숨김), 메서드는 다시 정의된다(오버라이딩);
+studyBoard:class Parent \{|  int x = 1\;|  int get() \{ return x\; \}|\}|class Child extends Parent \{|  int x = 2, y = 3\;|  int get() \{ return super.get() * 10 + x\; \}|  int sum() \{ return x + super.x + y\; \}|\}|// main 안에서|Child c = new Child()\;|System.out.println(c.get() + " " + c.sum() + " " + c.x)\;|System.out.println(((Parent) c).x)\; -title=같은 이름의 필드와 메서드 -kind=code -note=필드는 가려지고(숨김), 메서드는 다시 정의된다(오버라이딩) -exam=필드 숨김과 오버라이딩;
 시틀라리:super.이름은 부모 쪽 것을 콕 집어 부르는 말. Parent의 get은 Parent에 적힌 x를 보니까 1을 돌려줘.;
 studyBoard:class Parent \{|  int x = 1\;|  int get() \{ return x\; \}|\}|class Child extends Parent \{|  int x = 2, y = 3\;|  int get() \{ return super.get() * 10 + x\; \}|  int sum() \{ return x + super.x + y\; \}|\}|// main 안에서|Child c = new Child()\;|System.out.println(c.get() + " " + c.sum() + " " + c.x)\;|System.out.println(((Parent) c).x)\; -title=같은 이름의 필드와 메서드 -kind=code -note=필드는 가려지고(숨김), 메서드는 다시 정의된다(오버라이딩) -visual=pl_w19/mem;
 changeFigure:c079/sd_explain.webp -right -next;
 올로룬:객체 안에 x가 두 개 들어 있군요. 어느 x가 보이는지는 코드가 적힌 클래스에 따라 달라지고요.;
 changeFigure:c078/sd_basic.webp -left -next;
 시틀라리:필드는 참조의 유형을 따라간다! 이건 다음 시간의 메서드와 정반대니까, 별표 세 개 쳐 둬.;
+올로룬:큰 화분 속에 작은 화분이 있고, 둘 다 x라는 이름표가 달린 것 같네요. 안쪽 부모 화분은 1, 바깥 자식 화분은 2고요.;
+시틀라리:그래. Child로 부르면 바깥 이름표가, Parent로 부르면 안쪽 이름표가 보이는 거야. 화분은 그대로고.;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====

@@ -12,12 +12,14 @@ changeFigure:c081/explain.webp -left -next;
 이파:매크로는 겉은 멀쩡한데 속이 곪은 환자가 많거든. 진찰 순서대로 가 보자고, 형씨!;
 
 ; ===== 매크로 =====
-studyBoard:#define PI 3.14|#define SQ(x)   x * x|#define SQR(x)  ((x) * (x))|int main(void) \{|  printf("%d %d\n", SQ(4 + 5), SQR(4 + 5))\;|  printf("%d %d\n", 100 / SQ(5), 100 / SQR(5))\;|  return 0\;|\} -title=매크로는 글자 바꾸기 -kind=code -note=매개변수마다, 그리고 전체에 괄호를 씌운다;
+studyBoard:#define PI 3.14|#define SQ(x)   x * x|#define SQR(x)  ((x) * (x))|int main(void) \{|  printf("%d %d\n", SQ(4 + 5), SQR(4 + 5))\;|  printf("%d %d\n", 100 / SQ(5), 100 / SQR(5))\;|  return 0\;|\} -title=매크로는 글자 바꾸기 -kind=code -note=매개변수마다, 그리고 전체에 괄호를 씌운다 -exam=괄호가 없을 때의 함정;
 changeFigure:c081/sd_explain.webp -left -next;
 이파:전처리기는 계산을 안 해. 글자를 그대로 바꿔 끼울 뿐이야. 그래서 괄호가 없으면 순서가 꼬여서 탈이 나지!;
 studyBoard:#define PI 3.14|#define SQ(x)   x * x|#define SQR(x)  ((x) * (x))|int main(void) \{|  printf("%d %d\n", SQ(4 + 5), SQR(4 + 5))\;|  printf("%d %d\n", 100 / SQ(5), 100 / SQR(5))\;|  return 0\;|\} -title=매크로는 글자 바꾸기 -kind=code -note=매개변수마다, 그리고 전체에 괄호를 씌운다 -visual=pl_w11/mac;
 changeFigure:c080/sd_explain.webp -right -next;
 차스카:100 / 5 * 5가 되어 100이 나온다. 처방은 하나. 매개변수마다 괄호, 전체에도 괄호.;
+이파:첫 번째 환자도 볼까? SQ(4 + 5)는 4 + 5 * 4 + 5로 바뀌어. 곱셈이 먼저라 4 + 20 + 5, 29가 되는 거지!;
+이파:괄호를 씌운 SQR은 (4 + 5) * (4 + 5)라서 81. 이쪽은 아주 건강해, 형씨!;
 changeFigure:c081/sd_basic.webp -left -next;
 이파:그래도 못 고치는 병이 있어. SQR(i++)라고 쓰면 i가 두 번 늘어나거든. 그런 건 함수로 바꿔야 해, 형씨.;
 studyBoard:close;
@@ -51,6 +53,8 @@ studyBoard:close;
 studyBoard:#define TEST|#define LEVEL 2|#define SHOW(v) printf(#v " = %d\n", v)|#define VAR(n)  x##n|int main(void) \{|  int x1 = 7\;|#ifdef TEST|  SHOW(VAR(1) + 1)\;|#endif|#if LEVEL > 2|  printf("high\n")\;|#else|  printf("low\n")\;|#endif|  return 0\;|\} -title=컴파일할 부분 고르기 -kind=code -note=#는 매개변수를 문자열로, ##는 두 낱말을 하나로 붙인다;
 changeFigure:c081/sd_explain.webp -left -next;
 이파:#ifdef는 이름이 정의되어 있으면, #ifndef는 없으면 컴파일해. 시험판에만 넣을 출력문을 떼었다 붙였다 할 때 쓰지!;
+이파:SHOW 안을 들여다보자고. ##이 x와 1을 붙여 x1, 값은 7. 거기에 1을 더하니까 8이야.;
+이파:#은 건네받은 글자를 따옴표로 감싸. 그래서 화면에는 VAR(1) + 1 = 8, 식까지 그대로 찍히는 거지, 형씨!;
 차스카:헤더 화일을 두 번 읽지 않게 막는 데도 쓴다. #ifndef로 물어보고, 없으면 정의하고 내용을 넣는 거지.;
 changeFigure:c080/sd_basic.webp -right -next;
 차스카:#include는 꺾쇠면 시스템 폴더에서, 큰따옴표면 내 폴더부터 찾는다.;
@@ -78,11 +82,13 @@ changeFigure:c080/sd_explain.webp -right -next;
 studyBoard:close;
 
 ; ===== typedef와 const =====
-studyBoard:typedef struct \{ int hp, mp\; \} Dragon\;    /* 새 이름 */|typedef int Trio[3]\;|int main(void) \{|  Dragon d = \{80, 20\}\;|  Trio t = \{1, 2, 3\}\;|  char a[] = "abc", b[] = "xyz"\;|  const char *p = a\;       /* *p = 'k'\; 는 오류 */|  char *const q = a\;       /* q = b\;    는 오류 */|  p = b\;                   /* 됨 */|  *q = 'k'\;                /* 됨 */|  printf("%d %d %s %s\n", d.hp, t[2], p, a)\;|  return 0\;|\} -title=새 이름과 바꿀 수 없는 값 -kind=code -note=const의 자리: 별표 앞이면 내용, 별표 뒤면 포인터가 고정;
+studyBoard:typedef struct \{ int hp, mp\; \} Dragon\;    /* 새 이름 */|typedef int Trio[3]\;|int main(void) \{|  Dragon d = \{80, 20\}\;|  Trio t = \{1, 2, 3\}\;|  char a[] = "abc", b[] = "xyz"\;|  const char *p = a\;       /* *p = 'k'\; 는 오류 */|  char *const q = a\;       /* q = b\;    는 오류 */|  p = b\;                   /* 됨 */|  *q = 'k'\;                /* 됨 */|  printf("%d %d %s %s\n", d.hp, t[2], p, a)\;|  return 0\;|\} -title=새 이름과 바꿀 수 없는 값 -kind=code -note=const의 자리: 별표 앞이면 내용, 별표 뒤면 포인터가 고정 -exam=const의 자리 읽기;
 changeFigure:c081/sd_explain.webp -left -next;
 이파:typedef는 있는 유형에 별명을 붙이는 거야. 새로운 유형을 만드는 게 아니고! #define과 달리 컴파일러가 처리해.;
 studyBoard:typedef struct \{ int hp, mp\; \} Dragon\;    /* 새 이름 */|typedef int Trio[3]\;|int main(void) \{|  Dragon d = \{80, 20\}\;|  Trio t = \{1, 2, 3\}\;|  char a[] = "abc", b[] = "xyz"\;|  const char *p = a\;       /* *p = 'k'\; 는 오류 */|  char *const q = a\;       /* q = b\;    는 오류 */|  p = b\;                   /* 됨 */|  *q = 'k'\;                /* 됨 */|  printf("%d %d %s %s\n", d.hp, t[2], p, a)\;|  return 0\;|\} -title=새 이름과 바꿀 수 없는 값 -kind=code -note=const의 자리: 별표 앞이면 내용, 별표 뒤면 포인터가 고정 -visual=pl_w11/const;
 차스카:const는 자리가 중요하다. 별표를 기준으로 왼쪽에 있으면 가리키는 값이, 오른쪽에 있으면 포인터가 묶인다.;
+이파:동물 우리로 외워, 형씨! const char *p는 우리 속을 못 건드려. 대신 다른 우리 앞으로 걸어갈 수는 있지.;
+이파:char *const q는 발이 묶여서 한 우리만 봐야 해. 대신 그 속은 마음대로 돌볼 수 있고!;
 changeFigure:c081/sd_basic.webp -left -next;
 이파:함수가 const char *로 받으면 안심해도 돼. 내 자료를 읽기만 하겠다는 약속이니까, 형씨!;
 studyBoard:close;
@@ -116,7 +122,7 @@ changeFigure:c081/sd_explain.webp -left -next;
 studyBoard:FILE *fp = fopen("data.txt", "w")\;|if (fp == NULL) return 1\;|fprintf(fp, "78 %d 34\n", 52)\;|fclose(fp)\;|int n, sum = 0, cnt = 0\;|fp = fopen("data.txt", "r")\;|while (fscanf(fp, "%d", &n) != EOF) \{|  sum += n\;|  cnt++\;|\}|fclose(fp)\;|printf("%d %d\n", sum, cnt)\; -title=화일에 쓰고 읽기 -kind=code -note=열기에 실패하면 NULL. 다 쓰면 반드시 fclose -visual=pl_w11/file;
 차스카:순서는 언제나 셋. 연다, 열렸는지 확인한다, 다 쓰면 닫는다. 닫지 않으면 버퍼에 남은 자료를 잃을 수 있다.;
 studyBoard:close;
-studyBoard:모드^뜻^화일이 없으면^화일이 있으면|"r"^읽기^NULL^처음부터 읽음|"w"^쓰기^새로 만듦^내용을 지우고 씀|"a"^덧붙이기^새로 만듦^끝에 이어 씀|"r+"^읽고 쓰기^NULL^내용을 지우지 않음|"w+"^읽고 쓰기^새로 만듦^내용을 지움 -title=화일을 여는 모드 -kind=table -note=뒤에 b를 붙이면 이진 화일(rb, wb). 이진은 fread, fwrite로 읽고 씀;
+studyBoard:모드^뜻^화일이 없으면^화일이 있으면|"r"^읽기^NULL^처음부터 읽음|"w"^쓰기^새로 만듦^내용을 지우고 씀|"a"^덧붙이기^새로 만듦^끝에 이어 씀|"r+"^읽고 쓰기^NULL^내용을 지우지 않음|"w+"^읽고 쓰기^새로 만듦^내용을 지움 -title=화일을 여는 모드 -kind=table -note=뒤에 b를 붙이면 이진 화일(rb, wb). 이진은 fread, fwrite로 읽고 씀 -exam=모드별 차이를 한눈에;
 changeFigure:c081/sd_flustered.webp -left -next;
 이파:"w"를 조심해, 형씨! 있던 내용이 싹 날아가. 카쿠쿠가 내 진료 기록을 그렇게 날려 먹었다니까!;
 changeFigure:c080/sd_basic.webp -right -next;

@@ -19,8 +19,10 @@ studyBoard:class Dragon \{|  private int hp = 100\;              // 밖에서 �
 changeFigure:c077/sd_explain.webp -right -next;
 실로닌:속을 바꿔도 문만 그대로면 쓰는 쪽은 안 고쳐도 돼. 나중에 뜯어고치기 편하다는 거, 이게 진짜 장점이야.;
 studyBoard:close;
-studyBoard:^같은 클래스^같은 패키지^다른 패키지의 자식^어디서나|private^○^×^×^×|(생략, default)^○^○^×^×|protected^○^○^○^×|public^○^○^○^○ -title=접근 제어자 -kind=table -note=좁은 순서: private < (생략) < protected < public;
+studyBoard:^같은 클래스^같은 패키지^다른 패키지의 자식^어디서나|private^○^×^×^×|(생략, default)^○^○^×^×|protected^○^○^○^×|public^○^○^○^○ -title=접근 제어자 -kind=table -note=좁은 순서: private < (생략) < protected < public -exam=그대로 묻기 좋은 표;
 차스카:넷이다. 아무것도 안 적으면 같은 패키지까지. protected는 거기에 자식 클래스를 더한다.;
+실로닌:집으로 치면 쉬워. private은 내 방, 생략은 같은 집 식구까지. protected는 거기에 따로 나가 사는 자식까지.;
+실로닌:public은 길 가는 아무나. 하나씩 범위가 넓어질 뿐이야. 순서만 잡으면 표는 저절로 나와.;
 changeFigure:c077/sd_basic.webp -right -next;
 실로닌:보통 필드는 private, 밖에서 쓸 메서드는 public. 이 표는 그대로 시험에 나와.;
 studyBoard:close;
@@ -44,13 +46,15 @@ changeFigure:c080/sd_explain.webp -left -next;
 차스카:private은 상속되더라도 자식이 바로 손댈 수 없다. 같은 클래스의 메서드라면 public이어도 private 필드를 쓸 수 있고.;
 
 ; ===== static =====
-studyBoard:class Rider \{|  static int count = 0\;            // 모두가 함께|  int id\;                          // 객체마다|  final int MAX = 10\;              // 바꿀 수 없음|  Rider() \{ id = ++count\; \}|  static int next() \{ return count + 1\; \}|\}|// main 안에서|Rider a = new Rider(), b = new Rider(), c = new Rider()\;|System.out.println(a.id + " " + c.id + " " + Rider.count)\;|System.out.println(Rider.next() + " " + a.next())\; -title=클래스에 하나뿐인 것 -kind=code -note=static 메서드에는 this가 없어 인스턴스 필드를 바로 쓸 수 없다;
+studyBoard:class Rider \{|  static int count = 0\;            // 모두가 함께|  int id\;                          // 객체마다|  final int MAX = 10\;              // 바꿀 수 없음|  Rider() \{ id = ++count\; \}|  static int next() \{ return count + 1\; \}|\}|// main 안에서|Rider a = new Rider(), b = new Rider(), c = new Rider()\;|System.out.println(a.id + " " + c.id + " " + Rider.count)\;|System.out.println(Rider.next() + " " + a.next())\; -title=클래스에 하나뿐인 것 -kind=code -note=static 메서드에는 this가 없어 인스턴스 필드를 바로 쓸 수 없다 -exam=static과 인스턴스의 구별;
 차스카:static이 붙으면 객체가 아니라 클래스의 것이다. 객체를 만들지 않아도 클래스 이름으로 쓴다.;
 studyBoard:class Rider \{|  static int count = 0\;            // 모두가 함께|  int id\;                          // 객체마다|  final int MAX = 10\;              // 바꿀 수 없음|  Rider() \{ id = ++count\; \}|  static int next() \{ return count + 1\; \}|\}|// main 안에서|Rider a = new Rider(), b = new Rider(), c = new Rider()\;|System.out.println(a.id + " " + c.id + " " + Rider.count)\;|System.out.println(Rider.next() + " " + a.next())\; -title=클래스에 하나뿐인 것 -kind=code -note=static 메서드에는 this가 없어 인스턴스 필드를 바로 쓸 수 없다 -visual=pl_w18/stat;
 changeFigure:c077/sd_explain.webp -right -next;
 실로닌:main이 static인 것도 그래서야. 프로그램이 시작될 때는 아직 아무 객체도 없으니까.;
 changeFigure:c080/sd_basic.webp -left -next;
 차스카:static 메서드 안에서 id를 쓰면 컴파일 오류다. 누구의 id인지 알 수 없으니까.;
+실로닌:기수 셋이 모두 번호표를 달고 있는데, 협회 사무실에 대고 「번호가 몇이죠?」라고만 묻는 거야.;
+차스카:누구의 번호인지 물어야 답할 수 있다. a.id처럼 주인을 밝히면 된다. 전체 인원 count는 사무실도 알고 있지.;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
@@ -75,9 +79,11 @@ changeFigure:c080/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== 문자열 =====
-studyBoard:String a = "wind", b = "wind"\;|String c = new String("wind"), d = new String("wind")\;|System.out.print((a == b) + " " + (a == c) + " "|    + (c == d))\;|System.out.println(" " + a.equals(c) + " " + c.equals(d))\;|String s = a.concat("s")\;         // 새 문자열|a.toUpperCase()\;                  // 결과를 버림|System.out.println(a + " " + s + " " + s.substring(1, 3))\;|System.out.println(s.length() + " " + s.charAt(0)|    + s.indexOf("d"))\; -title===와 equals -kind=code -note===는 같은 객체인지, equals는 내용이 같은지;
+studyBoard:String a = "wind", b = "wind"\;|String c = new String("wind"), d = new String("wind")\;|System.out.print((a == b) + " " + (a == c) + " "|    + (c == d))\;|System.out.println(" " + a.equals(c) + " " + c.equals(d))\;|String s = a.concat("s")\;         // 새 문자열|a.toUpperCase()\;                  // 결과를 버림|System.out.println(a + " " + s + " " + s.substring(1, 3))\;|System.out.println(s.length() + " " + s.charAt(0)|    + s.indexOf("d"))\; -title===와 equals -kind=code -note===는 같은 객체인지, equals는 내용이 같은지 -exam===와 equals의 결과;
 changeFigure:c077/sd_explain.webp -right -next;
 실로닌:문자열 상수는 도장처럼 하나를 돌려 써. 그래서 a == b가 true인 거지, 내용이 같아서가 아니야. 비교는 꼭 equals로.;
+차스카:같은 글이 적힌 종이 두 장을 떠올려라. equals는 글을 읽어 비교하고, ==는 같은 종이인지 묻는다.;
+차스카:new는 늘 새 종이를 꺼내 적는다. 그래서 c와 d는 글은 같아도 다른 종이, == 의 답은 false다.;
 studyBoard:String a = "wind", b = "wind"\;|String c = new String("wind"), d = new String("wind")\;|System.out.print((a == b) + " " + (a == c) + " "|    + (c == d))\;|System.out.println(" " + a.equals(c) + " " + c.equals(d))\;|String s = a.concat("s")\;         // 새 문자열|a.toUpperCase()\;                  // 결과를 버림|System.out.println(a + " " + s + " " + s.substring(1, 3))\;|System.out.println(s.length() + " " + s.charAt(0)|    + s.indexOf("d"))\; -title===와 equals -kind=code -note===는 같은 객체인지, equals는 내용이 같은지 -visual=pl_w18/str;
 차스카:String은 바꿀 수 없다. toUpperCase도 concat도 새 문자열을 돌려줄 뿐이니 받지 않으면 사라진다.;
 changeFigure:c077/sd_basic.webp -right -next;

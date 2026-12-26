@@ -12,9 +12,11 @@ changeFigure:c077/explain.webp -left -next;
 실로닌:구조체 기억나? 자료만 묶었잖아. 클래스는 자료에다가 그 자료를 다루는 함수까지 같이 묶은 거야.;
 
 ; ===== 클래스와 객체 =====
-studyBoard:class Tool:|    maker = "Xilonen"             # 모두가 함께 쓰는 변수|    def __init__(self, name):     # 만들 때 불림|        self.name = name          # 객체마다 따로|        self.n = 0|    def use(self, k=1):|        self.n += k|        return self.n|a, b = Tool("axe"), Tool("saw")|a.use()\; a.use(3)|print(a.name, a.n, b.n, b.maker)|print(Tool.use(b, 5))             # b.use(5)와 같음 -title=설계도와 물건 -kind=code -note=클래스 안의 함수를 메서드라고 한다. 첫 인자 self는 자기 자신;
+studyBoard:class Tool:|    maker = "Xilonen"             # 모두가 함께 쓰는 변수|    def __init__(self, name):     # 만들 때 불림|        self.name = name          # 객체마다 따로|        self.n = 0|    def use(self, k=1):|        self.n += k|        return self.n|a, b = Tool("axe"), Tool("saw")|a.use()\; a.use(3)|print(a.name, a.n, b.n, b.maker)|print(Tool.use(b, 5))             # b.use(5)와 같음 -title=설계도와 물건 -kind=code -note=클래스 안의 함수를 메서드라고 한다. 첫 인자 self는 자기 자신 -exam=클래스를 읽는 기본 꼴;
 changeFigure:c077/sd_explain.webp -left -next;
 실로닌:a.use(3)이라고 부르면 a가 self 자리에 슬쩍 들어가. 그래서 정의에는 인자가 하나 더 많아 보이지.;
+이파:그러니까 a.use(3)은 Tool.use(a, 3)과 같은 말이라는 거지? a가 self, 3이 k!;
+실로닌:그래. 그래서 안쪽의 self.n은 a의 n이 돼. b.use(5)라고 부르면 이번에는 b의 n이 되고.;
 studyBoard:class Tool:|    maker = "Xilonen"             # 모두가 함께 쓰는 변수|    def __init__(self, name):     # 만들 때 불림|        self.name = name          # 객체마다 따로|        self.n = 0|    def use(self, k=1):|        self.n += k|        return self.n|a, b = Tool("axe"), Tool("saw")|a.use()\; a.use(3)|print(a.name, a.n, b.n, b.maker)|print(Tool.use(b, 5))             # b.use(5)와 같음 -title=설계도와 물건 -kind=code -note=클래스 안의 함수를 메서드라고 한다. 첫 인자 self는 자기 자신 -visual=pl_w16/cls;
 실로닌:self.name은 물건마다 새기는 이름이고, maker는 설계도에 적힌 거라 모두가 같이 봐.;
 changeFigure:c081/sd_explain.webp -right -next;
@@ -44,12 +46,14 @@ changeFigure:c077/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== 상속과 오버라이딩 =====
-studyBoard:class Tool:|    def __init__(self, name):|        self.name = name|    def use(self): return self.name + " used"|    def show(self): return "[" + self.use() + "]"|class Drill(Tool):|    def __init__(self, name, rpm):|        super().__init__(name)         # 부모의 생성자|        self.rpm = rpm|    def use(self): return self.name + " spins"|d = Drill("drill", 900)|print(d.use(), d.show(), d.rpm)|print(isinstance(d, Tool), Drill.__bases__[0].__name__) -title=물려받고 고쳐 쓰기 -kind=code -note=class 자식(부모):;
+studyBoard:class Tool:|    def __init__(self, name):|        self.name = name|    def use(self): return self.name + " used"|    def show(self): return "[" + self.use() + "]"|class Drill(Tool):|    def __init__(self, name, rpm):|        super().__init__(name)         # 부모의 생성자|        self.rpm = rpm|    def use(self): return self.name + " spins"|d = Drill("drill", 900)|print(d.use(), d.show(), d.rpm)|print(isinstance(d, Tool), Drill.__bases__[0].__name__) -title=물려받고 고쳐 쓰기 -kind=code -note=class 자식(부모): -exam=상속과 오버라이딩;
 실로닌:괄호 안에 부모를 적으면 전부 물려받아. 마음에 안 드는 것만 같은 이름으로 다시 정의해. 그게 메서드 오버라이딩.;
 studyBoard:class Tool:|    def __init__(self, name):|        self.name = name|    def use(self): return self.name + " used"|    def show(self): return "[" + self.use() + "]"|class Drill(Tool):|    def __init__(self, name, rpm):|        super().__init__(name)         # 부모의 생성자|        self.rpm = rpm|    def use(self): return self.name + " spins"|d = Drill("drill", 900)|print(d.use(), d.show(), d.rpm)|print(isinstance(d, Tool), Drill.__bases__[0].__name__) -title=물려받고 고쳐 쓰기 -kind=code -note=class 자식(부모): -visual=pl_w16/inh;
 changeFigure:c081/sd_thinking.webp -right -next;
 이파:어라, 부모의 show를 불렀는데 안에서는 자식의 use가 나왔네?;
 실로닌:self가 드릴이니까. 이름은 언제나 진짜 물건의 설계도부터 찾아. 자바에서 이걸 아주 깊게 다룰 거야.;
+이파:차근차근 진찰해 볼까? d.show()는 드릴에 show가 없으니까 부모 걸 써. 그런데 self는 여전히 d야.;
+이파:그 안의 self.use()는 d에게 묻는 거지. 드릴에게 use가 있으니까 그걸 쓰는 거고, 형씨!;
 changeFigure:c077/sd_basic.webp -left -next;
 실로닌:자식이 __init__을 새로 쓰면 부모 것은 저절로 안 불려. super로 직접 불러야 해. 이건 자바랑 달라.;
 studyBoard:close;
@@ -113,6 +117,8 @@ changeFigure:c081/sd_explain.webp -right -next;
 studyBoard:def f(a, i):|    try:|        r = 10 // a[i]|    except ZeroDivisionError as e:|        return "zero"|    except (IndexError, TypeError):|        return "index"|    else:|        return r|    finally:|        print("end", end=" ")       # 반드시 실행|print(f([5, 0], 0), f([5, 0], 1), f([5, 0], 2)) -title=try, except, else, finally -kind=code -note=위에서부터 맞는 except 하나만 실행된다 -visual=pl_w16/exc;
 changeFigure:c077/sd_thinking.webp -left -next;
 실로닌:파일이나 연장은 쓰고 나면 꼭 제자리에 둬야지. 그게 finally야. return이 있어도 그 전에 실행돼.;
+실로닌:그래서 이 코드는 end가 세 번 먼저 찍혀. print는 세 함수가 다 끝난 다음에야 결과를 찍으니까.;
+이파:그 뒤에 2, zero, index가 나오는 거야. 10을 5로 나눠 2, 0으로 나눠 zero, 2번 칸은 없어서 index!;
 이파:일부러 오류를 낼 때는 raise! 자식이 꼭 만들어야 하는 메서드에 raise NotImplementedError를 적어 두기도 해, 형씨!;
 studyBoard:close;
 
@@ -149,7 +155,7 @@ studyBoard:close;
 ; ===== 퀴즈 5 =====
 changeFigure:c077/sd_basic.webp -left -next;
 실로닌:마지막. 설계도의 변수랑 물건의 변수, 이게 헷갈리면 큰일 나.;
-studyBoard:class C:|    n = 1|    a = []|    def f(self):|        self.n += 1|        self.a.append(self.n)|x, y = C(), C()|x.f()\; x.f()\; y.f()|print(x.n, C.n, y.a) -title=클래스 변수와 객체 변수 -kind=code -quiz=on;
+studyBoard:class C:|    n = 1|    a = []|    def f(self):|        self.n += 1|        self.a.append(self.n)|x, y = C(), C()|x.f()\; x.f()\; y.f()|print(x.n, C.n, y.a) -title=클래스 변수와 객체 변수 -kind=code -quiz=on -exam=클래스 변수와 객체 변수;
 choose:3 1 [2, 3, 2]:q5_right|3 1 [2]:q5_wrong|4 4 [2, 3, 4]:q5_wrong|3 3 [2, 3, 2]:q5_wrong;
 label:q5_right;
 setVar:score=score+1;

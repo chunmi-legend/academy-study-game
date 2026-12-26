@@ -18,6 +18,8 @@ studyBoard:def f(a, b=2, *rest):           # 기본값, 묶어 받기|    return
 changeFigure:c008/sd_explain.webp -right -next;
 키니치:기본값이 있는 인자는 뒤쪽에 몰아야 한다. 앞에 두면 어느 값이 어느 인자인지 정할 수 없어서 문법 오류야.;
 키니치:여러 값을 돌려주는 것처럼 보여도 실은 튜플 하나다. 돌려주는 값은 언제나 하나.;
+말라니:f(1, 5, 7, 9)로 타 볼까? a가 1, b가 5를 먼저 잡고, 남은 7과 9가 rest에 (7, 9)로 담겨!;
+말라니:그래서 1 + 5 + 16, 답은 22! 남는 게 없으면 rest는 빈 튜플이라 합이 0이야.;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
@@ -43,15 +45,17 @@ changeFigure:c008/sd_explain.webp -right -next;
 studyBoard:close;
 
 ; ===== 변수의 영역 =====
-studyBoard:a = 1|def f(a):|    a = a + 1            # 인자 a만 바뀜|def g():|    global a|    a = a + 10           # 전역 a가 바뀜|def h():|    return a * 2         # 읽기만 하면 전역을 봄|f(5)|g()|print(a, h()) -title=지역과 전역 -kind=code -note=함수 안에서 대입하면 지역 변수가 된다. 전역을 바꾸려면 global;
+studyBoard:a = 1|def f(a):|    a = a + 1            # 인자 a만 바뀜|def g():|    global a|    a = a + 10           # 전역 a가 바뀜|def h():|    return a * 2         # 읽기만 하면 전역을 봄|f(5)|g()|print(a, h()) -title=지역과 전역 -kind=code -note=함수 안에서 대입하면 지역 변수가 된다. 전역을 바꾸려면 global -exam=global의 쓰임이 나왔어요;
 changeFigure:c007/sd_explain.webp -left -next;
 말라니:함수 안의 물과 밖의 물은 달라! 안에서 a에 대입하면 안쪽에 새 a가 생기는 거야!;
 studyBoard:a = 1|def f(a):|    a = a + 1            # 인자 a만 바뀜|def g():|    global a|    a = a + 10           # 전역 a가 바뀜|def h():|    return a * 2         # 읽기만 하면 전역을 봄|f(5)|g()|print(a, h()) -title=지역과 전역 -kind=code -note=함수 안에서 대입하면 지역 변수가 된다. 전역을 바꾸려면 global -visual=pl_w15/leg;
 키니치:함수 안 어딘가에 대입이 있으면 그 함수 전체에서 지역 변수로 본다. global 없이 a = a + 10을 쓰면 읽을 값이 없어 오류다.;
+말라니:밖에 a가 있는데 왜 읽을 값이 없어?;
+키니치:대입이 있으니 a는 안쪽 변수로 정해진다. 그런데 오른쪽의 a + 10을 먼저 계산해야 하지. 안쪽 a는 아직 비어 있다.;
 changeFigure:c008/sd_basic.webp -right -next;
 키니치:이름은 안에서 밖으로 찾는다. 파이썬도 C처럼 정적 영역 규칙이야. 다만 if나 for는 새 영역을 만들지 않아.;
 studyBoard:close;
-studyBoard:def f(x, y):|    x.append(4)          # 같은 리스트를 고침|    y = y + [4]          # 새 리스트를 y에 붙임|    x = [0]              # 이름표만 옮김|a, b = [1], [1]|f(a, b)|print(a, b) -title=바꿀 수 있는 것을 넘기면 -kind=code -note=객체의 참조가 넘어간다. 내용을 고치면 보이고, 새로 대입하면 안 보인다;
+studyBoard:def f(x, y):|    x.append(4)          # 같은 리스트를 고침|    y = y + [4]          # 새 리스트를 y에 붙임|    x = [0]              # 이름표만 옮김|a, b = [1], [1]|f(a, b)|print(a, b) -title=바꿀 수 있는 것을 넘기면 -kind=code -note=객체의 참조가 넘어간다. 내용을 고치면 보이고, 새로 대입하면 안 보인다 -exam=고치기와 새로 대입하기;
 changeFigure:c008/sd_explain.webp -right -next;
 키니치:넘어가는 건 이름표가 가리키는 곳이다. 그 자리의 물건을 고치면 밖에서도 보이고, 이름표를 떼면 밖은 그대로.;
 말라니:지난번에 배운 b = a랑 똑같은 원리네! 함수에 넘기는 것도 결국 대입이니까!;
@@ -85,6 +89,8 @@ changeFigure:c007/sd_explain.webp -left -next;
 말라니:lambda는 이름 없는 한 줄짜리 함수! 함수를 다른 함수에 넘길 때 휙 써서 던져 주는 거지!;
 studyBoard:a = [1, 2, 3, 4]|print(list(map(lambda x: x * x, a)))|print(list(filter(lambda x: x > 2, a)))|add = lambda x, y: x + y|print(add(3, 4))|from functools import reduce|print(reduce(lambda x, y: x * y, a))     # ((1*2)*3)*4 -title=lambda, map, filter -kind=code -note=파이썬 3의 map과 filter는 리스트가 아니라서 list로 감싸야 보인다 -visual=pl_w15/mapf;
 키니치:map은 바꾸고, filter는 거르고, reduce는 하나로 모은다. C에서 함수 포인터를 넘기던 것과 같은 생각이야.;
+말라니:reduce만 천천히! 1과 2를 곱해 2, 그 2와 다음 3을 곱해 6, 그 6과 4를 곱해 24!;
+말라니:눈덩이 굴리듯이 지금까지의 답이 앞자리에, 새 값이 뒷자리에 들어가는 거야!;
 studyBoard:close;
 studyBoard:함수^하는 일^보기|len, sum, max, min^개수, 합, 최대, 최소^max([3, 9, 2]) → 9|sorted^정렬한 새 리스트^sorted("bca") → ['a', 'b', 'c']|zip^같은 자리끼리 묶음^zip([1, 2], "ab") → (1, 'a'), (2, 'b')|enumerate^번호를 붙임^(0, 첫 원소), (1, 다음)…|ord, chr^문자와 코드의 변환^ord("a") → 97|any, all^하나라도 참, 모두 참^all([1, 0]) → False|int, str, list, tuple^자료형을 바꿈^int("11", 2) → 3 -title=자주 쓰는 내장 함수 -kind=table -note=결과는 파이썬 3 기준;
 changeFigure:c008/sd_basic.webp -right -next;
@@ -150,7 +156,7 @@ studyBoard:close;
 ; ===== 퀴즈 5 =====
 changeFigure:c008/sd_basic.webp -right -next;
 키니치:마지막. 되부름은 파이썬에서도 똑같다.;
-studyBoard:def f(s):|    if len(s) <= 1:|        return s|    return s[-1] + f(s[1:-1]) + s[0]|def g(n, acc=1):|    if n == 0: return acc|    return g(n - 1, acc * n)|print(f("wave"), g(4)) -title=되부름과 슬라이싱 -kind=code -quiz=on;
+studyBoard:def f(s):|    if len(s) <= 1:|        return s|    return s[-1] + f(s[1:-1]) + s[0]|def g(n, acc=1):|    if n == 0: return acc|    return g(n - 1, acc * n)|print(f("wave"), g(4)) -title=되부름과 슬라이싱 -kind=code -quiz=on -exam=재귀와 슬라이싱의 결합;
 getUserInput:q5_ans -title=출력 결과는? (띄어쓰기로 구분) -answer=evaw 24 -right=q5_right -wrong=q5_wrong -hint=f는 양 끝을 맞바꿉니다;
 label:q5_right;
 setVar:score=score+1;

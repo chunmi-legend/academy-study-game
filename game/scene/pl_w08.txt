@@ -18,6 +18,7 @@ changeFigure:c082/sd_explain.webp -left -next;
 changeFigure:c083/sd_thinking.webp -right -next;
 바레사:일부만 채우면 남은 칸은 0이 되는군요. 아예 안 채우면 쓰레기 값이고요.;
 얀사:그리고 전체 크기를 한 칸 크기로 나누면 칸의 수! 이 공식은 몸에 새겨 둬!;
+바레사:제가 세어 볼게요… int 한 칸이 4바이트면 b는 전부 16바이트예요. 16 나누기 4는… 네 칸이요!;
 studyBoard:close;
 
 ; ===== 배열과 포인터 =====
@@ -52,20 +53,22 @@ changeFigure:c083/sd_explain.webp -right -next;
 studyBoard:close;
 
 ; ===== 배열을 함수에 넘기기 =====
-studyBoard:int total(int x[], int n) \{      /* 크기를 따로 받음 */|  int s = 0\;|  for (int i = 0\; i < n\; i++) s += x[i]\;|  x[0] = 100\;                    /* 원본이 바뀜! */|  return s\;|\}|int main(void) \{|  int a[4] = \{1, 2, 3, 4\}\;|  int s = total(a, 4)\;|  printf("%d %d\n", s, a[0])\;|  return 0\;|\} -title=배열을 넘기면 주소가 간다 -kind=code -note=형식 인자 int x[5], int x[], int *x는 모두 같은 뜻(포인터);
+studyBoard:int total(int x[], int n) \{      /* 크기를 따로 받음 */|  int s = 0\;|  for (int i = 0\; i < n\; i++) s += x[i]\;|  x[0] = 100\;                    /* 원본이 바뀜! */|  return s\;|\}|int main(void) \{|  int a[4] = \{1, 2, 3, 4\}\;|  int s = total(a, 4)\;|  printf("%d %d\n", s, a[0])\;|  return 0\;|\} -title=배열을 넘기면 주소가 간다 -kind=code -note=형식 인자 int x[5], int x[], int *x는 모두 같은 뜻(포인터) -exam=배열 인자는 주소가 가요;
 changeFigure:c082/sd_explain.webp -left -next;
 얀사:배열은 통째로 복사되지 않아! 첫 칸의 주소만 넘어가지. 그래서 함수 안에서 바꾸면 원본도 바뀐다!;
 changeFigure:c083/sd_thinking.webp -right -next;
 바레사:상자를 통째로 옮기면 무거우니까… 창고 위치만 알려 주는 거네요.;
 changeFigure:c082/sd_basic.webp -left -next;
 얀사:함수 안에서 sizeof(x)를 재면 배열이 아니라 포인터의 크기가 나와! 그래서 개수 n은 꼭 따로 넘겨!;
+바레사:아까 그 나누기 공식, 함수 안에서는 못 쓰는 건가요…?;
+얀사:그래! 받은 건 상자가 아니라 주소 쪽지 한 장! 상자가 백 개여도 쪽지 크기는 똑같다! 나눠 봐야 엉뚱한 수가 나온다!;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
 
 ; ===== 퀴즈 2 =====
 얀사:두 번째 세트! 어디가 바뀌는지 끝까지 따라가!;
-studyBoard:void f(int *x, int n) \{|  for (int i = 1\; i < n\; i++)|    x[i] += x[i - 1]\;|\}|int main(void) \{|  int a[5] = \{1, 2, 3, 4, 5\}\;|  f(a, 4)\;|  printf("%d %d\n", a[3], a[4])\;|  return 0\;|\} -title=함수 안의 배열 -kind=code -quiz=on;
+studyBoard:void f(int *x, int n) \{|  for (int i = 1\; i < n\; i++)|    x[i] += x[i - 1]\;|\}|int main(void) \{|  int a[5] = \{1, 2, 3, 4, 5\}\;|  f(a, 4)\;|  printf("%d %d\n", a[3], a[4])\;|  return 0\;|\} -title=함수 안의 배열 -kind=code -quiz=on -exam=누적 합 코드가 나왔어요;
 choose:7 5:q2_wrong|10 15:q2_wrong|4 5:q2_wrong|10 5:q2_right;
 label:q2_right;
 setVar:score=score+1;
@@ -128,6 +131,8 @@ changeFigure:c082/sd_explain.webp -left -next;
 studyBoard:char s[] = "hi", d[10]\;|char *p = s, *q = d\;|while (*q++ = *p++)\;         /* 널까지 옮기고 멈춤 */|printf("%s %d\n", d, d == s)\;|printf("%d %d\n", strcmp(d, s), strcmp("abc", "abd") < 0)\; -title=한 줄로 끝내는 문자열 복사 -kind=code -note=비교는 ==가 아니라 strcmp. 같으면 0, 앞서면 음수, 뒤면 양수 -visual=pl_w08/copy;
 changeFigure:c083/sd_thinking.webp -right -next;
 바레사:d == s는 내용이 아니라 주소를 비교해서 0이에요. 같은 사과라도 다른 상자에 있는 거니까요.;
+바레사:그 한 줄은 이렇게 돌아요. h를 옮기고 한 칸, i를 옮기고 한 칸, 마지막으로 널을 옮겨요…;
+바레사:h와 i는 0이 아니라서 계속 돌고, 널은 0이라서 멈춰요. 멈추기 전에 널까지 옮겨 두니까 문자열이 잘 끝나는 거예요.;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====
@@ -153,7 +158,7 @@ changeFigure:c082/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== 빈도수 세기 =====
-studyBoard:int f[10] = \{0\}\;|int d[] = \{71, 85, 78, 92, 88, 74, 70\}\;|for (int i = 0\; i < 7\; i++)|  f[d[i] / 10]++\;             /* 70점대는 7번 칸 */|for (int i = 7\; i < 10\; i++)|  printf("%d0: %d\n", i, f[i])\; -title=배열을 셈판으로 쓰기 -kind=code -note=값을 칸 번호로 바꾸는 것이 핵심. 문자는 c - 'a';
+studyBoard:int f[10] = \{0\}\;|int d[] = \{71, 85, 78, 92, 88, 74, 70\}\;|for (int i = 0\; i < 7\; i++)|  f[d[i] / 10]++\;             /* 70점대는 7번 칸 */|for (int i = 7\; i < 10\; i++)|  printf("%d0: %d\n", i, f[i])\; -title=배열을 셈판으로 쓰기 -kind=code -note=값을 칸 번호로 바꾸는 것이 핵심. 문자는 c - 'a' -exam=값을 칸 번호로 쓰는 기법;
 얀사:점수를 10으로 나눈 몫이 칸 번호! 조건문을 줄줄이 쓸 필요가 없어. 힘은 똑똑하게 쓰는 거다!;
 changeFigure:c083/sd_explain.webp -right -next;
 바레사:배열 안에 또 배열이 있어도 안쪽부터 읽으면 돼요. d[i]가 71이면 7, f[7]이 하나 늘어나요.;

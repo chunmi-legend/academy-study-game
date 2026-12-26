@@ -15,7 +15,7 @@ changeFigure:c002/explain.webp -left -next;
 studyBoard:구분^클라이언트-서버^피어-투-피어 (P2P)|역할^서버는 제공, 클라이언트는 요청^모두가 주고받음|서버^항상 켜져 있어야 함^항상 켜진 서버가 필요 없음|장점^관리가 쉬움^사용자가 늘면 자원도 늘어남|약점^서버에 부담이 몰림^보안과 관리가 어려움|예^웹, 전자우편, FTP^비트토렌트, 인터넷 전화 -title=응용층의 두 패러다임 -kind=table -note=둘을 섞은 혼합형도 있다;
 changeFigure:c051/sd_explain.webp -right -next;
 신염:향릉네 만민당에 손님이 몰리는 게 클라이언트-서버, 각자 요리를 싸 와서 나눠 먹는 게 P2P! 둘 다 신나지!;
-studyBoard:응용^전송 프로토콜^잘 알려진 포트|HTTP^TCP^80|FTP^TCP^21 (제어), 20 (데이터)|SMTP^TCP^25|POP3, IMAP4^TCP^110, 143|DNS^UDP, TCP^53 -title=어떤 전송 서비스를 고를까 -kind=table -note=응용마다 필요한 것이 다르다;
+studyBoard:응용^전송 프로토콜^잘 알려진 포트|HTTP^TCP^80|FTP^TCP^21 (제어), 20 (데이터)|SMTP^TCP^25|POP3, IMAP4^TCP^110, 143|DNS^UDP, TCP^53 -title=어떤 전송 서비스를 고를까 -kind=table -note=응용마다 필요한 것이 다르다 -exam=프로토콜과 포트 짝짓기;
 신염:포트 번호는 무대 입구 번호야. 공연마다 들어가는 문이 정해져 있는 거지!;
 studyBoard:close;
 
@@ -43,7 +43,9 @@ label:q1_end;
 studyBoard:구분^비영속^영속|TCP 연결^객체 하나마다 새로^하나로 여러 객체|문서 + 그림 N개^연결 N + 1번^연결 1번|부담^설정과 해제를 되풀이^왕복 시간과 자원을 아낌 -title=비영속 연결과 영속 연결 -kind=table -note=HTTP 1.1은 영속 연결이 기본;
 changeFigure:c051/sd_explain.webp -right -next;
 신염:한 곡 끝날 때마다 관객을 내보내고 다시 입장시키면 공연이 되겠어! 문은 한 번만 열면 된다구!;
-studyBoard:비영속: 객체마다 연결 설정 1 RTT + 요청과 응답 1 RTT|= 5 × 2 RTT = 10 RTT|영속: 연결 설정 1 RTT + 객체마다 1 RTT|= 1 + 5 = 6 RTT|(하나씩 차례로 요청할 때) -title=걸리는 시간 비교 -kind=formula -note=그림 4개가 든 문서, 왕복 시간 RTT, 전송 시간은 무시 -visual=network_w15/persistent;
+studyBoard:비영속: 객체마다 연결 설정 1 RTT + 요청과 응답 1 RTT|= 5 × 2 RTT = 10 RTT|영속: 연결 설정 1 RTT + 객체마다 1 RTT|= 1 + 5 = 6 RTT|(하나씩 차례로 요청할 때) -title=걸리는 시간 비교 -kind=formula -note=그림 4개가 든 문서, 왕복 시간 RTT, 전송 시간은 무시 -visual=network_w15/persistent -exam=RTT를 세는 계산의 본보기;
+신염:한 번 왕복이 1 RTT야. 「연결해도 돼?」 「돼!」에 1, 「문서 줘!」 「여기!」에 또 1. 그래서 객체 하나에 2라구!;
+향릉:문서 하나에 그림 넷이면 접시가 다섯 개잖아. 비영속은 다섯 접시마다 2씩 써서 10이 되는 거네!;
 changeFigure:c002/sd_explain.webp -left -next;
 향릉:재료 하나 살 때마다 시장에 왔다 갔다 하면 국물이 다 식어! 한 번 갔을 때 차례로 사 와야지.;
 studyBoard:close;
@@ -74,6 +76,8 @@ studyBoard:close;
 studyBoard:① 서버가 응답에 쿠키를 넣어 보낸다 (Set-Cookie)|② 브라우저가 저장한다|③ 다음 요청마다 브라우저가 쿠키를 함께 보낸다 (Cookie)|④ 서버는 쿠키를 보고 누구인지 안다|쓰임: 장바구니, 로그인 유지, 맞춤 화면, 광고 -title=쿠키: 상태가 없는 HTTP의 기억 -kind=note -note=HTTP 서버는 원래 클라이언트를 기억하지 않는다 -visual=network_w15/cookie;
 향릉:먹는 쿠키가 아니라 도장 찍는 카드야! 카드는 손님이 들고 다니고, 가게는 그걸 보고 「아, 매운맛 손님!」 하지.;
 studyBoard:프록시는 클라이언트에게는 서버, 원래 서버에게는 클라이언트|효과: 응답 시간이 줄고, 바깥 링크와 서버의 부담이 줄어듦|복사본이 낡았는지 조건부 GET으로 확인한다|바뀌지 않았으면 304와 함께 빈 본문이 온다 -title=프록시 서버와 조건부 요청 -kind=note -note=가까운 곳에 복사본을 둔다 (웹 캐시) -visual=network_w15/proxy;
+향릉:순서대로 볼게! 손님이 옆 가게(프록시)에 문서를 달라고 해. 이미 복사본이 있고 신선하면 바로 내줘!;
+향릉:오래됐다 싶으면 옆 가게가 본점에 「9시 이후로 바뀌었어요?」 하고 물어보는 거야. 이때는 옆 가게가 손님이 되는 거지!;
 신염:앙코르 녹음본을 옆 가게에 맡겨 두는 거네. 본인이 매번 안 달려가도 되고!;
 studyBoard:close;
 
@@ -91,10 +95,12 @@ changeFigure:c002/sd_flustered.webp -left -next;
 label:q3_end;
 
 ; ===== FTP와 전자우편 =====
-studyBoard:구분^제어 연결^데이터 연결|포트^21^20|나르는 것^명령과 응답^파일, 목록|이어지는 동안^세션이 끝날 때까지^파일 하나마다 열고 닫음 -title=FTP의 두 연결 -kind=table -note=제어와 데이터를 나눈다;
+studyBoard:구분^제어 연결^데이터 연결|포트^21^20|나르는 것^명령과 응답^파일, 목록|이어지는 동안^세션이 끝날 때까지^파일 하나마다 열고 닫음 -title=FTP의 두 연결 -kind=table -note=제어와 데이터를 나눈다 -exam=제어와 데이터를 나눈 까닭;
 changeFigure:c051/sd_explain.webp -right -next;
 신염:지휘자랑은 내내 눈을 맞추고, 악기는 곡마다 들여왔다 내보내는 거야!;
 studyBoard:① 클라이언트가 임시 포트를 하나 열고 기다린다|② PORT 명령으로 그 번호를 서버에 알린다|③ 서버가 20번 포트에서 그 포트로 연결한다|방화벽이 막는 경우가 있어 수동 모드(PASV)도 쓴다 -title=능동 모드의 데이터 연결 -kind=note -note=제어 연결은 클라이언트가, 데이터 연결은 서버가 연다 -visual=network_w15/ftp;
+신염:방화벽은 밖에서 먼저 두드리는 문을 의심하거든. 그런데 능동 모드는 서버가 밖에서 네 쪽 문을 두드리는 거잖아?;
+신염:그래서 수동 모드에선 반대로 해! 서버가 문 번호를 알려 주고, 네가 찾아가서 두드리는 거라구!;
 changeFigure:c002/sd_explain.webp -left -next;
 향릉:배달 받을 뒷문 번호를 먼저 알려 주는 거지! 다음은 전자우편. 편지는 받는 사람이 자고 있어도 도착해야 해.;
 studyBoard:구성 요소^하는 일^프로토콜|사용자 에이전트 UA^쓰고, 읽고, 답장^−|MTA (전송)^메일 서버로 밀어 보냄^SMTP (밀기)|MAA (접근)^메일함에서 가져옴^POP3, IMAP4 (끌기)|MIME^한글, 그림, 첨부를 7비트 ASCII로 바꿈^SMTP를 보조 -title=전자우편의 구성 요소 -kind=table -note=밀기와 끌기를 구별한다 -visual=network_w15/email;

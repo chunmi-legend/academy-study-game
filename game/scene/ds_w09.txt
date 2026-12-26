@@ -28,9 +28,11 @@ changeFigure:c097/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== 5.2 이진 트리 =====
-studyBoard:레벨 i의 최대 노드 수 = 2\^(i−1)|깊이 k의 최대 노드 수 = 2\^k − 1|리프의 수 n₀ = n₂ + 1     (n₂: 자식이 둘인 노드의 수) -title=이진 트리의 성질 (보조정리 5.2, 5.3) -kind=formula -note=이진 트리는 노드가 0개여도 되고, 왼쪽과 오른쪽을 구별함;
+studyBoard:레벨 i의 최대 노드 수 = 2\^(i−1)|깊이 k의 최대 노드 수 = 2\^k − 1|리프의 수 n₀ = n₂ + 1     (n₂: 자식이 둘인 노드의 수) -title=이진 트리의 성질 (보조정리 5.2, 5.3) -kind=formula -note=이진 트리는 노드가 0개여도 되고, 왼쪽과 오른쪽을 구별함 -exam=개수를 묻는 공식;
 알베도:셋째 식이 가장 흥미롭습니다. 노드의 총수는 n₀ + n₁ + n₂. 한편 루트를 뺀 모든 노드에는 들어오는 가지가 하나씩 있으니, 총수는 가지 수 + 1.;
 알베도:가지는 n₁ + 2n₂개이므로 n₀ + n₁ + n₂ = n₁ + 2n₂ + 1. 정리하면 n₀ = n₂ + 1이 됩니다. 모양과는 아무 상관이 없지요.;
+알베도:작은 나무로 검증하죠. 자식이 둘인 노드가 2개, 하나인 노드가 1개라면 가지는 2 × 2 + 1 = 5개입니다.;
+알베도:노드는 가지보다 하나 많으니 6개. 그중 자식 있는 노드 3개를 빼면 리프는 3개입니다. 2 + 1과 같지요.;
 changeFigure:c102/sd_happy.webp -right -next;
 두린:어떤 모양으로 자라든 지켜지는 규칙이라니. 조금 안심이 되네.;
 studyBoard:close;
@@ -80,12 +82,14 @@ changeFigure:c097/sd_explain.webp -left -next;
 ; ===== 5.3 이진 트리의 순회 =====
 changeFigure:c097/explain.webp -left -next;
 알베도:순회는 모든 노드를 한 번씩 방문하는 일입니다. 왼쪽을 먼저 본다고 정하면 세 가지가 남습니다. 가운데를 언제 보느냐의 차이지요.;
-studyBoard:void inorder(treePointer ptr) {|  if (ptr) {|    inorder(ptr->leftChild)\;|    printf("%d", ptr->data)\;       /* 가운데 = 중위 */|    inorder(ptr->rightChild)\;|  }|}|/* 전위: printf를 맨 앞으로,  후위: printf를 맨 뒤로 */ -title=세 가지 순회 (프로그램 5.1~5.3) -kind=code -note=시간 O(n). 순환 스택의 깊이는 트리의 높이만큼 -visual=ds_w09/trav;
+studyBoard:void inorder(treePointer ptr) {|  if (ptr) {|    inorder(ptr->leftChild)\;|    printf("%d", ptr->data)\;       /* 가운데 = 중위 */|    inorder(ptr->rightChild)\;|  }|}|/* 전위: printf를 맨 앞으로,  후위: printf를 맨 뒤로 */ -title=세 가지 순회 (프로그램 5.1~5.3) -kind=code -note=시간 O(n). 순환 스택의 깊이는 트리의 높이만큼 -visual=ds_w09/trav -exam=세 순회의 방문 순서;
 changeFigure:c097/sd_explain.webp -left -next;
 알베도:수식 A / B * C * D + E의 트리를 중위로 돌면 원래의 중위 표기식, 후위로 돌면 후위 표기식이 나옵니다.;
 알베도:전위는 + * * / A B C D E, 후위는 A B / C * D * E +. 6주차의 표기법 이름이 여기서 다시 만나는 것이지요.;
 changeFigure:c095/sd_thinking.webp -right -next;
 클레:전위는 나부터! 중위는 왼쪽 먼저, 그다음 나! 후위는 나는 맨 나중에!;
+알베도:1 아래에 2와 3, 2 아래에 4와 5가 있다고 합시다. 중위로 돌면 2의 묶음을 다 끝낸 뒤에 1을 부릅니다.;
+클레:2의 집에서도 왼쪽 먼저니까 4, 2, 5! 그다음 1, 그다음 3! 그래서 4, 2, 5, 1, 3이야!;
 studyBoard:close;
 studyBoard:1. 루트를 큐에 넣는다|2. 큐에서 하나를 꺼내 방문하고, 왼쪽 자식과 오른쪽 자식을 차례로 큐에 넣는다|3. 큐가 빌 때까지 되풀이한다 -title=레벨 순서 순회 (프로그램 5.5) -kind=note -note=앞의 세 순회는 스택, 레벨 순서만 큐를 사용 -visual=ds_w09/level;
 changeFigure:c102/sd_explain.webp -right -next;
@@ -113,7 +117,7 @@ changeFigure:c097/sd_explain.webp -left -next;
 알베도:첫 보기는 전위, 둘째는 중위입니다. 넷째는 C의 자식 F보다 C를 먼저 적었으니 후위가 아닙니다.;
 
 ; ===== 순회로 트리 복원하기 =====
-studyBoard:전위: A B D E C F,   중위: D B E A C F|1. 전위의 맨 앞 A가 루트|2. 중위에서 A의 왼쪽 {D B E}가 왼쪽 서브트리, 오른쪽 {C F}가 오른쪽 서브트리|3. 각 묶음에서 같은 일을 되풀이: B가 루트, D는 왼쪽, E는 오른쪽 … -title=두 순회 결과로 트리 만들기 -kind=note -note=전위 + 후위만으로는 하나로 정해지지 않음 (자식이 하나면 왼쪽인지 오른쪽인지 모름);
+studyBoard:전위: A B D E C F,   중위: D B E A C F|1. 전위의 맨 앞 A가 루트|2. 중위에서 A의 왼쪽 {D B E}가 왼쪽 서브트리, 오른쪽 {C F}가 오른쪽 서브트리|3. 각 묶음에서 같은 일을 되풀이: B가 루트, D는 왼쪽, E는 오른쪽 … -title=두 순회 결과로 트리 만들기 -kind=note -note=전위 + 후위만으로는 하나로 정해지지 않음 (자식이 하나면 왼쪽인지 오른쪽인지 모름) -exam=트리를 되살리는 순서;
 알베도:전위가 「누가 루트인지」를, 중위가 「무엇이 왼쪽이고 오른쪽인지」를 알려 줍니다. 둘을 겹치면 트리가 하나로 정해지지요.;
 changeFigure:c102/sd_explain.webp -right -next;
 두린:두 가지 기억을 맞춰서 원래 이야기를 되찾는 거네. 나, 이건 잘할 수 있을 것 같아.;
@@ -146,6 +150,8 @@ changeFigure:c102/sd_thinking.webp -right -next;
 두린:비어 있던 자리에 「다음 이야기는 이쪽」이라고 쪽지를 끼워 두는 거구나.;
 changeFigure:c097/sd_happy.webp -left -next;
 알베도:좋은 비유야. 덕분에 스택도 순환도 없이 중위 순회를 할 수 있습니다. 그림에는 오른쪽 스레드만 그려 두었습니다.;
+두린:아까 본 중위 순서가 D, B, E, A, C, F였지? D는 오른쪽 자식이 없으니까, 그 빈자리에 다음 차례인 B를 적어 둬.;
+두린:E의 빈 오른쪽에는 A. 쪽지만 따라가면 위로 돌아가는 길을 따로 기억하지 않아도 돼.;
 studyBoard:close;
 
 ; ===== 퀴즈 5 =====

@@ -55,14 +55,14 @@ changeFigure:c006/sd_explain.webp -left -next;
 마비카:3rd_team은 숫자로 시작하고, for는 예약어, sun-stone의 줄표는 빼기로 읽힌다. 남는 건 _flame7뿐이야.;
 
 ; ===== 정수 데이터 유형 =====
-studyBoard:유형^크기^나타내는 범위|char^1바이트^−128 ~ 127|unsigned char^1바이트^0 ~ 255|short int^2바이트^−32768 ~ 32767|unsigned short^2바이트^0 ~ 65535|int (Turbo C)^2바이트^−32768 ~ 32767|int (지금)^4바이트^−2147483648 ~ 2147483647 -title=정수 데이터 유형 -kind=table -note=교재의 Turbo C는 int가 2바이트. 지금의 컴파일러는 대개 4바이트;
+studyBoard:유형^크기^나타내는 범위|char^1바이트^−128 ~ 127|unsigned char^1바이트^0 ~ 255|short int^2바이트^−32768 ~ 32767|unsigned short^2바이트^0 ~ 65535|int (Turbo C)^2바이트^−32768 ~ 32767|int (지금)^4바이트^−2147483648 ~ 2147483647 -title=정수 데이터 유형 -kind=table -note=교재의 Turbo C는 int가 2바이트. 지금의 컴파일러는 대개 4바이트 -exam=범위를 묻는 코드의 바탕;
 마비카:데이터 유형은 메모리를 몇 바이트 쓰고, 그 비트를 어떻게 읽을지 정하는 약속이다.;
 changeFigure:c076/sd_thinking.webp -right -next;
 카치나:n비트면 부호가 있을 때 −2의 n−1제곱부터 2의 n−1제곱 빼기 1까지네요. 이나즈마에서 배운 2의 보수예요!;
 changeFigure:c006/sd_happy.webp -left -next;
 마비카:정확해! 그리고 중요한 점. int의 크기는 컴파일러마다 다르다. 문제를 풀 때는 조건에 적힌 크기를 먼저 확인해라.;
 studyBoard:close;
-studyBoard:short boxes = 1500, kilogram = 30\;|short total\;                  /* 2바이트 정수 */|total = boxes * kilogram\;     /* 45000은 범위를 벗어남 */|printf("%d\n", total)\; -title=넘치면 어떻게 될까? -kind=code -note=출력  -20536;
+studyBoard:short boxes = 1500, kilogram = 30\;|short total\;                  /* 2바이트 정수 */|total = boxes * kilogram\;     /* 45000은 범위를 벗어남 */|printf("%d\n", total)\; -title=넘치면 어떻게 될까? -kind=code -note=출력  -20536 -exam=넘친 값을 구하는 방법;
 changeFigure:c076/sd_surprised.webp -right -next;
 카치나:사과 1500상자에 30킬로그램씩인데, 답이 음수가 나왔어요!;
 studyBoard:short boxes = 1500, kilogram = 30\;|short total\;                  /* 2바이트 정수 */|total = boxes * kilogram\;     /* 45000은 범위를 벗어남 */|printf("%d\n", total)\; -title=넘치면 어떻게 될까? -kind=code -note=출력  -20536 -visual=pl_w01/over;
@@ -70,6 +70,8 @@ changeFigure:c006/sd_explain.webp -left -next;
 마비카:오버플로다. 45000은 2바이트 정수의 한계 32767을 넘지. 맨 왼쪽 비트가 1이 되면서 음수로 읽힌 거야.;
 changeFigure:c006/sd_basic.webp -left -next;
 마비카:되돌아온 값은 65536을 빼면 나온다. 45000 − 65536은 −20536. 더 큰 유형을 써야 옳은 값이 나온다.;
+카치나:2바이트는 16비트니까 만들 수 있는 모양이 65536가지예요. 끝까지 가면 처음으로 돌아오는 둥근 트랙 같아요!;
+카치나:한 바퀴가 65536이니까, 넘친 값에서 한 바퀴를 빼면 멈춘 자리가 나오는 거네요. 32767 바로 다음 칸은 −32768이고요!;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
@@ -137,6 +139,8 @@ studyBoard:printf("%d ", (int)sizeof("A"))\;       /* A 와 \0 */|printf("%d ", 
 changeFigure:c076/sd_thinking.webp -right -next;
 카치나:그러면 "A"는 1바이트가 아니라 2바이트를 차지하네요.;
 마비카:sizeof는 차지한 크기라 널까지 세고, strlen은 글자 수라 널을 빼고 센다. 단골 함정이야.;
+카치나:칸을 직접 그려 볼게요. H, e, l, l, o, 그리고 \0. 상자는 여섯 개예요.;
+카치나:sizeof는 상자를 다 세서 6, strlen은 \0 깃발 앞까지만 세서 5! 이제 안 헷갈려요.;
 studyBoard:close;
 studyBoard:표기^뜻^표기^뜻|\n^줄 바꿈^\t^탭|\b^한 칸 뒤로^\a^경고음|\"^큰따옴표^\0^널 문자|\\ (두 번)^역슬래시 하나^%%^printf에서 % 하나 -title=이스케이프 시퀀스 -kind=table -note=두 글자로 쓰지만 메모리에는 문자 하나로 저장됨;
 changeFigure:c006/sd_basic.webp -left -next;
@@ -166,11 +170,13 @@ changeFigure:c006/sd_explain.webp -left -next;
 studyBoard:close;
 
 ; ===== 변수의 선언과 초기화 =====
-studyBoard:int   j = 12.76\;     /* 소수점 아래를 버림 */|char  c = 33\;        /* 33은 '!'의 코드 */|float x = 7 / 2\;     /* 정수끼리의 나눗셈이 먼저 */|const int MAX = 100\; /* 바꿀 수 없는 변수 */|printf("%d %c %.1f %d\n", j, c, x, MAX)\; -title=넣는 순간 유형이 바뀐다 -kind=code -note=출력  12 ! 3.0 100;
+studyBoard:int   j = 12.76\;     /* 소수점 아래를 버림 */|char  c = 33\;        /* 33은 '!'의 코드 */|float x = 7 / 2\;     /* 정수끼리의 나눗셈이 먼저 */|const int MAX = 100\; /* 바꿀 수 없는 변수 */|printf("%d %c %.1f %d\n", j, c, x, MAX)\; -title=넣는 순간 유형이 바뀐다 -kind=code -note=출력  12 ! 3.0 100 -exam=넣을 때 바뀌는 값;
 마비카:변수는 쓰기 전에 선언해야 한다. 초기값이 유형과 다르면 그 유형에 맞게 바뀌어 들어가. 12.76은 반올림이 아니라 12가 된다.;
 changeFigure:c076/sd_surprised.webp -right -next;
 카치나:x는 3.5가 아니라 3.0이에요!;
 마비카:나눗셈을 할 때는 둘 다 정수였으니까. 담는 그릇이 실수라고 계산까지 실수로 하지는 않는다.;
+카치나:그럼 3.5를 얻으려면 어떻게 써요?;
+마비카:7.0 / 2처럼 한쪽만 실수로 적으면 된다. 나누는 순간에 실수가 하나라도 있으면 3.5가 살아남아.;
 changeFigure:c006/sd_basic.webp -left -next;
 마비카:초기값을 주지 않은 지역 변수에는 쓰레기 값이 들어 있다. 0이라고 믿지 마라.;
 studyBoard:close;
