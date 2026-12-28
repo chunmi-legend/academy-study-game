@@ -85,7 +85,7 @@ changeFigure:c121/sd_explain.webp -right -next;
 프레미네:BY는 이름표, NC는 돈에 빗금, ND는 등호, SA는 둥글게 도는 화살표 모양이에요.;
 changeFigure:c126/sd_thinking.webp -left -next;
 에스코피에:함정이 있어. ND와 SA는 한 접시에 못 담아. 고치지 말라면서 고친 뒤의 조건을 붙일 수는 없잖아?;
-studyBoard:묻는 말^아니라면 붙이는 표시|돈 버는 데 써도 되나요?^안 돼요 → NC|고쳐도 되나요?^안 돼요 → ND|고친 것도 같은 표시로 내놓아야 하나요?^네 → SA|이름은 밝혀야 하나요?^언제나 네 → BY -title=네 번 물으면 CCL이 완성된다 -kind=table -note=붙은 글자는 「하지 말 것」이나 「꼭 할 것」이고, 없으면 자유;
+studyBoard:묻는 말^대답 → 붙이는 표시|돈 버는 데 써도 되나요?^안 돼요 → NC|고쳐도 되나요?^안 돼요 → ND|고친 것도 같은 표시로 내놓아야 하나요?^네 → SA|이름은 밝혀야 하나요?^언제나 네 → BY -title=네 번 물으면 CCL이 완성된다 -kind=table -note=붙은 글자는 「하지 말 것」이나 「꼭 할 것」이고, 없으면 자유;
 프레미네:글자가 없으면 자유로운 거예요. NC가 없으면 돈을 벌어도 되고, ND가 없으면 고쳐도 돼요.;
 studyBoard:조합^돈을 버는 데^고치기|BY^가능^가능|BY-SA^가능^가능, 같은 표시를 붙임|BY-ND^가능^불가능|BY-NC^불가능^가능|BY-NC-SA^불가능^가능, 같은 표시를 붙임|BY-NC-ND^불가능^불가능 -title=여섯 가지 조합 -kind=table -note=BY는 여섯 가지 모두에 들어 있음. ND와 SA는 함께 쓰지 않음;
 changeFigure:c126/sd_explain.webp -left -next;
