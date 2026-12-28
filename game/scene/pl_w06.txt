@@ -12,6 +12,9 @@ changeFigure:c078/explain.webp -left -next;
 시틀라리:두 가지를 구분해. 이름이 통하는 곳이 영역, 살아 있는 시간이 수명. 이걸 섞으면 평생 헷갈려.;
 
 ; ===== 네 가지 메모리 유형 =====
+studyBoard:물음^이름^비유|이 이름은 어디서 통하나?^영역 (scope)^별명은 우리 반에서만 통한다|언제까지 살아 있나?^수명 (lifetime)^임시 직원은 일이 끝나면 떠난다|처음 값은 무엇인가?^초기화^안 정하면 전역과 static은 0, 나머지는 쓰레기 값 -title=변수에게 묻는 세 가지 -kind=table -note=전역은 어디서나 통하고 끝까지 산다;
+시틀라리:오늘은 이 세 물음만 계속 던질 거야. 어디서 통해? 언제까지 살아? 처음 값은?;
+올로룬:별명은 우리 반에서만 통한다… 다른 반에 같은 별명이 있어도 다른 사람인 거네.;
 studyBoard:유형^영역^수명^처음 값|auto^선언한 블록 안^블록이 끝날 때까지^쓰레기 값|register^선언한 블록 안^블록이 끝날 때까지^쓰레기 값|static (지역)^선언한 블록 안^프로그램이 끝날 때까지^0|전역(extern)^선언한 곳부터 파일 끝, 다른 파일도^프로그램이 끝날 때까지^0|static (전역)^선언한 파일 안에서만^프로그램이 끝날 때까지^0 -title=메모리 유형 -kind=table -note=전역과 static은 0으로 초기화, auto와 register는 쓰레기 값 -visual=pl_w06/mem;
 changeFigure:c078/sd_explain.webp -left -next;
 시틀라리:함수 안에서 그냥 선언하면 auto. 부를 때 생겼다가 끝나면 사라져. 전역과 static은 처음부터 끝까지 살아 있고.;
@@ -26,6 +29,9 @@ changeFigure:c078/sd_explain.webp -left -next;
 studyBoard:void test(void) \{|  static int s = 0\;     /* 처음 한 번만 초기화 */|  int a = 0\;            /* 부를 때마다 새로 */|  s++\;  a++\;|  printf("%d%d ", s, a)\;|\}|int main(void) \{|  for (int i = 0\; i < 3\; i++) test()\;|  printf("\n")\;|  return 0\;|\} -title=static과 auto -kind=code -note=출력  11 21 31 -visual=pl_w06/life;
 changeFigure:c079/sd_happy.webp -right -next;
 올로룬:그래서 s는 1, 2, 3으로 자라고 a는 매번 1이네. 함수가 스스로 기억을 갖게 되는구나.;
+studyBoard:부른 횟수^s (static)^a (그냥)|1번째^0 → 1^새로 0 → 1|2번째^1 → 2^새로 0 → 1|3번째^2 → 3^새로 0 → 1 -title=칠판과 메모지 -kind=table -note=static은 지우지 않는 칠판, 보통 변수는 매번 새 메모지;
+시틀라리:static은 지우지 않는 칠판이야. 보통 변수는 부를 때마다 새로 뜯는 메모지고.;
+studyBoard:close;
 올로룬:할머니, 그래도 부를 때마다 = 0이라는 줄을 지나가지 않나요?;
 시틀라리:지나가도 다시 안 해. 일기장 첫 장에 이름을 쓰는 건 처음 한 번뿐이잖아? 다음부터는 쓰던 데를 이어서 펴는 거야.;
 studyBoard:close;

@@ -13,6 +13,9 @@ changeFigure:c077/explain.webp -left -next;
 실로닌:구조체 기억나? 자료만 묶었잖아. 클래스는 자료에다가 그 자료를 다루는 함수까지 같이 묶은 거야. 「산의 기원」 사건 때도 느꼈지만, 각자 고유한 이름과 본질을 설계도에 똑바로 새기는 게 중요해.;
 
 ; ===== 클래스와 객체 =====
+studyBoard:말^붕어빵으로 치면|클래스^붕어빵 틀 (설계도)|객체, 인스턴스^틀로 찍어 낸 붕어빵 하나하나|속성 (변수)^팥, 슈크림 같은 속|메서드 (함수)^데우기, 자르기 같은 할 수 있는 일|self^「지금 이 붕어빵」|상속^기본 틀을 물려받아 조금 고친 틀 -title=클래스와 객체를 처음 만나는 사람에게 -kind=table -note=틀은 하나, 붕어빵은 여럿;
+실로닌:클래스는 틀, 객체는 거기서 나온 물건. 교육과정에서도 객체를 구현하는 틀이라고 써.;
+이파:self가 뭔지 묻는 형씨들이 많아. 「나 자신」이야. 진찰받는 그 용 본인!;
 studyBoard:class Tool:|    maker = "Xilonen"             # 모두가 함께 쓰는 변수|    def __init__(self, name):     # 만들 때 불림|        self.name = name          # 객체마다 따로|        self.n = 0|    def use(self, k=1):|        self.n += k|        return self.n|a, b = Tool("axe"), Tool("saw")|a.use()\; a.use(3)|print(a.name, a.n, b.n, b.maker)|print(Tool.use(b, 5))             # b.use(5)와 같음 -title=설계도와 물건 -kind=code -note=클래스 안의 함수를 메서드라고 한다. 첫 인자 self는 자기 자신 -exam=클래스를 읽는 기본 꼴;
 changeFigure:c077/sd_explain.webp -left -next;
 실로닌:a.use(3)이라고 부르면 a가 self 자리에 슬쩍 들어가. 그래서 정의에는 인자가 하나 더 많아 보이지.;
@@ -20,6 +23,9 @@ changeFigure:c077/sd_explain.webp -left -next;
 실로닌:그래. 그래서 안쪽의 self.n은 a의 n이 돼. b.use(5)라고 부르면 이번에는 b의 n이 되고.;
 studyBoard:class Tool:|    maker = "Xilonen"             # 모두가 함께 쓰는 변수|    def __init__(self, name):     # 만들 때 불림|        self.name = name          # 객체마다 따로|        self.n = 0|    def use(self, k=1):|        self.n += k|        return self.n|a, b = Tool("axe"), Tool("saw")|a.use()\; a.use(3)|print(a.name, a.n, b.n, b.maker)|print(Tool.use(b, 5))             # b.use(5)와 같음 -title=설계도와 물건 -kind=code -note=클래스 안의 함수를 메서드라고 한다. 첫 인자 self는 자기 자신 -visual=pl_w16/cls;
 실로닌:self.name은 물건마다 새기는 고유한 고대 이름 같은 거고, maker는 설계도에 적힌 거라 모두가 같이 봐. 함부로 남의 이름을 덧씌우면 안 되는 것처럼, 객체마다 자기 self를 지켜야 해.;
+studyBoard:t1 = Tool("hammer")|① 빈 물건 하나가 생긴다|② __init__이 저절로 불린다 (self = 그 물건, name = "hammer")|③ self.name = name → 물건에 이름이 새겨진다|④ 그 물건에 t1이라는 이름표를 붙인다 -title=객체가 태어나는 네 걸음 -kind=formula -note=괄호를 붙여 부르는 순간에 일어나는 일;
+실로닌:괄호 하나 붙였을 뿐인데 네 가지 일이 일어나. 순서대로 손가락으로 짚어 봐.;
+studyBoard:close;
 changeFigure:c081/sd_explain.webp -right -next;
 이파:__init__은 아기 용이 태어날 때 받는 첫 진찰이야. 만드는 순간 저절로 불려서 초기값을 넣어 주지. 생성자라고 해, 형씨!;
 studyBoard:close;

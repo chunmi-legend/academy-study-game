@@ -13,6 +13,9 @@ changeFigure:c008/explain.webp -left -next;
 키니치:닥쳐, 아쥬. 무시해. 영웅의 자격처럼 큰 틀은 정해 두되, 세부 방식은 부모가 다 정하기 어려울 때가 있어. 도형의 넓이처럼 말이지. 그럴 때 빈칸을 남긴다.;
 
 ; ===== 추상 클래스 =====
+studyBoard:말^계약서로 치면|추상 메서드^「이 일은 꼭 하시오」만 적고 방법은 비운 칸|추상 클래스^빈칸이 남은 설계도 (이대로는 못 만듦)|인터페이스^할 일의 목록만 적은 계약서|implements^그 계약서에 서명하기 -title=빈칸이 있는 설계도와 계약서 -kind=table -note=빈칸을 다 채워야 new로 물건을 만들 수 있다;
+키니치:계약에는 「무엇을」만 적고 「어떻게」는 적지 않는다. 그 빈칸이 추상이다.;
+말라니:왜 비워 두냐고? 서핑이든 헤엄이든, 건너오기만 하면 되니까!;
 studyBoard:abstract class Shape \{|  String name\;|  // 생성자는 있음|  Shape(String name) \{ this.name = name\; \}|  abstract double area()\;        // 몸체가 없음|  void show() \{ System.out.println(name + " " + area())\; \}|\}|class Rect extends Shape \{|  double w = 3, h = 4\;|  Rect() \{ super("rect")\; \}        // 부모의 생성자|  double area() \{ return w * h\; \}        // 빈칸 채우기|\}|// main 안에서|Shape s = new Rect()\;  s.show()\;             // 참조는 됨|// new Shape("x")\;   → 컴파일 오류 -title=빈칸을 남긴 도면 -kind=code -note=추상 메서드가 하나라도 있으면 클래스도 abstract. 객체를 만들 수 없다 -exam=부모의 흐름과 자식의 빈칸;
 changeFigure:c008/sd_explain.webp -left -next;
 키니치:area는 이름만 있고 몸이 없어. 자식은 반드시 채워야 해. 안 채우면 그 자식도 추상 클래스로 남지.;
@@ -109,6 +112,9 @@ studyBoard:interface Payable \{ int pay(int price)\; \}|class Mora implements Pa
 studyBoard:interface Payable \{ int pay(int price)\; \}|class Mora implements Payable \{|  public int pay(int price) \{ return price\; \}|\}|class Card implements Payable \{|  public int pay(int price) \{ return price * 9 / 10\; \}|\}|class Hunter \{|  private Payable p\;|  Hunter(Payable p) \{ this.p = p\; \}      // 밖에서 끼워 줌|  int settle(int price) \{ return p.pay(price) + 5\; \}|\}|// main 안에서|System.out.println(new Hunter(new Mora()).settle(100)|           + " " + new Hunter(new Card()).settle(100))\; -title=약속에만 기대기 -kind=code -note=구체적인 클래스가 아니라 인터페이스에 기대면 바꾸기 쉽다 -visual=pl_w21/plug;
 changeFigure:c007/sd_explain.webp -right -next;
 말라니:보드만 바꿔 끼우면 새 기술이 되는 거네! 사람은 그대로고!;
+studyBoard:고민^고를 것|비슷한 것들이 공통 코드와 변수를 나눠 가진다^추상 클래스|서로 다른 것들이 같은 일을 할 줄 안다^인터페이스|여러 가지 자격이 필요하다^인터페이스 (여러 개 가능) -title=둘 중 무엇을 쓸까 -kind=table -note=핏줄이면 추상 클래스, 자격증이면 인터페이스;
+키니치:핏줄은 하나, 자격증은 여러 개. 서술형에 이유를 쓸 때 이 구분을 떠올려라.;
+studyBoard:close;
 changeFigure:c008/sd_basic.webp -left -next;
 키니치:이걸 전략 패턴이라고 해. 행동을 객체로 만들어 갈아 끼우는 거지. 코드에서 알아볼 수 있어야 해.;
 studyBoard:close;

@@ -12,6 +12,9 @@ changeFigure:c008/basic.webp -right -next;
 키니치:닥쳐, 아쥬. …자, 본론으로 들어가지.;
 
 ; ===== 함수의 정의 =====
+studyBoard:적힌 것^식당으로 치면|def f(a, b=2):^b는 말하지 않으면 2로 나오는 기본 메뉴|f(1)^a만 주문, b는 기본값 2|f(1, 5)^둘 다 주문|*rest^남은 손님은 모두 이 자리로|lambda x: x * 2^이름도 안 짓는 한 줄짜리 함수 -title=파이썬 함수의 주문서 -kind=table -note=lambda 왼쪽은 받는 것, 오른쪽은 돌려주는 것;
+말라니:기본값은 「말 안 하면 이걸로 드릴게요!」 하는 거야. 말하면 말한 대로 나오고!;
+키니치:lambda는 겁낼 것 없다. 콜론 왼쪽을 받아서 오른쪽을 돌려준다. 그게 전부다.;
 studyBoard:def f(a, b=2, *rest):           # 기본값, 묶어 받기|    return a + b + sum(rest)|def g(x):|    print("in g", end=" ")      # return이 없음|def h(a, b):|    return a // b, a % b        # 튜플 하나를 돌려줌|print(f(1), f(1, 5), f(1, 5, 7, 9))|print(g(0))|q, r = h(17, 5)|print(q, r, f(b=10, a=1))       # 이름으로 넘기기 -title=def -kind=code -note=유형을 적지 않는다. return이 없으면 None을 돌려준다;
 changeFigure:c007/sd_explain.webp -left -next;
 말라니:기본값을 정해 두면 안 넘겨도 돼! 별 하나를 붙이면 몇 개가 오든 튜플로 받아. 신비한 섬 가는 파도가 몇 개 올지 모르니까!;
@@ -55,6 +58,8 @@ studyBoard:a = 1|def f(a):|    a = a + 1            # 인자 a만 바뀜|def g()
 키니치:대입이 있으니 a는 안쪽 변수로 정해져. 그런데 오른쪽의 a + 10을 먼저 계산해야 하잖아. 안쪽 a는 아직 비어 있어.;
 changeFigure:c008/sd_basic.webp -right -next;
 키니치:이름은 안에서 밖으로 찾아. 파이썬도 C처럼 정적 영역 규칙이야. 다만 if나 for는 새 영역을 만들지 않아.;
+studyBoard:함수 안에서 한 일^바깥 변수는|읽기만 했다^바깥 것을 그대로 읽는다|값을 넣었다 (a = …)^안쪽 a가 새로 생긴다. 바깥은 그대로|global a 라고 적고 넣었다^바깥 a가 바뀐다|a.append(4)^새로 넣은 것이 아니라 고친 것 → 바깥도 바뀐다 -title=함수 안에서 바깥이 바뀔까 -kind=table -note= = 가 있으면 새 이름표, 점(.)으로 고치면 같은 물건;
+키니치:등호로 넣었는지, 점을 찍어 고쳤는지. 그 하나로 답이 갈린다.;
 studyBoard:close;
 studyBoard:def f(x, y):|    x.append(4)          # 같은 리스트를 고침|    y = y + [4]          # 새 리스트를 y에 붙임|    x = [0]              # 이름표만 옮김|a, b = [1], [1]|f(a, b)|print(a, b) -title=바꿀 수 있는 것을 넘기면 -kind=code -note=객체의 참조가 넘어간다. 내용을 고치면 보이고, 새로 대입하면 안 보인다 -exam=고치기와 새로 대입하기;
 changeFigure:c008/sd_explain.webp -right -next;

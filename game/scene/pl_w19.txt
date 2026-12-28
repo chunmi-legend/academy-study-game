@@ -12,6 +12,8 @@ changeFigure:c078/explain.webp -left -next;
 시틀라리:비슷한 클래스를 여러 개 쓰다 보면 똑같은 코드가 자꾸 나와. 그걸 위로 모으는 게 상속이야.;
 
 ; ===== extends =====
+studyBoard:말^가족으로 치면|extends^부모를 정한다|상속^부모의 것을 그대로 물려받는다|super.x^부모가 가진 x|super(…)^부모부터 만들어 달라는 주문|오버라이딩^물려받은 일을 내 방식으로 고친다 -title=물려받기에 쓰는 다섯 낱말 -kind=table -note=자식은 부모의 것에 자기 것을 더한다;
+시틀라리:상속은 집안의 비법을 물려받는 거야. 그대로 써도 되고, 내 입맛대로 고쳐도 돼.;
 studyBoard:class Plant \{|  String name = "plant"\;|  int age = 0\;|  void grow() \{ age++\; \}|\}|class Radish extends Plant \{|  int size = 1\;|  void pull() \{ grow()\; size += age\; \}|\}|// main 안에서|Radish r = new Radish()\;|r.grow()\;  r.grow()\;  r.pull()\;|System.out.println(r.name + " " + r.age + " " + r.size)\; -title=물려받고 더하기 -kind=code -note=class 자식 extends 부모. 부모는 하나만(단일 상속);
 changeFigure:c078/sd_explain.webp -left -next;
 시틀라리:extends 하나로 부모의 필드와 메서드를 다 가져. 자식은 자기 것만 더 적으면 돼.;
@@ -54,6 +56,9 @@ changeFigure:c078/sd_happy.webp -left -next;
 시틀라리:제법이잖아, 꼬마? 맞아. this(...)와 super(...)는 둘 다 첫 줄이어야 해서 같이 쓸 수 없어. 그래서 A는 한 번만 태어나.;
 올로룬:같이 길을 따라가 보자. C()가 B()를 부르고, B()가 this(1)로 B(int)를, 거기서 A()를 불러. 여기까지는 내려가기만 해.;
 올로룬:맨 밑에서 A를 찍고 돌아오면서 b1, B, C 순서야. new C(5)는 B(int)로 바로 가니까 A, b5, c가 되고.;
+studyBoard:new C() 를 부르면|① C는 부모 B를 먼저 부르고 기다린다|② B는 부모 A를 먼저 부르고 기다린다|③ A의 글이 찍힌다   ← 맨 위 조상이 가장 먼저|④ B의 나머지 글이 찍힌다|⑤ C의 나머지 글이 찍힌다 -title=집은 1층부터 짓는다 -kind=formula -note=올라가며 기다리고, 내려오며 찍는다;
+올로룬:2층은 1층이 있어야 올릴 수 있잖아. 그래서 조상부터 완성되는 거야.;
+시틀라리:출력 순서 문제는 전부 이거야. 조상, 부모, 나. 세 번만 외쳐 둬.;
 studyBoard:close;
 studyBoard:class P \{|  int v\;|  P(int v) \{ this.v = v\; \}       // 기본 생성자가 안 생김|\}|class Q extends P \{|  Q() \{ \}                        // super()\; → P()가 없다!|\} -title=숨은 super()가 일으키는 오류 -kind=code -note=부모에 매개변수 없는 생성자가 없으면 super(...)를 직접 적는다;
 changeFigure:c078/sd_basic.webp -left -next;

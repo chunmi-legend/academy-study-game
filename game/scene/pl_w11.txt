@@ -12,6 +12,8 @@ changeFigure:c081/explain.webp -left -next;
 이파:매크로는 겉은 멀쩡한데 속이 곪은 환자가 많거든. 진료 차트 쓰듯 순서대로 가 보자고, 형씨!;
 
 ; ===== 매크로 =====
+studyBoard:낱말^쉬운 뜻|전처리기^번역 전에 원고를 고쳐 주는 편집자|#define A B^원고의 A를 모두 B로 바꿔 적어라|#include^다른 원고를 여기에 통째로 붙여라|const^고치지 말라는 잠금 표시|화일 포인터 fp^열어 둔 화일을 가리키는 손잡이 -title=원고를 고치는 편집자 -kind=table -note=편집자는 계산하지 않고 글자만 바꾼다;
+이파:전처리기는 계산을 못 해, 형씨. 글자만 바꿔 놓고 가는 편집자야. 오늘 병은 다 여기서 생겨!;
 studyBoard:#define PI 3.14|#define SQ(x)   x * x|#define SQR(x)  ((x) * (x))|int main(void) \{|  printf("%d %d\n", SQ(4 + 5), SQR(4 + 5))\;|  printf("%d %d\n", 100 / SQ(5), 100 / SQR(5))\;|  return 0\;|\} -title=매크로는 글자 바꾸기 -kind=code -note=매개변수마다, 그리고 전체에 괄호를 씌운다 -exam=괄호가 없을 때의 함정;
 changeFigure:c081/sd_explain.webp -left -next;
 이파:전처리기는 계산을 안 해. 글자를 그대로 바꿔 끼울 뿐이야. 그래서 괄호가 없으면 순서가 꼬여서 탈이 나지!;
@@ -19,6 +21,9 @@ studyBoard:#define PI 3.14|#define SQ(x)   x * x|#define SQR(x)  ((x) * (x))|int
 changeFigure:c080/sd_explain.webp -right -next;
 차스카:100 / 5 * 5가 되어 100이 나온다. 처방은 하나. 매개변수마다 괄호, 전체에도 괄호.;
 이파:첫 번째 환자도 볼까? SQ(4 + 5)는 4 + 5 * 4 + 5로 바뀌어. 곱셈이 먼저라 4 + 20 + 5, 29가 되는 거지!;
+studyBoard:① SQ(4 + 5) 를 찾는다|② x 자리에 4 + 5 를 글자 그대로 넣는다   →  4 + 5 * 4 + 5|③ 이제야 계산한다 (곱하기 먼저)   →  4 + 20 + 5 = 29|괄호가 있었다면   →  ((4 + 5) * (4 + 5)) = 81 -title=매크로 문제는 먼저 옮겨 적기 -kind=formula -note=계산하면서 바꾸면 반드시 틀린다;
+이파:종이에 바뀐 식을 통째로 옮겨 적고, 그다음에 계산해. 이 순서가 처방전이야!;
+studyBoard:close;
 이파:괄호를 씌운 SQR은 (4 + 5) * (4 + 5)라서 81. 이쪽은 아주 건강해, 형씨!;
 changeFigure:c081/sd_basic.webp -left -next;
 이파:그래도 못 고치는 병이 있어. SQR(i++)라고 쓰면 i가 두 번 늘어나거든. 그런 건 함수로 바꿔야 해, 형씨.;
@@ -89,6 +94,9 @@ studyBoard:typedef struct \{ int hp, mp\; \} Dragon\;    /* 새 이름 */|typede
 차스카:const는 자리가 중요하다. 별표를 기준으로 왼쪽에 있으면 가리키는 값이, 오른쪽에 있으면 포인터가 묶인다.;
 이파:동물 우리로 외워, 형씨! const char *p는 우리 속을 못 건드려. 대신 다른 우리 앞으로 걸어갈 수는 있지.;
 이파:char *const q는 발이 묶여서 한 우리만 봐야 해. 대신 그 속은 마음대로 돌볼 수 있고!;
+studyBoard:적힌 것^잠긴 것^안 되는 일|const int *p^가리키는 값^*p = 5|int *const p^쪽지 자체^p = &y|const int *const p^둘 다^둘 다 -title=const는 별의 왼쪽일까, 오른쪽일까 -kind=table -note=별의 왼쪽이면 값이, 오른쪽이면 포인터가 잠긴다;
+차스카:별표를 가운데 두고 봐. 왼쪽에 const가 있으면 값, 오른쪽에 있으면 포인터가 잠긴 것이다.;
+studyBoard:close;
 changeFigure:c081/sd_basic.webp -left -next;
 이파:함수가 const char *로 받으면 안심해도 돼. 내 자료를 읽기만 하겠다는 약속이니까, 형씨!;
 studyBoard:close;

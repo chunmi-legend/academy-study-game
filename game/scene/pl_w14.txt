@@ -12,6 +12,9 @@ changeFigure:c082/explain.webp -left -next;
 얀사:기초 체력이 탄탄해야 실전에서 안 무너져! 갈림길 if, 반복 while과 for! C에서 배운 걸 파이썬 자세로 바꾸기만 하면 돼!;
 
 ; ===== if 문 =====
+studyBoard:코드^우리말로|if 조건:^만약 그렇다면|elif 조건:^아니고, 만약 이렇다면|for x in a:^a에서 하나씩 꺼내 x라고 부르며|range(5)^0, 1, 2, 3, 4 (다섯 개, 5는 없음)|range(2, 6)^2, 3, 4, 5 (6은 없음)|들여쓴 줄^윗줄에 딸린 일 -title=파이썬 문장을 우리말로 읽기 -kind=table -note=콜론이 나오면 다음 줄부터 들여쓴다;
+얀사:읽을 수 있으면 풀 수 있다! 「a에서 하나씩 꺼내 x라고 부르며」! 소리 내어 따라 해!;
+바레사:range의 끝 번호는 안 들어가요. 문자열을 자를 때랑 같은 약속이에요.;
 studyBoard:pocket = ["paper", "phone"]|n = 75|if "money" in pocket:|    print("taxi")|elif n >= 70 and not n % 5:|    print("bus")|else:|    pass                       # 아무 일도 안 함|print("A" if n > 80 else "B")  # 조건부 표현식|print(1 < n < 100)             # 수학처럼 이어 쓰기 -title=if, elif, else -kind=code -note=콜론을 찍고 들여쓴다. 빈 블록은 pass. switch 대신 elif를 쓴다;
 changeFigure:c082/sd_explain.webp -left -next;
 얀사:괄호 대신 콜론! 중괄호 대신 들여쓰기! 논리 연산자는 영어 단어 and, or, not이야!;
@@ -123,6 +126,8 @@ studyBoard:a = [1, 2, 3, 4]|print([x * 3 for x in a if x % 2 == 0])|print([i * j
 얀사:for로 꺼내고, if로 거르고, 맨 앞의 식으로 바꿔! 읽는 순서는 for, if, 식! for가 둘이면 왼쪽이 바깥이야!;
 바레사:첫 줄을 풀어 볼게요. 1은 홀수라 버리고, 2는 통과해서 3배인 6. 3은 버리고, 4는 12. 그래서 [6, 12]예요.;
 얀사:바로 그거야! 빈 리스트를 놓고 for를 돌면서 if에 맞을 때만 append한 것과 똑같지!;
+studyBoard:[x * 3 for x in a if x % 2 == 0]|① 가운데부터: a에서 x를 하나씩 꺼낸다|② 오른쪽: 짝수인 것만 남긴다|③ 맨 왼쪽: 3을 곱해서 담는다 -title=리스트 내포는 가운데부터 읽는다 -kind=formula -note=꺼낸다 → 고른다 → 만든다;
+얀사:왼쪽부터 읽으면 헷갈린다! 가운데 for, 오른쪽 if, 마지막에 맨 왼쪽! 이 순서로 하나, 둘, 셋!;
 studyBoard:a = [1, 2, 3, 4]|print([x * 3 for x in a if x % 2 == 0])|print([i * j for i in (2, 3) for j in (1, 5)])|print([[0] * 2 for _ in range(2)])|print(\{c: ord(c) for c in "ab"\}) -title=한 줄로 리스트 만들기 -kind=code -note=[식 for 변수 in 자료 if 조건] -visual=pl_w14/comp;
 changeFigure:c083/sd_explain.webp -right -next;
 바레사:지난번 채소밭 수업의 곱하기 함정도 이걸로 풀려요. 줄마다 새 리스트를 만들어 주니까요…!;

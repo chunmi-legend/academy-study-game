@@ -12,6 +12,8 @@ changeFigure:c006/explain.webp -left -next;
 마비카:오늘은 코드를 어떻게 하면 꺼지지 않는 성화처럼 오래 타오르게 할지 다뤄 볼 거야. 고치기 쉽고, 늘리기 쉬운 설계 말이지.;
 
 ; ===== 익명 클래스와 람다 =====
+studyBoard:(x) −> x * 2^x를 받아서 x * 2를 돌려준다|파이썬이라면^lambda x: x * 2|왜 쓰나^한 번만 쓸 작은 함수에 이름을 짓기 번거로워서|원칙 (SOLID)^고치기 쉬운 코드를 만드는 다섯 가지 습관|패턴^자주 나오는 고민에 붙인 이름과 모범 답안 -title=마지막 주에 나올 말을 미리 -kind=table -note=화살표 왼쪽은 받는 것, 오른쪽은 돌려주는 것;
+마비카:람다는 이미 파이썬에서 만났어. 화살표로 모양만 바뀐 거야. 자신 있게 가자.;
 studyBoard:interface Op \{ int f(int a)\; \}|class Calc \{|  static int twice(Op o, int x) \{ return o.f(o.f(x))\; \}|\}|// main 안에서|Op anon = new Op() \{                    // 익명 클래스|  public int f(int a) \{ return a + 1\; \}|\}\;|int k = 10\;        // 바뀌지 않는 지역 변수|Op lam = a -> a * k\;                    // 람다|System.out.println(Calc.twice(anon, 5) + " "|    + Calc.twice(lam, 5) + " " + Calc.twice(a -> -a, 5))\; -title=이름 없는 구현 -kind=code -note=메서드가 하나뿐인 인터페이스(함수형 인터페이스)는 람다로 쓴다;
 changeFigure:c006/sd_explain.webp -left -next;
 마비카:한 번 쓰고 말 구현에 이름까지 붙일 필요는 없어. 익명 클래스로 그 자리에서 만들고, 메서드가 하나뿐이면 람다로 줄이면 돼.;
@@ -59,6 +61,10 @@ changeFigure:c076/sd_thinking.webp -right -next;
 changeFigure:c006/sd_happy.webp -left -next;
 마비카:정확해! 하나의 좋은 설계는 여러 원칙을 함께 지키게 되지.;
 카치나:리스코프 치환은 아직 잘 모르겠어요…;
+studyBoard:원칙^일상의 말로|S 단일 책임^요리사에게 회계까지 시키지 마라|O 개방-폐쇄^콘센트처럼, 벽은 뜯지 말고 꽂아서 늘려라|L 리스코프 치환^대신 온 사람도 원래 하던 일을 해내야 한다|I 인터페이스 분리^안 쓰는 단추가 가득한 리모컨을 주지 마라|D 의존 역전^특정 상표가 아니라 「건전지 규격」에 맞춰라 -title=SOLID를 일상의 말로 -kind=table -note=시험에서는 왼쪽 이름과 까닭을 함께 쓴다;
+마비카:리스코프는 대신 뛰는 선수 이야기야. 교체돼도 경기가 그대로 굴러가야 해.;
+카치나:부모 자리에 자식을 넣어도 고장 나지 않아야 한다! 이제 알겠어요!;
+studyBoard:close;
 마비카:「새는 난다」고 약속한 부모에게서 못 나는 새를 자식으로 뒀다고 해 봐. 날라고 시킨 쪽은 부모를 믿었다가 낭패를 보지. 그게 위반이야.;
 studyBoard:close;
 

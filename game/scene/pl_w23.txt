@@ -12,6 +12,9 @@ changeFigure:c007/explain.webp -left -next;
 말라니:파이썬의 리스트랑 딕셔너리 기억나지? 자바에서는 컬렉션이라고 불러. 대신 무엇을 담을지 꼭 적어 줘야 해!;
 
 ; ===== 제네릭 =====
+studyBoard:이름^물건으로 치면^특징|List^번호표가 있는 줄^순서 있음, 같은 것 또 넣어도 됨|Set^도장판^같은 것은 하나만|Map^이름표 붙은 서랍장^열쇠로 값을 찾음|<String>^상자 겉의 「과일만」 표시^다른 것을 넣으면 컴파일 때 막음 -title=자바의 세 가지 그릇과 꺾쇠 -kind=table -note=파이썬의 리스트, 집합, 딕셔너리와 짝이 맞는다;
+말라니:파이썬에서 다 만난 친구들이야! 이름표만 바꿔 달았으니까 겁먹지 마!;
+바레사:꺾쇠는 상자 겉에 붙인 「망고만」 표시예요. 옥수수를 넣으려고 하면 바로 알려 줘요.;
 studyBoard:class Box<T> \{|  private T item\;|  void put(T x) \{ item = x\; \}|  T get() \{ return item\; \}|\}|// main 안에서|Box<String> b = new Box<>()\;|b.put("mango")\;|// 형 변환이 필요 없음|System.out.println(b.get().length())\;|// b.put(3)\;   → 컴파일 오류|Box<Integer> n = new Box<>()\;      // int가 아니라 Integer|n.put(7)\;        // 저절로 포장(오토박싱)|System.out.println(n.get() + 1)\; -title=유형을 나중에 정하는 클래스 -kind=code -note=T는 유형 매개변수. 쓸 때 <String>처럼 정한다 -exam=제네릭의 기본 꼴;
 changeFigure:c007/sd_explain.webp -left -next;
 말라니:꺾쇠 안에 유형을 적으면 그것 전용 상자가 돼! 엉뚱한 걸 넣으면 컴파일할 때 바로 잡아 주지!;
@@ -91,6 +94,9 @@ changeFigure:c007/sd_explain.webp -left -next;
 말라니:HashSet은 먼저 hashCode로 칸을 찾고, 그 칸 안에서만 equals로 비교해! 그래서 둘 다 고쳐야 하는 거야!;
 바레사:과일 창고랑 같아요. 이름을 보고 몇 번 선반인지 정하면, 그 선반만 살펴보면 되니까 금방 찾아요.;
 바레사:그러니 똑같은 무화과라면 선반 번호도 똑같이 나와야 해요… 그 번호를 정해 주는 게 hashCode예요.;
+studyBoard:HashSet이 같은 것을 찾는 두 걸음|① hashCode로 선반 번호를 구한다   → 그 선반만 본다|② 선반 위의 것과 equals로 견준다   → 같으면 「이미 있음」|hashCode가 다르면 ②까지 가지도 못한다 → 똑같은 것이 둘 들어간다 -title=왜 둘 다 고쳐야 할까 -kind=formula -note=equals를 고쳤으면 hashCode도 함께;
+말라니:다른 선반을 뒤지고 있으면 바로 옆에 있어도 못 찾잖아? 그래서 둘은 꼭 짝이야!;
+studyBoard:close;
 changeFigure:c083/sd_basic.webp -right -next;
 바레사:equals의 인자는 꼭 Object여야 해요. Fruit로 적으면 오버라이딩이 아니라 오버로딩이 돼 버려요…!;
 studyBoard:close;

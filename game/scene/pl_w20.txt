@@ -12,6 +12,9 @@ changeFigure:c006/explain.webp -left -next;
 마비카:여섯 부족의 힘을 하나로 모으는 것과 똑같아. 부르는 쪽은 한 가지 이름만 알면 돼. 자, 불꽃을 지펴 볼까!;
 
 ; ===== 오버라이딩과 동적 바인딩 =====
+studyBoard:Animal a = new Dog()^뜻|왼쪽 Animal^내 눈에 보이는 이름표 (부를 수 있는 일을 정함)|오른쪽 Dog^상자 안에 정말로 든 것 (실제 행동을 정함)|a.sound()^개가 짖는다 -title=이름표와 알맹이 -kind=table -note=부를 수 있는가는 왼쪽, 어떻게 하는가는 오른쪽;
+마비카:오늘은 이 한 줄이 전부야. 이름표는 왼쪽, 알맹이는 오른쪽. 둘이 다를 수 있어.;
+얀사:이름표에 적힌 기술만 외칠 수 있다! 하지만 움직이는 건 알맹이! 머리에 새겨!;
 studyBoard:class Saurian \{|  void fight() \{ System.out.print("... ")\; \}|\}|class Tepet extends Saurian \{|  @Override void fight() \{ System.out.print("swim ")\; \}|\}|class Koho extends Saurian \{|  @Override void fight() \{ System.out.print("glide ")\; \}|\}|// main 안에서|Saurian[] team =|    \{ new Tepet(), new Koho(), new Saurian() \}\;|for (Saurian s : team) s.fight()\; -title=같은 명령, 다른 행동 -kind=code -note=실행할 메서드를 실제 객체를 보고 실행 중에 고른다(동적 바인딩);
 changeFigure:c006/sd_explain.webp -left -next;
 마비카:s의 유형은 부모인 Saurian이야. 그래도 실제로 불리는 건 그 자리에 서 있는 용의 fight지. 이것이 동적 바인딩이야.;
@@ -20,6 +23,8 @@ changeFigure:c082/sd_explain.webp -right -next;
 얀사:새로운 용이 들어와도 for 문은 그대로야! 부대에 줄만 세우면 끝! if로 종류를 묻지 않아도 돼!;
 changeFigure:c006/sd_basic.webp -left -next;
 마비카:@Override는 정말 다시 정의한 게 맞는지 컴파일러가 확인해 주는 표시야. 이름을 잘못 적으면 바로 알려 주지.;
+studyBoard:찾는 것^보는 쪽^한마디|메서드 (고쳐 쓴 것)^오른쪽 (알맹이)^몸으로 하는 일은 진짜가 한다|필드^왼쪽 (이름표)^겉에 적힌 것을 읽는다|static 메서드^왼쪽 (이름표)^물건과 상관없는 게시판 -title=세 줄이면 풀리는 다형성 문제 -kind=table -note=시험지 빈 곳에 이 세 줄부터 적기;
+얀사:고쳐 쓴 메서드만 오른쪽! 나머지는 전부 왼쪽! 이거 하나로 반은 이긴다!;
 studyBoard:close;
 studyBoard:^오버로딩^오버라이딩|뜻^같은 이름을 여러 벌 정의^물려받은 것을 다시 정의|어디서^주로 한 클래스 안^부모와 자식 사이|매개변수^달라야 함^같아야 함|돌려주는 유형^상관없음^같거나 그 자식 유형|고르는 때^컴파일할 때(정적 바인딩)^실행할 때(동적 바인딩) -title=오버로딩과 오버라이딩 -kind=table -note=오버라이딩에서는 접근 범위를 좁힐 수 없다(public을 private으로 ×) -exam=두 용어의 비교 서술;
 changeFigure:c006/sd_explain.webp -left -next;
@@ -88,6 +93,7 @@ studyBoard:class Saurian \{ \}|class Tepet extends Saurian \{|  void dive() \{ S
 changeFigure:c082/sd_explain.webp -right -next;
 얀사:컴파일은 통과하는데 실행하다 넘어진다! 뛰기 전에 instanceof로 발밑을 확인해!;
 얀사:그런데 왜 컴파일러는 안 막아 주는 거야?;
+마비카:컴파일러는 상자를 열어 보지 못해. 이름표만 읽고 「그럴 수도 있겠다」 하고 통과시키는 거야.;
 마비카:s는 Saurian이니 Koho가 들어 있을 수도 있잖아. 컴파일러는 상자 겉만 보고, 열어 보는 건 실행할 때야. 열었더니 Tepet이었던 거지.;
 studyBoard:close;
 
