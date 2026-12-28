@@ -48,7 +48,7 @@ changeFigure:c060/sd_explain.webp -right -next;
 studyBoard:close;
 
 ; ===== 링크 상태와 경로 벡터 =====
-studyBoard:① 이웃을 확인하고 링크의 비용을 LSP에 적는다|② LSP를 모든 라우터에게 퍼뜨린다 (플러딩)|③ 모두 똑같은 링크 상태 데이터베이스(LSDB)를 갖는다|④ 다익스트라 알고리즘으로 자기 최소 비용 트리를 만든다 -title=링크 상태(LS): 지도를 통째로 그리기 -kind=note -note=이웃에 관한 것만 모두에게 알린다;
+studyBoard:① 이웃을 확인하고 링크의 비용을 LSP에 적는다|② LSP를 모든 라우터에게 퍼뜨린다 (플러딩)|③ 모두 똑같은 링크 상태 데이터베이스(LSDB)를 갖는다|④ 다익스트라 알고리즘으로 자기 최소 비용 트리를 만든다 -title=링크 상태(LS): 지도를 통째로 그리기 -kind=note -note=이웃에 관한 것만 모두에게 알린다 -film=network_w11/flood3d;
 가명:DV는 소문을 이웃에게만, LS는 우리 집 앞길 이야기를 교영 마을 전체에! 정반대라서 비교하면 머리에 쏙쏙 들어오지!;
 studyBoard:단계^트리에 넣음^B^C^D|시작^A^2^5^∞|1^B (2)^2^3^8|2^C (3)^2^3^6|3^D (6)^2^3^6 -title=다익스트라 따라가기 -kind=table -note=A-B 2, A-C 5, B-C 1, B-D 6, C-D 3 -visual=network_w11/dijkstra -exam=단계별로 채워 보는 표;
 가명:표를 같이 걸어 보자! 처음엔 A에서 바로 갈 수 있는 B 2, C 5뿐이고 D는 몰라서 무한대야. 제일 가까운 B부터 확정!;

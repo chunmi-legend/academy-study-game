@@ -51,7 +51,7 @@ changeFigure:c057/sd_happy.webp -left -next;
 studyBoard:데이터워드 k비트 + 여분 r비트 = 코드워드 n비트|코드워드로 쓰이는 것은 2^k개뿐, 나머지는 무효|받은 것이 무효하면 오류를 알아챈다|받은 것이 우연히 다른 유효한 코드워드면 알아채지 못한다 -title=블록 부호화 -kind=note -note=유효한 코드워드보다 무효한 모양이 많아야 틀린 것을 안다;
 changeFigure:c057/sd_explain.webp -left -next;
 백출:다른 사람의 얼굴로 완벽하게 바뀌면 못 알아본다는 이야기입니다. 그래서 얼굴끼리 멀리 떨어뜨려 놓아야 하지요.;
-studyBoard:d(10110, 11011) → 10110 ⊕ 11011 = 01101 → 3|s개까지 검출하려면 최소 해밍 거리 ≥ s + 1|t개까지 정정하려면 최소 해밍 거리 ≥ 2t + 1 -title=해밍 거리 -kind=formula -note=두 워드를 XOR 하여 나온 1의 개수 -visual=network_w05/hamming_dist -exam=검출과 정정의 식을 구별해요;
+studyBoard:d(10110, 11011) → 10110 ⊕ 11011 = 01101 → 3|s개까지 검출하려면 최소 해밍 거리 ≥ s + 1|t개까지 정정하려면 최소 해밍 거리 ≥ 2t + 1 -title=해밍 거리 -kind=formula -note=두 워드를 XOR 하여 나온 1의 개수 -visual=network_w05/hamming_dist -exam=검출과 정정의 식을 구별해요 -film=network_w05/hamming3d;
 백출:최소 거리가 4라면 3개까지 검출하고, 1개까지 고칠 수 있습니다. 4는 2 곱하기 1 더하기 1보다 크니까요.;
 치치:왜… 고치는 데는 더 멀어야 해요?;
 백출:코드워드가 000과 111뿐이라 해 보지요. 거리는 3입니다. 두 비트까지 틀려도 다른 하나에 못 닿으니 틀린 줄은 압니다.;
