@@ -24,6 +24,11 @@ changeFigure:c008/sd_explain.webp -right -next;
 키니치:여러 값을 돌려주는 것처럼 보여도 실은 튜플 하나지. 돌려주는 값은 언제나 하나야.;
 말라니:f(1, 5, 7, 9)로 타 볼까? a가 1, b가 5를 먼저 잡고, 남은 7과 9가 rest에 (7, 9)로 담겨!;
 말라니:그래서 1 + 5 + 16, 답은 22! 남는 게 없으면 rest는 빈 튜플이라 합이 0이야.;
+studyBoard:def put(x, box=[]):       # 바구니는 def를 읽을 때 한 번만 생김|    box.append(x)|    return box|print(put(1))             # [1]|print(put(2))             # [1, 2]  같은 바구니!|print(put(3, []))         # [3]     새 바구니를 넘김 -title=기본값에 리스트를 두면 -kind=code -note=부를 때마다 새로 만들고 싶으면 box=None으로 두고 안에서 만든다;
+키니치:기본값은 부를 때마다 새로 생기지 않는다. 함수를 만들 때 하나 만들어 두고 계속 같이 쓴다.;
+studyBoard:def make(n):|    def add(x):|        return x + n      # 바깥의 n을 기억함|    return add            # 함수를 돌려줌|f = make(10)|print(f(5))               # 15|m = map(f, [1, 2])|print(list(m), list(m))   # [11, 12] []  한 번 꺼내면 끝 -title=함수를 돌려주는 함수와 map -kind=code -note=바깥 변수를 기억하는 안쪽 함수 = 클로저(closure);
+말라니:make(10)이 끝났는데도 f는 10을 기억하고 있어! 가방에 넣고 나온 거랑 같아.;
+키니치:map은 결과를 담은 바구니가 아니라 하나씩 내주는 창구다. 다 받아 가면 두 번째에는 빈손이다.;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====

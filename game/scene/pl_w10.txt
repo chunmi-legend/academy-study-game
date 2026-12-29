@@ -134,6 +134,9 @@ changeFigure:c076/sd_basic.webp -right -next;
 카치나:걸어가 볼게요! p가 a에서 3, 화살표를 따라 b로 가서 8, 또 c로 가서 5. 합은 16이에요.;
 실로닌:연결 리스트는 자료구조 수업에서 내내 나와. 「다음 카드의 위치를 적은 칸」이 전부야.;
 카치나:c의 next가 NULL이라 다음은 없어요. head->next->data는 두 번째 고리의 값이니까 8이고요!;
+studyBoard:/* 앞뒤를 모두 아는 고리: p 뒤에 x를 끼우기 */|x->prev = p\;|x->next = p->next\;|p->next->prev = x\;|p->next = x\; -title=앞뒤로 이어진 고리에 끼우기 -kind=code -note=새 고리의 두 손 먼저, 이웃의 두 손은 나중 -visual=pl_w10/dlink -exam=2026학년도에 이중 연결이 나왔어요;
+실로닌:손이 넷이라 문장도 넷이야. p->next를 맨 먼저 바꾸면 뒤쪽 고리를 잃어버려. 그 줄은 끝에 둬.;
+카치나:새 고리가 양쪽을 먼저 잡고, 그다음에 양쪽이 새 고리를 잡아요. 이러면 아무도 안 놓쳐요!;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====

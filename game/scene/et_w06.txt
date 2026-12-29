@@ -128,7 +128,7 @@ studyBoard:close;
 ; ===== 퀴즈 4 =====
 changeFigure:c121/sd_explain.webp -right -next;
 프레미네:저, 저기… 파일마다 산 사람의 정보를 몰래 넣어서, 퍼졌을 때 누가 퍼뜨렸는지 찾는 기술은요?;
-getUserInput:q4_ans -title=여섯 글자의 외래어 -answer=핑거프린팅|핑거프린트|디지털 핑거프린팅|fingerprinting|Fingerprinting -right=q4_right -wrong=q4_wrong -hint=「지문을 남긴다」는 뜻의 영어;
+getUserInput:q4_ans -title=다섯 글자의 외래어 -answer=핑거프린팅|핑거프린트|디지털 핑거프린팅|fingerprinting|Fingerprinting -right=q4_right -wrong=q4_wrong -hint=「지문을 남긴다」는 뜻의 영어;
 label:q4_right;
 setVar:score=score+1;
 changeFigure:c121/sd_happy.webp -right -next;
@@ -140,7 +140,7 @@ changeFigure:c121/sd_flustered.webp -right -next;
 label:q4_end;
 
 ; ===== 침해하면 =====
-studyBoard:책임^내용|막아 달라 (제123조)^침해의 정지와 예방을 청구|물어 달라 (제125조의2)^저작물마다 1천만원 이하, 영리 목적의 고의는 5천만원 이하의 법정손해배상|벌 (제136조)^저작재산권 침해는 7년 이하의 징역 또는 1억원 이하의 벌금|고소 (제140조)^원칙은 피해자가 고소해야 처벌. 영리 목적이나 상습이면 고소가 없어도 됨 -title=저작권을 침해하면 -kind=table -note=저작권위원회 = 등록과 분쟁 조정, 저작권보호원 = 침해 예방과 단속 지원;
+studyBoard:책임^내용|막아 달라 (제123조)^침해의 정지와 예방을 청구|물어 달라 (제125조의2)^저작물마다 1천만원 이하, 영리 목적의 고의는 5천만원 이하의 법정손해배상 (미리 등록해 둔 저작물)|벌 (제136조)^저작재산권 침해는 7년 이하의 징역 또는 1억원 이하의 벌금|고소 (제140조)^원칙은 피해자가 고소해야 처벌. 영리 목적이나 상습이면 고소가 없어도 됨 -title=저작권을 침해하면 -kind=table -note=저작권위원회 = 등록과 분쟁 조정, 저작권보호원 = 침해 예방과 단속 지원;
 changeFigure:c126/sd_explain.webp -left -next;
 에스코피에:숫자는 자주 바뀌니까 순서를 기억해. 멈추게 하고, 물어내게 하고, 심하면 벌을 받게 해.;
 changeFigure:c028/sd_explain.webp -right -next;

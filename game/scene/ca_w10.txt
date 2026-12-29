@@ -228,7 +228,7 @@ studyBoard:close;
 changeFigure:c073/explain.webp -left -next;
 changeFigure:c068/basic.webp -right -next;
 키라라:드디어 DMA야! 디스크처럼 빠른 손님은 CPU를 거치는 것도 느려. 그래서 메모리로 바로 배송하는 거야.;
-studyBoard:BR = 1 → BG = 1 → 전송 → BR = 0 → BG = 0|① DMA 제어기: 버스를 달라고 BR(버스 요구)을 켬|② CPU: 하던 명령어를 마치고 버스를 고임피던스로|③ CPU: 버스를 써도 된다고 BG(버스 승인)를 켬|④ DMA 제어기: 주소와 읽기 · 쓰기 신호를 직접 냄|⑤ 끝나면 BR을 끄고, CPU도 BG를 끔 -title=버스를 빌리고 돌려주는 순서 -kind=formula -note=고임피던스: 선에서 손을 떼어 연결이 끊긴 것과 같은 상태 -visual=ca_w10/dma;
+studyBoard:BR = 1 → BG = 1 → 전송 → BR = 0 → BG = 0|① DMA 제어기: 버스를 달라고 BR(버스 요구)을 켬|② CPU: 지금의 버스 사이클을 마치고 버스를 고임피던스로|③ CPU: 버스를 써도 된다고 BG(버스 승인)를 켬|④ DMA 제어기: 주소와 읽기 · 쓰기 신호를 직접 냄|⑤ 끝나면 BR을 끄고, CPU도 BG를 끔 -title=버스를 빌리고 돌려주는 순서 -kind=formula -note=고임피던스: 선에서 손을 떼어 연결이 끊긴 것과 같은 상태 -visual=ca_w10/dma;
 changeFigure:c073/sd_explain.webp -left -next;
 쿠죠 사라:버스를 두 곳에서 동시에 몰면 신호가 부딪친다. 그래서 CPU가 완전히 손을 뗀 다음에야 BG를 보낸다.;
 studyBoard:^버스트 전송^사이클 스틸링|한 번에^블록 전체^한 워드|그동안 CPU^버스를 못 써서 멈춤^한 메모리 사이클만 늦어짐|어울리는 장치^빠른 디스크^느린 장치 -title=한 번에 얼마나 빌리나 -kind=table -note=총 워드 수가 같으면 옮기는 양은 같음 · 버스를 이어서 쓰느냐, 나눠 쓰느냐의 차이;

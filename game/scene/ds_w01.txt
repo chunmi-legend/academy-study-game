@@ -84,22 +84,24 @@ changeFigure:c010/explain.webp -left -next;
 studyBoard:void sort(int list[], int n) {|  int i, j, min, temp\;|  for (i = 0\; i < n-1\; i++) {|    min = i\;|    for (j = i+1\; j < n\; j++)|      if (list[j] < list[min]) min = j\;|    SWAP(list[i], list[min], temp)\;|  }|} -title=선택 정렬 (프로그램 1.4) -kind=code -note=바깥 루프는 n − 1번: 마지막 하나는 저절로 제자리;
 changeFigure:c087/sd_explain.webp -right -next;
 엠버:i번째 자리에 들어갈 주인공을 뒤에서 찾아오는 거네. 30, 10, 50, 20이면 먼저 10과 30을 바꾸고!;
+엠버:참, SWAP(x, y, t)는 x와 y의 값을 맞바꾸라는 줄임말이야. t는 잠깐 담아 두는 빈 바구니!;
 changeFigure:c010/sd_explain.webp -left -next;
 진:그다음은 20과 30, 이어서 50과 30을 바꾸어 10, 20, 30, 50이 됩니다. 안쪽 비교는 3 + 2 + 1, 모두 6번이지요.;
 진:이렇게 정렬해 두면 찾기가 아주 빨라집니다. 가운데를 보고 절반을 버리는 이원 탐색, 흔히 이진 탐색이라고 부르는 방법입니다.;
 studyBoard:int binsearch(int list[], int searchnum, int left, int right) {|  int middle\;|  while (left <= right) {|    middle = (left + right) / 2\;|    switch (COMPARE(list[middle], searchnum)) {|      case −1: left = middle + 1\;  break\;|      case 0:  return middle\;|      case 1:  right = middle − 1\;|    }|  }|  return −1\;|} -title=이원 탐색 (프로그램 1.7) -kind=code -note=전제: 배열이 이미 정렬되어 있어야 함 -visual=ds_w01/bin -exam=middle을 옮기는 두 줄;
 changeFigure:c087/sd_happy.webp -right -next;
 엠버:여덟 칸인데 세 번 만에 찾았어! 하늘에서 절반씩 구역을 지워 나가는 정찰이랑 똑같아!;
+진:COMPARE는 앞의 값이 작으면 −1, 같으면 0, 크면 1을 돌려주는 줄임말입니다.;
 진:찾는 값이 없으면 left가 right보다 커져 엇갈립니다. 그때 루프를 빠져나와 음수 1을 돌려줍니다.;
 changeFigure:c087/sd_thinking.webp -right -next;
 엠버:middle을 그냥 left에 넣으면 안 돼? 꼭 하나를 더해야 해?;
 진:반드시 더해야 합니다. middle은 이미 확인한 칸이니까요. 빼먹으면 두 칸이 남았을 때 left가 제자리를 맴돌아 무한 루프에 빠질 수 있습니다.;
 엠버:직접 날아 볼게! 0번과 1번만 남고 답은 1번이야. 가운데는 0과 1을 더해 2로 나눈 몫, 0번.;
+엠버:left에 0을 그대로 넣으면 또 0번과 1번이 남네? 계속 0번만 보게 돼! 하나를 더해야 1번으로 넘어가는구나!;
+studyBoard:close;
 studyBoard:번째^left^right^middle^list[middle]과 비교^다음에 할 일|1^0^6^3^찾는 값이 더 큼^left = 4|2^4^6^5^찾는 값이 더 작음^right = 4|3^4^4^4^같음^찾았다! -title=이원 탐색은 이 표로 푼다 -kind=table -note=left, right, middle 세 칸을 한 줄씩 적기 (칸 7개, 4번에 있는 값을 찾을 때);
 진:시험에서는 비교 횟수를 자주 묻습니다. 표의 줄 수가 곧 비교한 횟수입니다.;
 엠버:사전에서 낱말 찾을 때랑 똑같아! 가운데를 펴 보고, 앞쪽 절반이나 뒤쪽 절반을 버리는 거야!;
-studyBoard:close;
-엠버:left에 0을 그대로 넣으면 또 0번과 1번이 남네? 계속 0번만 보게 돼! 하나를 더해야 1번으로 넘어가는구나!;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====

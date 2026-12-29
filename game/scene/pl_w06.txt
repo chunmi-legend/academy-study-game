@@ -29,11 +29,11 @@ changeFigure:c078/sd_explain.webp -left -next;
 studyBoard:void test(void) \{|  static int s = 0\;     /* 처음 한 번만 초기화 */|  int a = 0\;            /* 부를 때마다 새로 */|  s++\;  a++\;|  printf("%d%d ", s, a)\;|\}|int main(void) \{|  for (int i = 0\; i < 3\; i++) test()\;|  printf("\n")\;|  return 0\;|\} -title=static과 auto -kind=code -note=출력  11 21 31 -visual=pl_w06/life;
 changeFigure:c079/sd_happy.webp -right -next;
 올로룬:그래서 s는 1, 2, 3으로 자라고 a는 매번 1이네. 함수가 스스로 기억을 갖게 되는구나.;
-studyBoard:부른 횟수^s (static)^a (그냥)|1번째^0 → 1^새로 0 → 1|2번째^1 → 2^새로 0 → 1|3번째^2 → 3^새로 0 → 1 -title=칠판과 메모지 -kind=table -note=static은 지우지 않는 칠판, 보통 변수는 매번 새 메모지;
-시틀라리:static은 지우지 않는 칠판이야. 보통 변수는 부를 때마다 새로 뜯는 메모지고.;
-studyBoard:close;
 올로룬:할머니, 그래도 부를 때마다 = 0이라는 줄을 지나가지 않나요?;
 시틀라리:지나가도 다시 안 해. 일기장 첫 장에 이름을 쓰는 건 처음 한 번뿐이잖아? 다음부터는 쓰던 데를 이어서 펴는 거야.;
+studyBoard:close;
+studyBoard:부른 횟수^s (static)^a (그냥)|1번째^0 → 1^새로 0 → 1|2번째^1 → 2^새로 0 → 1|3번째^2 → 3^새로 0 → 1 -title=칠판과 메모지 -kind=table -note=static은 지우지 않는 칠판, 보통 변수는 매번 새 메모지;
+시틀라리:static은 지우지 않는 칠판이야. 보통 변수는 부를 때마다 새로 뜯는 메모지고.;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
@@ -72,7 +72,7 @@ changeFigure:c079/sd_surprised.webp -right -next;
 올로룬:어라, test가 불렀으니까 test의 x인 2가 나올 줄 알았어.;
 changeFigure:c078/sd_explain.webp -left -next;
 시틀라리:show가 적혀 있는 자리에서 바깥을 보면 뭐가 보여? 전역 x뿐이지. 그래서 1. 이걸 정적 영역 규칙이라고 해.;
-시틀라리:부른 순서를 거슬러 찾는 언어라면 2가 나와. 그쪽은 동적 영역 규칙. 둘을 비교하는 문제가 꼭 나오니까 새겨 둬!;
+시틀라리:부른 순서를 거슬러 찾는 언어라면 2가 나와. 그쪽은 동적 영역 규칙. 둘을 비교하는 문제가 나온 적이 있으니까 새겨 둬!;
 올로룬:그러니까 정적은 show가 사는 집에서 이웃을 찾고, 동적은 show를 부른 사람에게 먼저 물어보는 거네.;
 시틀라리:그래. 정적이면 show 다음 바로 전역이라 1. 동적이면 show를 부른 test에게 먼저 들르니까 2.;
 studyBoard:close;

@@ -15,7 +15,7 @@ changeFigure:c082/explain.webp -left -next;
 studyBoard:코드^우리말로|if 조건:^만약 그렇다면|elif 조건:^아니고, 만약 이렇다면|for x in a:^a에서 하나씩 꺼내 x라고 부르며|range(5)^0, 1, 2, 3, 4 (다섯 개, 5는 없음)|range(2, 6)^2, 3, 4, 5 (6은 없음)|들여쓴 줄^윗줄에 딸린 일 -title=파이썬 문장을 우리말로 읽기 -kind=table -note=콜론이 나오면 다음 줄부터 들여쓴다;
 얀사:읽을 수 있으면 풀 수 있다! 「a에서 하나씩 꺼내 x라고 부르며」! 소리 내어 따라 해!;
 바레사:range의 끝 번호는 안 들어가요. 문자열을 자를 때랑 같은 약속이에요.;
-studyBoard:pocket = ["paper", "phone"]|n = 75|if "money" in pocket:|    print("taxi")|elif n >= 70 and not n % 5:|    print("bus")|else:|    pass                       # 아무 일도 안 함|print("A" if n > 80 else "B")  # 조건부 표현식|print(1 < n < 100)             # 수학처럼 이어 쓰기 -title=if, elif, else -kind=code -note=콜론을 찍고 들여쓴다. 빈 블록은 pass. switch 대신 elif를 쓴다;
+studyBoard:pocket = ["paper", "phone"]|n = 75|if "money" in pocket:|    print("taxi")|elif n >= 70 and not n % 5:|    print("bus")               # 여기가 실행된다|else:|    pass                       # 아무 일도 안 함|print("A" if n > 80 else "B")  # B (조건부 표현식)|print(1 < n < 100)             # True (수학처럼 이어 쓰기) -title=if, elif, else -kind=code -note=콜론을 찍고 들여쓴다. 빈 블록은 pass. switch 대신 elif를 쓴다;
 changeFigure:c082/sd_explain.webp -left -next;
 얀사:괄호 대신 콜론! 중괄호 대신 들여쓰기! 논리 연산자는 영어 단어 and, or, not이야!;
 changeFigure:c083/sd_explain.webp -right -next;

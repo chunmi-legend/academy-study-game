@@ -63,9 +63,9 @@ changeFigure:c079/sd_explain.webp -right -next;
 studyBoard:close;
 
 ; ===== 딕셔너리 =====
-studyBoard:d = \{"name": "varesa", "n": 12\}|d["n"] += 8                 # 고치기|d["fruit"] = "mango"        # 넣기|print(d["n"], len(d), "n" in d, 20 in d)|print(d.get("size"), d.get("size", 0))|print(list(d.keys()), list(d.values()))|del d["name"]|for k, v in d.items():|    print(k, v, end=" ") -title=열쇠로 찾는 딕셔너리 -kind=code -note=key는 바꿀 수 없는 값만 된다. 같은 key를 다시 쓰면 앞의 값은 사라짐;
+studyBoard:d = \{"name": "varesa", "n": 12\}|d["n"] += 8                 # 고치기|d["fruit"] = "mango"        # 넣기|print(d["n"], len(d), "n" in d, 20 in d)   # 20 3 True False|print(d.get("size"), d.get("size", 0))   # None 0|print(list(d.keys()), list(d.values()))|del d["name"]|for k, v in d.items():|    print(k, v, end=" ")     # n 20 fruit mango -title=열쇠로 찾는 딕셔너리 -kind=code -note=key는 바꿀 수 없는 값만 된다. 같은 key를 다시 쓰면 앞의 값은 사라짐;
 바레사:번호 대신 열쇠로 찾아요. in으로 물으면 값이 아니라 열쇠가 있는지를 봐요.;
-studyBoard:d = \{"name": "varesa", "n": 12\}|d["n"] += 8                 # 고치기|d["fruit"] = "mango"        # 넣기|print(d["n"], len(d), "n" in d, 20 in d)|print(d.get("size"), d.get("size", 0))|print(list(d.keys()), list(d.values()))|del d["name"]|for k, v in d.items():|    print(k, v, end=" ") -title=열쇠로 찾는 딕셔너리 -kind=code -note=key는 바꿀 수 없는 값만 된다. 같은 key를 다시 쓰면 앞의 값은 사라짐 -visual=pl_w13/dict;
+studyBoard:d = \{"name": "varesa", "n": 12\}|d["n"] += 8                 # 고치기|d["fruit"] = "mango"        # 넣기|print(d["n"], len(d), "n" in d, 20 in d)   # 20 3 True False|print(d.get("size"), d.get("size", 0))   # None 0|print(list(d.keys()), list(d.values()))|del d["name"]|for k, v in d.items():|    print(k, v, end=" ")     # n 20 fruit mango -title=열쇠로 찾는 딕셔너리 -kind=code -note=key는 바꿀 수 없는 값만 된다. 같은 key를 다시 쓰면 앞의 값은 사라짐 -visual=pl_w13/dict;
 올로룬:없는 열쇠를 대괄호로 찾으면 오류지만, get은 None이나 미리 정한 값을 줘. 안전하지.;
 changeFigure:c083/sd_basic.webp -left -next;
 바레사:리스트는 열쇠가 될 수 없어요. 바뀔 수 있으니까요. 튜플은 돼요. 교재의 has_key는 파이썬 3에서 없어져서 in을 써요.;
@@ -116,11 +116,11 @@ studyBoard:a = [1, 2, 3]|b = a                 # 이름표를 하나 더|c = a[:
 올로룬:그리고 a = a + [4]는 새 바구니를 만들어. 그래서 b는 그대로지. a.append(4)였다면 b도 같이 늘었을 거야.;
 changeFigure:c083/sd_basic.webp -left -next;
 바레사:바구니 속의 바구니는 이렇게 해도 복사가 안 돼요. 겉만 새것이라 얕은 복사라고 불러요.;
-studyBoard:한 일^일어난 일^바구니의 수|b = a^바구니 하나에 이름표 두 개^1개|c = a[:]^바구니를 새로 만들어 옮겨 담음^2개|a = [4]^a라는 이름표를 떼어 새 바구니에 붙임^새로 1개 -title=변수는 상자가 아니라 이름표 -kind=table -note=파이썬에서는 이름표가 어디 붙었는지를 그림으로 그린다;
-올로룬:C의 변수는 상자였지만, 파이썬의 변수는 이름표야. 이 차이가 오늘의 열쇠야.;
-studyBoard:close;
 올로룬:큰 바구니 속에 작은 무 바구니가 있다고 해 봐. 얕은 복사는 큰 바구니만 하나 더 사 오는 거야.;
 올로룬:작은 바구니는 여전히 하나뿐이라, 거기서 무를 빼면 양쪽에서 다 사라져 보이지.;
+studyBoard:close;
+studyBoard:한 일^일어난 일^바구니의 수|b = a^바구니 하나에 이름표 두 개^1개|c = a[:]^바구니를 새로 만들어 옮겨 담음^2개|a = [4]^a라는 이름표를 떼어 새 바구니에 붙임^새로 1개 -title=변수는 상자가 아니라 이름표 -kind=table -note=파이썬에서는 이름표가 어디 붙었는지를 그림으로 그린다;
+올로룬:C의 변수는 상자였지만, 파이썬의 변수는 이름표야. 이 차이가 오늘의 열쇠야.;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====

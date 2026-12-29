@@ -16,6 +16,9 @@ studyBoard:이름^카드 정리로 치면|선택^가장 작은 카드를 찾아 
 노엘:이름은 달라도 하는 일은 카드 정리입니다! 손에 카드를 다섯 장 쥐었다고 생각해 주세요.;
 베넷:버블은 옆 사람이랑만 바꾸는 거! 거품이 위로 올라오듯이 제일 큰 게 끝으로 가!;
 노엘:교육과정의 정렬 수업에서는 선택과 버블을 자주 견줍니다. 찾아서 한 번 바꾸기, 옆끼리 여러 번 바꾸기입니다.;
+studyBoard:for (i = n-1\; i > 0\; i--)|    for (j = 0\; j < i\; j++)|        if (a[j] > a[j+1])|            SWAP(a[j], a[j+1], temp)\; -title=버블 정렬: 옆끼리 견주기 -kind=code -note=바깥 한 바퀴마다 가장 큰 값 하나가 뒤에서 자리를 잡는다 -visual=ds_w15/bubble;
+베넷:5, 3, 8, 1이면 5와 3은 바꾸고, 5와 8은 그대로, 8과 1은 바꿔. 한 바퀴에 3, 5, 1, 8!;
+노엘:8은 자리가 정해졌으니 다음 바퀴는 한 칸 덜 갑니다. 그래서 안쪽 반복의 끝이 i입니다.;
 studyBoard:정렬: 레코드들을 키의 순서대로 늘어놓는 것|안정적(stable): 키가 같은 레코드들의 처음 순서가 정렬 뒤에도 그대로 유지됨|내부 정렬: 전부 메인 메모리에 두고 정렬|외부 정렬: 너무 커서 디스크를 오가며 정렬|정렬해 두면 이원 탐색 O(log n), 두 목록의 비교 O(n + m)이 가능 -title=정렬의 용어 (7.1) -kind=note -note=키 = 순서를 정하는 데 쓰는 필드;
 changeFigure:c091/sd_explain.webp -left -next;
 노엘:번호가 같은 책이 두 권 있을 때, 원래 앞에 있던 책이 정리한 뒤에도 앞에 있으면 안정적인 정렬입니다.;
@@ -72,7 +75,7 @@ changeFigure:c089/sd_explain.webp -right -next;
 studyBoard:close;
 
 ; ===== 7.3 퀵 정렬 =====
-studyBoard:i = left\; j = right + 1\; pivot = a[left].key\;|do {|    do i++\; while (a[i].key < pivot)\;     /* 왼쪽에서 큰 것을 찾음 */|    do j--\; while (a[j].key > pivot)\;     /* 오른쪽에서 작은 것을 찾음 */|    if (i < j) SWAP(a[i], a[j], temp)\;|} while (i < j)\;|SWAP(a[left], a[j], temp)\;                /* 피벗을 제자리로 */|quickSort(a, left, j-1)\;  quickSort(a, j+1, right)\; -title=퀵 정렬 (프로그램 7.6) -kind=code -note=평균 O(n log n), 최악 O(n²). 안정적이지 않음 -visual=ds_w15/quick -exam=빈칸으로 나온 분할 코드;
+studyBoard:i = left\; j = right + 1\; pivot = a[left].key\;|do {|    do i++\; while (a[i].key < pivot)\;     /* 왼쪽에서 큰 것을 찾음 */|    do j--\; while (a[j].key > pivot)\;     /* 오른쪽에서 작은 것을 찾음 */|    if (i < j) SWAP(a[i], a[j], temp)\;|} while (i < j)\;|SWAP(a[left], a[j], temp)\;                /* 피벗을 제자리로 */|quickSort(a, left, j-1)\;  quickSort(a, j+1, right)\; -title=퀵 정렬 (프로그램 7.6) -kind=code -note=평균 O(n log n), 최악 O(n²). 안정적이지 않음. a[right+1]에는 피벗보다 작지 않은 값이 있다고 본다 -visual=ds_w15/quick -exam=빈칸으로 나온 분할 코드;
 changeFigure:c089/sd_explain.webp -right -next;
 베넷:책 한 권을 기준, 그러니까 피벗으로 골라. 그보다 작은 건 왼쪽, 큰 건 오른쪽으로 보내는 거야. 그러면 기준 책은 자리가 확정!;
 노엘:양쪽에서 잘못 놓인 책을 한 권씩 찾아 맞바꿉니다. 두 손이 엇갈리면 피벗을 j 자리로 옮기고, 양쪽을 따로 정리해요.;

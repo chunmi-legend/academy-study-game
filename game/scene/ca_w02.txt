@@ -248,7 +248,7 @@ changeFigure:c063/explain.webp -right -next;
 studyBoard:주소 (x)^저장된 값 (x의 제곱)^십진수|00^0000^0|01^0001^1|10^0100^4|11^1001^9 -title=ROM은 진리표를 담은 조합 회로 -kind=table -note=4 × 4 ROM = 2×4 디코더 + OR 게이트 4개 · 읽기 신호가 없어도 됨;
 changeFigure:c014/sd_explain.webp -left -next;
 토마:계산하지 않고 답을 미리 적어 둔 메모장이구나! 주소를 넣으면 답이 바로 나오니, 살림 요령 노트랑 똑같네!;
-카미사토 아야카:입력 k개, 출력 n개인 조합 회로라면 무엇이든 2^k × n ROM으로 만들 수 있어요. 7주차의 제어 메모리도 ROM이랍니다.;
+카미사토 아야카:입력 k개, 출력 n개인 조합 회로라면 무엇이든 2^k × n ROM으로 만들 수 있어요. 6주차의 제어 메모리도 ROM이랍니다.;
 studyBoard:종류^내용을 넣는 때^지우기|마스크 ROM^공장에서 만들 때^안 됨|PROM^사용자가 퓨즈를 끊어 한 번^안 됨|EPROM^사용자가 여러 번^자외선으로|EEPROM^사용자가 여러 번^전기 신호로 -title=ROM의 네 종류 -kind=table -note=많이 만들면 마스크 ROM, 조금만 만들면 PROM이 경제적;
 changeFigure:c014/sd_explain.webp -left -next;
 토마:E가 하나면 자외선으로 지우고, 하나 더 붙으면 전기로 지워! 이름표만 잘 읽어도 정리 끝이지!;
