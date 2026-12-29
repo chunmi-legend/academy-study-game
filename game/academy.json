@@ -1340,6 +1340,70 @@
             "c005"
           ],
           "exam": 3
+        },
+        {
+          "id": "ie_w14",
+          "title": "14주차 2022 원문 읽기 1 중학교 정보",
+          "scene": "ie_w14.txt",
+          "study": "ie_w14.json",
+          "quizzes": 5,
+          "characters": [
+            "c129",
+            "c130",
+            "c132"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "ie_w15",
+          "title": "15주차 2022 원문 읽기 2 고등학교 정보",
+          "scene": "ie_w15.txt",
+          "study": "ie_w15.json",
+          "quizzes": 5,
+          "characters": [
+            "c004",
+            "c131",
+            "c132"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "ie_w16",
+          "title": "16주차 2022 원문 읽기 3 인공지능 기초",
+          "scene": "ie_w16.txt",
+          "study": "ie_w16.json",
+          "quizzes": 5,
+          "characters": [
+            "c128",
+            "c134"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "ie_w17",
+          "title": "17주차 2022 원문 읽기 4 선택 과목과 초등 실과",
+          "scene": "ie_w17.txt",
+          "study": "ie_w17.json",
+          "quizzes": 5,
+          "characters": [
+            "c133",
+            "c131"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "ie_w18",
+          "title": "18주차 2022 원문으로 수업과 평가 짜기",
+          "scene": "ie_w18.txt",
+          "study": "ie_w18.json",
+          "quizzes": 5,
+          "characters": [
+            "c003",
+            "c004",
+            "c127",
+            "c005"
+          ],
+          "exam": 3
         }
       ],
       "chapter": 7,

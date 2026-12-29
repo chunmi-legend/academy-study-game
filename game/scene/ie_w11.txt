@@ -143,7 +143,7 @@ studyBoard:목표^어울리는 방법|개념을 빠르게 전달^강의법|조�
 changeFigure:c127/sd_explain.webp -left -next;
 아를레키노:5문제 중 {score}문제군. 방법의 이름이 아니라, 그 방법을 고른 이유를 말할 수 있어야 해.;
 changeFigure:c005/sd_happy.webp -right -next;
-타르탈리아:다음 판은 더 재밌는 무기들이래! 난 마지막 시험장에서 기다리고 있을게, 친구!;
+타르탈리아:다음 판은 더 재밌는 무기들이래! 난 시험장에서 기다리고 있을게, 친구!;
 studyBoard:close;
 setVar:lesson_ie_w11=score -global;
 end;

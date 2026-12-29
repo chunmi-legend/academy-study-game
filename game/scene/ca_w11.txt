@@ -66,6 +66,7 @@ changeFigure:c013/basic.webp -right -next;
 ; ===== 12.4 연관 메모리 (어소시어티브 메모리) =====
 changeFigure:c013/explain.webp -right -next;
 야에 미코:그리고 12.4절 연관 메모리, CAM은 주소를 넣는 대신 찾고 싶은 내용(키)을 넣으면 모든 워드를 동시에 병렬 비교해서 찾아 주는 고속 메모리야. 캐시 태그 비교랑 TLB에 쓰이지.;
+야에 미코:TLB는 가상 메모리에서 다시 만날 거란다. 지금은 방금 찾은 주소를 적어 두는 작은 쪽지라고만 알아 두렴.;
 studyBoard:^내용^의미|인자 레지스터 A^110 010101^찾고 싶은 내용|키 레지스터 K^111 000000^1인 자리만 비교 (마스크)|워드 1^110 100011^M = 1 (매치)|워드 2^011 010101^M = 0 (불일치)|워드 3^110 000000^M = 1 (매치) -title=연관 메모리 비교 예 (Mano 12.4) -kind=table -note=매치 레지스터 M은 워드마다 1비트 · 내용으로 찾으므로 내용 지정 메모리(CAM)라고도 함;
 changeFigure:c063/sd_thinking.webp -left -next;
 changeFigure:c013/sd_explain.webp -right -next;
@@ -170,6 +171,7 @@ studyBoard:close;
 changeFigure:c063/explain.webp -left -next;
 changeFigure:c012/basic.webp -right -next;
 라이덴 쇼군:12.6절 가상 메모리와 13장 멀티프로세서 요약은 내가 마무리하겠다. 가상 메모리는 실제 주기억장치보다 훨씬 큰 프로그램도 실행할 수 있게 가상(논리) 주소 공간을 제공하는 기법이다.;
+라이덴 쇼군:페이지는 프로그램을 같은 크기로 자른 조각, 프레임은 그 조각이 들어갈 메모리의 칸이다. 이 둘부터 새겨라.;
 studyBoard:가상 메모리(Virtual Memory): 가상(논리) 주소 → 페이지 테이블을 통해 물리 주소로 변환|  페이징(Paging): 고정 크기 페이지·프레임 분할 · 부재 시 페이지 폴트(Page Fault) 발생|  교체 정책: FIFO(먼저 들어온 페이지 교체) vs LRU(가장 오래 미사용 페이지 교체, 지역성 반영)|  TLB(변환 색인 버퍼): 자주 쓰는 페이지 테이블 항목을 연관 메모리에 캐싱해 주소 변환 고속화!|세그멘테이션(Segmentation): 코드·데이터·스택처럼 논리적 의미 단위의 가변 크기 분할 -title=가상 메모리·페이징·TLB 핵심 정리 (Mano 12.6~12.7) -kind=note -note=캐시(CPU↔주기억장치, 속도 향상 목적) vs 가상 메모리(주기억장치↔보조기억장치, 대용량 지원 목적);
 changeFigure:c063/sd_explain.webp -left -next;
 changeFigure:c012/sd_explain.webp -right -next;

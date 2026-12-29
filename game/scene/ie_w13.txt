@@ -6,14 +6,14 @@ changeBg:r01.webp -next;
 
 ; ===== 도입 =====
 changeFigure:c003/basic.webp -left -next;
-아나스타샤:마침내 마지막 관문에 이르렀네, 그대. 나는 아나스타샤야. 가르침은 평가로 비로소 완성되는 법이지.;
+아나스타샤:평가의 관문에 이르렀네, 그대. 나는 아나스타샤야. 가르침은 평가로 비로소 완성되는 법이지.;
 changeFigure:c004/basic.webp -right -next;
 다니카:저는 다니카입니다. 평가란 먼지를 찾아 벌하는 일이 아니라, 어디를 닦아야 할지 알려 주는 일입니다.;
 changeFigure:c005/happy.webp -right -next;
-타르탈리아:하하! 마지막 시험장에서 기다린다고 했지, 친구? 평가라… 승부의 냄새가 나는데!;
+타르탈리아:하하! 시험장에서 기다린다고 했지, 친구? 평가라… 승부의 냄새가 나는데!;
 
 ; ===== 평가의 이해 =====
-studyBoard:말^쉬운 뜻|규준 / 준거^다른 학생과 견주기 / 정해 둔 목표와 견주기|진단, 형성, 총괄^수업 전, 수업 중, 수업 뒤|타당도^재려던 것을 쟀나|신뢰도^다시 재도 같은 값이 나오나|객관도^누가 채점해도 같은 점수인가|수행평가^직접 해 보게 하고 그 과정과 결과를 보기 -title=마지막 시험장의 말 -kind=table -note=몸무게를 재는데 자를 쓰면 타당도, 저울 눈금이 흔들리면 신뢰도 문제;
+studyBoard:말^쉬운 뜻|규준 / 준거^다른 학생과 견주기 / 정해 둔 목표와 견주기|진단, 형성, 총괄^수업 전, 수업 중, 수업 뒤|타당도^재려던 것을 쟀나|신뢰도^다시 재도 같은 값이 나오나|객관도^누가 채점해도 같은 점수인가|수행평가^직접 해 보게 하고 그 과정과 결과를 보기 -title=시험장의 말 -kind=table -note=몸무게를 재는데 자를 쓰면 타당도, 저울 눈금이 흔들리면 신뢰도 문제;
 타르탈리아:과녁으로 치면 가운데를 맞히는 게 타당도, 늘 같은 자리에 꽂히는 게 신뢰도!;
 studyBoard:① 학생의 학업 성취도를 평가한다|② 개인과 학급이 어려움을 겪는 곳을 진단한다|③ 교육과정, 수업 자료, 수업 방법의 효과를 평가한다|④ 교육 문제를 이해하고 정책을 세우는 데 도움을 준다 -title=교육 평가의 기능 -kind=note -note=교육 평가 = 목표에 비추어 측정하고 가치를 판단하는 일;
 changeFigure:c004/sd_explain.webp -right -next;
@@ -138,38 +138,12 @@ changeFigure:c005/sd_flustered.webp -right -next;
 타르탈리아:타당도야! 일관되면 신뢰도, 채점자가 바뀌어도 같으면 객관도. 셋을 한 묶음으로 외워 둬!;
 label:q5_end;
 
-; ===== 마무리 & 스네즈나야 인장 수여 (마지막 수업) =====
+; ===== 마무리 =====
 studyBoard:주제^열쇠말|기준^상대(규준)와 절대(준거)|시기^진단, 형성, 총괄|도구^타당도, 신뢰도, 객관도|방법^지필평가와 수행평가, 과정 중심 평가|2022 개정^성취기준, 성취수준, 평가기준 -title=오늘의 정리 -kind=table -note=목표, 수업, 평가는 하나로 이어진다;
-changeFigure:c004/sd_explain.webp -right -next;
-다니카:5문제 중 {score}문제입니다. 이제 스네즈나야 인장의 기준과 대조하겠습니다. 이것은 절대평가입니다.;
+changeFigure:c004/sd_happy.webp -right -next;
+다니카:5문제 중 {score}문제입니다. 목표에서 평가까지, 교과교육론의 뼈대는 모두 닦았습니다.;
+changeFigure:c003/sd_basic.webp -left -next;
+아나스타샤:이제 뼈대에 살을 입힐 차례야. 내일부터는 극장에서 교육과정의 원문을 한 줄씩 소리 내어 읽게 될 거야.;
 studyBoard:close;
-jumpLabel:seal_ok -when=score>=3;
-changeFigure:c003/thinking.webp -left -next;
-아나스타샤:이번에는 {score}문제네. 인장을 받으려면 다섯 문제 중 셋 이상을 맞혀야 해.;
-changeFigure:c003/basic.webp -left -next;
-아나스타샤:한 번 찍힌 인장은 사라지지 않아. 두려워하지 말고 다시 와. 이 결과는 그대를 위한 형성평가니까.;
-changeFigure:c005/happy.webp -right -next;
-타르탈리아:재시합은 언제든 환영이야! 복습 카드로 몸 풀고 와, 친구!;
-jumpLabel:lesson_end;
-label:seal_ok;
-jumpLabel:seal_all -when=best_ie_w01>=3&&best_ie_w02>=3&&best_ie_w03>=3&&best_ie_w04>=3&&best_ie_w05>=3&&best_ie_w06>=3&&best_ie_w07>=3&&best_ie_w08>=3&&best_ie_w09>=3&&best_ie_w10>=3&&best_ie_w11>=3&&best_ie_w12>=3;
-changeFigure:c003/basic.webp -left -next;
-아나스타샤:이 수업은 통과야. 하지만 앞선 수업 중에 아직 통과하지 못한 게 남아 있네.;
-changeFigure:c004/explain.webp -right -next;
-다니카:지도에서 「통과」 표시가 없는 수업을 골라 다시 들으십시오. 모든 수업을 통과하면 인장이 찍힙니다.;
-jumpLabel:lesson_end;
-label:seal_all;
-changeFigure:c003/basic.webp -left -next;
-아나스타샤:잘 해냈어, 그대. 교육과정에서 목표와 내용, 방법과 평가까지, 얼음의 나라를 끝까지 걸어왔네.;
-changeFigure:c004/happy.webp -right -next;
-다니카:13주의 기록에 먼지 한 톨 없습니다. …이건 농담이 아니라 진심입니다.;
-changeFigure:c003/happy.webp -left -next;
-아나스타샤:인장첩을 펼쳐 보도록 해. 내 이름으로 스네즈나야의 인장을 내려 줄게.;
-:인장첩의 일곱 번째 칸에 스네즈나야 인장이 찍혔다.;
-changeFigure:c005/happy.webp -right -next;
-타르탈리아:티바트 한 바퀴를 다 돌았구나, 친구! 다음은 달빛 관문 노드크라이. 교육평가를 더 깊이 파고드는 곳이래!;
-changeFigure:c003/basic.webp -left -next;
-아나스타샤:가르침은 식지 않는 온기야. 그대가 만날 아이들에게 그 온기를 전해 주도록 해.;
-label:lesson_end;
 setVar:lesson_ie_w13=score -global;
 end;
