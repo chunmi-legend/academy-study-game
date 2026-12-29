@@ -6,7 +6,7 @@ changeBg:r01.webp -next;
 
 ; ===== 도입 =====
 changeFigure:c129/basic.webp -left -next;
-오데트:어서 와. 난 오데트. 오늘부터 다섯 주는 교육과정 문서를 직접 읽을 거야. 대본 연습이라고 생각해.;
+오데트:어서 와. 난 오데트. 오늘부터 일곱 주는 교육과정 문서를 직접 읽을 거야. 대본 연습이라고 생각해.;
 changeFigure:c130/happy.webp -right -next;
 보댜니차:난 보댜니차야! 대본은 뜻만 통하면 되는 거 아니야? 조금 바꿔 불러도 관객은 박수를 치던데, 후후.;
 changeFigure:c129/explain.webp -left -next;
