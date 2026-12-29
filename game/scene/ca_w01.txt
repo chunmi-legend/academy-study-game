@@ -108,7 +108,7 @@ changeFigure:c014/sd_explain.webp -left -next;
 studyBoard:묶는 칸^사라지는 변수^남는 문자|1^0개^4개|2^1개^3개|4^2개^2개|8^3개^1개|16^4개^없음 (F = 1) -title=묶는 크기와 남는 문자 (4변수) -kind=table -note=1만, 직사각형으로, 되도록 크게 · 같은 칸을 여러 번 써도 됨;
 changeFigure:c014/sd_explain.webp -left -next;
 카미사토 아야카:두 칸을 묶으면 서로 다른 변수 하나가 사라져요. x + x' = 1이라는 법칙을 그림으로 하는 셈이지요.;
-studyBoard:AB / CD^00^01^11^10|00^1^0^0^1|01^1^1^1^1|11^0^0^0^0|10^1^0^0^1 -title=예: F = Σ(0, 2, 4, 5, 6, 7, 8, 10) -kind=table -note=네 귀퉁이 0, 2, 8, 10이 한 묶음 · 둘째 줄 4, 5, 7, 6이 한 묶음 -visual=ca_w01/kmap;
+studyBoard:AB / CD^00^01^11^10|00^1^0^0^1|01^1^1^1^1|11^0^0^0^0|10^1^0^0^1 -title=예: F = Σ(0, 2, 4, 5, 6, 7, 8, 10) -kind=table -note=네 귀퉁이 0, 2, 8, 10이 한 묶음 · 둘째 줄 4, 5, 7, 6이 한 묶음 -visual=ca_w01/kmap -film=ca_w01/kmap3d;
 changeFigure:c014/sd_explain.webp -left -next;
 치오리:네 귀퉁이가 한 묶음이라는 걸 알아봤어? 여기서 두 칸씩 따로 묶으면 솔기가 남아. 어설픈 마감이지.;
 studyBoard:묶음^변하지 않는 것^항|0, 2, 8, 10^B = 0, D = 0^B'D'|4, 5, 6, 7^A = 0, B = 1^A'B|0, 2, 4, 6^A = 0, D = 0^A'D' (필요 없음) -title=묶음을 문자로 읽기 -kind=table -note=F = B'D' + A'B · 셋째 묶음의 1은 이미 다 덮였으므로 버림 -visual=ca_w01/kmap_read;

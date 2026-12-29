@@ -133,7 +133,7 @@ studyBoard:close;
 changeFigure:c072/explain.webp -left -next;
 changeFigure:c071/basic.webp -right -next;
 사유:자주 쓰는 명령 묶음은 서브루틴으로 따로 빼 둬. 한 번 써 두고 계속 부르는 거야. 게으른 사람한테 딱이지?;
-studyBoard:번지^기계어^명령^실행한 뒤|100^2104^LDA X^AC = 21|101^5140^BSA DBL^M[140] = 102, PC = 141|102^3104^STA X^돌아와서 42를 저장|140^0102^DBL, HEX 0^첫 칸에 복귀 주소 102|141^7400^CLE^E = 0|142^7040^CIL^두 배: AC = 42|143^C140^BUN DBL I^PC ← M[140] = 102 -title=BSA로 부르고 BUN I로 돌아오기 -kind=table -note=첫 칸은 명령이 아니라 복귀 주소를 적는 자리 · 103번지는 HLT, 104번지는 X = 21 -visual=ca_w06/call;
+studyBoard:번지^기계어^명령^실행한 뒤|100^2104^LDA X^AC = 21|101^5140^BSA DBL^M[140] = 102, PC = 141|102^3104^STA X^돌아와서 42를 저장|140^0102^DBL, HEX 0^첫 칸에 복귀 주소 102|141^7400^CLE^E = 0|142^7040^CIL^두 배: AC = 42|143^C140^BUN DBL I^PC ← M[140] = 102 -title=BSA로 부르고 BUN I로 돌아오기 -kind=table -note=첫 칸은 명령이 아니라 복귀 주소를 적는 자리 · 103번지는 HLT, 104번지는 X = 21 -visual=ca_w06/call -film=ca_w06/call3d;
 changeFigure:c072/sd_explain.webp -left -next;
 쿠키 시노부:마지막 BUN에 I가 붙은 걸 꼭 봐. DBL로 가는 게 아니라, DBL 칸에 적힌 주소로 가는 거야. I를 빼먹으면 영영 못 돌아와.;
 studyBoard:번지^내용^설명|250^LDA X^첫째 값은 AC로 넘김|251^BSA MSK^M[280] = 252, PC = 281|252^HEX 0F0F^둘째 값 (명령이 아님)|253^STA Y^여기로 돌아와야 함|281^AND MSK I^M[252]를 읽어 AND|282^ISZ MSK^M[280] = 253|283^BUN MSK I^253번지로 복귀 -title=데이터 넘기기: BSA 바로 뒤 칸 -kind=table -note=280번지의 라벨이 MSK · 저장된 주소는 처음엔 데이터의 주소, ISZ 뒤에는 복귀 주소 -visual=ca_w06/call_data;

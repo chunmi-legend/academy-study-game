@@ -45,7 +45,7 @@ studyBoard:n비트 레지스터 k개 → k×1 MUX가 n개|선택선은 log₂k�
 changeFigure:c064/sd_explain.webp -left -next;
 카에데하라 카즈하:같은 자리의 비트끼리 한 멀티플렉서에 들어가. 버스가 여덟 가닥이면 멀티플렉서도 여덟 개가 필요하겠지.;
 쿠죠 사라:선택선은 모든 멀티플렉서가 함께 쓴다. 그래서 MUX가 여덟 개여도 선택선은 두 개로 끝난다. 여기서 실수하지 마.;
-studyBoard:^MUX 방식^3상태 버퍼 방식|8비트 레지스터 4개^4×1 MUX 8개^버퍼 32개 (한 가닥에 4개)|고르는 장치^선택선 2개^2×4 디코더 1개|고르지 않은 레지스터^MUX가 막음^고임피던스로 끊어짐|아무도 안 고르면^한 레지스터가 늘 나감^디코더 Enable = 0 → 버스 전체가 고임피던스 -title=3상태 버퍼로 만드는 공통 버스 -kind=table -note=3상태 = 0, 1, 고임피던스(High-Impedance, 끊어진 회로와 같은 상태) -visual=ca_w04/tristate;
+studyBoard:^MUX 방식^3상태 버퍼 방식|8비트 레지스터 4개^4×1 MUX 8개^버퍼 32개 (한 가닥에 4개)|고르는 장치^선택선 2개^2×4 디코더 1개|고르지 않은 레지스터^MUX가 막음^고임피던스로 끊어짐|아무도 안 고르면^한 레지스터가 늘 나감^디코더 Enable = 0 → 버스 전체가 고임피던스 -title=3상태 버퍼로 만드는 공통 버스 -kind=table -note=3상태 = 0, 1, 고임피던스(High-Impedance, 끊어진 회로와 같은 상태) -visual=ca_w04/tristate -film=ca_w04/tristate3d;
 changeFigure:c064/sd_explain.webp -left -next;
 changeFigure:c073/sd_happy.webp -right -next;
 키라라:아! 코마니야 특급 화물을 싣고 좁은 이나즈마 다리를 건널 때랑 똑같네! 3상태 버퍼는 제어 입력이 0이면 아예 전선을 떼어 놓은 것처럼 고임피던스 상태가 돼서, 다른 택배 차량이 도로를 쓸 때 부딪히지 않게 비켜 주는 거구나!;
