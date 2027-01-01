@@ -5,22 +5,22 @@ setVar:score=0;
 changeBg:r05.webp -next;
 :은랑의 비밀 기지. 벽 한쪽의 화면에는 끝없는 도시가 펼쳐져 있지만, 가까이 가자 눈앞의 거리만 또렷하게 그려진다.;
 changeFigure:c145/surprised.webp -right -next;
-Mar. 7th:우와, 엄청 큰 게임이다! 이 작은 게임기에 이게 다 들어가?;
+Mar. 7th:우와, 맵이 끝도 없이 넓잖아! 이 조그만 게임기에 그게 다 들어간다고?!;
 changeFigure:c147/happy.webp -left -next;
 은랑:안 들어가. 눈에 보이는 곳만 불러와. 나머지는 있는 척하는 거지. 그게 「가상 메모리」야.;
 changeFigure:c145/thinking.webp -right -next;
-Mar. 7th:있는 척?! 그럼 내가 저 골목으로 확 달려가면?;
+Mar. 7th:있는 척이라니?! 그럼 이 몸이 저 골목으로 냅다 달려가면 어떻게 돼?;
 changeFigure:c147/explain.webp -left -next;
 은랑:그때 잠깐 멈추고 불러와. 게임에서 로딩이라고 부르는 그거, 운영체제에서는 「페이지 폴트」라고 해.;
 
 ; ===== 10.2 요구 페이징 =====
 studyBoard:항목^내용|생각^페이지를 미리 다 올리지 않고, 쓰려고 할 때 올림|유효 비트 v^이 페이지는 지금 메모리에 있음|무효 비트 i^메모리에 없음 (디스크에 있음), 또는 쓸 수 없는 주소|페이지 폴트^무효인 페이지를 쓰려고 할 때 걸리는 트랩. 기출에서는 페이지 부재 -title=요구 페이징 (demand paging) -kind=table -note=처음에 하나도 올리지 않고 시작하면 순수 요구 페이징이라고 한다;
 changeFigure:c142/sd_basic.webp -left -next;
-완•매:생명도 그래. 필요한 것만 그때그때 피워 내지. 전부 미리 준비하는 건 우아하지 않거든.;
+완•매:생명도 매화도 그래. 필요한 잎과 꽃만 제때 피워 내지. 처음부터 모든 걸 미리 펼쳐 두는 건 그다지 우아하지 않거든.;
 studyBoard:1. 페이지 테이블이 무효 → 운영체제에 트랩|2. 쓸 수 있는 주소인지 확인. 아니면 프로세스를 끝냄|3. 빈 프레임을 찾음|4. 디스크에서 그 페이지를 빈 프레임으로 읽어 옴|5. 페이지 테이블을 고침 (무효 → 유효)|6. 멈췄던 명령어를 처음부터 다시 실행 -title=페이지 폴트를 처리하는 순서 -kind=note -note=디스크를 읽는 동안 CPU는 다른 프로세스를 실행한다 -visual=os_w16/fault -exam=처리 단계의 순서;
 changeFigure:c147/sd_basic.webp -left -next;
-은랑:마지막이 중요해. 다음 명령어로 가는 게 아니라, 실패한 그 명령어를 다시 해.;
-은랑:세이브 지점에서 재도전하는 거랑 같지.;
+은랑:마지막 스텝이 핵심이야. 다음 명령어로 넘어가는 게 아니라, 실패한 그 명령어를 다시 실행해.;
+은랑:체크포인트 세이브에서 그대로 리트라이하는 거랑 같지.;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
@@ -30,7 +30,7 @@ choose:프로그램의 처음:q1_wrong|폴트를 일으킨 그 명령어:q1_righ
 label:q1_right;
 setVar:score=score+1;
 changeFigure:c147/sd_happy.webp -left -next;
-은랑:맞아. 아직 못 했으니까 그걸 다시 해야지.;
+은랑:노 미스. 아직 클리어 못 했으니까 그 명령어부터 다시 해야지.;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c147/sd_thinking.webp -left -next;
@@ -38,7 +38,7 @@ changeFigure:c147/sd_thinking.webp -left -next;
 label:q1_end;
 studyBoard:실질 접근 시간 = (1 − p) × 메모리 접근 시간 + p × 페이지 폴트 처리 시간|메모리 200ns, 폴트 처리 8ms = 8,000,000ns|1,000번에 한 번이면 p = 0.001|= 0.999 × 200 + 0.001 × 8,000,000 ≈ 8,200ns = 8.2μs -title=얼마나 느려질까 -kind=formula -note=겨우 1,000번에 한 번인데 약 40배 느려진다;
 changeFigure:c147/sd_explain.webp -left -next;
-은랑:로딩 한 번이 너무 길어서 그래. 그래서 이 게임의 목표는 딱 하나, 폴트 횟수를 줄이는 거야.;
+은랑:로딩 화면 한 번이 너무 길어서 그래. 그래서 이 스테이지의 공략 목표는 딱 하나, 폴트 횟수를 줄이는 거야.;
 studyBoard:때^하는 일|fork() 직후^부모와 자식이 같은 페이지를 함께 씀. 복사하지 않음|누가 쓰려고 하면^그 페이지만 복사해서 따로 가짐|끝까지 안 쓰면^복사할 일이 없음 -title=쓰기 시 복사 (copy-on-write) -kind=table -note=fork 다음에 바로 exec을 하면 복사한 것이 헛일이 되기 때문에 생긴 방법;
 changeFigure:c142/sd_explain.webp -left -next;
 완•매:같은 씨앗에서 난 두 포기가 뿌리를 함께 쓰다가, 달라지는 부분만 새로 돋는 거지. 복제란 원래 그런 거거든.;
@@ -46,7 +46,7 @@ studyBoard:close;
 
 ; ===== 10.4 페이지 교체 =====
 changeFigure:c147/explain.webp -left -next;
-은랑:이제 본게임. 빈 프레임이 없을 때 폴트가 나면 하나를 내보내야 해. 누구를 내보낼까?;
+은랑:이제 진짜 본게임이야. 빈 프레임이 없을 때 폴트가 터지면 기존 페이지 하나를 내보내야 해. 누구를 퇴출시킬까?;
 studyBoard:항목^내용|희생 페이지^내보낼 페이지. 잘 고를수록 폴트가 줄어듦|참조열^페이지를 쓴 순서를 적은 것. 알고리즘을 비교할 때 씀|변경 비트 (dirty bit)^올린 뒤에 내용이 바뀌었으면 1|바뀐 페이지^디스크에 다시 써야 하므로 시간이 두 배 -title=페이지 교체와 변경 비트 -kind=table -note=바뀌지 않은 페이지는 그냥 덮어써도 된다;
 changeFigure:c147/sd_explain.webp -left -next;
 은랑:같은 참조열 1, 2, 3, 4, 1, 4, 5, 3, 4, 5를 프레임 세 개로 플레이할게.;
@@ -56,15 +56,15 @@ changeFigure:c147/sd_thinking.webp -left -next;
 은랑:제일 쉬운데, 제일 먼저 온 게 제일 자주 쓰는 걸 수도 있잖아. 4를 내보내자마자 다시 부르고. 아깝지?;
 studyBoard:참조^1^2^3^4^1^4^5^3^4^5|칸 1^1^1^1^1^1^1^5^5^5^5|칸 2^^2^2^4^4^4^4^4^4^4|칸 3^^^3^3^3^3^3^3^3^3|폴트^O^O^O^O^^^O^^^ -title=최적 교체 (OPT): 가장 나중에 쓸 것을 내보냄 -kind=table -note=페이지 폴트 5번. 가장 적지만, 미래를 알아야 하므로 실제로는 쓸 수 없다 -visual=os_w16/opt;
 changeFigure:c145/sd_happy.webp -right -next;
-Mar. 7th:미래를 보고 하는 거니까 당연히 이기지! 완전 치트키잖아!;
+Mar. 7th:미래를 미리 훔쳐보고 하는 거니까 당연히 이기지! 완전 치트키 쓰는 반칙이잖아!;
 changeFigure:c147/sd_happy.webp -left -next;
-은랑:그래서 실전용이 아니라 채점 기준이야. 내 알고리즘이 치트키랑 얼마나 가까운지 재는 자.;
+은랑:그래서 실전용이 아니라 벤치마크 기준이야. 내 공략이 치트키랑 얼마나 가까운지 재는 자지.;
 studyBoard:참조^1^2^3^4^1^4^5^3^4^5|칸 1^1^1^1^4^4^4^4^4^4^4|칸 2^^2^2^2^1^1^1^3^3^3|칸 3^^^3^3^3^3^5^5^5^5|폴트^O^O^O^O^O^^O^O^^ -title=LRU: 가장 오래 쓰지 않은 것을 내보냄 -kind=table -note=페이지 폴트 7번. 미래 대신 과거를 거꾸로 본다 -visual=os_w16/lru -exam=표를 채우고 폴트 세기;
 changeFigure:c147/sd_explain.webp -left -next;
 은랑:3을 부를 때를 봐. 4, 5, 1 중에 마지막으로 쓴 게 가장 오래된 건 1.;
 은랑:그래서 1을 내보내. 덕분에 4가 살아남았지.;
 changeFigure:c143/sd_happy.webp -right -next;
-히메코:찻잔을 정리할 때랑 같구나. 가장 오래 안 쓴 잔부터 안쪽으로 밀어 넣지.;
+히메코:열차 라운지 커피잔을 정리할 때랑 같구나. 가장 오래 손이 안 간 잔부터 선반 안쪽으로 치워 두지.;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
@@ -83,22 +83,22 @@ changeFigure:c147/sd_thinking.webp -left -next;
 label:q2_end;
 studyBoard:프레임 수^FIFO^LRU|3개^9번^10번|4개^10번^8번 -title=Belady의 모순 -kind=table -note=참조열 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5. FIFO는 프레임을 늘렸는데 폴트가 늘었다 -exam=FIFO에서만 생기는 모순;
 changeFigure:c147/sd_surprised.webp -left -next;
-은랑:아이템 칸을 늘렸는데 더 느려지는 버그 같은 상황이지. LRU랑 최적 교체에서는 절대 안 생겨.;
-은랑:칸을 늘리면 원래 있던 페이지는 다 들고 가거든. 이런 걸 「스택 알고리즘」이라고 해.;
+은랑:인벤토리 칸을 늘렸는데 오히려 렉이 심해지는 망겜 버그 같은 상황이지. LRU랑 최적 교체에서는 절대 안 생겨.;
+은랑:칸을 늘리면 원래 있던 페이지는 다 들고 가거든. 이런 걸 「스택 알고리즘」이라고 불러.;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
 changeFigure:c142/basic.webp -left -next;
-완•매:프레임을 늘렸는데도 페이지 폴트가 늘어날 수 있는 알고리즘은 무엇일까?;
+완•매:그럼 나도 하나 물어볼게. 프레임을 늘렸는데도 페이지 폴트가 늘어날 수 있는 알고리즘은 무엇일까?;
 choose:LRU:q3_wrong|최적 교체:q3_wrong|둘 다:q3_wrong|FIFO:q3_right;
 label:q3_right;
 setVar:score=score+1;
 changeFigure:c142/sd_happy.webp -left -next;
-완•매:그래. 오래됐다는 이유만으로 버리니까 그런 일이 생기거든.;
+완•매:정답이야. 그저 오래됐다는 이유만으로 버리니까 그런 역설이 생기거든. 잘 따라오고 있네.;
 jumpLabel:q3_end;
 label:q3_wrong;
 changeFigure:c142/sd_thinking.webp -left -next;
-완•매:방금 표를 떠올려 봐. 9에서 10으로 늘어난 쪽, 「FIFO」였지.;
+완•매:아쉽네, 방금 표를 차분히 떠올려 봐. 9에서 10으로 늘어난 쪽, 「FIFO」였지.;
 label:q3_end;
 
 ; ===== LRU를 만드는 방법 =====
@@ -114,10 +114,10 @@ changeFigure:c147/explain.webp -left -next;
 은랑:그래서 1비트만 써서 흉내 내. 「2차 기회」, 시계라고도 불러.;
 studyBoard:바늘이 가리키는 페이지의 참조 비트^하는 일|1^0으로 바꾸고 한 번 봐줌. 바늘은 다음으로|0^이 페이지를 내보내고 새 페이지를 넣음. 바늘은 다음으로 -title=2차 기회 알고리즘 (클록) -kind=table -note=페이지를 쓸 때마다 참조 비트가 1이 된다. 모두 1이면 한 바퀴 돌고 FIFO와 같아진다 -visual=os_w16/clock -exam=바늘과 참조 비트 따라가기;
 changeFigure:c147/sd_basic.webp -left -next;
-은랑:최근에 쓴 적이 있으면 목숨 하나를 더 줘. 대신 비트를 0으로 깎지. 다음에 또 걸리면 그땐 끝.;
+은랑:최근에 쓴 적이 있으면 라이프를 하나 더 줘. 대신 참조 비트를 0으로 깎지. 다음에 또 걸리면 그땐 게임 오버.;
 studyBoard:참조^칸 (참조 비트)^바늘^폴트|1, 2, 3^1(1)  2(1)  3(1)^칸 1^O O O|1^1(1)  2(1)  3(1)^칸 1^|4^4(1)  2(0)  3(0)^칸 2^O|2^4(1)  2(1)  3(0)^칸 2^|5^4(1)  2(0)  5(1)^칸 1^O -title=따라가 보기: 1, 2, 3, 1, 4, 2, 5 -kind=table -note=4가 올 때 모두 1이라 한 바퀴 돌아 1을 내보냄. 5가 올 때는 2를 봐주고 3을 내보냄;
 changeFigure:c145/sd_thinking.webp -right -next;
-Mar. 7th:2는 방금 썼으니까 살아남고, 안 쓴 3이 나갔네! 진짜 LRU랑 비슷해!;
+Mar. 7th:오오! 2는 방금 썼으니까 목숨 건졌고, 안 쓴 3이 쫓겨났네! 진짜 LRU랑 똑 닮았다!;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====
@@ -135,7 +135,7 @@ changeFigure:c147/sd_thinking.webp -left -next;
 label:q4_end;
 studyBoard:이름^내보내는 것|LFU^쓴 횟수가 가장 적은 것|MFU^쓴 횟수가 가장 많은 것|개선된 2차 기회^(참조 비트, 변경 비트)가 (0, 0), (0, 1), (1, 0), (1, 1)인 순서로 고름 -title=그 밖의 알고리즘 -kind=table -note=변경되지 않은 페이지를 먼저 내보내면 디스크에 쓰는 일이 줄어든다;
 changeFigure:c142/sd_thinking.webp -left -next;
-완•매:쓰지도 않았고 바뀌지도 않은 것부터. 조용히 사라져도 아무도 모르는 것들이지.;
+완•매:쓰지도 않았고 바뀌지도 않은 것부터 내보내지. 아무 흔적도 남기지 않고 조용히 사라지는 잎사귀처럼 말이야.;
 studyBoard:close;
 
 ; ===== 퀴즈 5 =====
@@ -145,7 +145,7 @@ getUserInput:q5_ans -title=1, 2, 3, 1, 4, 1을 프레임 3개, LRU로 할 때 �
 label:q5_right;
 setVar:score=score+1;
 changeFigure:c147/sd_happy.webp -left -next;
-은랑:퍼펙트. 2가 나가니까 마지막 1은 그대로 있지.;
+은랑:퍼펙트 클리어. 2가 나가니까 마지막 1은 그대로 남아 있지.;
 jumpLabel:q5_end;
 label:q5_wrong;
 changeFigure:c147/sd_thinking.webp -left -next;
@@ -156,8 +156,8 @@ label:q5_end;
 changeFigure:c147/basic.webp -left -next;
 은랑:요약. FIFO는 들어온 순서, LRU는 쓴 순서, OPT는 쓸 순서. 2차 기회는 LRU의 가성비 버전.;
 changeFigure:c145/happy.webp -right -next;
-Mar. 7th:퀴즈는 5문제 중에 {score}문제! 들어온, 쓴, 쓸! 한 글자씩만 다르네!;
+Mar. 7th:퀴즈는 5문제 중에 {score}문제! 들어온, 쓴, 쓸! 한 글자씩만 다르니까 이 몸도 안 잊어버리겠어!;
 changeFigure:c142/happy.webp -left -next;
-완•매:다음에는 모두가 너무 많이 원할 때 무슨 일이 생기는지 보게 될 거야. 기대되지?;
+완•매:다과 한 점 곁들이며 쉬어 둬. 다음에는 모두가 너무 많이 원할 때 무슨 일이 벌어지는지 보게 될 테니까. 꽤 흥미로울 거야.;
 setVar:lesson_os_w16=score -global;
 end;

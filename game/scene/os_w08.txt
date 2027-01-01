@@ -5,9 +5,9 @@ setVar:score=0;
 changeBg:r05.webp -next;
 :은하열차 기관실. 계기판의 바늘이 일정한 간격으로 떨리고, 히메코가 회중시계를 들여다보고 있다.;
 changeFigure:c143/explain.webp -right -next;
-히메코:별 사이를 건널 때는 제시간에 엔진을 점검해야 해. 1분만 늦어도 궤도를 벗어나거든.;
+히메코:별 사이를 도약할 때는 제시간에 엔진을 점검해야 해. 1분만 늦어도 궤도를 벗어나거든.;
 changeFigure:c145/surprised.webp -right -next;
-Mar. 7th:으악, 그럼 지각은 절대 안 되는 거네?!;
+Mar. 7th:으악, 그럼 지각은 절대 안 되는 거네?! 이 몸도 시계 똑바로 봐야겠다!;
 changeFigure:c144/explain.webp -left -next;
 웰트:그것이 「실시간 시스템」일세. 빨리가 아니라 제때. 오늘은 마감 시간이 있는 스케줄링을 배우네.;
 
@@ -18,7 +18,7 @@ changeFigure:c144/sd_explain.webp -left -next;
 웰트:인터럽트를 알아차리는 「인터럽트 지연시간」과, 프로세스를 바꾸는 「디스패치 지연시간」이지.;
 studyBoard:기호^뜻^예|t^처리 시간^2ms 동안 계산|d^마감 시간^다음 주기가 오기 전까지|p^주기^5ms마다 다시 도착 -title=주기 태스크를 나타내는 세 값 -kind=table -note=0 ≤ t ≤ d ≤ p. CPU 이용률 = t / p;
 changeFigure:c145/sd_happy.webp -right -next;
-Mar. 7th:5분마다 2분씩 청소해야 하는 거네! 이용률은 5분의 2, 40%!;
+Mar. 7th:5분마다 2분씩 객실 청소를 해야 하는 거네! 이용률은 5분의 2, 40%!;
 studyBoard:항목^내용|규칙^주기가 짧을수록 높은 우선순위|우선순위^정해지면 바뀌지 않음 (정적)|선점^선점형|보장^이용률의 합이 N × (2의 1/N 제곱 − 1) 이하이면 마감을 지킴. 둘이면 약 83% -title=Rate-Monotonic (RM) -kind=table -note=정적 우선순위를 쓰는 알고리즘 가운데 최적이다;
 웰트:먼저 「Rate-Monotonic」, 자주 오는 손님을 단골로 대접하는 방법이네.;
 웰트:등급은 처음에 한 번 정하면 바꾸지 않지.;
@@ -29,38 +29,38 @@ studyBoard:A: 2ms씩, 주기 5     B: 4ms씩, 주기 7     마감은 다음 주�
 웰트:5ms를 보게. 주기만 보는 RM은 A를 부르지만, 마감을 보는 EDF는 B를 마저 하네.;
 웰트:그 한 번의 선택이 갈랐지.;
 changeFigure:c145/sd_thinking.webp -right -next;
-Mar. 7th:97%인데 RM의 한계는 83%니까, 처음부터 보장이 안 되는 거였구나!;
+Mar. 7th:아하! 97%인데 RM의 한계는 83%니까, 처음부터 보장이 안 되는 거였구나!;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
 changeFigure:c144/basic.webp -left -next;
-웰트:확인하겠네. Rate-Monotonic에서 우선순위가 가장 높은 태스크는?;
+웰트:그럼 확인하겠네. Rate-Monotonic에서 우선순위가 가장 높은 태스크는 무엇인가?;
 choose:처리 시간이 가장 짧은 것:q1_wrong|마감이 가장 빠른 것:q1_wrong|주기가 가장 짧은 것:q1_right|먼저 도착한 것:q1_wrong;
 label:q1_right;
 setVar:score=score+1;
 changeFigure:c144/sd_happy.webp -left -next;
-웰트:그렇지. 자주 오는 것이 높은 등급이네.;
+웰트:정확하네. 자주 오는 것이 높은 등급을 받는다네.;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c144/sd_thinking.webp -left -next;
-웰트:rate는 얼마나 자주 오는지를 뜻하네. 자주 온다는 것은 「주기가 짧다」는 말이지.;
+웰트:rate는 얼마나 자주 오는지를 뜻하네. 자주 온다는 것은 곧 「주기가 짧다」는 말이지.;
 label:q1_end;
 studyBoard:태스크^도착^처리 시간^마감|T1^0^4^10|T2^1^2^5|T3^3^3^8 -title=EDF를 시각으로 풀기 -kind=table -note=마감이 더 빠른 것이 오면 곧바로 선점한다. 단위는 ms -visual=os_w08/edf2;
 changeFigure:c144/sd_explain.webp -left -next;
 웰트:0ms에는 T1뿐이네.;
 웰트:1ms에 마감이 5인 T2가 오니 바꾸고, 3ms에 T2가 끝나면 마감이 8인 T3, 마지막이 T1일세.;
 changeFigure:c145/sd_happy.webp -right -next;
-Mar. 7th:T1은 0에서 1, 그리고 6에서 9! 시작은 0ms, 끝은 9ms네!;
+Mar. 7th:계산 끝! T1은 0에서 1, 그리고 6에서 9! 시작은 0ms, 끝은 9ms네!;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
 changeFigure:c144/basic.webp -left -next;
-웰트:방금 그 표에서 T3가 끝나는 시각은 언제인가?;
+웰트:방금 그린 표에서 T3가 끝나는 시각은 언제인가?;
 getUserInput:q2_ans -title=T3가 끝나는 시각(ms) -answer=6|6ms -right=q2_right -wrong=q2_wrong -hint=T2가 3ms에 끝나고 바로 T3가 시작해요;
 label:q2_right;
 setVar:score=score+1;
 changeFigure:c144/sd_happy.webp -left -next;
-웰트:맞네. 3ms에 시작해 3ms를 쓰니 6ms일세. 마감 8보다 빠르지.;
+웰트:훌륭하네. 3ms에 시작해 3ms를 쓰니 6ms일세. 마감 8보다 여유롭지.;
 jumpLabel:q2_end;
 label:q2_wrong;
 changeFigure:c144/sd_thinking.webp -left -next;
@@ -69,56 +69,56 @@ label:q2_end;
 
 ; ===== 5.7 CFS와 비례 배분 =====
 changeFigure:c015/basic.webp -left -next;
-더 헤르타:줄 세우기만 지루하게 하고 있네. 아예 공평하게 나누면 되잖아.;
+더 헤르타:흥, 줄 세우기만 지루하게 하고 있네. 아예 공평하게 나눠 주면 되잖아.;
 changeFigure:c144/surprised.webp -left -next;
-웰트:더 헤르타, 어느새 여기까지.;
+웰트:더 헤르타, 어느새 여기까지 왔군.;
 studyBoard:방법^규칙^예|비례 배분^전체 T개의 몫 가운데 N개를 가지면 CPU의 N/T를 받음^T = 100, A 50, B 15, C 20이면 A는 50%|승인 제어^남은 몫보다 많이 달라고 하면 들여보내지 않음^남은 몫은 15. D가 30을 달라고 하면 거절 -title=몫으로 나누기 -kind=table -note=교재는 「일정 비율의 몫」(proportional share) 스케줄링이라고 부른다;
 changeFigure:c015/sd_explain.webp -left -next;
-더 헤르타:몫이 정해져 있으니 싸울 일이 없지. Linux는 여기서 한 걸음 더 나갔어. 「완전 공평 스케줄러」, CFS.;
+더 헤르타:몫이 정해져 있으니 싸울 일이 없지. Linux는 여기서 한 걸음 더 나갔어. 「완전 공평 스케줄러」, CFS야.;
 studyBoard:vruntime(가상 실행 시간)이 가장 작은 태스크를 다음에 실행한다|우선순위가 보통이면     200ms 실행 → vruntime + 200|우선순위가 높으면       200ms 실행 → vruntime 이 200보다 적게 늘어남|우선순위가 낮으면       200ms 실행 → vruntime 이 200보다 많이 늘어남 -title=CFS (Completely Fair Scheduler) -kind=formula -note=nice 값은 −20 ~ 19, 작을수록 높은 우선순위. 태스크는 적-흑 트리로 관리한다 -visual=os_w08/cfs -exam=가상 실행 시간을 계산해요;
-더 헤르타:가상 시계라고 생각해. 높은 등급은 시계가 천천히 가. 그러니 같은 만큼 일해도 덜 일한 것처럼 보이지.;
+더 헤르타:가상 시계라고 생각해. 높은 등급은 시계가 천천히 가거든. 그러니 같은 만큼 일해도 덜 일한 것처럼 보이지.;
 changeFigure:c145/sd_thinking.webp -right -next;
 Mar. 7th:그래서 다음에도 또 뽑히는 거네! 얄미운데 똑똑해!;
 studyBoard:태스크^우선순위 값 W^실제 실행 R^가상 실행 V = R × 10 ÷ W|T1^10^120^120|T2^20^200^100|T3^5^40^80 -title=숫자로 해 보기 -kind=table -note=W가 클수록 높은 우선순위인 경우의 예. V가 가장 작은 T3가 다음에 실행된다;
-더 헤르타:우선순위가 제일 높은 건 T2인데, 뽑히는 건 T3야. 높은 등급도 이미 많이 썼으면 기다려야 해. 그게 공평이지.;
+더 헤르타:우선순위가 제일 높은 건 T2인데, 뽑히는 건 T3야. 아무리 높은 등급이라도 이미 많이 썼으면 기다려야 해. 그게 진짜 공평이지.;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
 changeFigure:c015/basic.webp -left -next;
-더 헤르타:CFS에서 우선순위가 가장 높은 태스크는 항상 다음에 실행될까?;
+더 헤르타:자, 제대로 들었나 확인해 보지. CFS에서 우선순위가 가장 높은 태스크는 항상 다음에 실행될까?;
 choose:항상 그렇다:q3_wrong|아니다. vruntime이 가장 작은 것이 실행된다:q3_right|아니다. 도착한 순서대로 실행된다:q3_wrong|아니다. 무작위로 고른다:q3_wrong;
 label:q3_right;
 setVar:score=score+1;
 changeFigure:c015/sd_happy.webp -left -next;
-더 헤르타:정답. 등급이 아니라 가상 시계를 보는 거야.;
+더 헤르타:정답. 등급이 아니라 가상 시계를 보는 거야. 나쁘지 않네.;
 jumpLabel:q3_end;
 label:q3_wrong;
 changeFigure:c015/sd_thinking.webp -left -next;
-더 헤르타:기준은 오직 하나, vruntime이야. 가장 작은 쪽이 다음 차례지.;
+더 헤르타:방금 말했잖아. 기준은 오직 하나, vruntime이야. 가장 작은 쪽이 다음 차례라고.;
 label:q3_end;
 
 ; ===== 5.5 다중 처리기 스케줄링 =====
 changeFigure:c016/happy.webp -left -next;
-아스타:이번엔 창구가 여러 개일 때! 직원이 네 명이면 일을 어떻게 나눌까?;
+아스타:이번엔 내 차례! 창구가 여러 개일 때, 연구원이 네 명이면 일을 어떻게 나눌까?;
 studyBoard:주제^내용|비대칭 다중 처리^처리기 하나(마스터)가 모든 결정을 맡음. 간단하지만 병목이 됨|대칭 다중 처리 (SMP)^처리기마다 스스로 스케줄링. 공통 큐 하나 또는 처리기별 큐|부하 균등화^일을 고르게 나눔. push 이주: 넘치는 쪽에서 밀어냄. pull 이주: 노는 쪽이 끌어옴|처리기 선호도^하던 CPU에서 계속 실행하려 함. 캐시에 데이터가 남아 있기 때문|메모리 스톨^메모리에서 데이터가 오기를 기다리며 코어가 노는 시간|칩 다중 스레딩 (CMT)^코어 하나에 하드웨어 스레드를 여러 개 두어, 하나가 스톨이면 다른 것을 실행 -title=CPU가 여러 개일 때 -kind=table -note=부하 균등화와 처리기 선호도는 서로 부딪친다. 옮기면 캐시를 새로 채워야 한다;
 changeFigure:c016/sd_explain.webp -left -next;
-아스타:옆 창구가 한가하다고 옮기면, 서류를 처음부터 다시 꺼내야 하잖아. 그 서류가 바로 캐시야.;
+아스타:옆 창구가 한가하다고 자리를 옮기면, 서류를 처음부터 다시 꺼내야 하잖아. 그 서류가 바로 캐시야.;
 changeFigure:c145/sd_thinking.webp -right -next;
-Mar. 7th:옮겨도 손해, 안 옮겨도 손해. 그래서 적당히 해야 하는구나!;
+Mar. 7th:옮겨도 손해, 안 옮겨도 손해! 그럼 적당히 균형을 맞춰야 하는구나!;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====
 changeFigure:c016/basic.webp -left -next;
-아스타:프로세스를 실행하던 CPU에서 계속 실행하려는 성질을 뭐라고 할까?;
+아스타:그럼 문제! 프로세스를 실행하던 CPU에서 계속 실행하려는 성질을 뭐라고 할까?;
 choose:처리기 선호도:q4_right|부하 균등화:q4_wrong|메모리 스톨:q4_wrong|호위 효과:q4_wrong;
 label:q4_right;
 setVar:score=score+1;
 changeFigure:c016/sd_happy.webp -left -next;
-아스타:맞아! 익숙한 자리가 제일 편하니까!;
+아스타:맞아! 역시 익숙한 자리가 제일 편하니까!;
 jumpLabel:q4_end;
 label:q4_wrong;
 changeFigure:c016/sd_thinking.webp -left -next;
-아스타:캐시가 따뜻한 자리에 계속 있고 싶은 마음, 그게 「처리기 선호도」야.;
+아스타:아쉽네! 캐시가 따뜻한 자리에 계속 있고 싶은 마음, 그게 「처리기 선호도」야.;
 label:q4_end;
 
 ; ===== 5.8 알고리즘의 평가 =====
@@ -127,28 +127,28 @@ changeFigure:c144/sd_explain.webp -left -next;
 웰트:리틀의 공식만 숫자로 해 보세.;
 웰트:1초에 7개가 도착하고 줄에 늘 14개가 있다면, 한 개는 평균 2초를 기다리는 셈이네.;
 changeFigure:c145/sd_happy.webp -right -next;
-Mar. 7th:14를 7로 나누면 2! 놀이공원 줄에도 쓸 수 있겠어!;
+Mar. 7th:14를 7로 나누면 2! 이 몸, 이제 놀이공원 줄 설 때도 계산해 볼 수 있겠어!;
 studyBoard:close;
 
 ; ===== 퀴즈 5 =====
 changeFigure:c144/basic.webp -left -next;
-웰트:그럼 마지막일세. 1초에 평균 5개가 도착하고, 한 개가 큐에서 평균 4초를 기다린다면 큐의 평균 길이는?;
+웰트:자, 마지막 문제일세. 1초에 평균 5개가 도착하고, 한 개가 큐에서 평균 4초를 기다린다면 큐의 평균 길이는 얼마인가?;
 getUserInput:q5_ans -title=1초에 5개 도착, 평균 4초 대기일 때 큐의 평균 길이(개) -answer=20|20개 -right=q5_right -wrong=q5_wrong -hint=n = λ × W;
 label:q5_right;
 setVar:score=score+1;
 changeFigure:c144/sd_happy.webp -left -next;
-웰트:훌륭하네. 5 × 4, 스무 개일세.;
+웰트:훌륭하네, 자네. 5 × 4, 스무 개일세.;
 jumpLabel:q5_end;
 label:q5_wrong;
 changeFigure:c144/sd_thinking.webp -left -next;
-웰트:리틀의 공식, n = λ × W일세. 5에 4를 곱하면 20이지.;
+웰트:리틀의 공식, n = λ × W를 떠올리게. 5에 4를 곱하면 20이지.;
 label:q5_end;
 
 ; ===== 마무리 =====
 changeFigure:c144/explain.webp -left -next;
-웰트:RM은 주기, EDF는 마감, CFS는 가상 실행 시간. 무엇이 가장 작은 것을 고르는지만 다를 뿐이네.;
+웰트:정리하세. RM은 주기, EDF는 마감, CFS는 가상 실행 시간. 무엇이 가장 작은 것을 고르는지만 다를 뿐이네.;
 changeFigure:c015/basic.webp -left -next;
-더 헤르타:셋 다 최솟값 찾기야. 그렇게 보면 간결하고 우아하지?;
+더 헤르타:셋 다 최솟값 찾기야. 그렇게 보면 간결하고 우아하지? 마치 내 연구처럼.;
 changeFigure:c145/happy.webp -right -next;
 Mar. 7th:퀴즈는 5문제 중에 {score}문제! 스케줄링 완전 정복! 다음엔 방위과 과장이 지키는 승강기 앞으로 가자!;
 setVar:lesson_os_w08=score -global;

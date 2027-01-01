@@ -5,26 +5,26 @@ setVar:score=0;
 changeBg:r05.webp -next;
 :은하열차 휴게실. 히메코가 커피 머신의 버튼을 누르자, Dr. 레이시오가 팔짱을 끼고 머신을 노려본다.;
 changeFigure:c148/thinking.webp -left -next;
-Dr. 레이시오:아까부터 이 기계 앞에 서서 다 됐는지 들여다보는 사람이 넷이나 있더군. 어리석음의 전시장인가?;
+Dr. 레이시오:아까부터 이 커피 머신 앞에 서서 다 됐는지 들여다보는 자가 넷이나 있더군. 여기가 어리석음의 전시장인가?;
 changeFigure:c145/flustered.webp -right -next;
-Mar. 7th:으, 나도 그랬는데…. 커피가 언제 나오는지 모르잖아!;
+Mar. 7th:으으, 이 몸도 방금 그랬는데…. 히메코 언니 커피가 언제 내려지는지 궁금하단 말이야!;
 changeFigure:c143/happy.webp -left -next;
-히메코:후후, 그럼 다 되면 종이 울리게 해 둘까? 오늘은 컴퓨터가 느린 장치를 기다리는 법을 이야기하자꾸나.;
+히메코:후후, 그럼 다 내려지면 종이 울리게 해 둘까? 내 특제 원두는 기다릴 가치가 있거든. 오늘은 컴퓨터가 느린 장치를 기다리는 법을 알아보자.;
 
 ; ===== 12.2 입출력 하드웨어 =====
 studyBoard:낱말^뜻|포트^장치가 연결되는 자리|버스^여러 장치가 함께 쓰는 데이터의 길|컨트롤러^장치를 움직이는 작은 컴퓨터|상태, 제어, 입력, 출력 레지스터^컨트롤러와 CPU가 말을 주고받는 칸|메모리 맵드 입출력^그 칸에 메모리 주소를 붙여, 메모리처럼 읽고 쓰는 방식 -title=CPU와 장치 사이 -kind=table;
 changeFigure:c016/sd_happy.webp -right -next;
 아스타:장치는 부서고 컨트롤러는 부서장이네! CPU는 부서장의 책상에 쪽지를 놓는 거고!;
 changeFigure:c148/sd_explain.webp -left -next;
-Dr. 레이시오:비유는 통과. 이제 본론이다. CPU는 장치가 일을 끝냈는지 어떻게 아는가? 방법은 셋이다.;
+Dr. 레이시오:비유는 합격점을 주지. 이제 본론이다. CPU는 장치가 일을 끝냈는지 어떻게 아는가? 방법은 셋뿐이다.;
 studyBoard:방법^CPU가 하는 일^알맞은 때|폴링 (polling)^끝났는지 계속 물어봄 (바쁜 대기)^금방 끝나는 일|인터럽트 구동 입출력^다른 일을 하다가 신호를 받으면 처리^오래 걸리는 일|DMA^시작과 끝만 맡고, 옮기는 일은 DMA 컨트롤러가 함^데이터가 많은 일 -title=입출력을 기다리는 세 방법 -kind=table -note=폴링은 머신 앞에 서 있기, 인터럽트는 종소리 기다리기, DMA는 배달 맡기기 -visual=os_w19/three -exam=세 방식의 비교;
 changeFigure:c143/sd_basic.webp -left -next;
-히메코:두 번째도 아주 좋지만, 한 모금마다 종이 울린다면 어떨까? 책을 읽을 수가 없겠지.;
+히메코:두 번째도 우아하지만, 커피 한 방울 떨어질 때마다 종이 울린다면 어떨까? 도무지 책을 읽을 수가 없겠지.;
 changeFigure:c148/sd_basic.webp -left -next;
 Dr. 레이시오:정확히 그 문제다. 숫자로 보여 주지.;
 studyBoard:데이터 4KB = 4,096바이트를 읽을 때|4바이트를 옮길 때마다 인터럽트 → 4,096 ÷ 4 = 1,024번|DMA → 다 옮긴 뒤 1번 -title=인터럽트는 몇 번 걸릴까 -kind=note -note=요청이 5개라면 각각 5배. 5,120번과 5번 -exam=인터럽트 횟수 계산;
 changeFigure:c145/sd_surprised.webp -right -next;
-Mar. 7th:1,024번이랑 1번?! 일을 시작할 수가 없겠다!;
+Mar. 7th:1,024번이랑 1번?! 그 정도면 종소리 듣다가 하루가 다 가겠네!;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
@@ -34,18 +34,18 @@ getUserInput:q1_ans -title=2KB를 2바이트씩 옮길 때 인터럽트의 횟�
 label:q1_right;
 setVar:score=score+1;
 changeFigure:c148/sd_happy.webp -left -next;
-Dr. 레이시오:정답. 나눗셈 하나로 끝나는 문제다. 틀릴 이유가 없지.;
+Dr. 레이시오:정답. 나눗셈 하나로 끝나는 문제다. 이 정도는 당연히 맞혀야지.;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c148/sd_thinking.webp -left -next;
-Dr. 레이시오:2,048을 2로 나누면 「1,024」. 단위를 바이트로 맞추는 것부터다.;
+Dr. 레이시오:0점! 2,048을 2로 나누면 「1,024」다. 단위를 바이트로 맞추는 것부터 다시 익혀.;
 label:q1_end;
 studyBoard:낱말^뜻|인터럽트 벡터^처리 루틴의 주소를 모아 둔 표. 번호로 바로 찾아감|마스크 가능 인터럽트^CPU가 잠시 미룰 수 있음. 장치가 보내는 신호|마스크 불가능 인터럽트^미룰 수 없음. 고칠 수 없는 메모리 오류 같은 급한 일 -title=인터럽트를 더 들여다보면 -kind=table;
 changeFigure:c148/sd_basic.webp -left -next;
 Dr. 레이시오:중요한 계산을 하는 동안 커피 종소리는 미뤄도 된다. 화재 경보는 미룰 수 없지. 그 차이다.;
 studyBoard:1. CPU가 DMA 컨트롤러에 알려 줌: 어디서, 어디로, 얼마나|2. DMA 컨트롤러가 버스를 얻어 메모리에 직접 옮김|3. 그동안 CPU는 다른 일을 함|4. 다 옮기면 DMA 컨트롤러가 인터럽트를 한 번 검 -title=DMA가 일하는 순서 -kind=note -note=DMA가 버스를 쓰는 동안 CPU가 잠깐 기다리는 것을 사이클 스틸링이라고 한다 -visual=os_w19/dma;
 changeFigure:c016/sd_basic.webp -right -next;
-아스타:배송 업체에 주소랑 수량만 적어 주고, 나는 다른 서류를 보는 거지. 다 되면 문자 한 통 오고!;
+아스타:정거장 물류팀에 주소랑 수량만 넘겨주고, 나는 다른 보고서를 보는 거지. 다 옮기면 알림 한 통만 오고!;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
@@ -55,19 +55,19 @@ choose:폴링:q2_right|인터럽트:q2_wrong|DMA:q2_wrong|스풀링:q2_wrong;
 label:q2_right;
 setVar:score=score+1;
 changeFigure:c143/sd_happy.webp -left -next;
-히메코:그래. 짧게 기다릴 때는 이것도 나쁘지 않단다.;
+히메코:맞아. 금방 끝나는 일이라면 잠깐 지켜보는 것도 나쁘지 않지.;
 jumpLabel:q2_end;
 label:q2_wrong;
 changeFigure:c143/sd_thinking.webp -left -next;
-히메코:머신 앞에 서서 계속 들여다보는 것, 「폴링」이란다.;
+히메코:아쉽네. 커피 머신 앞에 서서 계속 들여다보는 방식, 「폴링」이야.;
 label:q2_end;
 
 ; ===== 12.3 입출력 인터페이스 =====
 studyBoard:구분^뜻^보기|블록 장치^덩어리로, 아무 곳이나 읽고 씀^디스크|문자 장치^한 글자씩 차례로^키보드, 마우스|봉쇄형 입출력^끝날 때까지 프로세스가 멈춤^보통의 read()|비봉쇄형 입출력^지금 있는 만큼만 가지고 바로 돌아옴^화면을 그리며 키 입력 받기|벡터형 입출력^한 번의 호출로 여러 버퍼를 읽고 씀^흩어진 데이터 저장|비동기식 입출력^시작만 시키고 옴. 끝나면 알려 줌^큰 파일 읽기 -title=장치의 종류와 호출 방식 -kind=table -note=비봉쇄형은 일부만 줄 수 있고, 비동기식은 나중에 전부를 준다;
 changeFigure:c148/sd_explain.webp -left -next;
-Dr. 레이시오:비봉쇄형과 비동기식을 같은 것으로 쓰는 답안이 매년 나온다. 돌아오는 때는 같아도, 받는 것이 다르다.;
+Dr. 레이시오:비봉쇄형과 비동기식을 혼동하는 어리석은 답안이 매년 나온다. 돌아오는 때는 같아도, 손에 쥐는 결과가 다르다.;
 changeFigure:c145/sd_thinking.webp -right -next;
-Mar. 7th:비봉쇄형은 지금 내려진 만큼만 들고 가는 거고, 비동기식은 다 되면 불러 달라고 하고 가는 거구나!;
+Mar. 7th:아하! 비봉쇄형은 지금 내려진 만큼만 들고 가는 거고, 비동기식은 다 내려지면 불러 달라고 하고 가는 거구나!;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
@@ -77,19 +77,19 @@ choose:비봉쇄형:q3_wrong|비동기식:q3_wrong|봉쇄형:q3_right|벡터형:
 label:q3_right;
 setVar:score=score+1;
 changeFigure:c148/sd_happy.webp -left -next;
-Dr. 레이시오:좋다. 가장 흔하고 가장 이해하기 쉬운 방식이지.;
+Dr. 레이시오:통과. 가장 기본적이고 명쾌한 방식이지.;
 jumpLabel:q3_end;
 label:q3_wrong;
 changeFigure:c148/sd_thinking.webp -left -next;
-Dr. 레이시오:막혀서 멈춘다는 말 그대로다. 「봉쇄형」.;
+Dr. 레이시오:0점! 분필이 날아가기 전에 잘 들어. 막혀서 멈춘다는 말 그대로 「봉쇄형」이다.;
 label:q3_end;
 
 ; ===== 12.4 커널이 해 주는 일 =====
 changeFigure:c143/explain.webp -left -next;
-히메코:장치마다 빠르기가 다르니, 사이에서 커널이 여러 가지를 챙겨 준단다.;
+히메코:장치마다 속도가 다르니까, 사이에서 커널이 세심하게 여러 일을 챙겨 줘.;
 studyBoard:서비스^하는 일^까닭|입출력 스케줄링^요청의 순서를 바꿈^빠르고 공평하게|버퍼링^데이터를 잠시 모아 둠^속도와 크기의 차이를 메움|캐싱^자주 쓰는 것의 복사본을 가까이 둠^다시 읽을 때 빠르게|스풀링^프린터처럼 나눠 쓸 수 없는 장치의 출력을 디스크에 줄 세움^섞이지 않게|장치 예약^한 프로세스만 쓰게 잠금^충돌을 막음 -title=커널 입출력 서비스 -kind=table -exam=버퍼링, 캐싱, 스풀링의 구별;
 changeFigure:c143/sd_happy.webp -left -next;
-히메코:버퍼의 데이터는 그것 하나뿐일 수도 있고, 캐시는 원본이 따로 있는 복사본이란다. 그 차이를 기억하렴.;
+히메코:버퍼에 담긴 데이터는 그것 하나뿐일 수도 있지만, 캐시는 원본이 따로 있는 복사본이야. 그 차이를 꼭 기억해 둬.;
 studyBoard:세 사람이 동시에 인쇄하면?|스풀링이 없으면 → 종이 한 장에 글자가 뒤섞임|스풀링이 있으면 → 각자의 출력이 디스크에 파일로 저장됨 → 하나씩 프린터로 -title=스풀링은 어떻게 도와줄까 -kind=note -note=프로그램은 프린터를 기다리지 않고 바로 다음 일을 한다 -visual=os_w19/spool;
 changeFigure:c016/sd_happy.webp -right -next;
 아스타:우리 정거장 프린터도 그래! 백 명이 눌러도 서류가 안 섞이는 이유가 그거였구나!;
@@ -102,11 +102,11 @@ getUserInput:q4_ans -title=프린터의 출력을 줄 세우는 방법 -answer=�
 label:q4_right;
 setVar:score=score+1;
 changeFigure:c143/sd_happy.webp -left -next;
-히메코:맞아. 커피도 주문을 적어 두고 한 잔씩 내리면 섞이지 않지.;
+히메코:정답이야. 커피도 주문을 적어 두고 한 잔씩 정성껏 내리면 섞일 일이 없지.;
 jumpLabel:q4_end;
 label:q4_wrong;
 changeFigure:c143/sd_thinking.webp -left -next;
-히메코:디스크에 줄을 세우는 방법, 「스풀링」이란다.;
+히메코:괜찮아. 디스크에 차곡차곡 줄을 세우는 방법, 「스풀링」이야.;
 label:q4_end;
 
 ; ===== 12.5, 12.7 요청이 하드웨어까지 가는 길 =====
@@ -127,16 +127,16 @@ Dr. 레이시오:훌륭하다. 오늘 이 방에서 나온 가장 나은 대답�
 jumpLabel:q5_end;
 label:q5_wrong;
 changeFigure:c148/sd_thinking.webp -left -next;
-Dr. 레이시오:통역사를 고르라는 문제였다. 「장치 드라이버」. 다시 표를 봐라.;
+Dr. 레이시오:0점. 통역사를 고르라는 문제였는데 뭘 본 거지? 「장치 드라이버」다. 표를 다시 봐.;
 label:q5_end;
 
 ; ===== 마무리 =====
 changeFigure:c143/basic.webp -left -next;
-히메코:계속 묻거나, 종을 기다리거나, 통째로 맡기거나. 상황에 맞게 고르는 거란다.;
+히메코:계속 묻거나, 종소리를 기다리거나, 통째로 맡기거나. 상황에 맞게 우아하게 고르는 거야.;
 changeFigure:c148/happy.webp -left -next;
-Dr. 레이시오:퀴즈는 5문제 중에 {score}문제. 이제 기계 앞에 서서 들여다보는 사람은 줄겠군.;
+Dr. 레이시오:퀴즈는 5문제 중에 {score}문제. 이제 기계 앞에 멍하니 서서 들여다보는 무지한 풍경은 좀 줄겠군.;
 :띵. 커피 머신의 종이 울리고, 네 사람이 동시에 고개를 돌린다.;
 changeFigure:c145/happy.webp -right -next;
-Mar. 7th:인터럽트다! 우리 커피 왔어!;
+Mar. 7th:어, 인터럽트다! 히메코 언니 특제 커피 왔어! …잠깐, 오늘 원두는 평범한 거 맞지?!;
 setVar:lesson_os_w19=score -global;
 end;

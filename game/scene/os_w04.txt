@@ -5,34 +5,34 @@ setVar:score=0;
 changeBg:r05.webp -next;
 :통신 제어실. 수십 개의 화면 앞에서 아스타가 헤드셋을 벗고 환하게 손을 흔든다.;
 changeFigure:c016/happy.webp -left -next;
-아스타:어서 와! 우주정거장 소장 대행 아스타야. 구역끼리 연락이 끊기면 정거장은 바로 멈춰 버리거든.;
+아스타:어서 와! 우주정거장 소장 대행 아스타야. 별을 관측할 때도 그렇지만, 구역끼리 연락이 끊기면 정거장은 바로 멈춰 버리거든!;
 changeFigure:c145/happy.webp -right -next;
-Mar. 7th:프로세스끼리도 이야기를 해야 한다는 거지? 혼자서는 재미없잖아!;
+Mar. 7th:프로세스끼리도 수다를 떨어야 한다는 거지? 혼자서는 재미없잖아!;
 changeFigure:c016/explain.webp -left -next;
-아스타:맞아. 그런데 지난번에 봤듯이 프로세스는 서로의 메모리를 볼 수 없어. 그래서 특별한 통로가 필요해.;
+아스타:맞아! 그런데 지난번에 봤듯이 프로세스는 서로의 메모리를 볼 수 없어. 그래서 특별한 통로가 필요해.;
 
 ; ===== 3.4 협력하는 프로세스 =====
 studyBoard:이유^뜻^정거장의 예|정보 공유^여럿이 같은 정보를 함께 씀^관측 자료를 여러 연구실이 봄|계산 가속화^일을 나누어 동시에 처리^망원경 세 대로 하늘을 나누어 봄|모듈성^기능을 나누어 만듦^통신부와 방위부를 따로 둠 -title=왜 협력할까 -kind=table -note=다른 프로세스와 영향을 주고받지 않으면 독립적, 주고받으면 협력적 프로세스;
 changeFigure:c016/sd_explain.webp -left -next;
-아스타:협력하려면 「프로세스 간 통신」이 필요해. 줄여서 IPC. 방법은 크게 둘뿐이야!;
+아스타:협력하려면 「프로세스 간 통신」이 필요해. 줄여서 IPC! 방법은 크게 두 가지뿐이야.;
 studyBoard:구분^공유 메모리^메시지 전달|방법^함께 쓰는 메모리 영역을 만들어 읽고 씀^커널을 통해 메시지를 주고받음|비유^복도의 공용 칠판^우편함과 편지|빠르기^빠름. 만들 때만 시스템 콜이 필요^보낼 때마다 시스템 콜이 필요해 느림|어울리는 일^많은 데이터^적은 데이터, 다른 컴퓨터와의 통신|조심할 점^동시에 쓰지 않도록 프로그래머가 책임짐^충돌을 피할 필요가 없어 만들기 쉬움 -title=IPC의 두 모델 -kind=table -note=많은 시스템이 두 가지를 모두 제공한다 -visual=os_w04/two;
 changeFigure:c145/sd_thinking.webp -right -next;
 Mar. 7th:공용 칠판은 빠르지만, 둘이 동시에 쓰면 글자가 겹치겠네!;
-아스타:그래서 차례를 정하는 「동기화」가 필요해. 그 이야기는 9주차부터 방위과 과장이 해 줄 거야.;
+아스타:그래서 차례를 정하는 「동기화」가 필요해. 그 이야기는 9주차부터 방위과 과장이 꼼꼼히 해 줄 거야.;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
 changeFigure:c016/basic.webp -left -next;
-아스타:그럼 문제! 공유 메모리가 메시지 전달보다 빠른 까닭은 뭘까?;
+아스타:그럼 첫 문제! 공유 메모리가 메시지 전달보다 빠른 까닭은 뭘까?;
 choose:만든 뒤에는 커널을 거치지 않고 읽고 쓰므로:q1_right|메시지를 압축해서 보내므로:q1_wrong|동시에 써도 충돌이 나지 않으므로:q1_wrong|네트워크를 쓰므로:q1_wrong;
 label:q1_right;
 setVar:score=score+1;
 changeFigure:c016/sd_happy.webp -left -next;
-아스타:딩동댕! 보낼 때마다 결재를 안 받아도 되는 거지. 예산도 이러면 얼마나 좋아!;
+아스타:딩동댕! 보낼 때마다 결재를 안 받아도 되는 거지. 망원경 예산도 이러면 얼마나 좋아!;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c016/sd_thinking.webp -left -next;
-아스타:메시지는 보낼 때마다 시스템 콜을 불러. 공유 메모리는 처음 만들 때만 커널이 도와주면 되거든.;
+아스타:아쉽다! 메시지는 보낼 때마다 시스템 콜을 불러. 공유 메모리는 처음 만들 때만 커널이 도와주면 되거든.;
 label:q1_end;
 
 ; ===== 3.5 공유 메모리와 생산자-소비자 =====
@@ -40,54 +40,54 @@ changeFigure:c016/explain.webp -left -next;
 아스타:공유 메모리의 대표 문제, 「생산자-소비자 문제」야. 만드는 쪽과 가져가는 쪽이 버퍼를 함께 써.;
 studyBoard:#define N 5|item buffer[N]\;|int in = 0\;    /* 다음에 넣을 빈칸 */|int out = 0\;   /* 다음에 꺼낼 칸 */|/* 생산자 */|while (((in + 1) % N) == out) \;   /* 가득 차면 기다림 */|buffer[in] = item\;|in = (in + 1) % N\;|/* 소비자 */|while (in == out) \;               /* 비었으면 기다림 */|item = buffer[out]\;|out = (out + 1) % N\; -title=원형 버퍼 -kind=code -note=in == out 이면 비어 있고, (in + 1) % N == out 이면 가득 찬 것 -visual=os_w04/ring;
 changeFigure:c147/sd_basic.webp -left -next;
-은랑:회전 초밥집이야. 요리사는 빈자리에 접시를 올리고, 손님은 앞에서부터 집어 가. 벨트는 빙글빙글 돌고.;
+은랑:회전 초밥집이라고 생각하면 쉬워. 요리사는 빈자리에 접시를 올리고, 손님은 앞에서부터 집어 가. 벨트는 빙글빙글 돌고.;
 changeFigure:c145/sd_thinking.webp -right -next;
 Mar. 7th:칸이 다섯 개인데 왜 다섯 개를 다 안 채워? 한 칸이 아깝잖아!;
 changeFigure:c147/sd_explain.webp -left -next;
-은랑:다 채우면 in이 한 바퀴 돌아 out과 같아져. 그러면 빈 건지 찬 건지 구별할 수가 없어.;
-은랑:그래서 한 칸은 비워 둬. 칸이 N개면 최대 N − 1개까지만 들어가는 거지. 버그가 아니라 설계야.;
+은랑:다 채우면 in이 한 바퀴 돌아 out과 같아져. 그러면 빈 건지 가득 찬 건지 구별할 수가 없거든.;
+은랑:그래서 한 칸은 비워 둬. 칸이 N개면 최대 N − 1개까지만 들어가는 거지. 버그가 아니라 의도된 사양이야.;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
 changeFigure:c147/basic.webp -left -next;
-은랑:숫자로 확인. 버퍼가 8칸이고 in이 2, out이 5야. 지금 들어 있는 항목은 몇 개?;
+은랑:숫자로 확인해 보자. 버퍼가 8칸이고 in이 2, out이 5야. 지금 들어 있는 항목은 몇 개?;
 getUserInput:q2_ans -title=버퍼 8칸, in = 2, out = 5일 때 항목의 수 -answer=5|5개 -right=q2_right -wrong=q2_wrong -hint=5번 칸부터 시작해 2번 칸 바로 앞까지 세어 보세요;
 label:q2_right;
 setVar:score=score+1;
 changeFigure:c147/sd_happy.webp -left -next;
-은랑:클리어. 5, 6, 7, 0, 1. 다섯 칸이야.;
+은랑:노 미스 클리어. 5, 6, 7, 0, 1. 딱 다섯 칸이야.;
 jumpLabel:q2_end;
 label:q2_wrong;
 changeFigure:c147/sd_thinking.webp -left -next;
-은랑:out부터 in 바로 앞까지 세는 거야. 5, 6, 7, 0, 1. 그래서 5개.;
+은랑:out부터 in 바로 앞까지 세는 거야. 5, 6, 7, 0, 1. 그러니까 5개.;
 label:q2_end;
 
 ; ===== 3.6 메시지 전달 =====
 changeFigure:c016/explain.webp -left -next;
-아스타:이번엔 편지야. 연산은 딱 둘, send()와 receive(). 대신 정해야 할 게 셋 있어.;
+아스타:이번엔 편지야! 연산은 딱 둘, send()와 receive(). 대신 정해야 할 게 세 가지 있어.;
 studyBoard:구분^직접 통신^간접 통신|받는 곳^상대 프로세스의 이름^메일박스(포트)|연산^send(P, 메시지)^send(A, 메시지)|연결^두 프로세스 사이에 정확히 하나^메일박스를 함께 쓰는 여러 프로세스|단점^이름이 바뀌면 모두 고쳐야 함^누가 받을지 정해야 함 -title=첫째, 누구에게 보낼까 -kind=table -note=직접 통신은 사람 이름, 간접 통신은 사서함 번호를 적는다;
 changeFigure:c145/sd_happy.webp -right -next;
 Mar. 7th:이사를 가도 사서함 번호는 그대로니까 편하구나!;
 studyBoard:연산^봉쇄형 (동기식)^비봉쇄형 (비동기식)|보내기^상대가 받을 때까지 기다림^보내고 바로 다음 일|받기^메시지가 올 때까지 기다림^있으면 받고, 없으면 널(null)을 받고 진행 -title=둘째, 기다릴까 말까 -kind=table -note=보내기와 받기가 모두 봉쇄형이면 둘이 만나야 넘어간다. 이것을 랑데부(rendezvous)라고 한다 -visual=os_w04/rdv;
 changeFigure:c147/sd_explain.webp -left -next;
-은랑:봉쇄형은 전화, 비봉쇄형은 문자. 전화는 상대가 받아야 시작되지만, 문자는 보내 놓고 게임하면 되잖아.;
+은랑:봉쇄형은 통화, 비봉쇄형은 메시지. 전화는 상대가 받아야 시작되지만, 문자는 보내 놓고 랭크전 돌리면 되잖아.;
 studyBoard:버퍼의 크기^보내는 쪽은|무용량 (0)^받는 쪽이 받을 때까지 기다림|유한 용량 (n)^버퍼가 가득 찼을 때만 기다림|무한 용량^절대 기다리지 않음 -title=셋째, 얼마나 쌓아 둘까 -kind=table -note=용량이 0이면 버퍼가 없는 시스템, 나머지는 자동 버퍼링이라고 한다;
 changeFigure:c016/sd_thinking.webp -left -next;
-아스타:우편함이 없으면 직접 손에 쥐여 줘야 하고, 우편함이 크면 넣고 가면 되는 거야.;
+아스타:우편함이 없으면 직접 손에 쥐여 줘야 하고, 우편함이 넉넉하면 넣고 가면 되는 거야. 페피한테 간식 챙겨 줄 때랑 비슷하네!;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
 changeFigure:c016/basic.webp -left -next;
-아스타:send()와 receive()가 모두 봉쇄형이라, 둘이 만나야 진행되는 것을 뭐라고 부를까?;
+아스타:자, 문제! send()와 receive()가 모두 봉쇄형이라, 둘이 만나야 진행되는 것을 뭐라고 부를까?;
 choose:스풀링:q3_wrong|브로드캐스트:q3_wrong|랑데부:q3_right|마샬링:q3_wrong;
 label:q3_right;
 setVar:score=score+1;
 changeFigure:c016/sd_happy.webp -left -next;
-아스타:맞았어! 프랑스어로 만날 약속이라는 뜻이래. 낭만적이지?;
+아스타:맞았어! 프랑스어로 만날 약속이라는 뜻이래. 별빛 아래의 약속 같고 낭만적이지?;
 jumpLabel:q3_end;
 label:q3_wrong;
 changeFigure:c016/sd_thinking.webp -left -next;
-아스타:약속 장소에서 만나는 걸 프랑스어로 뭐라고 하더라? 「랑데부」야.;
+아스타:약속 장소에서 만나는 걸 프랑스어로 뭐라고 하더라? 「랑데부」야!;
 label:q3_end;
 
 ; ===== 3.7.4 파이프 =====
@@ -98,17 +98,17 @@ changeFigure:c145/sd_happy.webp -right -next;
 Mar. 7th:한쪽에서 물을 부으면 반대쪽에서 나오는 진짜 수도관이네!;
 studyBoard:구분^일반 파이프^지명 파이프 (UNIX의 FIFO)|방향^단방향^양방향도 되지만 UNIX에서는 반이중|관계^부모와 자식 사이에서만^부모와 자식이 아니어도 됨|수명^통신하는 프로세스가 끝나면 사라짐^직접 지울 때까지 남음 -title=일반 파이프와 지명 파이프 -kind=table -note=일반 파이프로 양방향 통신을 하려면 파이프를 두 개 쓴다;
 changeFigure:c147/sd_basic.webp -left -next;
-은랑:이름이 있으면 모르는 사람도 찾아올 수 있어. 그래서 지명 파이프는 가족이 아니어도 돼.;
+은랑:이름이 붙어 있으면 모르는 사람도 찾아올 수 있어. 그래서 지명 파이프는 가족이 아니어도 매칭돼.;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====
 changeFigure:c147/basic.webp -left -next;
-은랑:함정 문제. fd[0]과 fd[1] 중에 데이터를 쓰는 끝은 어느 쪽?;
+은랑:함정 기믹이야. fd[0]과 fd[1] 중에 데이터를 쓰는 끝은 어느 쪽?;
 choose:fd[0]:q4_wrong|fd[1]:q4_right|둘 다:q4_wrong|fork()를 부른 쪽:q4_wrong;
 label:q4_right;
 setVar:score=score+1;
 changeFigure:c147/sd_happy.webp -left -next;
-은랑:오, 안 걸렸네. 0은 읽기, 1은 쓰기. 표준 입력이 0, 표준 출력이 1인 거랑 짝이야.;
+은랑:오, 안 걸렸네. 0은 읽기, 1은 쓰기. 표준 입력이 0, 표준 출력이 1인 거랑 똑같은 짝이야.;
 jumpLabel:q4_end;
 label:q4_wrong;
 changeFigure:c147/sd_thinking.webp -left -next;
@@ -123,20 +123,20 @@ changeFigure:c143/sd_explain.webp -right -next;
 히메코:RPC에서는 「스텁」이라는 대리인이 일해. 매개변수를 포장해서 보내는데, 그 포장을 마샬링이라고 부르지.;
 studyBoard:1. 클라이언트가 함수를 부르면 클라이언트 쪽 스텁이 받는다|2. 스텁이 매개변수를 마샬링(정돈)해서 메시지로 보낸다|3. 서버 쪽 스텁이 풀어서 진짜 함수를 부른다|4. 결과를 같은 길로 돌려보낸다 -title=RPC가 불리는 길 -kind=note -note=컴퓨터마다 바이트를 놓는 순서가 달라서, 공통 형식(XDR)으로 바꾸어 보낸다 -visual=os_w04/rpc;
 changeFigure:c145/sd_surprised.webp -right -next;
-Mar. 7th:스텁은 통역사 겸 택배 기사구나! 난 전화만 걸었는데 물건이 오는 느낌이야!;
+Mar. 7th:스텁은 통역사 겸 택배 기사구나! 난 전화만 걸었는데 물건이 딱 오는 느낌이야!;
 changeFigure:c143/sd_basic.webp -right -next;
-히메코:메시지가 사라지거나 두 번 도착할 수도 있어.;
+히메코:다만 네트워크에서는 메시지가 사라지거나 두 번 도착할 수도 있어.;
 히메코:번호를 붙여 중복을 버리면 「최대 한 번」이고, 확인 응답까지 받으면 「정확히 한 번」이야.;
 studyBoard:close;
 
 ; ===== 퀴즈 5 =====
 changeFigure:c143/basic.webp -right -next;
-히메코:마지막이야. RPC에서 매개변수를 전송할 수 있는 형태로 포장하는 일을 뭐라고 했지?;
+히메코:마지막 문제야. RPC에서 매개변수를 전송할 수 있는 형태로 포장하는 일을 뭐라고 했지?;
 getUserInput:q5_ans -title=매개변수를 전송할 형태로 정돈하는 일 -answer=마샬링|마셜링|marshalling|매개변수 정돈|정돈 -right=q5_right -wrong=q5_wrong -hint=짐을 정돈해서 꾸린다는 뜻의 영어예요;
 label:q5_right;
 setVar:score=score+1;
 changeFigure:c143/sd_happy.webp -right -next;
-히메코:정답. 짐을 잘 꾸려야 상대가 풀기도 쉽지.;
+히메코:정답이야. 짐을 가지런히 꾸려야 상대가 풀기도 쉽지.;
 jumpLabel:q5_end;
 label:q5_wrong;
 changeFigure:c143/sd_thinking.webp -right -next;
@@ -147,7 +147,7 @@ label:q5_end;
 changeFigure:c016/explain.webp -left -next;
 아스타:정리할게! 공유 메모리는 빠른 공용 칠판, 메시지 전달은 커널이 나르는 편지야.;
 changeFigure:c147/explain.webp -left -next;
-은랑:원형 버퍼는 한 칸을 비워 두고, 일반 파이프는 가족끼리만. 이 둘은 꼭 챙겨.;
+은랑:원형 버퍼는 한 칸을 비워 두고, 일반 파이프는 가족끼리만. 이 둘은 공략 필수니까 꼭 챙겨.;
 changeFigure:c145/happy.webp -right -next;
 Mar. 7th:퀴즈는 5문제 중에 {score}문제! 다음엔 프로세스 하나가 여러 갈래로 일하는 스레드 이야기래!;
 setVar:lesson_os_w04=score -global;
