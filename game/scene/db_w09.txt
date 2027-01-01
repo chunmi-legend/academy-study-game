@@ -1,0 +1,162 @@
+; 데이터베이스 9주차 - SQL 4: 뷰와 삽입 SQL (6장) (교재 데이타베이스 6장)
+; 지역: r06 수메르 (데이터베이스) / 수업 id: db_w09
+; 등장인물: c111 캔디스, c110 데히야, c116 세토스, c108 콜레이
+setVar:score=0;
+changeBg:r06.webp -next;
+:거대한 바위벽 아래, 사막과 숲이 만나는 곳. 아루 마을의 수호자가 창을 짚고 서서 손님을 맞는다.;
+changeFigure:c111/basic.webp -left -next;
+캔디스:어서 오세요, 지혜의 졸업생 여러분. 저는 캔디스예요. 물을 드시고 천천히 시작하지요.;
+changeFigure:c110/happy.webp -left -next;
+데히야:난 데히야! 이 마을에서 호위 일을 하고 있지. 오늘은 창문 이야기라며? 벽에 뚫는 그거?;
+changeFigure:c111/explain.webp -left -next;
+캔디스:비슷해요. 테이블을 통째로 보여 주지 않고, 필요한 곳만 내다보게 하는 창문이 「뷰」(view)랍니다.;
+changeFigure:c116/thinking.webp -right -next;
+세토스:숨길 것은 숨기고 보여 줄 것만 보여 준다. 침묵의 사원 방식이네. 마음에 들어.;
+
+; ===== 6.3 뷰 =====
+studyBoard:구분^기본 테이블^뷰|만드는 법^CREATE TABLE^CREATE VIEW 이름 AS SELECT 문|저장되는 것^데이터^정의(SELECT 문)만|성격^독자적으로 존재^다른 테이블에서 유도된 가상 테이블 -title=기본 테이블과 뷰 -kind=table -note=뷰로 또 다른 뷰를 만들 수 있다 -visual=db_w09/win -exam=뷰는 정의만 저장됨;
+changeFigure:c108/sd_thinking.webp -right -next;
+콜레이:데이터가 없는데 어떻게 내용을 보여 줘요?;
+changeFigure:c111/sd_explain.webp -left -next;
+캔디스:누가 뷰를 찾으면, 그때 정의해 둔 질의를 실행해서 보여 준답니다.;
+캔디스:그래서 원래 테이블이 바뀌면 뷰에서도 바로 보여요.;
+studyBoard:CREATE VIEW 명론학생(학번, 이름, 학년)|  AS SELECT 학번, 이름, 학년|     FROM 학생|     WHERE 학과 = '명론파'|  WITH CHECK OPTION\;|SELECT 이름 FROM 명론학생 WHERE 학년 = 4\;|DROP VIEW 명론학생 RESTRICT\; -title=뷰 만들기와 없애기 -kind=code -note=정의에 ORDER BY는 쓸 수 없고, ALTER로 고칠 수도 없다. 없애고 다시 만든다 -exam=AS, WITH CHECK OPTION 빈칸;
+changeFigure:c110/sd_thinking.webp -left -next;
+데히야:열 이름은 안 적어도 되는 거야?;
+changeFigure:c111/sd_basic.webp -left -next;
+캔디스:안 적으면 그대로 물려받아요. 다만 AVG(기말)처럼 이름이 없는 열은 꼭 이름을 지어 주어야 해요.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c111/basic.webp -left -next;
+캔디스:뷰를 만들었을 때 시스템에 저장되는 것은 무엇일까요?;
+choose:조건에 맞는 행의 복사본:q1_wrong|뷰의 정의:q1_right|기본 테이블의 인덱스:q1_wrong|열의 통계:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c111/sd_happy.webp -left -next;
+캔디스:지혜롭군요.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c111/sd_thinking.webp -left -next;
+캔디스:데이터를 복사해 두는 것이 아니에요. 저장되는 것은 「뷰의 정의」, 곧 SELECT 문이랍니다.;
+label:q1_end;
+
+; ===== WITH CHECK OPTION =====
+changeFigure:c110/explain.webp -left -next;
+데히야:WITH CHECK OPTION은 문지기야. 뷰로 들어온 행이 뷰의 조건에 안 맞으면 쫓아내지.;
+studyBoard:명론학생 뷰의 조건: 학과 = 명론파|이 뷰를 통해 조건에 맞지 않게 넣거나 고치려 하면 거절한다|없으면: 뷰로 넣었는데 정작 그 뷰에서는 안 보이는 행이 생길 수 있다 -title=WITH CHECK OPTION이 하는 일 -kind=note -note=보통 갱신할 수 있는 뷰에 함께 적는다;
+changeFigure:c116/sd_basic.webp -right -next;
+세토스:들어온 문으로 나갔는데 사라져 버리는 셈이네. 소름 돋는걸.;
+studyBoard:close;
+
+; ===== 뷰의 갱신 =====
+changeFigure:c111/explain.webp -left -next;
+캔디스:창문으로 안을 보는 것은 언제나 되지만, 창문으로 물건을 들이는 일은 그렇지 않답니다.;
+studyBoard:뷰^왜 안 될까|집계 함수(SUM, AVG, …)로 만든 뷰^평균을 바꾸면 어느 행을 고쳐야 할지 모름|DISTINCT, GROUP BY, HAVING이 있는 뷰^한 행이 여러 행을 나타냄|산술식이나 상수로 만든 열^원래 값을 되돌려 정할 수 없음|두 개 이상의 테이블로 만든 뷰^어느 테이블을 고칠지 애매함|기본 키가 빠진 뷰^삽입하면 기본 키가 널이 됨|갱신할 수 없는 뷰로 만든 뷰^바탕이 안 되니 이것도 안 됨 -title=삽입, 삭제, 갱신을 할 수 없는 뷰 -kind=table -note=한 테이블의 행과 열의 일부로 되어 있고 기본 키를 포함하면 이론적으로 갱신할 수 있다 -visual=db_w09/vupd -exam=INSERT가 오류 나는 까닭;
+changeFigure:c110/sd_thinking.webp -left -next;
+데히야:평균이 80이라고 적힌 창문에 90을 써 넣어 봤자, 누구 점수를 얼마나 올리라는 건지 알 수가 없다는 거군.;
+changeFigure:c111/sd_happy.webp -left -next;
+캔디스:바로 그거예요. 시험에서도 그 까닭을 한 문장으로 쓰면 된답니다.;
+changeFigure:c108/sd_thinking.webp -right -next;
+콜레이:기본 키가 없는 뷰는, 넣으려 하면 기본 키가 널이 되니까 개체 무결성 위반이네요!;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c111/basic.webp -left -next;
+캔디스:학번이 기본 키인 학생 테이블로 만든 뷰예요. 이론적으로 삽입할 수 있는 것은?;
+choose:SELECT 이름, 학과 FROM 학생:q2_wrong|SELECT 학과, COUNT(*) FROM 학생 GROUP BY 학과:q2_wrong|SELECT DISTINCT 학년 FROM 학생:q2_wrong|SELECT 학번, 학과 FROM 학생:q2_right;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c111/sd_happy.webp -left -next;
+캔디스:훌륭해요. 한 테이블에서 나왔고 기본 키인 학번을 담고 있지요.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c111/sd_thinking.webp -left -next;
+캔디스:첫째는 기본 키가 없고, 둘째는 집계, 셋째는 DISTINCT가 있어요.;
+캔디스:기본 키를 담은 「학번, 학과」의 뷰만 가능하답니다.;
+label:q2_end;
+
+; ===== 장단점 =====
+studyBoard:장점^단점|논리적 데이터 독립성을 어느 정도 줌^정의를 고칠 수 없음|보여 줄 것만 보여 주어 보안에 도움^삽입, 삭제, 갱신에 제한이 많음|질의가 간단해짐^|사용자마다 다른 요구를 들어줌^ -title=뷰의 장점과 단점 -kind=table -note=독립성, 보안, 편리함 -exam=보안을 위해 뷰를 쓰는 까닭;
+changeFigure:c116/sd_happy.webp -right -next;
+세토스:외부 스키마가 현실로 나온 것이 뷰구나. 사용자마다 자기 창문으로만 보는 거지.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c110/basic.webp -left -next;
+데히야:급여가 적힌 호위대 명부에서 이름과 소속만 보이게 하고 싶어. 이럴 때 뷰를 쓰면 무엇에 도움이 될까?;
+choose:보안:q3_right|정규화:q3_wrong|병행 제어:q3_wrong|회복:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c110/sd_happy.webp -left -next;
+데히야:좋아, 시원시원하네!;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c110/sd_thinking.webp -left -next;
+데히야:급여처럼 숨길 열을 빼고 보여 주는 거잖아. 데이터를 지키는 「보안」이지.;
+label:q3_end;
+
+; ===== 6.4 삽입 SQL =====
+changeFigure:c116/explain.webp -right -next;
+세토스:이제 두 번째 이야기. SQL은 C나 Java 프로그램 속에 숨어들 수도 있어.;
+세토스:이걸 「삽입 SQL」(embedded SQL)이라고 해.;
+studyBoard:규칙^보기|SQL 문 앞에 EXEC SQL을 붙임^EXEC SQL SELECT …|호스트 변수 앞에 콜론을 붙임^:sno, :sname|결과를 INTO 뒤의 호스트 변수에 담음^INTO :sname, :dept|실행이 잘 됐는지 SQLSTATE로 확인^00000 성공, 02000 데이터 없음 -title=삽입 SQL의 규칙 -kind=table -note=대화식으로 쓰는 SQL은 모두 프로그램 속에서도 쓸 수 있다 (이중 모드);
+changeFigure:c108/sd_thinking.webp -right -next;
+콜레이:호스트 변수는 C 프로그램의 변수를 말하는 거죠? 콜론이 이름표네요.;
+studyBoard:EXEC SQL BEGIN DECLARE SECTION\;|  int sno\; char sname[21]\; char SQLSTATE[6]\;|EXEC SQL END DECLARE SECTION\;|sno = 100\;|EXEC SQL SELECT 이름 INTO :sname|         FROM 학생 WHERE 학번 = :sno\;|if (strcmp(SQLSTATE, "00000") == 0) printf("%s", sname)\; -title=C 프로그램 속의 SQL -kind=code -note=콜론이 붙은 것은 C의 변수, 안 붙은 것은 열 이름;
+콜레이:그런데 결과가 여러 행이면요? C의 변수에는 값이 하나만 들어가잖아요.;
+studyBoard:close;
+
+; ===== 커서 =====
+changeFigure:c116/happy.webp -right -next;
+세토스:예리하네! 그래서 「커서」(cursor)가 있어. 결과의 행을 하나씩 가리키는 손가락이지.;
+studyBoard:명령^하는 일|DECLARE C1 CURSOR FOR SELECT …^커서와 질의를 짝지음. 아직 실행하지 않음|OPEN C1^질의를 실행하고, 첫 행의 바로 앞에 섬|FETCH C1 INTO :변수^다음 행으로 가서 값을 변수에 담음|CLOSE C1^커서를 닫음 -title=커서의 네 걸음 -kind=table -note=FETCH를 되풀이하다가 SQLSTATE가 02000이면 끝낸다 -visual=db_w09/cur -exam=네 명령의 차례와 하는 일;
+changeFigure:c110/sd_explain.webp -left -next;
+데히야:선언하고, 열고, 하나씩 꺼내고, 닫는다. 짐 상자 푸는 순서랑 똑같네!;
+changeFigure:c116/sd_basic.webp -right -next;
+세토스:질의가 실제로 실행되는 때는 DECLARE가 아니라 OPEN이야. 여기가 함정이지.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c116/basic.webp -right -next;
+세토스:커서가 가리키는 다음 행의 값을 호스트 변수에 담는 명령은 뭘까?;
+getUserInput:q4_ans -title=커서를 다음 행으로 옮기고 값을 변수에 담는 명령 -answer=FETCH|fetch -right=q4_right -wrong=q4_wrong -hint=가져온다는 뜻의 영어 낱말이에요;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c116/sd_happy.webp -right -next;
+세토스:의외로 잘하네? 혹시 미리 공부했어?;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c116/sd_thinking.webp -right -next;
+세토스:OPEN은 질의를 실행하고, CLOSE는 닫지. 하나씩 가져오는 것은 「FETCH」야.;
+label:q4_end;
+studyBoard:명령^하는 일|PREPARE^문자열에 담긴 SQL 문을 컴파일해 둠|EXECUTE^준비된 문장을 실행 -title=다이내믹 SQL -kind=table -note=실행할 때가 되어야 SQL 문이 정해지는 경우에 쓴다;
+changeFigure:c116/sd_explain.webp -right -next;
+세토스:손님이 무엇을 물을지 미리 알 수 없을 때, 실행하는 순간에 문장을 지어내는 거야.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c108/basic.webp -right -next;
+콜레이:제가 낼게요! 커서와 이어진 SELECT 문이 실제로 실행되는 때는 언제일까요?;
+choose:DECLARE CURSOR를 만났을 때:q5_wrong|FETCH를 할 때마다:q5_wrong|OPEN을 했을 때:q5_right|CLOSE를 했을 때:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c108/sd_happy.webp -right -next;
+콜레이:맞아요! 저도 여기서 한 번 틀렸어요.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c108/sd_thinking.webp -right -next;
+콜레이:DECLARE는 짝만 지어 두는 선언이에요.;
+콜레이:「OPEN」을 할 때 질의가 실행되고, FETCH는 그 결과를 하나씩 읽어요.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c111/explain.webp -left -next;
+캔디스:오늘의 열쇠예요. 뷰는 정의만 저장되는 가상 테이블.;
+캔디스:집계와 조인으로 만든 뷰는 갱신할 수 없어요. 커서는 선언, 열기, 꺼내기, 닫기.;
+changeFigure:c110/happy.webp -left -next;
+데히야:퀴즈는 5문제 중에 {score}문제! 수고했어. 물 한 잔 마시고 가!;
+changeFigure:c116/basic.webp -right -next;
+세토스:SQL 여행은 여기까지. 다음부터는 좋은 테이블이 무엇인지, 정규화를 배우게 될 거야.;
+setVar:lesson_db_w09=score -global;
+end;

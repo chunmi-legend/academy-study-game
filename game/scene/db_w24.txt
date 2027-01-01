@@ -1,0 +1,135 @@
+; 데이터베이스 24주차 - 무결성과 접근 권한 (17장) (교재 데이타베이스 17장)
+; 지역: r06 수메르 (데이터베이스) / 수업 id: db_w24
+; 등장인물: c106 사이노, c018 나히다, c019 알하이탐, c111 캔디스
+setVar:score=0;
+changeBg:r06.webp -next;
+:수메르 교령원의 금서고. 「금지된 지식」이 다시 기록되지 않도록, 네 사람이 문의 규칙을 새로 정한다.;
+changeFigure:c106/basic.webp -left -next;
+사이노:잘못된 지식 하나가 세계수를 병들게 했다. 데이터베이스도 같다. 틀린 값 하나가 모든 판단을 망친다.;
+changeFigure:c018/explain.webp -right -next;
+나히다:그래서 두 가지가 필요해. 바른 값만 들이는 「무결성」과, 허락된 사람만 들이는 「보안」이야.;
+changeFigure:c019/basic.webp -right -next;
+알하이탐:무결성은 허가받은 사용자의 실수를 막는 것, 보안은 허가받지 않은 사용자를 막는 것이다. 섞지 마라.;
+
+; ===== 17.1 무결성 =====
+studyBoard:요소^예: 학년은 0보다 커야 한다|규정 이름^R1|검사 시기^학년을 갱신한 직후 (AFTER UPDATING)|제약 조건^CHECK (학년 > 0)|위반 조치^메시지를 내고 갱신을 거부 (REJECT) -title=무결성 규정의 네 요소 -kind=table -note=카탈로그에 저장해 두면 시스템이 자동으로 검사한다. 프로그램마다 따로 검사할 필요가 없다 -exam=무결성 규정의 구성 요소;
+changeFigure:c106/sd_explain.webp -left -next;
+사이노:판결문과 같다. 이름, 적용하는 때, 죄의 조건, 그리고 벌.;
+studyBoard:짝^뜻^예|도메인 무결성^값이 정해진 도메인에 속해야 함^학년은 1, 2, 3, 4 중 하나|상태 제약^어느 한 순간의 값이 지켜야 함^발송량은 주문량 이하|과도 제약^바뀌기 전과 후를 견줌^월급은 줄어들 수 없다|튜플 / 집합 제약^한 튜플 / 여러 튜플 전체에 적용^월급 ≤ 500 / 월급의 평균 ≤ 300|즉시 / 지연 제약^연산 직후 / 트랜잭션이 끝날 때 검사^이체 중의 합계는 끝날 때 검사 -title=무결성 규정의 종류 -kind=table -note=과도(transition) 제약은 상태의 변화를 본다. 지나치다는 뜻이 아니다 -exam=예를 보고 제약의 종류 쓰기;
+changeFigure:c019/sd_explain.webp -right -next;
+알하이탐:이체 도중에는 잠시 합계가 맞지 않는다. 그걸 즉시 검사하면 이체는 영원히 할 수 없지. 그래서 지연 제약이 있다.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c106/basic.webp -left -next;
+사이노:「나이는 이전 값보다 작아질 수 없다」는 규정은 어떤 제약인가?;
+choose:도메인 제약:q1_wrong|집합 제약:q1_wrong|지연 제약:q1_wrong|과도 제약:q1_right;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c106/sd_happy.webp -left -next;
+사이노:옳다. 앞과 뒤를 견주었으니.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c106/sd_thinking.webp -left -next;
+사이노:지금 값만 보아서는 어겼는지 알 수 없다. 이전 값과 새 값을 견주어야 하니 「과도 제약」이다.;
+label:q1_end;
+
+; ===== SQL =====
+studyBoard:CREATE TABLE 등록 (|  학번 INT NOT NULL,|  과목번호 CHAR(4) NOT NULL,|  점수 INT,|  PRIMARY KEY (학번, 과목번호),|  FOREIGN KEY (학번) REFERENCES 학생 ON DELETE CASCADE,|  CHECK (점수 >= 0 AND 점수 <= 100) )\; -title=SQL로 무결성 적기 -kind=code -note=PRIMARY KEY는 개체 무결성, FOREIGN KEY는 참조 무결성, CHECK는 값의 범위 -exam=어긴 무결성의 이름 쓰기;
+changeFigure:c018/sd_thinking.webp -right -next;
+나히다:여러 테이블에 걸친 규칙은 어느 테이블에 적어야 할지 애매하지. 그럴 때는 따로 하나를 세워.;
+studyBoard:도구^하는 일|CREATE ASSERTION 이름 CHECK (…)^테이블에 매이지 않는 일반 제약 조건. 어기면 거부|트리거 (trigger)^조건이 만족되면 정해 둔 명령을 자동으로 실행 -title=일반 제약 조건과 트리거 -kind=table -note=제약 조건은 막기만 하고, 트리거는 다른 일을 일으킨다 -visual=db_w24/trig -exam=트리거의 뜻과 쓰임;
+changeFigure:c018/sd_basic.webp -right -next;
+나히다:실제로 적으면 이런 모양이 돼. 언제, 어느 테이블에서, 무엇을 할지를 차례로 적는 거야.;
+studyBoard:CREATE TRIGGER 학생추가|AFTER INSERT ON 학생|FOR EACH ROW|BEGIN|  UPDATE 학과 SET 학생수 = 학생수 + 1|  WHERE 학과이름 = NEW.학과\;|END\; -title=트리거 적기: 학생이 들어오면 학과의 학생수 늘리기 -kind=code -note=NEW는 새로 들어온 튜플, OLD는 지워지거나 바뀌기 전의 튜플;
+changeFigure:c106/sd_happy.webp -left -next;
+사이노:덫을 놓고 기다리는 것이지. 방아쇠(trigger)라는 이름 그대로다. 나는 이런 이름이 마음에 든다.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c018/basic.webp -right -next;
+나히다:학생이 한 명 들어올 때마다 학과의 학생 수를 저절로 1 늘리고 싶어. 무엇을 쓰면 될까?;
+choose:CHECK 제약:q2_wrong|트리거:q2_right|ASSERTION:q2_wrong|뷰:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c018/sd_happy.webp -right -next;
+나히다:맞아. 씨앗이 떨어지면 저절로 싹이 트는 것처럼.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c018/sd_thinking.webp -right -next;
+나히다:막는 것이 아니라 다른 갱신을 일으켜야 해. 그러니까 「트리거」가 필요하지.;
+label:q2_end;
+
+; ===== 17.5 보안 =====
+changeFigure:c111/basic.webp -left -next;
+캔디스:이제 문을 지키는 이야기를 해 볼게요. 누구인지 묻고, 무엇을 해도 되는지 확인합니다.;
+studyBoard:단계^하는 일^예|신분 확인과 인증^누구인지, 정말 본인인지 확인^암호, 카드, 지문, 나만 아는 함수|권한부여 검사^이 데이터에 이 연산을 해도 되는지 확인^권한부여 테이블을 찾아봄 -title=접근 제어의 두 단계 -kind=table -note=인증(authentication)은 본인인지, 권한부여(authorization)는 허락되었는지 -exam=인증과 권한부여 구별;
+changeFigure:c111/sd_explain.webp -left -next;
+캔디스:신분증을 보여 주셨다고 해서 모든 방에 들어갈 수 있는 것은 아니랍니다.;
+studyBoard:close;
+
+; ===== GRANT REVOKE =====
+studyBoard:GRANT SELECT ON 학생 TO 라미 WITH GRANT OPTION\;|GRANT INSERT, DELETE ON 학생 TO 하산\;||REVOKE SELECT ON 학생 FROM 라미 CASCADE\;|REVOKE INSERT ON 학생 FROM 하산 RESTRICT\; -title=권한을 주고 거두기 -kind=code -note=WITH GRANT OPTION이 있으면 남에게 다시 줄 수 있다. CASCADE는 퍼져 나간 권한까지 거두고, RESTRICT는 퍼져 나간 것이 있으면 거두기를 거부한다 -visual=db_w24/grant -exam=회수한 뒤 남은 권한 찾기;
+changeFigure:c019/sd_basic.webp -right -next;
+알하이탐:REVOKE 뒤에 GRANT OPTION FOR를 붙이면, 쓸 권한은 두고 남에게 줄 권한만 거둔다.;
+changeFigure:c019/sd_explain.webp -right -next;
+알하이탐:뷰도 보안에 쓰인다. 보여 줄 열과 행만 뷰로 만들고, 그 뷰에만 권한을 주면 된다.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c111/basic.webp -left -next;
+캔디스:주인이 라미에게 WITH GRANT OPTION 없이 SELECT를 주었어요. 라미가 할 수 있는 일은?;
+choose:나딤에게 SELECT를 준다:q3_wrong|테이블을 없앤다:q3_wrong|테이블을 검색한다:q3_right|튜플을 고친다:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c111/sd_happy.webp -left -next;
+캔디스:네, 받은 만큼만 쓰시는 거지요. 훌륭합니다.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c111/sd_thinking.webp -left -next;
+캔디스:다시 나누어 줄 권한은 받지 못했어요. 받은 것은 SELECT, 곧 「검색」하는 권한뿐이에요.;
+label:q3_end;
+
+; ===== 퀴즈 4 =====
+changeFigure:c019/basic.webp -right -next;
+알하이탐:주인이 라미에게, 라미가 나딤에게 SELECT를 주었다. 주인이 라미의 권한을 CASCADE로 거두면?;
+choose:라미와 나딤 모두 잃는다:q4_right|라미만 잃는다:q4_wrong|나딤만 잃는다:q4_wrong|아무도 잃지 않는다:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c019/sd_happy.webp -right -next;
+알하이탐:맞다. 뿌리가 잘리면 가지도 마른다. 다른 사람에게서도 받았다면 예외지만.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c019/sd_thinking.webp -right -next;
+알하이탐:나딤의 권한은 라미의 권한에 기대어 있었다. CASCADE는 퍼진 것까지 거두니 「라미와 나딤 모두 잃는다」.;
+label:q4_end;
+
+; ===== 필수 접근 제어 =====
+studyBoard:방식^뜻|재량 접근 제어 (DAC)^주인이 사용자마다 권한을 주고 거둠 (GRANT, REVOKE)|필수 접근 제어 (MAC)^데이터에는 비밀 등급, 사람에게는 허가 등급. 등급으로 결정 -title=재량 접근 제어와 필수 접근 제어 -kind=table -note=TS(극비) > S(비밀) > C(대외비) > U(일반). 읽기는 사람의 등급이 데이터 이상, 쓰기는 사람의 등급이 데이터와 같을 때만 -visual=db_w24/mac -exam=등급으로 읽기와 쓰기 판단;
+changeFigure:c106/sd_explain.webp -left -next;
+사이노:극비를 아는 자가 일반 문서에 쓸 수 있다면, 비밀이 아래로 샌다. 그래서 쓰기는 같은 등급에서만 허락한다.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c106/basic.webp -left -next;
+사이노:허가 등급이 S인 사람이 C 등급의 데이터에 할 수 있는 것은?;
+choose:쓰기만:q5_wrong|읽기와 쓰기 모두:q5_wrong|아무것도 못 함:q5_wrong|읽기만:q5_right;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c106/sd_happy.webp -left -next;
+사이노:판단이 바르다. 금서고의 열쇠를 맡겨도 되겠군.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c106/sd_thinking.webp -left -next;
+사이노:S가 C보다 높으니 읽을 수 있다. 하지만 같은 등급이 아니니 쓸 수 없다. 「읽기만」이다.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c106/explain.webp -left -next;
+사이노:무결성은 바른 값, 보안은 바른 사람. 막는 것은 제약, 일으키는 것은 트리거.;
+changeFigure:c111/basic.webp -left -next;
+캔디스:주는 것은 GRANT, 거두는 것은 REVOKE랍니다. 퀴즈는 5문제 중에 {score}문제 맞히셨어요.;
+changeFigure:c018/happy.webp -right -next;
+나히다:이제 정말 마지막 수업이 남았어. 숫자 속에 숨은 비밀과, 비밀을 지키는 암호 이야기야.;
+setVar:lesson_db_w24=score -global;
+end;

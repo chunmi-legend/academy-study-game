@@ -1,0 +1,177 @@
+; 데이터베이스 1주차 - 데이터베이스와 DBMS (1, 2장) (교재 데이타베이스 1~2장)
+; 지역: r06 수메르 (데이터베이스) / 수업 id: db_w01
+; 등장인물: c018 나히다, c108 콜레이, c115 방랑자, c107 타이나리
+setVar:score=0;
+changeBg:r06.webp -next;
+:몬드의 바람이 멀어지고, 짙은 풀 내음이 다가온다. 거대한 나무 위에 세운 도시, 지혜의 나라 수메르다.;
+:수메르 아카데미아의 지혜의 전당. 천장까지 닿은 서가 앞에서 작은 소녀가 발돋움을 하고 있다.;
+changeFigure:c018/happy.webp -left -next;
+나히다:어서 와, 졸업 여행자. 나는 나히다야. 몬드 도서관에서 B+-트리를 배우고 왔다며? 마침 잘됐어.;
+changeFigure:c108/happy.webp -right -next;
+콜레이:저는 콜레이예요! 간다르바 성곽의 견습 순찰관이고요. 이번 수업은 저도 함께 들어요!;
+changeFigure:c018/explain.webp -left -next;
+나히다:아카샤 단말을 끈 뒤로 사람들이 저마다 기록을 남기기 시작했어. 기쁜 일이지만, 기록이 온 나라에 흩어져 버렸지.;
+changeFigure:c115/basic.webp -right -next;
+방랑자:같은 내용을 학부마다 따로 적어 놓고, 서로 다르다고 싸우는 중이야. 한심하긴.;
+changeFigure:c018/basic.webp -left -next;
+나히다:그래서 부탁이 있어. 흩어진 기록을 하나로 정리하는 일을 도와줘. 그 방법이 바로 이번 과목, 「데이터베이스」야.;
+
+; ===== 1.1 데이터와 정보 =====
+studyBoard:낱말^뜻^예|데이터 (data)^관찰하거나 재서 얻은 사실이나 값^오늘 숲의 온도 31도|정보 (information)^데이터를 처리해서 얻은, 결정에 도움이 되는 지식^어제보다 4도 높으니 순찰 시간을 옮기자 -title=데이터와 정보 -kind=table -note=정보 I = P(D). 데이터 D를 처리 P에 넣은 결과;
+changeFigure:c018/sd_explain.webp -left -next;
+나히다:비유하자면 말이야, 데이터는 열매고 정보는 열매로 끓인 수프야. 그대로 쌓아 두기만 하면 배가 부르지 않아.;
+changeFigure:c108/sd_thinking.webp -right -next;
+콜레이:정보가 쓸모 있으려면 정확하고, 또 지금의 것이어야 하겠네요. 작년 온도로 순찰을 정하면 안 되니까요!;
+studyBoard:close;
+
+; ===== 2.1 화일 시스템의 문제 =====
+changeFigure:c018/basic.webp -left -next;
+나히다:예전에는 프로그램마다 자기 파일을 따로 가졌어. 이걸 「파일 시스템」 방식이라고 해.;
+studyBoard:문제^뜻^무슨 일이 생기나|데이터 종속성 (data dependency)^프로그램이 데이터의 저장 구조에 묶여 있음^파일 구조를 바꾸면 그 파일을 쓰는 프로그램을 모두 고쳐야 함|데이터 중복성 (data redundancy)^같은 내용이 여러 파일에 따로 저장됨^한쪽만 고치면 서로 달라짐 -title=파일 시스템 방식의 두 가지 문제 -kind=table -note=데이터베이스와 DBMS는 이 두 문제를 풀려고 나왔다 -visual=db_w01/file -exam=종속성과 중복성;
+changeFigure:c115/sd_thinking.webp -right -next;
+방랑자:생론파 명부에는 이사한 주소가, 인론파 명부에는 옛날 주소가 적혀 있더군. 어느 쪽이 진짜인지 아무도 몰랐지.;
+changeFigure:c018/sd_explain.webp -left -next;
+나히다:그게 중복의 가장 큰 해로움이야. 데이터끼리 어긋나는 것, 「일관성」(consistency)이 깨지는 거지.;
+studyBoard:깨지는 것^까닭|일관성^한쪽만 고치면 같은 사실이 서로 다르게 적힘|보안성^여러 곳에 흩어진 것을 똑같은 수준으로 지키기 어려움|경제성^저장 공간도, 고치는 비용도 더 듦|무결성^제어가 흩어져 데이터의 정확성을 지키기 어려움 -title=중복이 왜 나쁠까 -kind=table -note=네 낱말을 까닭과 함께 외운다;
+changeFigure:c108/sd_surprised.webp -right -next;
+콜레이:종이를 아끼는 문제만은 아니었군요. 저도 메모해 둘게요!;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c018/basic.webp -left -next;
+나히다:파일의 저장 구조를 바꿨더니, 그 파일을 쓰는 프로그램까지 모두 고쳐야 했어. 이 성질을 뭐라고 할까?;
+choose:데이터 중복성:q1_wrong|데이터 종속성:q1_right|데이터 무결성:q1_wrong|데이터 독립성:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c018/sd_happy.webp -left -next;
+나히다:맞아! 프로그램이 저장 구조에 꽁꽁 묶여 있는 거지.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c018/sd_thinking.webp -left -next;
+나히다:중복성은 같은 내용이 여러 곳에 있는 것이야.;
+나히다:프로그램이 저장 구조에 묶인 것은 「데이터 종속성」이란다. 독립성은 그 반대말이고.;
+label:q1_end;
+
+; ===== 1.3 데이터베이스의 정의 =====
+changeFigure:c018/explain.webp -left -next;
+나히다:그럼 이제 데이터베이스가 무엇인지 말해 볼게.;
+나히다:한 조직의 여러 시스템이 함께 쓸 수 있도록, 통합해서 저장한 운영 데이터의 모임이야.;
+studyBoard:낱말^뜻|통합 데이터 (integrated)^원칙적으로 중복이 없음. 필요하면 통제된 중복만 허용|저장 데이터 (stored)^컴퓨터가 접근할 수 있는 저장 매체에 들어 있음|운영 데이터 (operational)^조직이 제 일을 하려면 꼭 있어야 하는 데이터|공용 데이터 (shared)^여러 시스템과 사용자가 함께 씀 -title=데이터베이스 정의 속의 네 낱말 -kind=table -note=통합, 저장, 운영, 공용. 잠깐 쓰고 버리는 임시 데이터는 운영 데이터가 아니다 -exam=네 낱말과 뜻을 짝짓기;
+changeFigure:c108/sd_thinking.webp -right -next;
+콜레이:중복이 하나도 없는 게 아니라, 통제된 중복은 괜찮다고요?;
+changeFigure:c018/sd_basic.webp -left -next;
+나히다:응. 일부러 겹쳐 두면 더 빠를 때가 있거든.;
+나히다:어디에 겹쳐 있는지 알고 관리하면 괜찮아. 이걸 「통제된 중복」이라고 해.;
+studyBoard:특성^뜻|실시간 접근성^물어보면 곧바로 답함|계속적인 변화^삽입, 삭제, 갱신으로 늘 바뀌면서 지금의 내용을 지킴|동시 공용^여러 사람이 같은 데이터를 동시에 씀|내용에 의한 참조^주소가 아니라 값으로 찾음 -title=데이터베이스의 특성 네 가지 -kind=table -note=몇 번지를 줘가 아니라, 90점 이상인 학생을 줘라고 묻는다;
+changeFigure:c018/sd_happy.webp -left -next;
+나히다:내용에 의한 참조는 나무에게 말을 거는 것과 같아.;
+나히다:세 번째 가지의 잎을 달라고 하지 않고, 노란 잎을 달라고 하는 거지.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c108/basic.webp -right -next;
+콜레이:제가 물어볼게요! 데이터베이스에서 데이터를 찾을 때 주소나 위치 대신 쓰는 것은 무엇일까요?;
+choose:저장된 차례:q2_wrong|레코드의 번지:q2_wrong|데이터의 내용(값):q2_right|파일의 이름:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c108/sd_happy.webp -right -next;
+콜레이:맞아요! 그래서 내용에 의한 참조라고 해요.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c108/sd_thinking.webp -right -next;
+콜레이:차례나 번지는 모두 위치예요. 데이터베이스는 90점 이상처럼 「데이터의 내용」, 곧 값으로 찾아요.;
+label:q2_end;
+
+; ===== 2.2 DBMS =====
+changeFigure:c018/explain.webp -left -next;
+나히다:그런데 여러 사람이 데이터베이스를 직접 만지면 금세 엉망이 되겠지? 그래서 한가운데에 관리자를 둬.;
+studyBoard:응용 프로그램과 데이터베이스 사이의 중재자|모든 프로그램이 데이터베이스를 함께 쓰도록 관리하는 소프트웨어|프로그램은 원하는 데이터와 할 일만 말하고, 찾는 방법은 DBMS가 맡음 -title=DBMS (데이터베이스 관리 시스템) -kind=note -note=데이터베이스(데이터) + DBMS(소프트웨어) + 사용자 등 = 데이터베이스 시스템 -visual=db_w01/dbms;
+changeFigure:c115/sd_basic.webp -right -next;
+방랑자:사서를 통해서만 책을 꺼내는 도서관이라고 생각해. 아무나 서가를 뒤지면 지난번 꼴이 나니까.;
+studyBoard:기능^하는 일|정의 (definition)^데이터베이스의 논리적 구조와 물리적 구조, 그 사이의 사상(mapping)을 정함|조작 (manipulation)^검색, 삽입, 삭제, 갱신을 할 수 있게 함|제어 (control)^무결성, 보안과 권한, 병행 제어로 정확하고 안전하게 지킴 -title=DBMS의 필수 기능 세 가지 -kind=table -note=사상은 두 구조를 서로 짝지어 바꾸는 규칙 -exam=기능 이름과 하는 일 잇기;
+changeFigure:c107/sd_basic.webp -left -next;
+타이나리:지나가다 들었는데, 그건 순찰 규칙이랑 비슷하네.;
+타이나리:지도를 그리고(정의), 돌아다니며 살피고(조작), 들어가면 안 될 곳을 막지(제어).;
+changeFigure:c108/sd_surprised.webp -right -next;
+콜레이:타이나리 스승님! 언제 오셨어요?;
+changeFigure:c107/sd_happy.webp -left -next;
+타이나리:네가 메모를 잘하고 있나 보러 왔지. 자, 귀 기울여서 잘 들어.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c107/basic.webp -left -next;
+타이나리:여러 사용자가 동시에 써도 결과가 정확하도록 지키는 병행 제어. DBMS의 세 기능 중 어디에 들어갈까?;
+getUserInput:q3_ans -title=무결성, 보안, 병행 제어를 맡는 DBMS의 기능 -answer=제어|제어 기능|control|데이터 제어 -right=q3_right -wrong=q3_wrong -hint=정의, 조작, 그리고 마지막 하나예요;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c107/sd_happy.webp -left -next;
+타이나리:이해가 빠르네. 좋아. 지키고 막는 일은 모두 제어 기능이야.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c107/sd_thinking.webp -left -next;
+타이나리:구조를 정하면 정의, 데이터를 넣고 빼면 조작이야. 지키고 막는 일은 「제어」 기능이지.;
+label:q3_end;
+
+; ===== 2.4 장단점 =====
+studyBoard:장점^단점|중복을 줄이고 데이터를 함께 씀^운영 비용이 많이 듦|일관성과 무결성을 지킴^응용 프로그램이 복잡해질 수 있음|보안을 한곳에서 보장함^백업과 회복이 복잡함|표준화하기 쉽고 전체 요구를 조정함^일부의 장애가 전체를 멈출 수 있음 (취약성) -title=DBMS의 장점과 단점 -kind=table -note=한곳에 모았기 때문에 좋은 점도, 나쁜 점도 생긴다;
+changeFigure:c115/sd_thinking.webp -right -next;
+방랑자:세계수도 그래. 모든 기억이 한 나무에 있으니, 거기를 건드리면 온 세상이 잊어버리지. …해 본 놈이 하는 말이야.;
+changeFigure:c018/sd_basic.webp -left -next;
+나히다:그래서 백업과 회복을 따로 배우게 될 거야. 그때는 네가 선생님을 맡아 줘.;
+studyBoard:close;
+
+; ===== 2.5 데이터 독립성 =====
+changeFigure:c018/explain.webp -left -next;
+나히다:이제 가장 중요한 말이야. DBMS의 궁극적인 목적은 「데이터 독립성」(data independence)이야.;
+studyBoard:이름^바꾸는 것^영향을 받지 않는 것|논리적 데이터 독립성^데이터베이스의 논리적 구조^응용 프로그램|물리적 데이터 독립성^데이터의 물리적 구조 (저장 방법, 인덱스)^응용 프로그램과 논리적 구조 -title=데이터 독립성 두 가지 -kind=table -note=무엇을 바꾸는지가 이름이 된다 -visual=db_w01/indep -exam=두 독립성을 구별하기;
+changeFigure:c108/sd_thinking.webp -right -next;
+콜레이:속성을 하나 더 만드는 건 논리적 구조를 바꾸는 거고, 인덱스를 새로 다는 건 물리적 구조를 바꾸는 거네요?;
+changeFigure:c018/sd_happy.webp -left -next;
+나히다:그렇지! 책장을 바꿔도 이야기는 그대로인 거야. 두 가지를 어떻게 이루는지는 다음 시간에 보여 줄게.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c018/basic.webp -left -next;
+나히다:검색을 빠르게 하려고 저장 방식을 바꾸고 인덱스를 추가했는데, 응용 프로그램은 하나도 고치지 않았어.;
+나히다:어떤 독립성 덕분일까?;
+choose:논리적 데이터 독립성:q4_wrong|물리적 데이터 독립성:q4_right|데이터 종속성:q4_wrong|통제된 중복:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c018/sd_happy.webp -left -next;
+나히다:정답! 저장 방법은 물리적 구조니까.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c018/sd_thinking.webp -left -next;
+나히다:바꾼 것이 무엇인지 보면 돼. 저장 방식과 인덱스는 물리적 구조니까 「물리적 데이터 독립성」이야.;
+나히다:속성을 더하거나 나누면 논리적 쪽이고.;
+label:q4_end;
+
+; ===== 2.6 역사 =====
+studyBoard:세대^바탕이 된 모델^보기|1세대^네트워크 모델, 계층 모델^IDS, IMS|2세대^관계 모델 (1970년, E. F. Codd)^DB2, Oracle|3세대^객체 모델, 객체-관계 모델^ODBMS, ORDBMS -title=DBMS의 세대 -kind=table -note=표준 데이터베이스 언어 SQL은 관계 DBMS에서 나왔다;
+changeFigure:c107/sd_basic.webp -left -next;
+타이나리:지금도 가장 널리 쓰이는 건 2세대의 관계 모델이야. 이번 과목도 대부분 그 이야기지.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c115/basic.webp -right -next;
+방랑자:마지막이다. 같은 학생의 주소가 두 파일에 서로 다르게 적혀 있다. 중복 때문에 깨진 것은?;
+getUserInput:q5_ans -title=같은 사실을 나타내는 데이터끼리 서로 어긋나지 않는 성질 -answer=일관성|데이터 일관성|consistency -right=q5_right -wrong=q5_wrong -hint=모순이 없다는 뜻의 세 글자예요;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c115/sd_happy.webp -right -next;
+방랑자:…뭐, 나쁘진 않네. 자만하진 마.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c115/sd_thinking.webp -right -next;
+방랑자:같은 사실은 같게 적혀 있어야지. 그 성질이 「일관성」이야. 값이 현실과 맞느냐를 따지는 무결성과 헷갈리지 마.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c018/explain.webp -left -next;
+나히다:오늘의 열쇠를 모아 볼게. 통합, 저장, 운영, 공용. 정의, 조작, 제어. 그리고 논리적, 물리적 데이터 독립성.;
+changeFigure:c108/happy.webp -right -next;
+콜레이:퀴즈는 5문제 중에 {score}문제 맞혔어요! 저도 세 번씩 써 볼게요!;
+changeFigure:c018/happy.webp -left -next;
+나히다:지식은 나누면 더 커지는 법이야. 다음에는 데이터베이스를 세 층으로 나눠 보는 법을 알려 줄게.;
+setVar:lesson_db_w01=score -global;
+end;

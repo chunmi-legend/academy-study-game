@@ -1,0 +1,172 @@
+; 데이터베이스 2주차 - 3단계 스키마와 데이터 언어 (3장) (교재 데이타베이스 3장)
+; 지역: r06 수메르 (데이터베이스) / 수업 id: db_w02
+; 등장인물: c019 알하이탐, c116 세토스, c108 콜레이, c018 나히다
+setVar:score=0;
+changeBg:r06.webp -next;
+:지혜의 전당 안쪽, 서기관의 방.;
+:책상 위에는 종이가 자로 잰 듯 쌓여 있고, 알하이탐은 고개도 들지 않은 채 책장을 넘긴다.;
+changeFigure:c019/basic.webp -right -next;
+알하이탐:왔군. 나는 알하이탐. 아카데미아의 서기관이다. 인사는 여기까지 하지.;
+changeFigure:c116/happy.webp -left -next;
+세토스:하하, 여전히 무뚝뚝하네. 나는 세토스, 침묵의 사원에서 왔어. 숨겨진 기록이라면 내가 좀 알지.;
+changeFigure:c108/thinking.webp -right -next;
+콜레이:지난 시간에 저장 방법을 바꿔도 프로그램은 그대로라고 배웠는데, 그게 정말 어떻게 가능한 거죠?;
+changeFigure:c018/explain.webp -left -next;
+나히다:좋은 질문이야. 비밀은 데이터베이스를 세 층으로 나눠서 보는 데 있어. 알하이탐이 설명해 줄 거야.;
+
+; ===== 3.1 3단계 구조 =====
+changeFigure:c019/explain.webp -right -next;
+알하이탐:먼저 낱말부터. 데이터베이스의 구조와 제약조건을 적어 놓은 명세를 「스키마」(schema)라고 한다.;
+알하이탐:쉽게 말해 설계도다.;
+studyBoard:스키마^누구의 눈으로 보나^몇 개|외부 스키마 (external)^사용자나 프로그램 하나하나. 서브 스키마라고도 함^여러 개|개념 스키마 (conceptual)^조직 전체. 모든 개체, 관계, 제약조건, 권한, 보안 정책^하나|내부 스키마 (internal)^저장 장치. 내부 레코드 형식, 인덱스, 순서^하나 -title=3단계 데이터베이스 구조 (ANSI/SPARC) -kind=table -note=그냥 스키마라고 하면 보통 개념 스키마를 말한다 -visual=db_w02/three -exam=세 스키마와 관점 짝짓기;
+changeFigure:c116/sd_thinking.webp -left -next;
+세토스:학적과는 학번과 성적만 보고, 학생과는 학번과 주소만 본다. 둘 다 전체의 일부만 보는 거네?;
+changeFigure:c019/sd_basic.webp -right -next;
+알하이탐:그래. 자기 외부 스키마에 없는 속성은 있는지조차 모른다. 그리고 그게 바람직하다.;
+changeFigure:c108/sd_thinking.webp -right -next;
+콜레이:개념 스키마의 개념은 머릿속 생각이라는 뜻인가요?;
+changeFigure:c019/sd_explain.webp -right -next;
+알하이탐:아니다. 여기서 개념적이라는 말은 추상적이라는 뜻이 아니라, 전체적이고 종합적이라는 뜻이다.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c019/basic.webp -right -next;
+알하이탐:어떤 명세에 접근 권한과 보안 정책, 무결성 규칙까지 적혀 있고, 조직에 하나만 있다. 어느 스키마인가?;
+choose:외부 스키마:q1_wrong|서브 스키마:q1_wrong|내부 스키마:q1_wrong|개념 스키마:q1_right;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c019/sd_happy.webp -right -next;
+알하이탐:정확해. 군더더기 없는 답이군.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c019/sd_basic.webp -right -next;
+알하이탐:외부 스키마와 서브 스키마는 같은 말이고 여러 개다.;
+알하이탐:내부 스키마는 저장 방법을 적는다. 조직 전체를 적는 것은 「개념 스키마」다.;
+label:q1_end;
+
+; ===== 사상 =====
+changeFigure:c018/basic.webp -left -next;
+나히다:층을 나눴으면 층끼리 이어 줘야겠지? 그 대응 관계를 「사상」(mapping)이라고 해.;
+studyBoard:사상^다른 이름^지켜 주는 것|외부/개념 사상^응용 인터페이스^논리적 데이터 독립성|개념/내부 사상^저장 인터페이스^물리적 데이터 독립성 -title=두 가지 사상과 데이터 독립성 -kind=table -note=아래층이 바뀌면 사상만 고친다. 그래서 위층은 그대로다 -visual=db_w02/map -exam=사상과 독립성을 잇기;
+changeFigure:c019/sd_explain.webp -right -next;
+알하이탐:외부 스키마에서는 Sn, 개념 스키마에서는 Snumber라고 적혀 있다고 하자.;
+알하이탐:둘이 같은 것임을 적어 둔 표가 사상이다.;
+changeFigure:c108/sd_happy.webp -right -next;
+콜레이:개념 스키마의 이름이 바뀌면 그 표만 고치면 되겠네요! 프로그램은 계속 Sn이라고 부르면 되고요.;
+changeFigure:c018/sd_happy.webp -left -next;
+나히다:맞아! 별명이 적힌 주소록만 고쳐 두면, 친구들은 계속 별명으로 불러도 되는 거야.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c018/basic.webp -left -next;
+나히다:개념 스키마에 새 속성을 더했어. 기존 외부 스키마와 프로그램을 그대로 두려면 무엇을 고쳐야 할까?;
+choose:내부 스키마:q2_wrong|외부/개념 사상:q2_right|데이터 디렉터리:q2_wrong|응용 프로그램:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c018/sd_happy.webp -left -next;
+나히다:정답이야! 이 사상이 논리적 데이터 독립성을 지켜 줘.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c018/sd_thinking.webp -left -next;
+나히다:바뀐 것은 개념 스키마, 지키고 싶은 것은 외부 스키마야. 그 둘 사이를 잇는 「외부/개념 사상」을 고치면 돼.;
+label:q2_end;
+
+; ===== 카탈로그 =====
+changeFigure:c116/basic.webp -left -next;
+세토스:자, 그럼 그 설계도들은 어디에 보관할까? 숨겨진 기록 이야기는 내가 맡을게.;
+studyBoard:이름^들어 있는 것^누가 볼 수 있나|시스템 카탈로그 (데이터 사전)^스키마와 사상 등 데이터 객체의 정의^사용자도 검색할 수 있음|데이터 디렉터리^데이터를 실제로 찾아가는 위치 정보^시스템만 접근 -title=시스템 카탈로그와 데이터 디렉터리 -kind=table -note=데이터에 관한 데이터를 메타데이터(metadata)라고 한다 -exam=메타데이터의 뜻;
+changeFigure:c116/sd_happy.webp -left -next;
+세토스:책의 내용이 데이터라면, 도서 목록은 메타데이터지. 몇 쪽인지, 누가 썼는지 같은 것 말이야.;
+studyBoard:close;
+
+; ===== 3.2 DBMS의 구성요소 =====
+changeFigure:c019/explain.webp -right -next;
+알하이탐:이제 DBMS 속을 연다. 2차 시험에 구성요소를 서술하라는 문제가 나온 적이 있다. 이름과 하는 일을 짝지어라.;
+studyBoard:구성요소^하는 일|DDL 컴파일러^스키마 정의를 바꿔 시스템 카탈로그에 저장|질의어 처리기^사용자가 낸 질의문을 분석하고 컴파일|DML 예비 컴파일러^응용 프로그램 속 DML을 뽑아내고, 그 자리에 함수 호출문을 넣음|DML 컴파일러^뽑아낸 DML을 목적 코드로 바꿈|런타임 DB 처리기^실행할 때 데이터베이스 접근을 관리|트랜잭션 관리자^무결성과 권한 검사, 병행 제어, 회복|저장 데이터 관리자^디스크의 데이터베이스와 카탈로그 접근을 맡음 -title=DBMS의 구성요소 -kind=table -note=예비 컴파일러는 뽑는 일, 컴파일러는 바꾸는 일;
+changeFigure:c108/sd_surprised.webp -right -next;
+콜레이:일곱이나 돼요? 어떤 순서로 만나는지 모르겠어요.;
+changeFigure:c019/sd_basic.webp -right -next;
+알하이탐:프로그램 하나가 지나가는 길을 따라가면 된다. 그림을 봐라.;
+studyBoard:1. DML 예비 컴파일러가 프로그램에서 DML을 뽑는다|2. DML 컴파일러가 DML을, 호스트 언어 컴파일러가 나머지를 컴파일한다|3. 둘을 연결해 런타임 DB 처리기가 실행한다|4. 트랜잭션 관리자가 권한과 무결성을 살핀다|5. 저장 데이터 관리자가 디스크에서 데이터를 가져온다 -title=응용 프로그램이 데이터에 닿기까지 -kind=note -visual=db_w02/comp;
+changeFigure:c108/sd_happy.webp -right -next;
+콜레이:프로그램에서 출발해서 디스크까지 가는 여행이네요. 순서대로 따라가니까 외울 수 있겠어요!;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c019/basic.webp -right -next;
+알하이탐:응용 프로그램 속에 섞여 있는 DML 문을 찾아내고, 그 자리에 함수 호출문을 넣는 것은 무엇인가?;
+choose:DML 예비 컴파일러:q3_right|DML 컴파일러:q3_wrong|DDL 컴파일러:q3_wrong|질의어 처리기:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c019/sd_happy.webp -right -next;
+알하이탐:그래. 이름에 답이 있지. 컴파일하기 전에 먼저 하는 일이다.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c019/sd_basic.webp -right -next;
+알하이탐:DML 컴파일러는 이미 뽑아 둔 DML을 목적 코드로 바꾼다. 먼저 뽑아내는 것은 「DML 예비 컴파일러」다.;
+label:q3_end;
+
+; ===== 3.3 데이터 언어 =====
+changeFigure:c018/explain.webp -left -next;
+나히다:DBMS와 이야기하려면 말이 필요해. 그 말을 「데이터 언어」라고 하고, 하는 일에 따라 셋으로 나눠.;
+studyBoard:언어^하는 일^주로 쓰는 사람|데이터 정의어 (DDL)^스키마를 정의하고 수정^DB 관리자, 설계자|데이터 조작어 (DML)^검색, 삽입, 삭제, 갱신^일반 사용자, 응용 프로그래머|데이터 제어어 (DCL)^보안, 무결성, 회복, 병행 제어^DB 관리자 -title=데이터 언어 세 가지 -kind=table -note=DBMS의 정의, 조작, 제어 기능과 하나씩 짝이 된다 -exam=DDL, DML, DCL 가려내기;
+changeFigure:c019/sd_explain.webp -right -next;
+알하이탐:조작어는 다시 둘로 나뉜다. 무엇을 원하는지만 말하는가, 어떻게 가져올지도 말하는가의 차이다.;
+studyBoard:구분^절차적^비절차적 (선언적)|적는 것^무엇을 + 어떻게^무엇을|한 번에 처리^레코드 하나씩^여러 레코드를 한꺼번에|쓰는 방식^호스트 언어 속에 넣어 씀^혼자서도 쓰고, 넣어 쓰기도 함|수준^저급^고급 (SQL 같은 질의어) -title=절차적 DML과 비절차적 DML -kind=table -visual=db_w02/proc -exam=절차적과 비절차적의 차이;
+changeFigure:c116/sd_happy.webp -left -next;
+세토스:찻집에서 차 한 잔을 달라고 하면 비절차적, 물을 끓이고 찻잎을 세 번 넣으라고 하면 절차적이네.;
+changeFigure:c019/sd_basic.webp -right -next;
+알하이탐:…비유치고는 정확하군.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c116/basic.webp -left -next;
+세토스:찻집 비유, 기억하지? 무엇을 원하는지만 적고 어떻게 가져올지는 DBMS에 맡기는 DML을 뭐라고 부를까?;
+getUserInput:q4_ans -title=무엇만 적고 어떻게는 DBMS에 맡기는 DML -answer=비절차적|비절차적 데이터 조작어|비절차적 DML|선언적|선언적 언어 -right=q4_right -wrong=q4_wrong -hint=절차를 적지 않는다는 뜻이에요;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c116/sd_happy.webp -left -next;
+세토스:의외로 잘하네? 혹시 미리 공부했어? 선언적 언어라고도 해.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c116/sd_thinking.webp -left -next;
+세토스:어떻게, 즉 절차를 적지 않으니까 「비절차적」이야. 선언적 언어라고도 하지.;
+label:q4_end;
+
+; ===== 3.4 사용자와 DBA =====
+changeFigure:c019/basic.webp -right -next;
+알하이탐:마지막으로 사람이다. 쓰는 언어로 셋을 구별한다.;
+studyBoard:사용자^쓰는 언어|일반 사용자^질의어|응용 프로그래머^호스트 언어 속에 넣은 DML (데이터 부속어, DSL)|데이터베이스 관리자 (DBA)^DDL과 DCL -title=사용자 세 무리 -kind=table -note=DBA는 데이터를 꺼내 쓰려는 것이 아니라 관리하려고 접근한다;
+changeFigure:c116/sd_thinking.webp -left -next;
+세토스:데이터베이스 관리자, 줄여서 DBA는 책임이 무거워 보이네. 정확히 무슨 일을 하지?;
+studyBoard:갈래^보기|설계와 운영^구성요소 결정, 스키마 정의, 저장 구조와 접근 방법 결정|지키기^보안과 권한 정책, 백업과 회복 절차, 무결성 대책|관리^데이터베이스 재구성, 시스템 카탈로그 관리, 표준 정하기, 성능 감시 -title=DBA가 하는 일 -kind=table -note=응용 프로그램을 짜는 일은 DBA의 일이 아니다;
+changeFigure:c108/sd_thinking.webp -right -next;
+콜레이:서기관님이 하시는 일이랑 비슷해 보여요.;
+changeFigure:c019/sd_thinking.webp -right -next;
+알하이탐:나는 정시에 퇴근한다. DBA는 밤중에도 회복 절차를 밟아야 하지. 비교가 안 되는군.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c019/basic.webp -right -next;
+알하이탐:다음 중 DBA가 맡는 일이 아닌 것은?;
+choose:스키마를 정의한다:q5_wrong|백업과 회복 절차를 세운다:q5_wrong|성적 출력 응용 프로그램을 작성한다:q5_right|저장 구조와 접근 방법을 정한다:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c019/sd_happy.webp -right -next;
+알하이탐:좋다. 설명은 한 번이면 충분했군.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c019/sd_basic.webp -right -next;
+알하이탐:스키마, 회복 절차, 저장 구조는 모두 DBA의 책임이다. 「응용 프로그램 작성」은 응용 프로그래머가 한다.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c018/explain.webp -left -next;
+나히다:오늘의 열쇠를 모아 볼게. 외부, 개념, 내부 스키마.;
+나히다:외부/개념 사상은 논리적, 개념/내부 사상은 물리적 데이터 독립성.;
+changeFigure:c116/happy.webp -left -next;
+세토스:그리고 퀴즈는 5문제 중에 {score}문제. 비밀은 지켜 줄게.;
+changeFigure:c018/happy.webp -left -next;
+나히다:다음에는 데이터를 표로 나타내는 관계 데이터 모델을 배울 거야. 묘론파의 건축가가 벌써 벽에 표를 그리고 있대!;
+setVar:lesson_db_w02=score -global;
+end;

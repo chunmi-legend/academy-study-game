@@ -1,0 +1,146 @@
+; 데이터베이스 21주차 - 병행 제어 1: 동시 실행의 문제와 직렬 가능성 (16장) (교재 데이타베이스 16장)
+; 지역: r06 수메르 (데이터베이스) / 수업 id: db_w21
+; 등장인물: c111 캔디스, c020 카베, c108 콜레이, c116 세토스
+setVar:score=0;
+changeBg:r06.webp -next;
+:아루 마을의 공동 창고. 장부 하나를 두고 카베와 세토스가 동시에 붓을 들었다.;
+changeFigure:c111/basic.webp -left -next;
+캔디스:어서 오세요. 오늘은 여러 사람이 한 장부를 함께 쓸 때의 이야기랍니다.;
+changeFigure:c020/happy.webp -right -next;
+카베:같이 쓰면 빠르잖아! 나는 더하고, 세토스는 두 배로 하고, 동시에 하자!;
+changeFigure:c108/surprised.webp -right -next;
+콜레이:앗, 잠깐만요! 방금 카베 님이 적은 숫자가 사라졌어요!;
+
+; ===== 16.2 문제점 =====
+changeFigure:c111/explain.webp -left -next;
+캔디스:여러 트랜잭션을 번갈아 조금씩 실행하는 것을 「인터리빙」이라고 해요.;
+캔디스:빠르지만, 내버려 두면 세 가지 문제가 생긴답니다.;
+studyBoard:문제^어떤 일|갱신 분실 (lost update)^한 트랜잭션이 적은 값을 다른 트랜잭션이 덮어써서 사라짐|모순성 (inconsistency)^데이터마다 실행된 순서가 달라져서 결과가 서로 맞지 않음|연쇄 복귀 (cascading rollback)^취소된 값을 읽은 다른 트랜잭션까지 취소해야 함 -title=제어하지 않은 동시 실행의 세 가지 문제 -kind=table -note=읽은 쪽이 이미 완료해 버렸다면 되돌릴 수도 없다 -visual=db_w21/lost -exam=그림을 보고 문제의 이름 쓰기;
+changeFigure:c020/sd_flustered.webp -right -next;
+카베:내가 더한 100이 통째로 날아갔어… 밤새 그린 도면이 지워진 기분이야!;
+studyBoard:close;
+
+; ===== 모순성 계산 =====
+changeFigure:c116/explain.webp -left -next;
+세토스:이번에는 데이터가 둘이야. T1은 100을 더하고, T2는 두 배로 해.;
+studyBoard:순서^T1 (+100)^T2 (×2)^x, y|1^x에 100 더함^^200, 100|2^^x를 2배^400, 100|3^^y를 2배^400, 200|4^y에 100 더함^^400, 300 -title=모순성: 처음에 x = 100, y = 100 -kind=table -note=T1 다음 T2면 (400, 400), T2 다음 T1이면 (300, 300). (400, 300)은 어느 쪽도 아니다 -visual=db_w21/incon -exam=직렬 실행의 결과와 견주기;
+changeFigure:c108/sd_thinking.webp -right -next;
+콜레이:x는 카베 님이 먼저, y는 세토스 님이 먼저였네요. 순서가 뒤죽박죽이에요.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c111/basic.webp -left -next;
+캔디스:T1과 T2가 x를 똑같이 읽은 뒤 차례로 고쳐 적었어요. 먼저 적은 T1의 결과가 사라진 문제는 무엇일까요?;
+choose:연쇄 복귀:q1_wrong|모순성:q1_wrong|교착상태:q1_wrong|갱신 분실:q1_right;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c111/sd_happy.webp -left -next;
+캔디스:맞습니다. 잘 살펴보셨어요.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c111/sd_thinking.webp -left -next;
+캔디스:나중에 적은 값이 먼저 적은 값을 덮어 버렸지요. 갱신한 것을 잃었으니 「갱신 분실」이랍니다.;
+label:q1_end;
+
+; ===== 스케줄 =====
+studyBoard:스케줄^뜻|스케줄^여러 트랜잭션의 연산을 실행하는 순서|직렬 스케줄^한 트랜잭션을 모두 끝내고 다음 것을 실행|비직렬 스케줄^여러 트랜잭션의 연산을 섞어서 실행|직렬 가능 스케줄^섞어서 실행했지만 어떤 직렬 스케줄과 결과가 같은 것 -title=스케줄의 종류 -kind=table -note=직렬 스케줄은 늘 옳다고 본다. 그래서 직렬 가능하면 옳다. n개이면 직렬 스케줄은 n!가지 -exam=직렬과 직렬 가능 구별;
+changeFigure:c116/sd_thinking.webp -left -next;
+세토스:한 명씩 줄 서면 안전하지만 느리지. 섞어도 줄 선 것과 결과가 같다면 그게 최고고.;
+studyBoard:close;
+
+; ===== 충돌 =====
+changeFigure:c111/explain.webp -left -next;
+캔디스:섞어도 되는지 판단하려면, 순서를 바꾸면 안 되는 연산의 짝을 찾아야 해요. 이것을 「충돌」이라고 합니다.;
+studyBoard:① 서로 다른 트랜잭션의 연산이고|② 같은 데이터를 다루며|③ 적어도 하나가 쓰기(write)이다 -title=충돌하는 연산의 조건 -kind=note -note=읽기와 읽기는 충돌이 아니다. 다른 데이터라면 쓰기끼리도 충돌이 아니다 -exam=충돌하는 짝 찾기;
+changeFigure:c108/sd_basic.webp -right -next;
+콜레이:둘 다 읽기만 하면 누가 먼저 읽어도 똑같으니까요!;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c108/basic.webp -right -next;
+콜레이:다음 가운데 충돌하는 두 연산은 어느 것일까요? r은 읽기, w는 쓰기, 숫자는 트랜잭션 번호예요.;
+choose:r1(x)와 r2(x):q2_wrong|r1(x)와 w2(x):q2_right|w1(x)와 w2(y):q2_wrong|r1(x)와 w1(x):q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c108/sd_happy.webp -right -next;
+콜레이:맞아요! 다른 트랜잭션, 같은 x, 쓰기가 하나. 세 조건이 모두 맞아요.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c108/sd_thinking.webp -right -next;
+콜레이:읽기끼리도, 다른 데이터도, 같은 트랜잭션끼리도 아니에요.;
+콜레이:세 조건이 모두 맞는 것은 「r1(x)와 w2(x)」예요.;
+label:q2_end;
+
+; ===== 선행 그래프 =====
+changeFigure:c020/explain.webp -right -next;
+카베:자, 여기부터는 그림이다! 충돌을 화살표로 그리면 한눈에 보인다고!;
+studyBoard:① 트랜잭션마다 동그라미를 하나 그린다|② 충돌하는 두 연산에서 먼저 한 쪽 → 나중에 한 쪽으로 화살표를 그린다|③ 사이클(돌고 도는 길)이 없으면 충돌 직렬 가능, 있으면 아니다|④ 직렬 가능하면 화살표 방향대로 줄 세운 것이 같은 결과의 직렬 스케줄 -title=선행 그래프로 검사하기 -kind=note -note=직렬화 그래프라고도 한다 -visual=db_w21/prec -exam=그래프를 그리고 사이클 찾기;
+changeFigure:c020/sd_happy.webp -right -next;
+카베:x에서는 T1이 먼저, y에서는 T2가 먼저. 그럼 T1이 먼저야, T2가 먼저야? 답이 없지? 그게 사이클이야!;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c020/basic.webp -right -next;
+카베:스케줄 r1(x) w1(x) r2(y) r2(x) w2(y) w2(x). 선행 그래프의 화살표는?;
+choose:T2에서 T1로만:q3_wrong|양쪽 모두:q3_wrong|T1에서 T2로만:q3_right|화살표가 없다:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c020/sd_happy.webp -right -next;
+카베:좋았어! y는 T2 혼자 쓰니까 볼 필요도 없지!;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c020/sd_thinking.webp -right -next;
+카베:T1이 쓰는 데이터는 x뿐이야.;
+카베:w1(x)가 r2(x)보다 먼저니까 「T1에서 T2로만」. 사이클이 없으니 직렬 가능!;
+label:q3_end;
+
+; ===== 퀴즈 4 =====
+changeFigure:c116/basic.webp -left -next;
+세토스:스케줄 r1(a) r2(a) w1(a) w2(a)는 충돌 직렬 가능할까?;
+choose:아니다. 사이클이 생긴다:q4_right|그렇다. T1, T2의 순서와 같다:q4_wrong|그렇다. T2, T1의 순서와 같다:q4_wrong|아니다. 충돌이 하나도 없다:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c116/sd_happy.webp -left -next;
+세토스:바로 그거야. 이게 아까 본 갱신 분실의 모양이지.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c116/sd_thinking.webp -left -next;
+세토스:r1(a)가 w2(a)보다 먼저, r2(a)가 w1(a)보다 먼저. 양쪽 화살표가 다 생기니 「사이클이 생긴다」.;
+label:q4_end;
+
+; ===== 뷰 직렬 가능 =====
+studyBoard:종류^같다고 보는 기준^검사|충돌 직렬 가능^충돌하는 연산의 순서가 같음^선행 그래프로 쉽게 검사|뷰 직렬 가능^처음 읽는 값, 서로 읽는 값, 마지막에 쓰는 트랜잭션이 같음^효율적인 알고리즘이 없음 -title=충돌 직렬 가능과 뷰 직렬 가능 -kind=table -note=충돌 직렬 가능이면 늘 뷰 직렬 가능. 거꾸로는 아니다. 읽지 않고 쓰기만 하는 맹목 연산이 있을 때 차이가 난다 -exam=두 집합의 포함 관계;
+changeFigure:c116/sd_basic.webp -left -next;
+세토스:실제 시스템은 하나하나 검사하지 않아. 대신 지키기만 하면 직렬 가능이 보장되는 규약을 쓰지.;
+studyBoard:close;
+
+; ===== 회복 가능 =====
+studyBoard:스케줄^T2가 T1이 쓴 값을 읽었을 때|회복 불가능^w1(x) r2(x) c2 … T1 취소   (T2가 먼저 완료해 버림)|회복 가능^w1(x) r2(x) c1 c2   (T1이 완료한 다음 T2가 완료) -title=회복 가능한 스케줄 -kind=table -note=값을 쓴 쪽이 먼저 완료(c)해야, 취소될 때 읽은 쪽도 되돌릴 수 있다 -visual=db_w21/recov -exam=회복 가능 여부와 까닭;
+changeFigure:c111/sd_basic.webp -left -next;
+캔디스:빌려 쓴 물건의 주인이 아직 결정을 못 했는데, 먼저 떠나 버리면 안 되겠지요.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c111/basic.webp -left -next;
+캔디스:스케줄이 w1(x) r2(x) w2(y) c2 c1이에요. c는 완료랍니다. 회복 가능할까요?;
+choose:가능하다. T2가 y에만 썼다:q5_wrong|가능하다. 둘 다 완료했다:q5_wrong|불가능하다. T1이 x를 썼다:q5_wrong|불가능하다. T2가 T1보다 먼저 완료했다:q5_right;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c111/sd_happy.webp -left -next;
+캔디스:정확합니다. 완료의 순서를 보셨군요.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c111/sd_thinking.webp -left -next;
+캔디스:T2는 T1이 쓴 x를 읽었어요. 그런데 T1보다 「먼저 완료」했으니, T1이 취소되면 T2를 되돌릴 수 없어요.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c111/explain.webp -left -next;
+캔디스:정리할게요. 갱신 분실, 모순성, 연쇄 복귀.;
+캔디스:충돌의 화살표에 사이클이 없으면 직렬 가능. 쓴 쪽이 먼저 완료하면 회복 가능.;
+changeFigure:c020/happy.webp -right -next;
+카베:퀴즈는 5문제 중에 {score}문제 맞혔어! 화살표 그리는 거, 은근히 재밌지?;
+changeFigure:c116/basic.webp -left -next;
+세토스:다음은 자물쇠야. 누가 먼저 쓸지 다투지 않도록 데이터에 잠금을 거는 거지.;
+setVar:lesson_db_w21=score -global;
+end;

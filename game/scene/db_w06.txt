@@ -1,0 +1,159 @@
+; 데이터베이스 6주차 - SQL 1: 테이블 정의와 제약조건 (6장) (교재 데이타베이스 6장)
+; 지역: r06 수메르 (데이터베이스) / 수업 id: db_w06
+; 등장인물: c020 카베, c112 도리, c108 콜레이, c106 사이노
+setVar:score=0;
+changeBg:r06.webp -next;
+:간다르바 성곽으로 가는 길목의 공사장. 새 기록 보관소의 뼈대가 올라가고, 카베가 설계도를 펼쳐 든다.;
+changeFigure:c020/happy.webp -left -next;
+카베:왔구나! 드디어 설계도를 현실로 만드는 날이야. 오늘은 「SQL」로 테이블을 직접 짓는다!;
+changeFigure:c112/happy.webp -right -next;
+도리:반가워요, 손님! 저는 위대한 상인 도리랍니다. 자재값은 카베 씨 앞으로 달아 두었어요!;
+changeFigure:c020/flustered.webp -left -next;
+카베:도, 도리… 그 얘기는 수업 끝나고 하자.;
+changeFigure:c108/thinking.webp -right -next;
+콜레이:SQL이 뭐예요? 지난번의 관계대수랑 다른 건가요?;
+changeFigure:c020/explain.webp -left -next;
+카베:관계대수가 종이 위의 계산이라면, SQL은 DBMS에 실제로 입력하는 말이야.;
+카베:세계 표준이고, 정의와 조작과 제어를 다 해.;
+studyBoard:관계 모델^SQL^다른 점|릴레이션^테이블 (table)^SQL 테이블은 똑같은 행이 여러 번 나올 수 있음|튜플^행 (row)^|애트리뷰트^열 (column)^SQL에서는 열에 순서가 있음 -title=관계 모델의 말과 SQL의 말 -kind=table -note=SQL은 무엇을 원하는지만 적는 비절차적(선언적) 언어다;
+changeFigure:c106/sd_basic.webp -left -next;
+사이노:중복을 허용하면 집합이 아니군. 그런 모임은 다중 집합, 또는 백(bag)이라고 부른다.;
+studyBoard:close;
+
+; ===== 6.1 DDL =====
+changeFigure:c020/explain.webp -left -next;
+카베:먼저 정의어, DDL이야. 명령은 딱 세 낱말. 만들고, 고치고, 없앤다!;
+studyBoard:명령^하는 일^보기|CREATE^만든다^CREATE TABLE 학생 (…)|ALTER^고친다^ALTER TABLE 등록 ADD 기말 INT|DROP^없앤다^DROP TABLE 과목 CASCADE -title=DDL 세 가지 -kind=table -note=스키마, 도메인, 테이블, 뷰를 만들고 없앤다 -exam=DROP과 DELETE의 차이;
+changeFigure:c106/sd_thinking.webp -left -next;
+사이노:DROP은 테이블 자체를 없애고, DELETE는 안의 행만 지운다. 둘을 혼동한 자를 여럿 보았다.;
+studyBoard:종류^만드는 법^저장되나|기본 테이블^CREATE TABLE^독자적으로 존재하고 저장됨|가상 테이블 (뷰)^CREATE VIEW^기본 테이블에서 유도됨. 정의만 저장|임시 테이블^질의를 처리하다가 중간 결과로 생김^잠시만 -title=테이블의 세 종류 -kind=table;
+changeFigure:c108/sd_happy.webp -right -next;
+콜레이:기본 테이블은 진짜 상자고, 뷰는 상자를 들여다보는 창문 같은 거네요!;
+studyBoard:close;
+
+; ===== CREATE TABLE =====
+changeFigure:c020/happy.webp -left -next;
+카베:자, 이제 첫 삽을 뜬다! 등록 테이블을 지어 볼게. 한 줄씩 천천히 읽어 보자.;
+studyBoard:CREATE TABLE 등록 (|  학번     INT      NOT NULL,|  과목번호 CHAR(2)  NOT NULL,|  점수     INT      DEFAULT 0,|  PRIMARY KEY (학번, 과목번호),|  FOREIGN KEY (학번) REFERENCES 학생(학번)|    ON DELETE CASCADE ON UPDATE CASCADE,|  FOREIGN KEY (과목번호) REFERENCES 과목(과목번호),|  CHECK (점수 >= 0 AND 점수 <= 100) )\; -title=등록 테이블 만들기 -kind=code -note=열 이름, 데이터 타입, 그 열의 제약. 그다음 키와 조건 -visual=db_w06/ddl -exam=제약조건 낱말을 빈칸에 쓰기;
+changeFigure:c108/sd_thinking.webp -right -next;
+콜레이:NOT NULL은 널을 넣지 말라는 뜻이고, DEFAULT는 안 적었을 때 들어갈 값이네요.;
+studyBoard:적는 말^뜻|NOT NULL^널을 허용하지 않음|DEFAULT 값^값을 주지 않으면 들어갈 기본값. 없으면 널|PRIMARY KEY (열)^기본 키. 유일하고 널이 아님 (개체 무결성)|UNIQUE (열)^대체 키. 유일함. NOT NULL이 없으면 널은 가능|FOREIGN KEY (열) REFERENCES 테이블(열)^외래 키 (참조 무결성)|CHECK (조건)^모든 행이 만족해야 하는 조건. 점수 INT CHECK (점수 <= 100)처럼 열 옆에 써도 됨 -title=제약조건을 적는 말 -kind=table -note=타입은 INT, CHAR(n) 고정 길이, VARCHAR(n) 가변 길이, DATE 등 -exam=PRIMARY KEY와 UNIQUE의 차이;
+changeFigure:c106/sd_basic.webp -left -next;
+사이노:INSERT만이 아니다. UPDATE로 고친 값이 CHECK를 어겨도 거절된다.;
+사이노:규칙을 미리 적어 두면, 어긴 자는 들어오기도 전에 걸러진다. 훌륭한 법이다.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c020/basic.webp -left -next;
+카베:점수는 0점부터 100점까지만 들어가야 해. 테이블을 정의할 때 어떤 말로 적을까?;
+choose:NOT NULL:q1_wrong|UNIQUE:q1_wrong|DEFAULT:q1_wrong|CHECK:q1_right;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c020/sd_happy.webp -left -next;
+카베:바로 그거야! 이 정확함, 이 명쾌함!;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c020/sd_thinking.webp -left -next;
+카베:NOT NULL은 널을 막고, UNIQUE는 중복을 막고, DEFAULT는 기본값을 정해.;
+카베:값의 범위 같은 조건은 「CHECK」로 적어.;
+label:q1_end;
+
+; ===== 퀴즈 2 =====
+changeFigure:c106/basic.webp -left -next;
+사이노:등록의 학번이 학생의 학번을 참조한다고 적으려 한다. FOREIGN KEY (학번) 다음에 올 낱말은?;
+getUserInput:q2_ans -title=FOREIGN KEY (학번) [   ] 학생(학번). 빈칸의 SQL 낱말 -answer=REFERENCES|references -right=q2_right -wrong=q2_wrong -hint=참조한다는 뜻의 영어 낱말이에요;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c106/sd_happy.webp -left -next;
+사이노:규칙대로다. 끝의 S까지 정확히 적었군.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c106/sd_thinking.webp -left -next;
+사이노:참조한다는 뜻의 「REFERENCES」다. 끝에 S가 붙는다. 철자가 틀리면 DBMS는 봐주지 않는다.;
+label:q2_end;
+
+; ===== 참조 옵션 =====
+changeFigure:c106/explain.webp -left -next;
+사이노:참조되는 행이 사라지거나 바뀌면 어떻게 할지도 미리 정한다. 이것이 오늘의 핵심이다.;
+studyBoard:옵션^참조하던 행은 어떻게 되나|NO ACTION (생략하면 이것)^참조하는 행이 있으면 삭제나 갱신을 거절|CASCADE^참조하던 행도 함께 삭제되거나 갱신됨|SET NULL^외래 키를 널로 바꿈|SET DEFAULT^외래 키를 기본값으로 바꿈 -title=참조되는 행이 삭제, 갱신될 때의 옵션 -kind=table -note=ON DELETE 옵션, ON UPDATE 옵션처럼 적는다 -visual=db_w06/casc -exam=옵션마다 남는 튜플 수 세기;
+changeFigure:c108/sd_thinking.webp -right -next;
+콜레이:학생 100을 지울 때, CASCADE면 그 학생의 등록 두 줄도 같이 사라지는 거죠?;
+changeFigure:c106/sd_happy.webp -left -next;
+사이노:그렇다. 폭포(cascade)처럼 흘러내린다. …폭포를 거꾸로 하면 뭔지 아나? 「포폭」. 포복절도라는 뜻이지.;
+changeFigure:c112/sd_flustered.webp -right -next;
+도리:손님, 못 들은 걸로 해 드릴게요. 모라는 안 받을게요.;
+studyBoard:등록에 학번 100인 행이 2개, 전체 8개|CASCADE: 학생 1행 삭제, 등록 2행도 삭제. 등록은 6개가 남는다|NO ACTION: 거절된다. 학생도 등록도 그대로|SET NULL: 등록의 학번은 기본 키라 널이 될 수 없으므로 실행할 수 없다 -title=예: 학생 100을 삭제하면 -kind=note -note=외래 키가 기본 키에 들어 있으면 SET NULL을 쓸 수 없다;
+changeFigure:c108/sd_thinking.webp -right -next;
+콜레이:옵션에 따라 남는 행의 수가 달라지네요. 시험에서는 이 수를 세라고 하겠어요.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c106/basic.webp -left -next;
+사이노:사원이 부서를 참조하고 ON DELETE SET NULL이다.;
+사이노:부서 D1을 삭제하면 D1 소속 사원 3명은 어떻게 되나?;
+choose:모두 삭제된다:q3_wrong|남아 있고 부서번호가 널이 된다:q3_right|부서 D1의 삭제가 거절된다:q3_wrong|부서번호가 D1로 남는다:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c106/sd_happy.webp -left -next;
+사이노:판결이 정확하다.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c106/sd_thinking.webp -left -next;
+사이노:함께 삭제되면 CASCADE, 거절되면 NO ACTION이다.;
+사이노:SET NULL은 「사원은 남고 부서번호만 널」이 된다.;
+label:q3_end;
+
+; ===== ALTER와 DROP =====
+changeFigure:c112/basic.webp -right -next;
+도리:자, 다 지은 창고도 가끔은 고쳐야 하지요! 선반 추가는 ALTER, 철거는 DROP이랍니다!;
+studyBoard:ALTER TABLE 등록 ADD 기말 INT DEFAULT 0\;|ALTER TABLE 등록 DROP 점수 CASCADE\;|ALTER TABLE 등록 ALTER 기말 SET DEFAULT 50\;|DROP TABLE 과목 CASCADE\;|DROP TABLE 과목 RESTRICT\; -title=고치고 없애기 -kind=code -note=CASCADE는 참조하는 뷰와 제약조건까지 함께 없앤다. RESTRICT는 참조하는 것이 있으면 실행하지 않는다 -exam=DROP TABLE에 붙는 두 옵션;
+changeFigure:c108/sd_surprised.webp -right -next;
+콜레이:CASCADE가 여기에도 나오네요! 그럼 과목을 DROP하면 등록 테이블도 사라지나요?;
+changeFigure:c020/sd_explain.webp -left -next;
+카베:그건 아니야. 사라지는 건 등록에 적힌 외래 키 제약이야. 등록 테이블과 그 안의 행은 그대로 남아.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c112/basic.webp -right -next;
+도리:손님, 문제예요!;
+도리:과목 테이블을 참조하는 뷰가 있는데, DROP TABLE 과목 RESTRICT를 실행하면 어떻게 될까요?;
+choose:뷰와 함께 과목이 사라진다:q4_wrong|과목의 행만 지워진다:q4_wrong|실행되지 않는다:q4_right|뷰만 사라진다:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c112/sd_happy.webp -right -next;
+도리:정답! 훌륭한 거래… 아니, 훌륭한 대답이에요!;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c112/sd_thinking.webp -right -next;
+도리:RESTRICT는 제한한다는 뜻이에요. 누군가 쓰고 있으면 「실행되지 않는」답니다.;
+도리:함께 없애려면 CASCADE를 붙여야 해요!;
+label:q4_end;
+
+; ===== 이론과 SQL의 차이 =====
+changeFigure:c020/basic.webp -left -next;
+카베:하나만 더!;
+카베:이론에서는 기본 키만 외래 키로 참조하지만, SQL에서는 UNIQUE로 정한 후보 키도 참조할 수 있어.;
+
+; ===== 퀴즈 5 =====
+카베:테이블을 통째로 없애는 DDL 명령과, 행만 모두 지우는 DML 명령. 그중 통째로 없애는 쪽의 이름은?;
+getUserInput:q5_ans -title=테이블의 정의까지 통째로 없애는 SQL 명령의 첫 낱말 -answer=DROP|drop|DROP TABLE -right=q5_right -wrong=q5_wrong -hint=떨어뜨린다는 뜻의 영어 낱말이에요;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c020/sd_happy.webp -left -next;
+카베:멋지다! 이제 너도 건축가야. 아니, 철거 전문가인가?;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c020/sd_thinking.webp -left -next;
+카베:DELETE는 행만 지워서 빈 테이블이 남아. 테이블까지 없애는 건 「DROP」이야.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c106/explain.webp -left -next;
+사이노:오늘의 판결문이다. CREATE, ALTER, DROP.;
+사이노:NOT NULL, PRIMARY KEY, UNIQUE, FOREIGN KEY, CHECK. 그리고 참조 옵션 네 가지.;
+changeFigure:c108/happy.webp -right -next;
+콜레이:퀴즈는 5문제 중에 {score}문제 맞혔어요! 다음에는 이 테이블에 질문을 던져 볼 거래요!;
+changeFigure:c112/happy.webp -right -next;
+도리:다음 수업은 저희 시장에서 열려요! 장부를 잔뜩 준비해 둘게요!;
+setVar:lesson_db_w06=score -global;
+end;

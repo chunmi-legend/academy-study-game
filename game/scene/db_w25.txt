@@ -1,0 +1,161 @@
+; 데이터베이스 25주차 - 통계 데이터베이스와 암호화, 수메르 인장 (17장) (교재 데이타베이스 17장)
+; 지역: r06 수메르 (데이터베이스) / 수업 id: db_w25
+; 등장인물: c018 나히다, c020 카베, c019 알하이탐, c109 닐루
+setVar:score=0;
+changeBg:r06.webp -next;
+:정선궁의 정원. 세계수의 잎이 바람에 반짝인다. 수메르에서의 마지막 수업이다.;
+changeFigure:c018/happy.webp -left -next;
+나히다:여기까지 왔구나. 마지막은 「비밀」에 대한 이야기야. 숫자에서 새는 비밀, 그리고 글자로 잠그는 비밀.;
+changeFigure:c020/surprised.webp -right -next;
+카베:숫자에서 비밀이 샌다고? 평균이나 합계만 알려 주는 건 괜찮은 거 아냐?;
+changeFigure:c019/basic.webp -left -next;
+알하이탐:그렇게 생각하는 사람이 가장 먼저 당한다.;
+
+; ===== 17.7 통계 DB =====
+studyBoard:이름^성별^지역^점수|라미^여^우림^70|미나^여^우림^85|라나^여^사막^95|그 밖에 5명^남^우림, 사막^… -title=통계 데이터베이스: 개인의 값은 감추고 통계만 보여 준다 -kind=table -note=모두 8명. 허용되는 질의는 COUNT, SUM, AVG뿐. 개인의 점수를 직접 물으면 거절한다;
+changeFigure:c018/sd_thinking.webp -left -next;
+나히다:그런데 라나가 사막에서 온 여자라는 걸 누군가 이미 알고 있다면 어떨까?;
+studyBoard:SELECT COUNT(*) FROM 성적 WHERE 성별 = '여' AND 지역 = '사막'\;|   → 1|SELECT SUM(점수) FROM 성적 WHERE 성별 = '여' AND 지역 = '사막'\;|   → 95 -title=합계만으로 개인의 값을 알아내기 -kind=code -note=한 사람뿐인 모임의 합계는 그 사람의 값이다 -exam=추론으로 개인 정보가 새는 까닭;
+changeFigure:c109/sd_surprised.webp -right -next;
+닐루:어머, 규칙을 하나도 어기지 않았는데 라나의 점수를 알아냈어요!;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c019/basic.webp -left -next;
+알하이탐:이 통계 DB는 질의를 규칙대로만 받았다. 그런데도 비밀이 새어 나간 까닭은?;
+choose:점수가 암호화되지 않아서:q1_wrong|COUNT를 허용하지 않아서:q1_wrong|사용자를 인증하지 않아서:q1_wrong|조건에 맞는 사람이 한 명뿐이어서:q1_right;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c019/sd_happy.webp -left -next;
+알하이탐:맞다. 한 명짜리 통계는 통계가 아니라 신상 명세다.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c019/sd_thinking.webp -left -next;
+알하이탐:합계라는 형식은 지켰다. 하지만 「조건에 맞는 사람이 한 명뿐」이면 합계가 곧 그 사람의 값이 된다.;
+label:q1_end;
+
+; ===== 추적자 =====
+changeFigure:c020/basic.webp -right -next;
+카베:그럼 결과가 너무 적은 질의는 대답 안 하면 되잖아!;
+studyBoard:질의^인원^합계|여 AND 사막^1명^거절됨|여^3명^250|여 AND NOT 사막^2명^155 -title=개인 추적자: 2명보다 적으면 거절해도 돌아서 알아낸다 -kind=table -note=250에서 155를 빼면 95. 막힌 답을 뺄셈으로 얻는다. 「여 AND NOT 사막」이 개인 추적자 -visual=db_w25/track -exam=두 통계의 차로 값 구하기;
+changeFigure:c019/sd_explain.webp -left -next;
+알하이탐:레코드가 n개이고 기준이 b라면, 인원이 b 이상 n 빼기 b 이하인 질의에만 답한다.;
+알하이탐:너무 많아도 막는 것은 전체에서 빼면 적은 쪽이 나오기 때문이다.;
+changeFigure:c019/sd_basic.webp -left -next;
+알하이탐:한 사람이 아니라 막힌 질의라면 무엇이든 풀어 주는 조건도 있다.;
+알하이탐:이것을 「일반 추적자」라 한다. 인원이 2b 이상 n 빼기 2b 이하면 된다.;
+changeFigure:c020/sd_flustered.webp -right -next;
+카베:막아도 돌아서 오는구나… 이건 벽만 세운다고 되는 설계가 아니네.;
+changeFigure:c018/sd_explain.webp -left -next;
+나히다:그래서 데이터를 서로 섞거나, 같은 데이터를 계속 묻지 못하게 하거나, 결과에 작은 오차를 섞어.;
+나히다:정확함과 비밀은 서로 밀어내는 사이거든.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c020/basic.webp -right -next;
+카베:전체가 20명이고 기준 b가 3이야. 대답해 주는 질의는 결과 인원이 몇 명일 때일까?;
+choose:3명 이상이면 모두:q2_wrong|3명 이상 17명 이하:q2_right|1명 이상 17명 이하:q2_wrong|17명 이상:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c020/sd_happy.webp -right -next;
+카베:좋아! 위쪽도 막는 걸 안 잊었네! 설계 좀 하는데?;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c020/sd_thinking.webp -right -next;
+카베:18명짜리 답을 주면 전체에서 빼서 2명의 답을 알 수 있어. 그러니까 위도 막아서 「3명 이상 17명 이하」야.;
+label:q2_end;
+
+; ===== 퀴즈 3 =====
+changeFigure:c109/basic.webp -right -next;
+닐루:묘론파 전체의 합은 330, 묘론파 가운데 남자의 합은 240이에요. 여자는 한 명뿐이고요.;
+getUserInput:q3_ans -title=묘론파 전체 합계 330, 묘론파 남자 합계 240일 때, 한 명뿐인 묘론파 여자의 점수 -answer=90|90점 -right=q3_right -wrong=q3_wrong -hint=큰 쪽에서 작은 쪽을 빼요;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c109/sd_happy.webp -right -next;
+닐루:맞아요… 이렇게 쉽게 알 수 있다니, 조금 무섭네요.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c109/sd_thinking.webp -right -next;
+닐루:330에서 240을 빼면 「90」이에요. 허락된 질문 두 개로 숨겨진 값을 찾은 거예요.;
+label:q3_end;
+
+; ===== 17.8 암호화 =====
+changeFigure:c018/explain.webp -left -next;
+나히다:그래도 누군가 데이터를 통째로 훔쳐 간다면? 그때를 위해 읽을 수 없게 바꿔 두는 거야.;
+studyBoard:낱말^뜻|평문 P^원래의 글|암호문 C^바꾸어 읽을 수 없게 된 글|암호화^C = E(P). 암호화 키를 써서 바꿈|해독^P = D(C). 해독 키를 써서 되돌림 -title=암호화 시스템 -kind=table -note=통신에서 배운 암호와 원리가 같다. 여기서는 저장할 때도 쓴다;
+changeFigure:c019/sd_basic.webp -left -next;
+알하이탐:그럼 글을 어떻게 바꿀 것인가. 가장 오래된 방법은 두 가지다.;
+studyBoard:방법^하는 법^예|전치 기법^글자의 자리를 바꿈^DATABASE → ADATABES (두 글자씩 맞바꿈)|대체 기법^글자를 다른 글자로 바꿈^키의 글자만큼 밀어서 바꿈 -title=두 가지 기본 방법 -kind=table -note=전치는 쓰인 글자가 그대로이고 순서만 다르다 -visual=db_w25/subst -exam=전치와 대체 구별, 암호문 계산;
+changeFigure:c020/sd_happy.webp -right -next;
+카베:전치는 가구 배치만 바꾸는 거고, 대체는 가구를 통째로 갈아 치우는 거네!;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c018/basic.webp -left -next;
+나히다:두 글자씩 묶어 서로 자리를 바꾸는 전치 기법이야. 평문 LOTU는 어떻게 바뀔까?;
+getUserInput:q4_ans -title=두 글자씩 자리를 맞바꾸는 전치 기법으로 LOTU를 암호화한 결과 -answer=OLUT -right=q4_right -wrong=q4_wrong -hint=LO와 TU로 나누어 보세요;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c018/sd_happy.webp -left -next;
+나히다:맞아. 글자는 하나도 사라지지 않았어. 자리만 바뀌었지.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c018/sd_thinking.webp -left -next;
+나히다:LO는 OL로, TU는 UT로. 이어 쓰면 「OLUT」이야. 다른 글자로 바꾸면 대체 기법이 되고.;
+label:q4_end;
+
+; ===== DES와 공개키 =====
+studyBoard:견주는 점^DES^RSA (공개키)|키^암호화와 해독에 같은 키^암호화 키는 공개, 해독 키는 비밀|방법^전치(순열)와 대체를 16번 되풀이^큰 소수의 곱과 나머지 계산|크기^64비트 블록, 실제로 쓰는 키는 56비트^아주 큰 정수|안전의 근거^키를 숨기는 것^큰 수를 소인수로 나누기가 매우 어려움 -title=DES와 RSA -kind=table -note=알고리즘은 공개해도 된다. 지켜야 할 것은 키다 -exam=공개하는 키와 숨기는 키;
+changeFigure:c019/sd_basic.webp -left -next;
+알하이탐:지금은 DES의 키가 너무 짧아 AES를 쓴다. 그래도 구조를 이해하는 데는 좋은 본보기다.;
+studyBoard:① p = 3, q = 11을 고른다. r = p × q = 33|② (p − 1) × (q − 1) = 20과 서로소인 e = 7을 고른다|③ 7 × d를 20으로 나눈 나머지가 1인 d = 3을 구한다|④ r과 e는 공개, d는 비밀|⑤ 평문 4 → 4의 7제곱을 33으로 나눈 나머지 16 (암호문)|⑥ 암호문 16 → 16의 3제곱을 33으로 나눈 나머지 4 (평문) -title=RSA를 작은 수로 해 보기 -kind=note -note=e로 잠그고 d로 푼다 -visual=db_w25/rsa -exam=d와 암호문 구하기;
+changeFigure:c109/sd_happy.webp -right -next;
+닐루:자물쇠는 누구나 잠글 수 있게 나눠 주고, 열쇠는 나만 가지고 있는 거네요.;
+changeFigure:c018/sd_explain.webp -left -next;
+나히다:거꾸로도 쓸 수 있어. 내 비밀 키로 먼저 처리해서 보내면, 내 공개 키로 풀리는 글은 나만 쓸 수 있으니까.;
+나히다:그게 「전자 서명」이야.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c019/basic.webp -left -next;
+알하이탐:S가 R에게만 읽힐 비밀 편지를 공개키 암호로 보낸다. S는 무엇으로 암호화해야 하는가?;
+choose:S의 비밀 키:q5_wrong|S의 공개 키:q5_wrong|R의 공개 키:q5_right|R의 비밀 키:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c019/sd_happy.webp -left -next;
+알하이탐:완벽하다. 더 가르칠 것이 없군.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c019/sd_thinking.webp -left -next;
+알하이탐:R만 풀 수 있어야 한다. R의 비밀 키로 풀리는 것은 「R의 공개 키」로 잠근 것이다.;
+알하이탐:R의 비밀 키는 S가 가질 수 없고.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c018/explain.webp -left -next;
+나히다:통계는 추적자로 새어 나갈 수 있고, 암호는 키로 지켜. 전치는 자리를, 대체는 글자를 바꾸는 것.;
+changeFigure:c109/happy.webp -right -next;
+닐루:퀴즈는 5문제 중에 {score}문제 맞히셨어요!;
+jumpLabel:seal_ok -when=score>=3;
+changeFigure:c018/thinking.webp -left -next;
+나히다:아직 몇 송이 꽃이 봉오리로 남아 있네. 인장은 그 꽃이 피면 줄게.;
+changeFigure:c020/happy.webp -right -next;
+카베:걱정 마! 나도 도면을 백 번은 고쳐 그려. 한 번 더 풀어 보자!;
+jumpLabel:lesson_end;
+label:seal_ok;
+changeFigure:c018/happy.webp -left -next;
+나히다:축하해. 표 한 장에서 시작해서, 질의와 설계, 회복과 병행 제어, 그리고 비밀까지.;
+나히다:지식의 나무를 네 손으로 길러 냈어.;
+:인장첩의 다섯 번째 칸에 수메르 인장이 찍혔다.;
+changeFigure:c019/basic.webp -left -next;
+알하이탐:기록해 두지. 아카샤가 없어도 스스로 생각해 답을 찾은 사람의 이름으로.;
+changeFigure:c020/happy.webp -right -next;
+카베:오늘은 내가 한턱낸다! …알하이탐, 모라 좀 빌려줄 수 있어?;
+changeFigure:c109/happy.webp -right -next;
+닐루:떠나기 전에 춤 한 곡 보고 가세요. 그 춤이 끝나면 물의 나라, 폰타인으로 가는 배가 뜬대요.;
+changeFigure:c018/explain.webp -left -next;
+나히다:폰타인에서는 정보통신윤리를 배우게 될 거야. 기술을 다루는 사람이 지켜야 할 정의에 대해서. 잘 다녀와.;
+:연꽃 향기가 나는 바람이 등을 떠민다. 수메르의 숲이 천천히 멀어진다.;
+label:lesson_end;
+setVar:lesson_db_w25=score -global;
+end;

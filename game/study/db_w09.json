@@ -1,0 +1,341 @@
+{
+  "lessonId": "db_w09",
+  "regionId": "r06",
+  "title": "9주차 SQL 4: 뷰와 삽입 SQL (6장)",
+  "summary": [
+    {
+      "id": "db09-note-1",
+      "topic": "뷰",
+      "points": [
+        "뷰는 {{정의}}만 저장되는 {{가상 테이블}}이다.",
+        "{{CREATE VIEW}} 이름 {{AS}} SELECT 문. {{WITH CHECK OPTION}}은 뷰의 조건을 어기는 삽입과 갱신을 거절한다.",
+        "장점: {{논리적 데이터 독립성}}, {{보안}}, 데이터 관리의 편리함."
+      ],
+      "examKeywords": [
+        "뷰",
+        "WITH CHECK OPTION",
+        "논리적 데이터 독립성"
+      ]
+    },
+    {
+      "id": "db09-note-2",
+      "topic": "뷰의 갱신",
+      "points": [
+        "{{집계 함수}}, DISTINCT, GROUP BY, HAVING, 산술식, 두 개 이상의 테이블로 정의된 뷰는 갱신할 수 없다.",
+        "{{기본 키}}가 없는 뷰에는 삽입할 수 없다."
+      ],
+      "examKeywords": [
+        "집계 함수",
+        "기본 키"
+      ]
+    },
+    {
+      "id": "db09-note-3",
+      "topic": "삽입 SQL",
+      "points": [
+        "SQL 문 앞에 {{EXEC SQL}}, 호스트 변수 앞에 {{콜론}}을 붙인다.",
+        "커서: {{DECLARE}}, {{OPEN}}, {{FETCH}}, {{CLOSE}}.",
+        "{{다이내믹 SQL}}: PREPARE와 EXECUTE로 실행 시간에 SQL 문을 구성한다."
+      ],
+      "examKeywords": [
+        "호스트 변수",
+        "커서",
+        "FETCH",
+        "다이내믹 SQL"
+      ]
+    }
+  ],
+  "focus": {
+    "level": 2,
+    "asked": [],
+    "points": [
+      "뷰에 대한 질의는 뷰의 내용을 먼저 표로 그려요",
+      "갱신할 수 없는 까닭은 기본 테이블의 어느 행을 바꿀지 정할 수 없다고 써요",
+      "커서의 질의는 DECLARE가 아니라 OPEN 때 실행돼요"
+    ],
+    "trap": "뷰를 만들 때 데이터가 복사된다고 쓰면 틀려요",
+    "history": [
+      {
+        "t": "뷰의 정의와 갱신",
+        "q": [
+          "2016학년도 A 8번",
+          "2023학년도 B 7번"
+        ]
+      }
+    ],
+    "how": [
+      {
+        "y": "2016",
+        "t": "CREATE VIEW의 빈칸에 집계 함수와 HAVING 조건 쓰기"
+      },
+      {
+        "y": "2023",
+        "t": "집계로 만든 뷰에 INSERT하면 오류가 나는 까닭 쓰기"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "t": "뷰",
+      "d": "다른 테이블에서 유도된 가상 테이블. 정의만 저장돼요."
+    },
+    {
+      "t": "WITH CHECK OPTION",
+      "d": "뷰의 조건을 어기는 삽입이나 갱신을 막는 선택 사항이에요."
+    },
+    {
+      "t": "삽입 SQL",
+      "d": "C 같은 프로그램 속에 넣어 쓰는 SQL. ESQL이라고도 해요."
+    },
+    {
+      "t": "호스트 변수",
+      "d": "SQL 문 안에서 함께 쓰는, 프로그래밍 언어 쪽의 변수예요."
+    },
+    {
+      "t": "커서",
+      "d": "질의 결과의 행을 하나씩 가리키며 읽게 해 주는 도구예요."
+    },
+    {
+      "t": "SQLSTATE",
+      "d": "SQL 문이 잘 실행됐는지 알려 주는 다섯 글자의 상태 값이에요."
+    },
+    {
+      "t": "다이내믹 SQL",
+      "d": "실행하는 순간에 SQL 문을 만들어 실행하는 방법이에요."
+    }
+  ],
+  "questions": [
+    {
+      "id": "db09-q01",
+      "type": "short",
+      "topic": "CREATE VIEW",
+      "prompt": "[기입형] CREATE VIEW 우수(학번, 기말) (   ) SELECT 학번, 기말 FROM 등록 WHERE 기말 >= 90; 의 빈칸에 들어갈 낱말을 쓰시오.",
+      "canonicalAnswer": "AS",
+      "acceptedAnswers": [
+        "AS",
+        "as"
+      ],
+      "hint": "두 글자예요.",
+      "explanation": "뷰의 이름 다음에 AS를 쓰고 SELECT 문을 적습니다.",
+      "keywords": [
+        "CREATE VIEW"
+      ]
+    },
+    {
+      "id": "db09-q02",
+      "type": "choice",
+      "topic": "뷰의 성질",
+      "prompt": "뷰에 대한 설명으로 옳은 것은?",
+      "options": [
+        "뷰는 저장 공간에 데이터를 복사해 둔다",
+        "뷰의 정의는 ALTER VIEW로 열을 더한다",
+        "뷰를 이용해 다른 뷰를 정의할 수 있다",
+        "모든 뷰는 삽입이 가능하다"
+      ],
+      "answerIndex": 2,
+      "explanation": "뷰도 테이블처럼 쓰이므로 다른 뷰의 바탕이 될 수 있습니다.",
+      "keywords": [
+        "뷰"
+      ]
+    },
+    {
+      "id": "db09-q03",
+      "type": "short",
+      "topic": "WITH CHECK OPTION",
+      "prompt": "[기입형] 뷰의 정의 조건을 위반하는 삽입이나 갱신을 거절하도록 뷰 정의의 끝에 붙이는 절을 쓰시오.",
+      "canonicalAnswer": "WITH CHECK OPTION",
+      "acceptedAnswers": [
+        "WITH CHECK OPTION",
+        "with check option"
+      ],
+      "hint": "검사한다는 영어 낱말이 들어가요.",
+      "explanation": "WITH CHECK OPTION은 뷰를 통한 변경이 뷰의 조건을 만족하는지 검사합니다.",
+      "keywords": [
+        "WITH CHECK OPTION"
+      ]
+    },
+    {
+      "id": "db09-q04",
+      "type": "choice",
+      "topic": "커서",
+      "prompt": "삽입 SQL의 커서 명령을 실행 순서대로 바르게 늘어놓은 것은?",
+      "options": [
+        "DECLARE, FETCH, OPEN, CLOSE",
+        "OPEN, DECLARE, FETCH, CLOSE",
+        "DECLARE, OPEN, CLOSE, FETCH",
+        "DECLARE, OPEN, FETCH, CLOSE"
+      ],
+      "answerIndex": 3,
+      "explanation": "선언하고, 열고, 하나씩 꺼낸 뒤 닫습니다.",
+      "keywords": [
+        "커서"
+      ]
+    },
+    {
+      "id": "db09-q05",
+      "type": "essay",
+      "topic": "커서가 필요한 까닭",
+      "prompt": "[서술형] 삽입 SQL에서 여러 행을 검색할 때 커서가 필요한 까닭을 서술하시오.",
+      "modelAnswer": "SQL은 여러 레코드의 집합을 한꺼번에 처리하지만 호스트 언어는 한 번에 하나의 레코드만 처리할 수 있으므로, 결과 집합의 레코드를 하나씩 가리켜 접근하게 해 주는 커서가 필요하다.",
+      "rubric": [
+        "SQL은 레코드 집합 단위, 호스트 언어는 레코드 하나씩 처리함을 썼다",
+        "커서가 결과의 레코드를 하나씩 접근하게 해 줌을 썼다"
+      ],
+      "passCount": 2,
+      "explanation": "두 언어가 한 번에 다루는 양을 비교하세요.",
+      "keywords": [
+        "커서"
+      ]
+    },
+    {
+      "id": "db09-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "뷰와 질의",
+      "prompt": "다음은 호위 의뢰 테이블과 뷰, 질의이다. <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "table",
+          "rows": [
+            [
+              "의뢰번호",
+              "대원",
+              "지역",
+              "보수"
+            ],
+            [
+              "1",
+              "데히야",
+              "사막",
+              "500"
+            ],
+            [
+              "2",
+              "데히야",
+              "숲",
+              "300"
+            ],
+            [
+              "3",
+              "아딜",
+              "사막",
+              "200"
+            ],
+            [
+              "4",
+              "아딜",
+              "사막",
+              "400"
+            ],
+            [
+              "5",
+              "라미",
+              "숲",
+              "100"
+            ]
+          ],
+          "label": "의뢰"
+        },
+        {
+          "kind": "code",
+          "code": "CREATE VIEW 사막보수(대원, 합계)\n  AS SELECT 대원, SUM(보수) FROM 의뢰\n     WHERE 지역 = '사막' GROUP BY 대원;\n\nSELECT MAX(합계) FROM 사막보수;"
+        }
+      ],
+      "todo": [
+        "뷰 사막보수의 튜플 수를 쓸 것.",
+        "질의의 결과를 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 2,
+          "fills": [
+            {
+              "label": "튜플 수",
+              "a": [
+                "2",
+                "2개"
+              ]
+            },
+            {
+              "label": "결과",
+              "a": [
+                "600"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "사막의 의뢰만 모으면 데히야 500, 아딜 600입니다.",
+      "keywords": [
+        "뷰",
+        "GROUP BY"
+      ],
+      "like": "2016학년도 전공A 8번"
+    },
+    {
+      "id": "db09-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "뷰의 갱신",
+      "prompt": "다음은 테이블 등록으로 만든 세 뷰의 정의이다. 등록의 기본 키는 {학번, 과목번호}이고, 과목번호는 NOT NULL이다. <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "CREATE TABLE 등록 (학번 INT NOT NULL, 과목번호 CHAR(4) NOT NULL,\n  점수 INT, PRIMARY KEY (학번, 과목번호));\n\n㉠ CREATE VIEW V1 AS SELECT 학번, 과목번호 FROM 등록;\n㉡ CREATE VIEW V2 AS SELECT 학번, 점수 FROM 등록;\n㉢ CREATE VIEW V3(과목번호, 평균) AS\n     SELECT 과목번호, AVG(점수) FROM 등록 GROUP BY 과목번호;"
+        }
+      ],
+      "todo": [
+        "㉠, ㉡, ㉢ 가운데 이론적으로 튜플을 삽입할 수 있는 뷰의 이름을 쓸 것.",
+        "위의 뷰로 삽입에 성공했을 때, 등록의 어느 속성에 어떤 값이 들어가는지 뷰에 나타나지 않은 속성을 들어 쓸 것. (속성, 값의 순서)",
+        "㉢에 삽입할 수 없는 까닭을 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "뷰",
+              "a": [
+                "V1",
+                "㉠"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 2,
+          "fills": [
+            {
+              "label": "속성",
+              "a": [
+                "점수"
+              ]
+            },
+            {
+              "label": "값",
+              "a": [
+                "널",
+                "NULL",
+                "null"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "V3에 삽입할 수 없는 까닭",
+          "model": "평균은 여러 튜플의 점수로부터 집계 함수로 계산된 값이어서, 삽입할 평균 값을 기본 테이블 등록의 어떤 튜플로 나타내야 할지 결정할 수 없기 때문이다.",
+          "rubric": [
+            "집계 함수로 유도된 값이라 기본 테이블의 어느 튜플(값)로 바꿀지 정할 수 없음을 썼다"
+          ]
+        }
+      ],
+      "explanation": "V2에는 기본 키의 일부인 과목번호가 없어 삽입하면 널이 되므로 불가능합니다.",
+      "keywords": [
+        "뷰의 갱신",
+        "집계 함수",
+        "기본 키"
+      ],
+      "like": "2023학년도 전공B 7번"
+    }
+  ]
+}

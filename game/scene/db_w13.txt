@@ -1,0 +1,155 @@
+; 데이터베이스 13주차 - E-R 모델 (8장) (교재 데이타베이스 8장)
+; 지역: r06 수메르 (데이터베이스) / 수업 id: db_w13
+; 등장인물: c109 닐루, c018 나히다, c020 카베, c108 콜레이
+setVar:score=0;
+changeBg:r06.webp -next;
+:주바이르 극장의 무대 뒤. 닐루가 공연에 필요한 것들을 종이에 그리고, 나히다가 그 그림을 가만히 들여다본다.;
+changeFigure:c109/happy.webp -left -next;
+닐루:어서 오세요! 이번 화신 탄신 축제 공연에는 사람도 물건도 아주 많아서, 먼저 그림으로 정리하고 있었어요.;
+changeFigure:c018/explain.webp -right -next;
+나히다:그게 바로 모델링이야. 비유하자면 말이야, 꿈을 꾸기 전에 꿈의 지도를 그려 보는 거지.;
+changeFigure:c020/basic.webp -right -next;
+카베:건물도 마찬가지야. 벽돌부터 쌓는 게 아니라 도면부터 그려야지!;
+
+; ===== 8.1 세 개의 세계 =====
+studyBoard:현실 세계^개념 세계^컴퓨터 세계|개체 (진짜 학생)^개체 타입^레코드 타입|특성^속성^필드|값^값^값 -title=데이터가 사는 세 세계 -kind=table -note=현실을 개념으로 옮기는 것이 개념적 모델링, 개념을 컴퓨터가 아는 구조로 옮기는 것이 데이터 모델링 -visual=db_w13/three -exam=개념적 모델과 논리적 모델;
+changeFigure:c108/sd_thinking.webp -left -next;
+콜레이:처음부터 테이블로 만들면 안 되나요? 왜 그림을 한 번 더 그려요?;
+changeFigure:c018/sd_basic.webp -right -next;
+나히다:사람이 먼저 이해해야 하거든. 그림은 어떤 DBMS를 쓸지 몰라도 그릴 수 있어. 모두가 함께 보고 고칠 수 있지.;
+studyBoard:요소^뜻^성질|구조^개체 타입과 그 사이의 관계^정적 성질|연산^개체를 처리하는 작업^동적 성질|제약조건^허용되는 값의 논리적 제약^규정 -title=데이터 모델의 세 요소 -kind=table -note=구조, 연산, 제약조건;
+changeFigure:c020/sd_explain.webp -right -next;
+카베:개념적 데이터 모델의 대표가 「E-R 모델」이야. 1976년에 피터 첸이 내놓았지. 개체와 관계로 그리는 거야.;
+studyBoard:close;
+
+; ===== 8.3 개체와 속성 =====
+studyBoard:낱말^뜻^극장에서|개체 타입^같은 속성을 가진 것들의 이름과 틀^배우, 공연|개체 인스턴스^진짜 하나하나^닐루라는 배우|개체 집합^인스턴스를 모은 것^지금의 배우 전원 -title=개체와 속성 -kind=table -note=개체는 홀로 있을 수 있고 서로 구별된다;
+changeFigure:c109/sd_basic.webp -left -next;
+닐루:배우 한 사람마다 이름, 생일, 잘하는 춤을 적어요. 이게 속성이지요?;
+studyBoard:속성^뜻^보기|단순 / 복합^더 못 쪼갬 / 쪼갤 수 있음^학년 / 주소(시, 동, 번지)|단일 값 / 다중 값^값 하나 / 여러 개^이름 / 취미|저장 / 유도^직접 저장 / 계산해서 얻음^생일 / 나이 -title=속성의 종류 -kind=table -note=널 속성: 해당 없음, 또는 알 수 없음 -exam=다중 값, 유도 속성 구별;
+changeFigure:c108/sd_happy.webp -left -next;
+콜레이:나이는 생일로 계산할 수 있으니까 유도 속성! 제 취미는 여러 개니까 다중 값 속성!;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c109/basic.webp -left -next;
+닐루:배우의 전화번호를 여러 개 적고 싶어요. 전화번호는 어떤 속성이 될까요?;
+choose:복합 속성:q1_wrong|유도 속성:q1_wrong|다중 값 속성:q1_right|키 속성:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c109/sd_happy.webp -left -next;
+닐루:맞아요! 한 사람에게 값이 여러 개니까요.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c109/sd_thinking.webp -left -next;
+닐루:복합 속성은 하나를 여러 부분으로 쪼갤 수 있는 거예요. 한 사람이 값을 여러 개 가지면 「다중 값 속성」이랍니다.;
+label:q1_end;
+
+; ===== 8.4 관계 =====
+changeFigure:c018/explain.webp -right -next;
+나히다:개체만 늘어놓으면 이야기가 되지 않아. 누가 무엇에 출연하는지, 그 이어짐이 「관계」야.;
+studyBoard:종류^뜻^보기|1 : 1^양쪽 모두 많아야 하나^신랑과 신부|1 : n^한쪽은 여럿, 다른 쪽은 하나^어머니와 자식|n : m^양쪽 모두 여럿^학생과 과목 -title=사상 원소 수(대응수) -kind=table -note=한쪽씩 묻는다. 하나가 상대 몇과 이어질 수 있나 -visual=db_w13/card -exam=문장을 읽고 대응수 정하기;
+changeFigure:c018/sd_basic.webp -right -next;
+나히다:관계에 참여하는 개체 타입의 수는 「관계 타입의 차수」라고 해. 둘이 이어지면 2진, 셋이면 3진 관계야.;
+changeFigure:c018/sd_explain.webp -right -next;
+나히다:직원이 직원을 관리하는 것처럼 혼자서 이어지면 1진 관계. 릴레이션의 차수는 열의 수였으니 헷갈리지 마.;
+changeFigure:c020/sd_explain.webp -right -next;
+카베:요령은 양쪽에서 한 번씩 묻는 거야. 배우 한 명은 공연 몇 개?;
+카베:공연 하나에는 배우 몇 명? 둘 다 여럿이면 n 대 m!;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c020/basic.webp -right -next;
+카베:교수 한 명은 학생 여러 명을 지도하고, 학생 한 명은 교수 한 명에게만 지도를 받아. 교수와 학생의 대응수는?;
+choose:1 대 1:q2_wrong|1 대 n:q2_right|n 대 1:q2_wrong|n 대 m:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c020/sd_happy.webp -right -next;
+카베:기초가 튼튼하네! 교수 쪽이 1, 학생 쪽이 n이야.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c020/sd_thinking.webp -right -next;
+카베:교수 하나에 학생이 여럿, 학생 하나에 교수는 하나.;
+카베:교수에서 학생 순서로 적으면 「1 대 n」이야. 순서를 조심해!;
+label:q2_end;
+studyBoard:성질^뜻|관계의 속성^관계에만 붙는 값. 학생과 과목의 등록에 붙는 성적|전체 참여^모든 개체가 빠짐없이 관계에 참여 (이중선)|부분 참여^일부만 참여해도 됨 (한 줄 선)|존재 종속^a가 없어지면 b도 없어져야 함. a는 주 개체, b는 종속 개체 -title=관계가 가진 성질 -kind=table -note=모든 교수가 반드시 학과에 속하면 교수는 전체 참여 -exam=반드시라는 말은 전체 참여;
+changeFigure:c108/sd_thinking.webp -left -next;
+콜레이:성적은 학생의 것도 과목의 것도 아니네요. 둘이 만났을 때만 생기는 값이니까 관계에 붙는 거군요!;
+studyBoard:close;
+
+; ===== 8.5 다이어그램 =====
+changeFigure:c109/happy.webp -left -next;
+닐루:이제 그려 볼까요? 사각형, 마름모, 타원. 무대 배치도 같아요!;
+studyBoard:기호^뜻|사각형 / 이중 사각형^개체 타입 / 약한 개체 타입|마름모 / 이중 마름모^관계 타입 / 식별 관계 타입|타원, 밑줄 친 타원^속성, 키 속성|타원 안의 점선 밑줄^부분 키|이중 타원 / 점선 타원^다중 값 속성 / 유도 속성|이중선^전체 참여 -title=E-R 다이어그램의 기호 -kind=table -note=이중은 약함, 식별, 다중, 전체에 쓰인다 -visual=db_w13/erd -exam=그리기 문항에 기호 그대로;
+changeFigure:c018/sd_basic.webp -right -next;
+나히다:그림을 읽을 때는 사각형부터, 그다음 마름모, 마지막으로 타원을 보면 돼.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c018/basic.webp -right -next;
+나히다:E-R 다이어그램에서 관계 타입을 나타내는 도형은 무엇일까?;
+getUserInput:q3_ans -title=E-R 다이어그램에서 관계 타입을 나타내는 도형 -answer=마름모|마름모꼴|다이아몬드 -right=q3_right -wrong=q3_wrong -hint=네 변이 비스듬한 도형이에요;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c018/sd_happy.webp -right -next;
+나히다:잘했어. 이제 그림이 이야기를 들려줄 거야.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c018/sd_thinking.webp -right -next;
+나히다:사각형은 개체, 타원은 속성이야. 둘 사이를 잇는 관계는 「마름모」로 그려.;
+label:q3_end;
+
+; ===== 약한 개체 =====
+changeFigure:c020/explain.webp -right -next;
+카베:이번 도면의 어려운 부분이야. 혼자서는 이름표를 못 갖는 개체, 「약한 개체」지.;
+studyBoard:자기 속성만으로는 키를 만들 수 없는 개체 타입|강한 개체: 대출(대출번호, 금액), 약한 개체: 상환(상환번호, 날짜, 금액)|상환번호 1번은 대출마다 있다 → 상환번호는 부분 키(구별자)|약한 개체의 키 = 강한 개체의 키 + 부분 키 = {대출번호, 상환번호} -title=약한 개체 타입 -kind=note -note=이중 사각형, 이중 마름모(식별 관계), 점선 밑줄, 이중선 -visual=db_w13/weak -exam=약한 개체의 기본 키;
+changeFigure:c108/sd_thinking.webp -left -next;
+콜레이:대출이 사라지면 그 상환 기록도 의미가 없으니까, 존재 종속이네요!;
+changeFigure:c020/sd_flustered.webp -right -next;
+카베:대출에 상환 이야기라니… 왜 하필 그 보기야. 내 마음이 다 점선이 되는 것 같잖아.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c109/basic.webp -left -next;
+닐루:공연(공연번호)과, 공연마다 1번부터 다시 매기는 막(막번호)이 있어요. 막의 키는 무엇일까요?;
+choose:막번호:q4_wrong|공연번호:q4_wrong|새로 만든 번호:q4_wrong|{공연번호, 막번호}:q4_right;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c109/sd_happy.webp -left -next;
+닐루:맞아요! 어느 공연의 몇 막인지 말해야 하지요.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c109/sd_thinking.webp -left -next;
+닐루:막번호 1은 공연마다 있어서 혼자서는 구별이 안 돼요. 강한 개체의 키를 빌려 「{공연번호, 막번호}」가 된답니다.;
+label:q4_end;
+
+; ===== 확장과 논리 모델 =====
+studyBoard:이름^뜻|일반화^대학원생과 학부생을 묶어 학생으로|전문화^학생을 대학원생과 학부생으로 나눔|집단화^학번, 이름, 학과를 모아 학생이라는 개체로|관계 모델^모두 테이블로 나타냄|네트워크 모델^그래프 꼴. 오너와 멤버의 1 : n|계층 모델^트리 꼴. 부모와 자식의 1 : n -title=E-R을 넓힌 개념과 논리적 데이터 모델 -kind=table -note=세 논리적 모델의 가장 큰 차이는 관계를 나타내는 방법이다;
+changeFigure:c018/sd_basic.webp -right -next;
+나히다:네트워크와 계층 모델은 n 대 m을 바로 나타내지 못해. 1 대 n 두 개로 나누어야 하지.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c020/basic.webp -right -next;
+카베:개체와 관계를 모두 테이블로 나타내는 논리적 데이터 모델은?;
+choose:계층 데이터 모델:q5_wrong|네트워크 데이터 모델:q5_wrong|E-R 모델:q5_wrong|관계 데이터 모델:q5_right;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c020/sd_happy.webp -right -next;
+카베:완벽해. 도면 읽는 눈이 생겼어!;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c020/sd_thinking.webp -right -next;
+카베:계층은 트리, 네트워크는 그래프, E-R은 개념적 모델이야. 전부 테이블로 통일한 것은 「관계 데이터 모델」이지.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c109/explain.webp -left -next;
+닐루:오늘의 배치도를 볼게요. 개체는 사각형, 관계는 마름모, 속성은 타원.;
+닐루:약한 개체는 이중 사각형이고, 강한 개체의 키를 빌려요.;
+changeFigure:c108/happy.webp -left -next;
+콜레이:퀴즈는 5문제 중에 {score}문제 맞혔어요! 저도 숲속 순찰을 E-R로 그려 볼래요.;
+changeFigure:c018/happy.webp -right -next;
+나히다:다음에는 이 그림을 테이블로 바꾸는 법을 배워. 지도에서 길이 되는 거야.;
+setVar:lesson_db_w13=score -global;
+end;

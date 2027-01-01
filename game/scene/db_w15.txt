@@ -1,0 +1,148 @@
+; 데이터베이스 15주차 - 저장과 접근, 파일 조직과 인덱스 (10장) (교재 데이타베이스 10장)
+; 지역: r06 수메르 (데이터베이스) / 수업 id: db_w15
+; 등장인물: c112 도리, c116 세토스, c019 알하이탐, c108 콜레이
+setVar:score=0;
+changeBg:r06.webp -next;
+:그랜드 바자르의 한 창고. 도리가 산더미처럼 쌓인 상자 사이를 누비고, 세토스가 상자 하나를 찾느라 한숨을 쉰다.;
+changeFigure:c112/happy.webp -left -next;
+도리:어서 오세요! 물건은 다 있답니다. 다만 어디 있는지 찾는 데 시간이 조금… 아주 조금 걸릴 뿐이에요!;
+changeFigure:c116/flustered.webp -left -next;
+세토스:조금이라니, 벌써 한나절째인데. 창고를 처음부터 끝까지 다 뒤져야 하는 거야?;
+changeFigure:c019/explain.webp -right -next;
+알하이탐:데이터베이스의 창고는 디스크다. 오늘은 물건을 어떻게 놓고, 어떻게 빨리 찾는지를 본다.;
+
+; ===== 10.1 디스크 =====
+studyBoard:접근 시간 = 탐구 시간 + 회전 지연 시간 + 전송 시간|탐구 시간: 헤드가 원하는 트랙(실린더)까지 가는 시간|회전 지연 시간: 원하는 레코드가 돌아서 헤드 밑에 올 때까지 기다리는 시간 -title=디스크 접근 시간 -kind=formula -note=디스크는 메모리보다 십만 배쯤 느리다. 그래서 디스크 I/O 횟수를 줄이는 것이 목표 -exam=접근 시간의 세 부분;
+changeFigure:c108/sd_surprised.webp -right -next;
+콜레이:십만 배요? 1초 걸릴 일이 하루 넘게 걸리는 셈이네요!;
+changeFigure:c116/sd_basic.webp -left -next;
+세토스:그래서 함께 볼 데이터는 같은 실린더나 이웃한 실린더에 모아 두지. 헤드가 덜 움직이게.;
+studyBoard:close;
+
+; ===== 10.2 접근 과정 =====
+studyBoard:누가^무엇을 아는가^무엇을 부탁하나|DBMS^데이터베이스는 저장 레코드의 모임^파일 관리자에게 저장 레코드를|파일 관리자^파일은 페이지의 모임^디스크 관리자에게 페이지를|디스크 관리자^진짜 디스크 주소^디스크에 입출력 명령을 -title=레코드 하나를 찾는 길 -kind=table -note=페이지(블록)는 한 번에 읽고 쓰는 단위. 이미 버퍼에 있으면 디스크에 가지 않는다 -visual=db_w15/path -exam=레코드, 페이지, 블록의 짝;
+changeFigure:c112/sd_basic.webp -left -next;
+도리:손님은 물건을, 점원은 상자를, 창고지기는 선반 번호를 아는 셈이네요.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c019/basic.webp -right -next;
+알하이탐:파일 관리자가 디스크 관리자에게 요청하는 단위는 무엇인가?;
+choose:저장 레코드:q1_wrong|속성 값:q1_wrong|페이지:q1_right|실린더:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c019/sd_happy.webp -right -next;
+알하이탐:맞다. 페이지가 입출력의 단위다.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c019/sd_thinking.webp -right -next;
+알하이탐:저장 레코드는 DBMS가 파일 관리자에게 요청하는 것이다. 그 아래로는 「페이지」로 말한다.;
+label:q1_end;
+
+; ===== RID =====
+changeFigure:c116/explain.webp -left -next;
+세토스:상자 안의 물건에도 번호를 매겨. 레코드의 이름표, 「RID」(레코드 ID)라고 하지.;
+studyBoard:슬롯에는 그 레코드가 페이지의 몇 번째 바이트에서 시작하는지가 적혀 있다|레코드를 페이지 안에서 밀고 당겨도 슬롯의 내용만 고치면 된다. RID는 그대로|다른 페이지로 넘쳐 나간 레코드도 많아야 두 번의 접근으로 찾는다 -title=RID = (페이지 번호, 슬롯 번호) -kind=note -note=RID는 인덱스 등 여러 곳에 적혀 있어서 바뀌면 곤란하다 -visual=db_w15/rid;
+changeFigure:c108/sd_happy.webp -right -next;
+콜레이:물건 자리가 바뀌어도 안내판만 고치면 되니까, 손님들이 가진 쪽지는 그대로 쓸 수 있는 거네요!;
+studyBoard:close;
+
+; ===== 10.4 파일 조직 =====
+changeFigure:c112/explain.webp -left -next;
+도리:자, 이제 물건을 늘어놓는 방법 세 가지를 팔아… 아니, 알려 드리지요!;
+studyBoard:방법^놓고 찾는 법^잘하는 일|순차 방법^차례대로 놓고 앞에서부터 읽음^전체를 한꺼번에 처리|인덱스 방법^색인을 먼저 보고 주소로 감^직접 찾기와 차례로 읽기|해싱 방법^키를 계산해 주소를 바로 얻음^키 하나로 바로 찾기 -title=파일 조직 방법 -kind=table -note=순차에는 들어온 순서대로(엔트리 순차, 히프)와 키 크기대로(키 순차)가 있다 -exam=상황에 맞는 조직 고르기;
+changeFigure:c019/sd_explain.webp -right -next;
+알하이탐:블록을 몇 번 읽는지는 계산할 수 있다. 시험에도 나왔던 계산이다.;
+studyBoard:블록 2048바이트, 레코드 100바이트, 레코드 20,000개 (블록에 걸치지 않게 저장)|블로킹 인수 = 2048 ÷ 100의 몫 = 20 (한 블록에 들어가는 레코드 수)|블록 수 = 20,000 ÷ 20 = 1,000개|히프 파일: 평균 절반인 500번쯤 읽는다|순서 파일의 이진 탐색: 반씩 줄이면 2의 10제곱 = 1,024이므로 많아야 10번 -title=블로킹 인수와 블록 접근 횟수 -kind=note -note=블록마다 머리 정보(헤더)가 있으면 그 크기를 먼저 뺀다 -exam=블로킹 인수, 블록 수, 접근 횟수;
+changeFigure:c116/sd_thinking.webp -left -next;
+세토스:모든 직원의 월급을 매기는 일이라면 순차로 충분해. 한 사람만 찾는다면 순차는 최악이고.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c116/basic.webp -left -next;
+세토스:물건 이름을 계산식에 넣으면 선반 번호가 바로 나온대. 어떤 파일 조직일까?;
+choose:해싱 방법:q2_right|키 순차 방법:q2_wrong|엔트리 순차 방법:q2_wrong|인덱스 방법:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c116/sd_happy.webp -left -next;
+세토스:계산 한 번이면 끝. 내가 좋아하는 방식이야.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c116/sd_thinking.webp -left -next;
+세토스:색인을 펼쳐 보는 것도 아니고, 차례로 뒤지는 것도 아니야. 키로 주소를 계산하는 「해싱 방법」이지.;
+label:q2_end;
+
+; ===== 인덱스 =====
+changeFigure:c019/explain.webp -right -next;
+알하이탐:인덱스는 책 뒤의 찾아보기다. <키 값, 주소>의 쌍을 정리해 둔 보조 구조지.;
+studyBoard:블록^학생 레코드|블록 1^100 레일라, 200 콜레이|블록 2^300 세토스, 400 카베|블록 3^500 타이나리, 600 아딜 -title=순차 검색과 인덱스 검색 -kind=table -note=인덱스에는 <100, 블록 1>, <300, 블록 2>, <500, 블록 3>만 있어도 된다. 400은 300의 블록에서 찾는다 -visual=db_w15/idx;
+changeFigure:c108/sd_surprised.webp -right -next;
+콜레이:세 칸짜리 쪽지로 여섯 명을 다 찾을 수 있네요! 키 순서대로 놓여 있어서 되는 거군요.;
+studyBoard:나누는 기준^종류^뜻|어떤 키로^기본 / 보조^기본 키로 만듦 / 그 밖의 키로 만듦|놓인 순서가 같은가^집중 / 비집중^데이터의 물리적 순서가 인덱스 순서와 같음 / 다름|엔트리 수^밀집 / 희소^레코드마다 하나 / 블록(그룹)마다 하나 -title=인덱스의 종류 -kind=table -note=집중 인덱스는 파일 하나에 많아야 하나. 데이터를 두 가지 순서로 늘어놓을 수 없으니까 -visual=db_w15/dense -exam=밀집과 희소, 집중과 비집중;
+changeFigure:c019/sd_basic.webp -right -next;
+알하이탐:희소 인덱스는 데이터가 키 순서로 놓여 있어야만 쓸 수 있다. 비집중 인덱스는 반드시 밀집이어야 하고.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c019/basic.webp -right -next;
+알하이탐:레코드 1000개가 블록 100개에 10개씩 키 순서로 들어 있다.;
+알하이탐:블록마다 엔트리를 하나 두는 희소 인덱스의 엔트리는 몇 개인가?;
+getUserInput:q3_ans -title=레코드 1000개, 블록 100개인 파일의 희소 인덱스 엔트리 수 -answer=100|100개 -right=q3_right -wrong=q3_wrong -hint=블록마다 하나씩이에요;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c019/sd_happy.webp -right -next;
+알하이탐:그래. 밀집 인덱스라면 1000개가 필요하다. 열 배 차이다.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c019/sd_thinking.webp -right -next;
+알하이탐:레코드마다 두는 것은 밀집 인덱스다. 희소는 블록마다 하나, 블록이 100개니 「100」개다.;
+label:q3_end;
+
+; ===== 퀴즈 4 =====
+changeFigure:c108/basic.webp -right -next;
+콜레이:학생 파일이 학번 순서로 저장되어 있어요. 이름으로 찾으려고 만든 인덱스는 무엇일까요?;
+choose:집중 인덱스이면서 희소:q4_wrong|집중 인덱스이면서 밀집:q4_wrong|비집중 인덱스이면서 희소:q4_wrong|비집중 인덱스이면서 밀집:q4_right;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c108/sd_happy.webp -right -next;
+콜레이:맞아요! 이름 순서로 놓여 있지 않으니까 한 명 한 명 다 적어야 해요.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c108/sd_thinking.webp -right -next;
+콜레이:데이터는 학번 순서라 이름 순서와 달라요. 그래서 비집중이고, 블록으로 묶을 수 없으니 「비집중이면서 밀집」이에요.;
+label:q4_end;
+
+; ===== 다중 키 파일 =====
+studyBoard:파일^방법|인덱스된 순차 파일^순차 데이터 파일 + 인덱스 하나. 차례로도, 바로도 접근|역 파일^키마다 인덱스를 따로 만들어 모든 레코드의 주소를 적음|다중 리스트 파일^인덱스에는 첫 레코드만, 같은 값의 레코드끼리는 링크로 이음 -title=여러 키로 찾고 싶을 때 -kind=table -note=데이터를 베껴 두지 않고 여러 길을 내는 것이 다중 키 파일 -exam=역 파일과 다중 리스트 구별;
+changeFigure:c112/sd_thinking.webp -left -next;
+도리:인덱스가 많을수록 좋은 거 아니에요? 다 만들어 버리죠!;
+changeFigure:c019/sd_explain.webp -right -next;
+알하이탐:아니다. 인덱스도 자리를 차지하고, 데이터를 넣고 지울 때마다 인덱스도 모두 고쳐야 한다.;
+알하이탐:찾기는 빨라지고 바꾸기는 느려진다.;
+changeFigure:c112/sd_flustered.webp -left -next;
+도리:앗, 공짜 물건은 없다는 거군요…;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c112/basic.webp -left -next;
+도리:인덱스를 많이 만들면 오히려 느려지는 일은 무엇일까요?;
+choose:기본 키로 한 건 검색:q5_wrong|레코드의 삽입과 삭제:q5_right|보조 키로 한 건 검색:q5_wrong|키의 범위 검색:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c112/sd_happy.webp -left -next;
+도리:계산이 밝으시네요! 단골로 모실게요!;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c112/sd_thinking.webp -left -next;
+도리:데이터를 넣고 지울 때마다 인덱스도 전부 고쳐야 하거든요. 그래서 「삽입과 삭제」가 느려진답니다.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c116/explain.webp -left -next;
+세토스:정리할까. 접근 시간은 탐구, 회전 지연, 전송. RID는 페이지와 슬롯. 조직은 순차, 인덱스, 해싱.;
+changeFigure:c019/basic.webp -right -next;
+알하이탐:집중은 순서, 밀집은 개수다. 퀴즈는 5문제 중에 {score}문제 맞혔군.;
+changeFigure:c112/happy.webp -left -next;
+도리:다음에는 그 인덱스를 나무로 키워 볼 거예요. 모라가 열리는 나무면 좋겠네요!;
+setVar:lesson_db_w15=score -global;
+end;

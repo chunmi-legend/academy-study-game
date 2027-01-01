@@ -1,0 +1,162 @@
+; 데이터베이스 11주차 - 정규화 1: 제1, 제2, 제3 정규형 (7장) (교재 데이타베이스 7장)
+; 지역: r06 수메르 (데이터베이스) / 수업 id: db_w11
+; 등장인물: c114 파루잔, c109 닐루, c020 카베, c108 콜레이
+setVar:score=0;
+changeBg:r06.webp -next;
+:교령원의 강의실.;
+:칠판 앞에 선 파루잔이 분필로 커다란 화살표를 그리고, 카베가 자를 대고 선을 반듯하게 고쳐 준다.;
+changeFigure:c114/happy.webp -left -next;
+파루잔:모두 앉았느냐! 오늘은 이 파루잔 선배님이 표를 셋으로 쪼개는 비법을 보여 주마.;
+changeFigure:c109/basic.webp -right -next;
+닐루:안녕하세요, 닐루예요. 무대 의상을 상자마다 나눠 담는 것과 비슷할까요?;
+changeFigure:c020/explain.webp -left -next;
+카베:바로 그거야! 한 상자에는 한 가지만. 다만 나중에 다시 꺼내 한 벌로 맞출 수 있어야 해.;
+
+; ===== 1NF =====
+changeFigure:c114/explain.webp -left -next;
+파루잔:맨 아래 계단이 제1 정규형, 「1NF」니라. 한 칸에는 한 개의 값만.;
+파루잔:더 쪼갤 수 없는 「원자 값」(atomic value)이지.;
+studyBoard:학번^과목번호 (1NF 아님)^^학번^과목번호 (1NF)|100^C1, C4^^100^C1|200^C2^^100^C4|^^^200^C2 -title=1NF: 모든 도메인이 원자 값 -kind=table -note=한 칸에 여러 값을 넣지 않고 행을 나눈다;
+changeFigure:c108/sd_thinking.webp -right -next;
+콜레이:지금까지 본 릴레이션은 전부 1NF였네요. 그런데 1NF면 충분하지 않나요?;
+studyBoard:close;
+
+; ===== 수강지도 =====
+changeFigure:c020/surprised.webp -left -next;
+카베:천만에! 이 표를 봐. 이건 재앙이야.;
+studyBoard:학번^지도교수^학과^과목번호^성적|100^P1^명론파^C1^A|100^P1^명론파^C4^A|200^P2^생론파^C2^B|300^P3^명론파^C1^C|300^P3^명론파^C4^B -title=수강지도(학번, 지도교수, 학과, 과목번호, 성적) -kind=table -note=기본 키 {학번, 과목번호}. 학번 → 지도교수, 학번 → 학과, 지도교수 → 학과, {학번, 과목번호} → 성적 -visual=db_w11/fd1 -exam=종속 다이어그램 읽기;
+changeFigure:c109/sd_thinking.webp -right -next;
+닐루:학번 100의 지도교수와 학과가 두 번씩 적혀 있네요. 과목을 열 개 들으면 열 번 적어야 하고요.;
+changeFigure:c020/sd_flustered.webp -left -next;
+카베:성적만 키 전체에 매달려 있고, 지도교수와 학과는 키의 반쪽인 학번에만 매달려 있어. 부분 함수 종속이야!;
+studyBoard:close;
+
+; ===== 2NF =====
+studyBoard:1NF이면서, 키가 아닌 모든 속성이 기본 키에 완전 함수 종속이면 2NF|수강지도를 둘로 쪼갠다|지도(학번, 지도교수, 학과)  기본 키 학번|수강(학번, 과목번호, 성적)  기본 키 {학번, 과목번호}, 외래 키 학번 -title=2NF: 부분 함수 종속을 없앤다 -kind=note -note=키의 일부가 결정하던 속성을 그 결정자와 함께 떼어 낸다 -visual=db_w11/to2 -exam=부분 함수 종속 제거;
+changeFigure:c114/sd_explain.webp -left -next;
+파루잔:떼어 낼 때 결정자인 학번을 양쪽에 남겨 두는 것이 비결이니라. 그래야 다시 이을 수 있지.;
+changeFigure:c108/sd_happy.webp -right -next;
+콜레이:이제 과목을 하나도 안 들은 학생의 지도교수도 적을 수 있겠어요!;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c114/basic.webp -left -next;
+파루잔:자, 첫 문제니라. 릴레이션의 기본 키가 속성 하나뿐이고 1NF라면, 적어도 어느 정규형이겠느냐?;
+choose:1NF까지만:q1_wrong|2NF:q1_right|3NF:q1_wrong|BCNF:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c114/sd_happy.webp -left -next;
+파루잔:기특하구나! 반쪽이 없으니 부분 종속도 생길 수 없지.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c114/sd_thinking.webp -left -next;
+파루잔:부분 함수 종속은 키가 둘 이상의 속성일 때만 생긴단다.;
+파루잔:키가 하나면 저절로 「2NF」이니라. 3NF는 더 살펴봐야 하지.;
+label:q1_end;
+
+; ===== 무손실 분해 =====
+changeFigure:c020/explain.webp -left -next;
+카베:쪼갤 때는 정보를 잃으면 안 돼. 다시 조인했을 때 원래와 똑같아야 하지. 이걸 「무손실 분해」라고 해.;
+studyBoard:R(A, B, C)에서 A → B가 성립하면|R1(A, B)와 R2(A, C)로 쪼개도 정보를 잃지 않는다 -title=헤스의 정리 -kind=note -note=공통으로 남는 속성(A)이 적어도 한쪽에서 키가 되면 무손실이다 -visual=db_w11/loss -exam=무손실인지 판단하기;
+changeFigure:c109/sd_surprised.webp -right -next;
+닐루:없던 행이 생겼네요! 행이 늘어났는데 왜 손실이라고 해요?;
+changeFigure:c020/sd_explain.webp -left -next;
+카베:가짜가 섞이면 무엇이 진짜였는지 알 수 없잖아. 잃은 것은 행이 아니라 정보야. 이 가짜를 「위조 튜플」이라고 해.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c020/basic.webp -left -next;
+카베:R(A, B, C)에 B → C만 성립해. 무손실 분해는 어느 것일까?;
+choose:R1(A, B), R2(A, C):q2_wrong|R1(A, C), R2(B, C):q2_wrong|R1(A, B), R2(B, C):q2_right|어떻게 나눠도 무손실:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c020/sd_happy.webp -left -next;
+카베:완벽한 설계야! 공통인 B가 R2에서 키가 되지.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c020/sd_thinking.webp -left -next;
+카베:공통으로 남는 속성이 한쪽에서 키여야 해. B → C니까 B를 남겨야지.;
+카베:「R1(A, B), R2(B, C)」가 답이야.;
+label:q2_end;
+
+; ===== 이행 종속과 3NF =====
+changeFigure:c114/basic.webp -left -next;
+파루잔:그런데 지도 릴레이션을 다시 보거라. 아직 병이 남아 있느니라.;
+studyBoard:학번^지도교수^학과|100^P1^명론파|200^P2^생론파|300^P3^명론파|400^P1^명론파 -title=지도(학번, 지도교수, 학과) -kind=table -note=학번 → 지도교수 → 학과. 학과는 지도교수를 거쳐 정해진다;
+changeFigure:c109/sd_thinking.webp -right -next;
+닐루:P1 교수님의 학과가 두 번 적혀 있어요. P1의 학과가 바뀌면 두 줄을 다 고쳐야 하네요.;
+changeFigure:c114/sd_explain.webp -left -next;
+파루잔:A → B, B → C를 거친 A → C를 「이행적 함수 종속」이라 하느니라. 한 다리 건너 아는 사이라고나 할까.;
+changeFigure:c114/sd_basic.webp -left -next;
+파루잔:단, B가 거꾸로 A를 결정하면 이행적이라 하지 않는다. B도 후보 키라면 다리를 건넌 것이 아니니까.;
+studyBoard:2NF이면서, 키가 아닌 모든 속성이 기본 키에 이행적 함수 종속이 아니면 3NF|학생지도(학번, 지도교수)  기본 키 학번, 외래 키 지도교수|지도교수학과(지도교수, 학과)  기본 키 지도교수 -title=3NF: 이행적 함수 종속을 없앤다 -kind=note -note=A → B, B → C이면 {A, B}와 {B, C}로 쪼갠다 -visual=db_w11/to3 -exam=이행적 함수 종속 제거;
+changeFigure:c108/sd_thinking.webp -right -next;
+콜레이:(학번, 지도교수)와 (학번, 학과)로 쪼개면 안 돼요? 학번이 둘 다에 있으니 무손실 같은데요.;
+changeFigure:c020/sd_explain.webp -left -next;
+카베:무손실은 맞아. 하지만 지도교수 → 학과라는 종속이 사라져.;
+카베:학생 없는 교수의 학과를 적을 곳도 없고. 그래서 나쁜 분해야.;
+changeFigure:c114/sd_happy.webp -left -next;
+파루잔:정보를 잃지 않는 것과 「종속을 보존」하는 것, 둘 다 살피라는 뜻이니라.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c109/basic.webp -right -next;
+닐루:제가 낼게요. 공연(공연번호, 극장, 극장주소)에서 공연번호 → 극장, 극장 → 극장주소예요.;
+닐루:이 릴레이션은 어느 정규형까지일까요?;
+choose:1NF:q3_wrong|2NF:q3_right|3NF:q3_wrong|BCNF:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c109/sd_happy.webp -right -next;
+닐루:맞아요! 무대가 환해지는 느낌이에요.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c109/sd_thinking.webp -right -next;
+닐루:키가 공연번호 하나라서 부분 종속은 없어요.;
+닐루:하지만 극장주소가 극장을 거쳐 정해지니 3NF는 아니에요. 「2NF」까지랍니다.;
+label:q3_end;
+
+; ===== 퀴즈 4 =====
+changeFigure:c020/basic.webp -left -next;
+카베:{공사, 자재}가 키이고, 공사 → 소장, 소장 → 전화야. 부분 함수 종속만 없앤 결과는?;
+choose:(공사, 자재), (공사, 소장), (소장, 전화):q4_wrong|(공사, 자재, 전화), (공사, 소장):q4_wrong|(공사, 자재, 소장), (소장, 전화):q4_wrong|(공사, 자재), (공사, 소장, 전화):q4_right;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c020/sd_happy.webp -left -next;
+카베:좋아, 층을 하나씩 올리는 감각이 있는데!;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c020/sd_thinking.webp -left -next;
+카베:공사로 정해지는 소장과 전화를 통째로 떼어 내면 2NF야.;
+카베:소장 → 전화는 다음 단계에서 떼지. 「(공사, 자재), (공사, 소장, 전화)」가 답이야.;
+label:q4_end;
+
+; ===== 순서 =====
+studyBoard:계단^없애는 것|비정규 → 1NF^원자 값이 아닌 도메인|1NF → 2NF^부분 함수 종속|2NF → 3NF^이행적 함수 종속 -title=여기까지의 계단 -kind=table -note=정규형은 데이터의 의미(종속)로 판단한다. 지금 들어 있는 값만 보고 정하지 않는다 -exam=단계마다 없애는 종속;
+changeFigure:c108/sd_happy.webp -right -next;
+콜레이:도, 부, 이! 도메인, 부분, 이행. 첫 글자로 외울래요!;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c114/basic.webp -left -next;
+파루잔:마지막이니라. 2NF에서 3NF로 올라갈 때 없애는 종속의 이름을 쓰거라.;
+getUserInput:q5_ans -title=2NF를 3NF로 만들 때 없애는 함수 종속 -answer=이행적 함수 종속|이행 함수 종속|이행적 함수종속|이행 종속|이행적 종속|이행 함수종속 -right=q5_right -wrong=q5_wrong -hint=한 다리를 건너서 정해지는 종속이에요;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c114/sd_happy.webp -left -next;
+파루잔:호호, 이만하면 내 조수로 삼아도 되겠구나!;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c114/sd_thinking.webp -left -next;
+파루잔:부분 종속은 2NF로 갈 때 없앴지 않느냐. 건너서 정해지는 「이행적 함수 종속」이 답이니라.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c020/explain.webp -left -next;
+카베:오늘의 설계 원칙. 원자 값이면 1NF, 부분 종속을 없애면 2NF, 이행적 종속까지 없애면 3NF.;
+카베:쪼갤 때는 무손실!;
+changeFigure:c114/basic.webp -left -next;
+파루잔:퀴즈는 5문제 중에 {score}문제 맞혔구나. 다음에는 더 까다로운 계단, BCNF에 오를 것이니라.;
+changeFigure:c109/happy.webp -right -next;
+닐루:상자마다 한 가지씩. 오늘 밤 의상실도 정규화해 볼게요.;
+setVar:lesson_db_w11=score -global;
+end;

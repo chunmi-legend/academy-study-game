@@ -1,0 +1,149 @@
+; 데이터베이스 20주차 - 검사시점, 그림자 페이징, 미디어 회복 (15장) (교재 데이타베이스 15장)
+; 지역: r06 수메르 (데이터베이스) / 수업 id: db_w20
+; 등장인물: c110 데히야, c115 방랑자, c116 세토스, c018 나히다
+setVar:score=0;
+changeBg:r06.webp -next;
+:사막의 캠프. 데히야가 두루마리처럼 말린 로그를 펼치자 모래 언덕 너머까지 굴러간다.;
+changeFigure:c110/flustered.webp -left -next;
+데히야:이걸 처음부터 다 읽어야 해? 회복하다가 내가 먼저 쓰러지겠는데!;
+changeFigure:c115/basic.webp -right -next;
+방랑자:그러니까 중간중간 깃발을 꽂아 두는 거다. 여기까지는 확실히 안전하다는 표시지.;
+changeFigure:c116/happy.webp -right -next;
+세토스:사막 여행의 기본이지. 오아시스마다 물을 채우고, 거기서부터 다시 세는 거야.;
+
+; ===== 15.5 검사시점 =====
+studyBoard:① 메모리에 있는 로그 레코드를 모두 안정 저장소에 적는다|② 바뀐 데이터 버퍼 블록을 모두 디스크에 적는다|③ 로그에 <Checkpoint L>을 적는다. L은 지금 실행 중인 트랜잭션의 목록 -title=검사시점에서 하는 일 -kind=note -note=검사시점(checkpoint)보다 먼저 완료된 트랜잭션은 회복할 필요가 없다 -exam=검사시점에서 하는 세 가지;
+changeFigure:c018/sd_explain.webp -left -next;
+나히다:비유하자면 말이야, 일기장에 책갈피를 끼우는 거야.;
+나히다:책갈피 앞의 일은 이미 잘 정리되어 있으니 다시 볼 필요가 없지.;
+studyBoard:close;
+
+; ===== 다섯 유형 =====
+studyBoard:트랜잭션^시작^완료^할 일|T1^c 전^c 전^없음|T2^c 전^c와 f 사이^Redo (c 이후의 변경만)|T3^c 전^완료 못 함^Undo (c 이전의 변경까지 모두)|T4^c 뒤^f 전^Redo (전체)|T5^c 뒤^완료 못 함^Undo -title=다섯 유형: 검사시점 c, 장애 f -kind=table -note=즉시 갱신일 때의 이야기다(지연 갱신이면 T3과 T5는 할 일이 없다). c 이전의 변경은 디스크에 적혔다. 그래서 T2는 c 이후만, T3은 적힌 것까지 모두 되돌린다 -visual=db_w20/five -exam=그림을 보고 Redo와 Undo 나누기;
+changeFigure:c110/sd_thinking.webp -left -next;
+데히야:T3은 깃발 전에 한 일까지 되돌려야 하네. 깃발을 꽂을 때 하다 만 일까지 디스크에 적어 버렸으니까.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c115/basic.webp -right -next;
+방랑자:즉시 갱신이다. T가 검사시점보다 먼저 시작해서 검사시점보다 먼저 Commit했다. 그 뒤에 장애가 났다면 T는?;
+choose:Redo한다:q1_wrong|Undo한다:q1_wrong|아무것도 하지 않는다:q1_right|Undo한 뒤 Redo한다:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c115/sd_happy.webp -right -next;
+방랑자:그래. 책갈피 앞의 끝난 일이다.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c115/sd_thinking.webp -right -next;
+방랑자:검사시점에서 T의 결과는 이미 디스크에 적혔다. 잃은 것이 없으니 「아무것도 하지 않는다」.;
+label:q1_end;
+
+; ===== 목록 만들기 =====
+changeFigure:c115/explain.webp -right -next;
+방랑자:컴퓨터는 그림을 못 본다. 로그를 읽으며 두 개의 목록을 만들지.;
+studyBoard:차례^하는 일|1^빈 Undo-list와 Redo-list를 만든다|2^가장 최근 <Checkpoint L>의 L에 있는 트랜잭션을 모두 Undo-list에 넣는다|3^그 뒤의 로그를 읽다가 Start를 만나면 Undo-list에 넣는다|4^Commit을 만나면 Undo-list에서 빼서 Redo-list로 옮긴다|5^Undo를 로그의 역순으로 모두 하고, 그다음 Redo를 로그 순서대로 한다 -title=Undo-list와 Redo-list 만들기 -kind=table -note=Undo로 되돌리는 것이 후진 회복, Redo로 나아가는 것이 전진 회복 -visual=db_w20/list -exam=두 목록의 트랜잭션 쓰기;
+changeFigure:c116/sd_thinking.webp -right -next;
+세토스:일단 모두 의심하고, 완료가 확인되면 풀어 준다. 어디선가 본 대풍기관의 수사 방법 같은데?;
+changeFigure:c110/sd_happy.webp -left -next;
+데히야:여기 없는 사람 흉은 보지 말자고!;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c110/basic.webp -left -next;
+데히야:검사시점의 L은 T1, T2. 뒤에 T3 시작, T1 완료, T4 시작, T3 완료. Undo할 것은?;
+choose:T1과 T3:q2_wrong|T2만:q2_wrong|T4만:q2_wrong|T2와 T4:q2_right;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c110/sd_happy.webp -left -next;
+데히야:정확해! Commit이 안 나온 녀석들만 골라냈네!;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c110/sd_thinking.webp -left -next;
+데히야:T1, T2, T3, T4를 모두 넣고 Commit이 나온 T1과 T3을 빼. 남은 「T2와 T4」를 Undo해.;
+label:q2_end;
+
+; ===== 계산 =====
+studyBoard:번호^로그|1^<T1, Start>|2^<T1, A, 10, 11>|3^<T2, Start>|4^<T2, B, 20, 25>|5^<T1, Commit>|6^<Checkpoint T2>|7^<T3, Start>|8^<T3, C, 30, 33>|9^<T2, B, 25, 28>|10^<T3, Commit> -title=예제: 처음 A = 10, B = 20, C = 30 -kind=table -note=장애가 나면 T2는 Undo(B는 25를 거쳐 20), T3은 Redo(C = 33), T1은 그대로(A = 11) -visual=db_w20/calc -exam=회복된 값을 모두 쓰기;
+changeFigure:c115/sd_basic.webp -right -next;
+방랑자:B를 25에서 멈추면 틀린다. 검사시점 전에 적은 4번까지 거슬러 올라가야 한다.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c115/basic.webp -right -next;
+방랑자:위 로그의 10번 다음에 <T2, Commit>까지 적힌 뒤 장애가 났다면, 회복한 B의 값은?;
+getUserInput:q3_ans -title=T2가 B를 20→25→28로 바꾸고 Commit까지 한 뒤 장애가 났을 때 회복한 B의 값 -answer=28 -right=q3_right -wrong=q3_wrong -hint=이제 T2는 완료된 트랜잭션이에요;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c115/sd_happy.webp -right -next;
+방랑자:맞다. 한 줄 차이로 운명이 바뀌지.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c115/sd_thinking.webp -right -next;
+방랑자:Commit이 있으니 T2는 Redo-list로 옮겨 간다. 새 값으로 다시 적으니 「28」이다.;
+label:q3_end;
+
+; ===== 15.6 그림자 페이징 =====
+changeFigure:c018/explain.webp -left -next;
+나히다:로그 없이 되돌리는 방법도 있어. 원래의 모습을 그림자로 남겨 두는 거야.;
+studyBoard:때^현 페이지 테이블^그림자 페이지 테이블|시작^그림자와 똑같음^실행 전의 상태|Write할 때^새 페이지를 얻어 그쪽을 가리킴^그대로|완료^디스크에 적고 새 그림자가 됨^옛 것은 버림|장애^버림^이것을 쓰면 실행 전으로 돌아감 -title=그림자 페이징 -kind=table -note=원래 페이지를 덮어쓰지 않으므로 Undo도 Redo도 필요 없다 -visual=db_w20/shadow -exam=두 테이블의 역할;
+changeFigure:c116/sd_thinking.webp -right -next;
+세토스:원본은 그대로 두고 사본에만 낙서하는 거네. 마음에 들면 사본을 원본으로 바꾸고.;
+studyBoard:좋은 점^나쁜 점|로그를 적는 부담이 없음^페이지가 여기저기 흩어짐 (데이터 단편)|회복이 아주 빠름^옛 페이지를 치우는 쓰레기 수집이 필요|Undo도 Redo도 할 일이 없음^페이지 테이블이 크면 복사하는 부담이 큼 -title=그림자 페이징의 좋은 점과 나쁜 점 -kind=table -note=여러 트랜잭션이 함께 실행되면 이것만으로는 어렵고 로그와 검사시점도 써야 한다;
+changeFigure:c018/sd_basic.webp -left -next;
+나히다:세상에 공짜는 없지. 빠른 회복의 대가는 흩어진 페이지들이야.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c018/basic.webp -left -next;
+나히다:그림자 페이징에서 트랜잭션을 실행하는 동안 바뀌지 않는 것은 무엇일까?;
+choose:현 페이지 테이블:q4_wrong|그림자 페이지 테이블:q4_right|버퍼의 내용:q4_wrong|새로 얻은 페이지:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c018/sd_happy.webp -left -next;
+나히다:맞아. 그림자는 시작하기 전의 모습을 고스란히 간직하고 있어.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c018/sd_thinking.webp -left -next;
+나히다:Write를 하면 현 페이지 테이블이 새 페이지를 가리키게 돼. 그대로 있는 것은 「그림자 페이지 테이블」이야.;
+label:q4_end;
+
+; ===== 15.7 미디어 회복 =====
+changeFigure:c110/basic.webp -left -next;
+데히야:디스크가 통째로 박살 나면? 로그로도 안 되는 거야?;
+studyBoard:차례^하는 일|평소에^DB 전체를 다른 장치에 주기적으로 복사 (덤프). 로그도 따로 보존|고장 뒤 1^가장 최근의 덤프를 새 디스크에 올림|고장 뒤 2^덤프 이후에 완료된 트랜잭션을 로그로 Redo -title=디스크가 고장 났을 때 -kind=table -note=덤프를 하는 동안에는 실행 중인 트랜잭션이 없어야 한다 -exam=미디어 회복의 두 단계;
+changeFigure:c115/sd_explain.webp -right -next;
+방랑자:이때는 Undo가 필요 없다. 덤프는 아무도 일하지 않을 때 뜬 깨끗한 사본이니까.;
+studyBoard:close;
+
+; ===== 2PC =====
+changeFigure:c116/explain.webp -right -next;
+세토스:마지막으로 하나 더. 여러 곳의 데이터베이스가 함께 완료해야 하는 일도 있어.;
+studyBoard:단계^조정자^참여자|1단계^모두에게 완료할 준비를 하라고 물음^로그를 디스크에 적고 OK 또는 NOT OK|2단계^모두 OK이면 commit, 하나라도 아니면 rollback^지시대로 함 -title=2단계 완료 규약 (2PC) -kind=table -note=모두 함께 완료하거나 모두 함께 취소한다. 원자성을 여러 DB로 넓힌 것 -visual=db_w20/twopc -exam=2PL(로킹)과 이름 헷갈리지 않기;
+changeFigure:c110/sd_happy.webp -left -next;
+데히야:용병단이 여럿 모였을 때와 똑같아. 한 팀이라도 못 간다고 하면 출발 안 해!;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c116/basic.webp -right -next;
+세토스:참여자가 셋인데 둘은 OK, 하나는 아무 대답이 없어. 시간이 다 되면 조정자는 어떻게 할까?;
+choose:모두에게 rollback을 보낸다:q5_right|OK한 둘에게만 commit을 보낸다:q5_wrong|대답 없는 곳만 뺀다:q5_wrong|끝없이 기다린다:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c116/sd_happy.webp -right -next;
+세토스:좋은 리더가 될 수 있겠는데?;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c116/sd_thinking.webp -right -next;
+세토스:전원이 OK여야 commit이야. 대답이 없는 것도 OK가 아니니까 「모두에게 rollback」을 보내.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c115/explain.webp -right -next;
+방랑자:검사시점은 로그를 읽을 범위를 줄인다. 그림자 페이징은 로그 없이 되돌린다.;
+방랑자:디스크 고장은 덤프와 Redo로 되살린다.;
+changeFigure:c110/happy.webp -left -next;
+데히야:퀴즈는 5문제 중에 {score}문제! 이제 어떤 사고가 나도 안 무섭지?;
+changeFigure:c018/basic.webp -left -next;
+나히다:다음은 여럿이 한꺼번에 같은 데이터를 쓸 때 생기는 이야기야. 병행 제어라고 해.;
+setVar:lesson_db_w20=score -global;
+end;

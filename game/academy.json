@@ -1007,7 +1007,358 @@
         "정규화",
         "트랜잭션·병행제어"
       ],
-      "lessons": [],
+      "lessons": [
+        {
+          "id": "db_w01",
+          "title": "1주차 데이터베이스와 DBMS (1, 2장)",
+          "scene": "db_w01.txt",
+          "study": "db_w01.json",
+          "quizzes": 5,
+          "characters": [
+            "c018",
+            "c108",
+            "c115",
+            "c107"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "db_w02",
+          "title": "2주차 3단계 스키마와 데이터 언어 (3장)",
+          "scene": "db_w02.txt",
+          "study": "db_w02.json",
+          "quizzes": 5,
+          "characters": [
+            "c019",
+            "c116",
+            "c108",
+            "c018"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "db_w03",
+          "title": "3주차 관계 데이터 모델과 키, 무결성 (4장)",
+          "scene": "db_w03.txt",
+          "study": "db_w03.json",
+          "quizzes": 5,
+          "characters": [
+            "c020",
+            "c019",
+            "c106",
+            "c108"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "db_w04",
+          "title": "4주차 관계대수 1: 집합 연산과 조인 (5장)",
+          "scene": "db_w04.txt",
+          "study": "db_w04.json",
+          "quizzes": 5,
+          "characters": [
+            "c109",
+            "c019",
+            "c114",
+            "c108"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "db_w05",
+          "title": "5주차 관계대수 2: 디비전과 외부 조인, 관계해석 (5장)",
+          "scene": "db_w05.txt",
+          "study": "db_w05.json",
+          "quizzes": 5,
+          "characters": [
+            "c113",
+            "c114",
+            "c109",
+            "c019"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "db_w06",
+          "title": "6주차 SQL 1: 테이블 정의와 제약조건 (6장)",
+          "scene": "db_w06.txt",
+          "study": "db_w06.json",
+          "quizzes": 5,
+          "characters": [
+            "c020",
+            "c112",
+            "c108",
+            "c106"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "db_w07",
+          "title": "7주차 SQL 2: 검색과 집계 (6장)",
+          "scene": "db_w07.txt",
+          "study": "db_w07.json",
+          "quizzes": 5,
+          "characters": [
+            "c112",
+            "c109",
+            "c019",
+            "c108"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "db_w08",
+          "title": "8주차 SQL 3: 부속 질의와 갱신 (6장)",
+          "scene": "db_w08.txt",
+          "study": "db_w08.json",
+          "quizzes": 5,
+          "characters": [
+            "c107",
+            "c108",
+            "c019",
+            "c106"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "db_w09",
+          "title": "9주차 SQL 4: 뷰와 삽입 SQL (6장)",
+          "scene": "db_w09.txt",
+          "study": "db_w09.json",
+          "quizzes": 5,
+          "characters": [
+            "c111",
+            "c110",
+            "c116",
+            "c108"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "db_w10",
+          "title": "10주차 이상 현상과 함수 종속 (7장)",
+          "scene": "db_w10.txt",
+          "study": "db_w10.json",
+          "quizzes": 5,
+          "characters": [
+            "c020",
+            "c114",
+            "c108",
+            "c019"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "db_w11",
+          "title": "11주차 정규화 1: 제1, 제2, 제3 정규형 (7장)",
+          "scene": "db_w11.txt",
+          "study": "db_w11.json",
+          "quizzes": 5,
+          "characters": [
+            "c114",
+            "c109",
+            "c020",
+            "c108"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "db_w12",
+          "title": "12주차 정규화 2: BCNF, 4NF, 5NF (7장)",
+          "scene": "db_w12.txt",
+          "study": "db_w12.json",
+          "quizzes": 5,
+          "characters": [
+            "c113",
+            "c114",
+            "c019",
+            "c106"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "db_w13",
+          "title": "13주차 E-R 모델 (8장)",
+          "scene": "db_w13.txt",
+          "study": "db_w13.json",
+          "quizzes": 5,
+          "characters": [
+            "c109",
+            "c018",
+            "c020",
+            "c108"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "db_w14",
+          "title": "14주차 데이터베이스 설계와 릴레이션 변환 (9장)",
+          "scene": "db_w14.txt",
+          "study": "db_w14.json",
+          "quizzes": 5,
+          "characters": [
+            "c112",
+            "c020",
+            "c019",
+            "c109"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "db_w15",
+          "title": "15주차 저장과 접근, 파일 조직과 인덱스 (10장)",
+          "scene": "db_w15.txt",
+          "study": "db_w15.json",
+          "quizzes": 5,
+          "characters": [
+            "c112",
+            "c116",
+            "c019",
+            "c108"
+          ],
+          "exam": 1
+        },
+        {
+          "id": "db_w16",
+          "title": "16주차 B-트리와 B+-트리 (10장)",
+          "scene": "db_w16.txt",
+          "study": "db_w16.json",
+          "quizzes": 5,
+          "characters": [
+            "c018",
+            "c107",
+            "c116",
+            "c108"
+          ],
+          "exam": 1
+        },
+        {
+          "id": "db_w17",
+          "title": "17주차 해싱: 버킷 해싱과 확장성 해싱 (10장)",
+          "scene": "db_w17.txt",
+          "study": "db_w17.json",
+          "quizzes": 5,
+          "characters": [
+            "c112",
+            "c018",
+            "c019",
+            "c108"
+          ],
+          "exam": 1
+        },
+        {
+          "id": "db_w18",
+          "title": "18주차 질의어 처리와 최적화 (14장)",
+          "scene": "db_w18.txt",
+          "study": "db_w18.json",
+          "quizzes": 5,
+          "characters": [
+            "c112",
+            "c019",
+            "c109",
+            "c106"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "db_w19",
+          "title": "19주차 트랜잭션과 로그 회복 (15장)",
+          "scene": "db_w19.txt",
+          "study": "db_w19.json",
+          "quizzes": 5,
+          "characters": [
+            "c109",
+            "c115",
+            "c110",
+            "c106"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "db_w20",
+          "title": "20주차 검사시점, 그림자 페이징, 미디어 회복 (15장)",
+          "scene": "db_w20.txt",
+          "study": "db_w20.json",
+          "quizzes": 5,
+          "characters": [
+            "c110",
+            "c115",
+            "c116",
+            "c018"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "db_w21",
+          "title": "21주차 병행 제어 1: 동시 실행의 문제와 직렬 가능성 (16장)",
+          "scene": "db_w21.txt",
+          "study": "db_w21.json",
+          "quizzes": 5,
+          "characters": [
+            "c111",
+            "c020",
+            "c108",
+            "c116"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "db_w22",
+          "title": "22주차 병행 제어 2: 로킹과 2단계 로킹 규약 (16장)",
+          "scene": "db_w22.txt",
+          "study": "db_w22.json",
+          "quizzes": 5,
+          "characters": [
+            "c111",
+            "c112",
+            "c107",
+            "c106"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "db_w23",
+          "title": "23주차 병행 제어 3: 타임스탬프, 다중 버전, 낙관적 기법, 팬텀 (16장)",
+          "scene": "db_w23.txt",
+          "study": "db_w23.json",
+          "quizzes": 5,
+          "characters": [
+            "c113",
+            "c114",
+            "c116",
+            "c018"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "db_w24",
+          "title": "24주차 무결성과 접근 권한 (17장)",
+          "scene": "db_w24.txt",
+          "study": "db_w24.json",
+          "quizzes": 5,
+          "characters": [
+            "c106",
+            "c018",
+            "c019",
+            "c111"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "db_w25",
+          "title": "25주차 통계 데이터베이스와 암호화, 수메르 인장 (17장)",
+          "scene": "db_w25.txt",
+          "study": "db_w25.json",
+          "quizzes": 5,
+          "characters": [
+            "c018",
+            "c020",
+            "c019",
+            "c109"
+          ],
+          "exam": 1
+        }
+      ],
       "chapter": 5,
       "story": "지혜의 나라. 세계의 기억을 품은 세계수처럼, 데이터를 쌓고 찾아 꺼내는 법을 배운다."
     },

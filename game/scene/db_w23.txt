@@ -1,0 +1,142 @@
+; 데이터베이스 23주차 - 병행 제어 3: 타임스탬프, 다중 버전, 낙관적 기법, 팬텀 (16장) (교재 데이타베이스 16장)
+; 지역: r06 수메르 (데이터베이스) / 수업 id: db_w23
+; 등장인물: c113 레일라, c114 파루잔, c116 세토스, c018 나히다
+setVar:score=0;
+changeBg:r06.webp -next;
+:달빛이 비치는 별 관측대. 레일라가 번호표 뭉치를 안고 꾸벅꾸벅 졸고 있다.;
+changeFigure:c113/flustered.webp -left -next;
+레일라:자물쇠를 기다리다가 밤을 새웠어요… 기다리지 않는 방법은 없을까요?;
+changeFigure:c114/happy.webp -right -next;
+파루잔:있고말고! 이 파루잔 선배님이 알려 주지. 번호표대로만 하면 아무도 기다릴 필요가 없느니라!;
+changeFigure:c116/basic.webp -left -next;
+세토스:온 순서대로 번호를 주고, 그 순서를 어기는 연산은 물리치는 거지.;
+
+; ===== 16.7 타임스탬프 =====
+studyBoard:기호^뜻|TS(Ti)^Ti가 시스템에 들어온 순서로 받은 번호. 작을수록 먼저|read_TS(x)^x를 읽은 트랜잭션의 번호 가운데 가장 큰 것|write_TS(x)^x를 쓴 트랜잭션의 번호 가운데 가장 큰 것 -title=타임스탬프 순서 기법 -kind=table -note=번호 순서대로 하나씩 실행한 것과 같은 결과를 보장한다. 기다리지 않으니 교착상태가 없다. 대신 되풀이되는 복귀와 연쇄 복귀는 생길 수 있다 -exam=read_TS와 write_TS의 값 구하기;
+changeFigure:c018/sd_explain.webp -right -next;
+나히다:비유하자면 말이야, 책마다 「마지막으로 읽은 사람의 번호」와 「마지막으로 고친 사람의 번호」를 적어 두는 거야.;
+studyBoard:하려는 일^조건^결과|read(x)^TS(Ti) < write_TS(x)^거부하고 Ti를 복귀|read(x)^그 밖^허용. read_TS(x)를 큰 쪽으로|write(x)^TS(Ti) < read_TS(x)^거부하고 Ti를 복귀|write(x)^TS(Ti) < write_TS(x)^거부하고 Ti를 복귀|write(x)^그 밖^허용. write_TS(x) = TS(Ti) -title=타임스탬프 순서 규약: Ti가 하려는 일 -kind=table -note=나보다 늦은 번호가 이미 쓴 것은 읽을 수 없고, 이미 읽거나 쓴 것은 쓸 수 없다 -visual=db_w23/tso -exam=연산마다 허용인지 거부인지;
+changeFigure:c114/sd_explain.webp -right -next;
+파루잔:요점은 하나! 뒷번호가 먼저 다녀갔으면, 앞번호는 너무 늦은 것이니라. 복귀해서 새 번호를 받고 다시 줄을 서거라!;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c114/basic.webp -right -next;
+파루잔:read_TS(x)는 8, write_TS(x)는 5이니라. 번호가 6인 트랜잭션이 x를 읽으려 하면?;
+choose:허용된다:q1_right|거부되어 복귀한다:q1_wrong|8번이 복귀한다:q1_wrong|무시하고 넘어간다:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c114/sd_happy.webp -right -next;
+파루잔:오호, 기특하구나! 읽기는 write_TS만 보면 되느니라!;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c114/sd_thinking.webp -right -next;
+파루잔:읽기끼리는 부딪히지 않느니라. write_TS인 5와만 견주면 6이 더 크지. 그러니 「허용된다」!;
+label:q1_end;
+
+; ===== 퀴즈 2 =====
+changeFigure:c116/basic.webp -left -next;
+세토스:같은 x야. read_TS는 8, write_TS는 5. 이번에는 6번 트랜잭션이 x에 쓰려고 해. 결과는?;
+choose:허용된다:q2_wrong|쓰기만 무시한다:q2_wrong|8번이 복귀한다:q2_wrong|거부되어 6번이 복귀한다:q2_right;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c116/sd_happy.webp -left -next;
+세토스:맞아. 8번이 이미 옛 값을 읽어 갔으니까.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c116/sd_thinking.webp -left -next;
+세토스:8번은 6번이 쓴 값을 읽었어야 해. 그런데 이미 옛 값을 읽었지. 그래서 6번의 쓰기는 「거부되어 복귀한다」.;
+label:q2_end;
+
+; ===== 토마스 기록 규칙 =====
+changeFigure:c113/thinking.webp -left -next;
+레일라:그런데… 어차피 뒷번호가 덮어쓸 값이라면, 굳이 복귀까지 해야 하나요?;
+studyBoard:조건^원래 규약^토마스의 기록 규칙|TS(Ti) < read_TS(x)^거부하고 복귀^거부하고 복귀 (똑같음)|TS(Ti) < write_TS(x)^거부하고 복귀^그 쓰기만 무시하고 계속 -title=토마스의 기록 규칙: 쓰기 규약만 고친 것 -kind=table -note=나보다 늦은 번호가 읽지 않았고 이미 덮어쓰인 쓸모없는 쓰기이니 버려도 된다 -visual=db_w23/thomas -exam=무시하는 조건과 까닭;
+changeFigure:c116/sd_happy.webp -left -next;
+세토스:레일라, 그 생각이 바로 이 규칙이야. 졸면서도 핵심을 찌르네?;
+changeFigure:c113/sd_surprised.webp -left -next;
+레일라:정말요? 저, 저는 그냥 덜 일하고 싶어서…;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c113/basic.webp -left -next;
+레일라:이 너그러운 기록 규칙에서도 여전히 복귀해야 하는 경우는 언제일까요?;
+choose:TS가 write_TS보다 작을 때:q3_wrong|TS가 read_TS보다 작을 때:q3_right|TS가 read_TS보다 클 때:q3_wrong|TS가 write_TS와 같을 때:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c113/sd_happy.webp -left -next;
+레일라:맞았어요… 덕분에 잠이 조금 깼어요.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c113/sd_thinking.webp -left -next;
+레일라:뒷번호가 벌써 읽어 갔다면 모른 척할 수가 없어요. 그래서 「TS가 read_TS보다 작을 때」는 복귀해야 해요.;
+label:q3_end;
+
+; ===== 16.8 다중 버전 =====
+changeFigure:c018/explain.webp -right -next;
+나히다:이번에는 옛 값을 버리지 않고 모두 간직하는 방법이야. 책이 고쳐질 때마다 새 판을 찍는 거지.;
+studyBoard:하려는 일^규칙|read(x)^write_TS가 내 번호 이하인 버전 가운데 가장 최근 것을 읽음. 언제나 성공|write(x)^그 버전을 나보다 늦은 번호가 이미 읽었으면 복귀. 아니면 새 버전을 만듦 -title=다중 버전 병행 제어 (MVCC) -kind=table -note=읽기를 거부하지도 기다리게 하지도 않는다. 읽기가 많은 시스템에 알맞다 -visual=db_w23/mvcc -exam=번호에 맞는 버전 고르기;
+changeFigure:c113/sd_thinking.webp -left -next;
+레일라:제 번호에 맞는 시절의 별자리를 볼 수 있는 거네요. 지나간 하늘도 지워지지 않고요.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c018/basic.webp -right -next;
+나히다:x의 버전은 셋이야. 2번이 쓴 10, 6번이 쓴 20, 9번이 쓴 30. 7번 트랜잭션이 읽는 값은?;
+getUserInput:q4_ans -title=2번이 10, 6번이 20, 9번이 30으로 쓴 x를 타임스탬프 7인 트랜잭션이 읽을 때의 값 -answer=20 -right=q4_right -wrong=q4_wrong -hint=7 이하의 번호가 쓴 것 가운데 가장 최근 것이에요;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c018/sd_happy.webp -right -next;
+나히다:맞아. 9번의 값은 7번에게는 아직 오지 않은 미래거든.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c018/sd_thinking.webp -right -next;
+나히다:7번은 7 이하가 쓴 것만 볼 수 있어. 2번과 6번 가운데 더 최근인 6번의 값, 「20」이야.;
+label:q4_end;
+
+; ===== 16.9 낙관적 =====
+studyBoard:단계^하는 일|판독 단계 (R)^검사 없이 실행. 바뀐 값은 내 작업 구역의 사본에만|확인 단계 (V)^직렬 가능성을 어기지 않는지 한꺼번에 검사|기록 단계 (W)^통과하면 DB에 반영, 아니면 복귀 -title=낙관적 병행 제어 (확인 기법) -kind=table -note=충돌이 드물 것이라고 낙관한다. 충돌이 잦으면 복귀만 늘어난다. 교착상태와 연쇄 복귀는 없다 -visual=db_w23/opt -exam=세 단계의 이름과 알맞은 상황;
+changeFigure:c114/sd_happy.webp -right -next;
+파루잔:일단 저지르고 나중에 검사한다! 젊은이들다운 방식이로구나.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c114/basic.webp -right -next;
+파루잔:낙관적 병행 제어가 가장 알맞은 환경은 어느 것이냐?;
+choose:모두가 같은 데이터를 고친다:q5_wrong|갱신이 아주 많다:q5_wrong|대부분 읽기만 한다:q5_right|복귀 비용이 아주 크다:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c114/sd_happy.webp -right -next;
+파루잔:훌륭하도다! 과연 이 선배의 후배로구나!;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c114/sd_thinking.webp -right -next;
+파루잔:충돌이 잦으면 헛수고가 늘어나느니라. 부딪힐 일이 드문 「대부분 읽기만 하는」 곳이 제격이지.;
+label:q5_end;
+
+; ===== 16.10 팬텀 =====
+changeFigure:c116/explain.webp -left -next;
+세토스:마지막은 유령 이야기야. 잠글 수도 없는, 아직 없는 튜플과 부딪히는 거지.;
+studyBoard:트랜잭션^하는 일|T1^명론파 학생 수를 센다|T2^명론파 학생을 새로 한 명 넣는다 -title=팬텀 충돌 (phantom conflict) -kind=table -note=겹치는 튜플이 없는데도 순서에 따라 결과가 달라진다. 해결: 릴레이션 전체를 잠그거나, 인덱스의 명론파 칸을 잠근다(인덱스 로킹) -visual=db_w23/ghost -exam=팬텀의 뜻과 해결 방법;
+changeFigure:c113/sd_surprised.webp -left -next;
+레일라:유, 유령이요? 아… 데이터 이야기였죠. 정말 다행이에요.;
+changeFigure:c018/sd_basic.webp -right -next;
+나히다:삽입과 삭제는 쓰기와 똑같이 다뤄. 그래서 전용 로크가 필요해.;
+studyBoard:close;
+
+; ===== 격리 수준 =====
+studyBoard:격리 수준^오손 판독^반복 불가 판독^팬텀|READ UNCOMMITTED^생길 수 있음^생길 수 있음^생길 수 있음|READ COMMITTED^막음^생길 수 있음^생길 수 있음|REPEATABLE READ^막음^막음^생길 수 있음|SERIALIZABLE^막음^막음^막음 -title=읽을 때 생기는 세 가지 현상과 격리 수준 -kind=table -note=오손 판독(dirty read)은 아직 완료하지 않은 값을 읽는 것. 반복 불가 판독은 같은 튜플을 다시 읽었더니 값이 바뀐 것. 교재에는 없는 SQL 표준의 내용 -exam=수준마다 생길 수 있는 현상;
+changeFigure:c114/sd_explain.webp -right -next;
+파루잔:아래로 갈수록 안전하고, 그만큼 함께 일하기는 어려워지느니라. 일에 맞게 골라 쓰거라!;
+studyBoard:close;
+
+; ===== 마무리 =====
+changeFigure:c114/explain.webp -right -next;
+파루잔:자, 정리하마! 늦은 번호가 먼저 다녀갔으면 복귀.;
+파루잔:이미 덮어쓰인 쓰기는 무시해도 좋으니라. 버전을 남기면 읽기는 늘 성공!;
+changeFigure:c116/happy.webp -left -next;
+세토스:낙관적 기법은 판독, 확인, 기록. 퀴즈는 5문제 중에 {score}문제!;
+changeFigure:c113/basic.webp -left -next;
+레일라:다음은 데이터를 지키는 이야기래요. 규칙과 권한… 이제 거의 다 왔어요.;
+setVar:lesson_db_w23=score -global;
+end;
