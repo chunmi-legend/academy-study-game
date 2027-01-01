@@ -1,0 +1,167 @@
+; 운영체제 10주차 - 세마포와 모니터, 우선순위 역전 (6장) (Silberschatz 운영체제 10판 6장, 교재 299~314쪽)
+; 지역: r05 헤르타 우주정거장 (운영체제) / 수업 id: os_w10
+; 등장인물: c146 카프카, c017 아를란, c145 Mar. 7th, c148 Dr. 레이시오
+setVar:score=0;
+changeBg:r05.webp -next;
+:우주정거장 관제실.;
+:벽에 걸린 열쇠 세 개 가운데 두 개가 비어 있고, 누군가 바이올린을 켜듯 느린 콧노래가 들린다.;
+changeFigure:c146/basic.webp -left -next;
+카프카:어서 와. 지난번엔 문 앞에서 빙글빙글 도느라 힘들었지? 오늘은 기다리는 동안 푹 재워 줄게.;
+changeFigure:c017/surprised.webp -left -next;
+아를란:카프카…! 여긴 출입 금지 구역이다.;
+changeFigure:c146/happy.webp -left -next;
+카프카:쉿, 수업 중이잖아. 오늘의 열쇠는 이거야. 「세마포」. 신호기라는 뜻이지.;
+
+; ===== 6.6 세마포 =====
+studyBoard:// S 는 정수. 아래 두 연산으로만 바꿀 수 있고, 둘 다 원자적이다|wait(S) {              // P(S)|    while (S <= 0)|        \;              // 기다린다|    S--\;|}|signal(S) {            // V(S)|    S++\;|} -title=세마포 (semaphore) -kind=code;
+changeFigure:c146/sd_explain.webp -left -next;
+카프카:들어 봐. wait는 열쇠를 하나 가져가는 것, signal은 열쇠를 걸어 두는 것. 열쇠가 없으면 기다려야 해.;
+changeFigure:c145/sd_happy.webp -right -next;
+Mar. 7th:탈의실 열쇠랑 똑같네! 벽에 세 개 걸려 있으면 세 명까지!;
+changeFigure:c148/sd_basic.webp -right -next;
+Dr. 레이시오:교재는 wait와 signal, 기출은 P와 V라고도 쓴다. 네덜란드어의 머리글자다. P는 줄이고 V는 늘린다.;
+studyBoard:종류^값^쓰임|이진 세마포^0 또는 1^mutex 락처럼 상호 배제. 처음 값 1|카운팅 세마포^0, 1, 2, …^개수가 정해진 자원 관리. 처음 값은 자원의 수 -title=이진 세마포와 카운팅 세마포 -kind=table -note=시험지는 세마포어라고도 적는다;
+changeFigure:c146/sd_basic.webp -left -next;
+카프카:열쇠가 하나뿐이면 이진, 여러 개면 카운팅. 이름은 어려워도 벽에 걸린 열쇠의 수일 뿐이야.;
+studyBoard:목적^처음 값^쓰는 법|상호 배제^1^wait(S), 임계구역, signal(S)|자원 n개 나눠 쓰기^n^쓰기 전에 wait, 다 쓰면 signal|순서 정하기 (S1 다음에 S2)^0^P1: S1, signal(synch)  /  P2: wait(synch), S2 -title=세마포의 세 가지 쓰임 -kind=table -note=처음 값만 보아도 목적을 짐작할 수 있다 -visual=os_w10/order -exam=처음 값과 P, V의 위치;
+changeFigure:c146/sd_explain.webp -left -next;
+카프카:셋째가 재미있지. 처음 값이 0이면, P2는 아무리 먼저 와도 P1이 신호를 줄 때까지 꼼짝하지 못해.;
+changeFigure:c145/sd_thinking.webp -right -next;
+Mar. 7th:이어달리기 같아! 바통을 받아야 다음 사람이 뛸 수 있는 거!;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c146/basic.webp -left -next;
+카프카:프린터가 4대 있어. 여러 프로세스가 나눠 쓰게 하려면 세마포의 처음 값은 얼마로 할까?;
+getUserInput:q1_ans -title=프린터가 4대일 때 세마포의 처음 값 -answer=4|4개 -right=q1_right -wrong=q1_wrong -hint=걸려 있는 열쇠의 수예요;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c146/sd_happy.webp -left -next;
+카프카:잘했어. 다섯 번째로 온 프로세스만 기다리면 돼.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c146/sd_thinking.webp -left -next;
+카프카:쓸 수 있는 자원의 수, 그대로 「4」야. 한 대 나갈 때마다 하나씩 줄어들지.;
+label:q1_end;
+
+; ===== 세마포의 구현 =====
+changeFigure:c146/explain.webp -left -next;
+카프카:그런데 아까 그 코드도 문 앞에서 돌고 있지? 이번엔 정말로 재워 볼게.;
+studyBoard:wait(semaphore *S) {|    S->value--\;|    if (S->value < 0) {|        /* 이 프로세스를 S->list 에 넣는다 */|        sleep()\;|    }|}|signal(semaphore *S) {|    S->value++\;|    if (S->value <= 0) {|        /* S->list 에서 프로세스 P를 꺼낸다 */|        wakeup(P)\;|    }|} -title=잠들게 만드는 세마포 -kind=code;
+changeFigure:c146/sd_explain.webp -left -next;
+카프카:먼저 줄이고 나서 검사해. 그래서 값이 음수가 될 수 있지. 음수의 크기는 자고 있는 프로세스의 수야.;
+studyBoard:순서^연산^value^결과|1^A: wait^1^들어감|2^B: wait^0^들어감|3^C: wait^−1^C가 잠듦|4^D: wait^−2^D가 잠듦|5^A: signal^−1^C가 깨어나 들어감 -title=값을 따라가 보기: 처음 값 2 -kind=table -note=마지막 값 −1은 아직 D 하나가 자고 있다는 뜻 -visual=os_w10/sem -exam=여러 번 실행한 뒤의 최종값;
+changeFigure:c145/sd_thinking.webp -right -next;
+Mar. 7th:음수면 줄 선 사람 수, 양수면 남은 열쇠 수! 이러니까 바로 보이네.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c148/basic.webp -right -next;
+Dr. 레이시오:계산해라. 잠들게 만드는 세마포의 처음 값이 3이다.;
+Dr. 레이시오:wait를 다섯 번, signal을 한 번 했다면 value는 얼마인가?;
+getUserInput:q2_ans -title=처음 값 3, wait 5번, signal 1번일 때 value의 값 -answer=-1|−1|마이너스 1|- 1 -right=q2_right -wrong=q2_wrong -hint=처음 값에서 wait의 수를 빼고 signal의 수를 더해요;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c148/sd_happy.webp -right -next;
+Dr. 레이시오:3에서 5를 빼고 1을 더하면 −1. 기다리는 프로세스는 하나다.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c148/sd_thinking.webp -right -next;
+Dr. 레이시오:3 − 5 + 1, 「−1」이다. 처음 값에서 빼고 더하는 것뿐인데 틀리면 0점이지.;
+label:q2_end;
+studyBoard:실수^무슨 일이 생기나|signal(mutex) … wait(mutex)^순서를 뒤집음. 여럿이 함께 들어가 상호 배제가 깨짐|wait(mutex) … wait(mutex)^자기가 쥔 것을 다시 기다려 영원히 멈춤|둘 중 하나를 빠뜨림^상호 배제가 깨지거나 영원히 멈춤 -title=세마포를 잘못 쓰면 -kind=table -note=순서 하나만 틀려도 오류가 나는데, 가끔씩만 나타나서 찾기 어렵다;
+changeFigure:c017/sd_explain.webp -left -next;
+아를란:사람은 실수한다. 그래서 규칙을 사람에게 맡기지 않고 언어에 넣은 것이 모니터다.;
+studyBoard:close;
+
+; ===== 6.7 모니터 =====
+studyBoard:항목^내용|뜻^공유 데이터와 그것을 다루는 함수를 한데 묶은 것|가장 큰 특징^모니터 안에서는 항상 프로세스 하나만 활동. 상호 배제가 저절로 됨|데이터 접근^모니터의 함수를 통해서만 가능|조건 변수^기다릴 이유마다 만드는 대기 줄. x.wait()와 x.signal() -title=모니터 (monitor) -kind=table -note=Java의 synchronized가 모니터를 본뜬 것이다 -exam=모니터와 조건 변수의 동작;
+changeFigure:c017/sd_basic.webp -left -next;
+아를란:안내원이 있는 접견실이야. 물건은 방 안에만 있고, 안내원이 한 명씩만 들여보내. 잠그는 것을 잊을 일이 없지.;
+changeFigure:c145/sd_thinking.webp -right -next;
+Mar. 7th:그럼 방에 들어갔는데 필요한 물건이 아직 없으면?;
+changeFigure:c017/sd_explain.webp -left -next;
+아를란:그때가 조건 변수다. x.wait()를 부르면 방을 비켜 주고 대기실에서 잠든다.;
+아를란:누군가 x.signal()을 부르면 깨어나지.;
+studyBoard:구분^세마포의 signal(S)^조건 변수의 x.signal()|기다리는 것이 없을 때^값이 1 늘어남. 신호가 남음^아무 일도 없음. 신호가 사라짐|기다리는 것이 있을 때^하나를 깨움^하나를 깨움|wait를 부르면^값을 보고 잘지 정함^무조건 잠듦 -title=세마포의 signal과 조건 변수의 signal -kind=table -note=이 차이는 매우 자주 묻는다;
+changeFigure:c148/sd_explain.webp -right -next;
+Dr. 레이시오:세마포의 신호는 저금통에 쌓이고, 조건 변수의 신호는 그 자리에서 사라진다. 이 한 문장으로 구별해라.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c146/basic.webp -left -next;
+카프카:기다리는 프로세스가 하나도 없을 때 조건 변수에 x.signal()을 하면?;
+choose:값이 1 늘어난다:q3_wrong|오류가 난다:q3_wrong|아무 일도 일어나지 않는다:q3_right|다음 프로세스가 잠든다:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c146/sd_happy.webp -left -next;
+카프카:맞아. 아무도 듣지 않는 속삭임은 그냥 사라져.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c146/sd_thinking.webp -left -next;
+카프카:조건 변수에는 숫자가 없어. 듣는 사람이 없으면 신호는 그냥 사라지고 「아무 일도」 일어나지 않아.;
+label:q3_end;
+
+; ===== 생산자와 소비자를 모니터로 =====
+studyBoard:monitor Buffer {|    int count = 0\;|    condition notFull, notEmpty\;||    void put(item x) {|        if (count == N) notFull.wait()\;     // 꽉 찼으면 잔다|        /* 넣는다 */  count++\;|        notEmpty.signal()\;                  // 소비자를 깨운다|    }|    item get() {|        if (count == 0) notEmpty.wait()\;    // 비었으면 잔다|        /* 꺼낸다 */  count--\;|        notFull.signal()\;                   // 생산자를 깨운다|    }|} -title=모니터로 만든 유한 버퍼 -kind=code -note=깨어난 쪽이 곧바로 실행된다고 본 코드;
+changeFigure:c017/sd_explain.webp -left -next;
+아를란:넣는 쪽은 꽉 찼을 때 자고, 꺼내는 쪽은 비었을 때 잔다. 깨우는 것은 언제나 상대편이야.;
+studyBoard:방식^먼저 실행되는 쪽^깨어난 쪽이 할 일|signal and wait^깨어난 프로세스. 부른 쪽이 기다림^if로 한 번만 확인해도 됨|signal and continue^부른 프로세스. 깨어난 쪽이 기다림^while로 조건을 다시 확인해야 함 -title=signal()을 부른 다음, 누가 실행될까 -kind=table -note=Java는 뒤의 방식이라 while로 쓴다;
+changeFigure:c017/sd_basic.webp -left -next;
+아를란:방 안에는 한 명뿐이니 둘 중 하나는 기다려야 한다.;
+아를란:깨어난 쪽이 나중에 들어오면 그사이 물건이 사라졌을 수도 있어. 그래서 다시 확인하는 거다.;
+changeFigure:c145/sd_happy.webp -right -next;
+Mar. 7th:생산자는 소비자를 깨우고, 소비자는 생산자를 깨우고! 서로 깨워 주는 룸메이트네!;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c017/basic.webp -left -next;
+아를란:확인하지. 버퍼에 물건을 하나 넣은 생산자가 신호를 보내야 할 조건 변수는?;
+choose:notFull:q4_wrong|notEmpty:q4_right|count:q4_wrong|mutex:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c017/sd_happy.webp -left -next;
+아를란:그래. 이제 비어 있지 않으니, 비었다고 자던 소비자를 깨운다.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c017/sd_thinking.webp -left -next;
+아를란:방금 넣었으니 「비어 있지 않다」는 것이 새 소식이야. notEmpty에 신호를 보낸다.;
+label:q4_end;
+
+; ===== 6.8 우선순위 역전 =====
+changeFigure:c146/explain.webp -left -next;
+카프카:마지막 이야기야. 높은 사람이 낮은 사람 때문에 기다리게 되는, 조금 우스운 이야기.;
+studyBoard:우선순위: L < M < H.  자원 S는 L이 쓰는 중|H가 S를 요청하고 L이 끝나기를 기다림|그때 M이 나타나 L을 선점함|L이 멈추니 S도 풀리지 않고, H는 상관없는 M까지 기다리게 됨|해결: 우선순위 상속. L이 S를 쓰는 동안 H의 우선순위를 물려받음 -title=우선순위 역전 (priority inversion) -kind=note -note=일이 끝나면 L은 원래의 우선순위로 돌아간다 -visual=os_w10/inv -exam=현상과 우선순위 상속;
+changeFigure:c145/sd_surprised.webp -right -next;
+Mar. 7th:M은 그 자원이랑 상관도 없는데 H보다 먼저 실행되는 거야? 진짜 뒤집혔네!;
+changeFigure:c146/sd_happy.webp -left -next;
+카프카:그래서 L에게 잠시 높은 이름표를 빌려주는 거야. 그러면 M이 끼어들지 못하지. 들어 봐, 간단하지?;
+changeFigure:c148/sd_basic.webp -right -next;
+Dr. 레이시오:화성 탐사선 패스파인더가 이 문제로 자꾸 다시 시작됐다. 지구에서 우선순위 상속을 켜서 고쳤지. 실화다.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c148/basic.webp -right -next;
+Dr. 레이시오:우선순위 역전을 해결하려고, 자원을 쥔 낮은 프로세스가 기다리는 높은 프로세스의 우선순위를 잠시 얻는 방법의 이름은?;
+getUserInput:q5_ans -title=우선순위 역전을 해결하는 방법의 이름 -answer=우선순위 상속|우선 순위 상속|우선순위 상속 프로토콜|priority inheritance|상속 -right=q5_right -wrong=q5_wrong -hint=물려받는다는 뜻이에요;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c148/sd_happy.webp -right -next;
+Dr. 레이시오:정확하다. 상속, 다 쓰면 되돌려준다는 것까지 써야 만점이다.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c148/sd_thinking.webp -right -next;
+Dr. 레이시오:물려받는다는 뜻, 「우선순위 상속」이다. 자원을 놓으면 원래대로 돌아간다는 것까지 기억해라.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c017/basic.webp -left -next;
+아를란:세마포는 숫자와 대기 줄, 모니터는 안내원이 있는 방, 조건 변수는 그 안의 대기실. 셋을 구별할 수 있으면 된다.;
+changeFigure:c146/happy.webp -left -next;
+카프카:그럼 난 이만. 열쇠는 제자리에 걸어 둘게. signal, 잊지 않았지?;
+changeFigure:c017/surprised.webp -left -next;
+아를란:기다려…! 벌써 사라졌나.;
+changeFigure:c145/happy.webp -right -next;
+Mar. 7th:퀴즈는 5문제 중에 {score}문제! 다음엔 이걸로 철학자 다섯 명에게 밥을 먹이는 문제를 푼대!;
+setVar:lesson_os_w10=score -global;
+end;

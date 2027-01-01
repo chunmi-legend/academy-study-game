@@ -1,0 +1,162 @@
+; 운영체제 20주차 - 파일과 디렉터리, 보호 (13장) (Silberschatz 운영체제 10판 13장, 교재 579~615쪽)
+; 지역: r05 헤르타 우주정거장 (운영체제) / 수업 id: os_w20
+; 등장인물: c016 아스타, c147 은랑, c017 아를란, c145 Mar. 7th
+setVar:score=0;
+changeBg:r05.webp -next;
+:우주정거장 기록 보관소. 끝이 보이지 않는 서가 앞에서 아스타가 머리를 감싸고 있다.;
+:상자마다 붙은 이름표가 하나같이 '최종'이다.;
+changeFigure:c016/flustered.webp -left -next;
+아스타:'보고서_최종', '보고서_진짜최종', '보고서_진짜진짜최종'…! 이 중에 진짜는 어느 거야?;
+changeFigure:c147/happy.webp -left -next;
+은랑:세이브 파일 이름을 대충 지은 벌이지. 마침 오늘 공략이 파일과 디렉터리야.;
+changeFigure:c017/basic.webp -right -next;
+아를란:보관소의 암호 키는 내가 맡고 있다. 누가 무엇을 열 수 있는지도 오늘 정리하지.;
+
+; ===== 13.1 파일 =====
+studyBoard:속성^뜻|이름^사람이 부르는 이름|식별자^시스템이 부르는 번호|위치^저장장치의 어디에 있는지|크기, 시각^지금 크기와 만든 때, 고친 때|소유자와 보호 정보^누가 읽고 쓰고 실행할 수 있는지 -title=파일과 파일 속성 -kind=table -note=이름과 식별자는 디렉터리에, 나머지는 파일 제어 블록(FCB)에 둔다. UNIX에서는 inode라고 한다;
+changeFigure:c147/sd_explain.webp -left -next;
+은랑:파일은 이름 붙은 정보 덩어리. 내용 말고 이런 꼬리표를 통틀어 「메타데이터」라고 해.;
+은랑:게임 세이브 옆에 붙은 날짜랑 레벨 같은 거야.;
+studyBoard:1. 디렉터리에서 이름을 찾음|2. 그 파일의 FCB를 범 시스템 오픈 파일 테이블에 올림 (이미 있으면 그대로 씀)|3. 프로세스별 오픈 파일 테이블에 항목을 하나 만듦|4. 그 번호를 돌려줌 (UNIX에서는 파일 디스크립터)|다음부터 read(), write()는 이름 대신 번호를 씀 -title=파일을 열면 생기는 일: open() -kind=note -note=여는 프로세스가 늘면 오픈 계수가 1 늘고, 닫으면 1 준다. 0이 되면 항목을 지운다 -visual=os_w20/open;
+changeFigure:c145/sd_thinking.webp -right -next;
+Mar. 7th:도서관에서 책 이름으로 한 번 찾고, 다음부터는 대출 번호만 말하는 거네!;
+changeFigure:c147/sd_basic.webp -left -next;
+은랑:맞아. 매번 이름을 찾으면 느리니까. 지금 어디까지 읽었는지는 프로세스별 표에 적혀 있어.;
+은랑:그래서 같은 파일을 열어도 읽는 위치는 서로 달라.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c147/basic.webp -left -next;
+은랑:두 프로세스가 같은 파일을 각각 open() 했어. 범 시스템 표의 오픈 계수는?;
+choose:0:q1_wrong|1:q1_wrong|2:q1_right|3:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c147/sd_happy.webp -left -next;
+은랑:맞아. 둘 다 닫아야 항목이 사라져.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c147/sd_thinking.webp -left -next;
+은랑:여는 프로세스마다 1씩 늘어. 둘이 열었으니 「2」야.;
+label:q1_end;
+studyBoard:방법^뜻^비유|순차 접근^앞에서부터 차례로 읽고 씀^카세트테이프|직접 접근^원하는 블록으로 바로 감. 번호만 알면 됨^책의 쪽 번호|색인을 쓰는 방법^색인에서 위치를 찾은 뒤 바로 감^책 뒤의 찾아보기 -title=접근 방법 -kind=table -note=직접 접근이 되면 순차 접근은 현재 위치를 1씩 늘려 흉내 낼 수 있다;
+changeFigure:c016/sd_basic.webp -left -next;
+아스타:영상은 처음부터 보니까 순차 접근, 회원 명부는 몇 번째 사람만 보니까 직접 접근이겠다!;
+studyBoard:close;
+
+; ===== 13.3 디렉터리 =====
+changeFigure:c147/explain.webp -left -next;
+은랑:파일이 많아지면 정리할 서랍이 필요해. 그 서랍이 디렉터리. 파일 이름을 실제 파일로 이어 주는 표야.;
+studyBoard:구조^모양^문제나 장점|1단계^서랍 하나에 모두^이름이 겹치면 안 됨|2단계^사용자마다 서랍 하나^사람끼리는 이름이 겹쳐도 됨. 공유가 어려움|트리 구조^서랍 안에 또 서랍^묶어서 정리할 수 있음. 지금 가장 흔함|비순환 그래프^한 파일을 여러 서랍에서 가리킴^공유가 됨. 지울 때 조심|일반 그래프^고리까지 생길 수 있음^끝없이 돌 수 있어 가비지 수집이 필요 -title=디렉터리 구조의 발전 -kind=table -visual=os_w20/tree;
+changeFigure:c016/sd_surprised.webp -left -next;
+아스타:그러니까 우리 보관소는 1단계라서 이 모양이었구나! 이름을 겹치지 않게 하려고 다들 '진짜'를 붙인 거야!;
+studyBoard:종류^시작하는 곳^지금 /home/asta에 있을 때|절대 경로^루트 /^/home/asta/budget/q1.txt|상대 경로^지금 있는 디렉터리^budget/q1.txt|한 칸 위^..^../arlan/key.txt → /home/arlan/key.txt -title=경로 이름 -kind=table -note=점 하나(.)는 지금 디렉터리, 점 둘(..)은 부모 디렉터리;
+changeFigure:c017/sd_explain.webp -right -next;
+아를란:절대 경로는 주소 전체, 상대 경로는 여기서부터 가는 길.;
+아를란:「복도 끝에서 왼쪽」 같은 말은 내가 어디 있는지 모르면 소용없지.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c147/basic.webp -left -next;
+은랑:지금 /home/asta에 있어. ../arlan/log.txt의 절대 경로는?;
+getUserInput:q2_ans -title=/home/asta에서 본 ../arlan/log.txt의 절대 경로 -answer=/home/arlan/log.txt -right=q2_right -wrong=q2_wrong -hint=..은 한 칸 위, 곧 /home이에요;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c147/sd_happy.webp -left -next;
+은랑:클리어. 한 칸 올라가서 옆방으로 들어간 거지.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c147/sd_thinking.webp -left -next;
+은랑:..으로 /home까지 올라가고 거기서 arlan으로. 그래서 「/home/arlan/log.txt」야.;
+label:q2_end;
+
+; ===== 링크 =====
+changeFigure:c147/explain.webp -left -next;
+은랑:같은 파일을 두 서랍에 두고 싶을 때, 복사하면 안 돼. 한쪽만 고치면 달라지거든. 대신 링크를 걸어.;
+studyBoard:비교^하드 링크^심볼릭 링크|가리키는 것^같은 inode^파일의 경로 이름|원래 이름을 지우면^다른 이름으로 계속 쓸 수 있음^끊어진 링크가 됨|언제 진짜 지워지나^참조 계수가 0이 될 때^상관없음 -title=두 가지 링크 -kind=table -note=파일을 지운다는 것은 이름 하나를 떼는 것. 참조 계수가 0이 되어야 공간이 반납된다 -visual=os_w20/link;
+changeFigure:c145/sd_happy.webp -right -next;
+Mar. 7th:하드 링크는 이름표를 두 장 붙인 거고, 심볼릭 링크는 「저 서랍에 있음」이라고 적은 쪽지구나!;
+changeFigure:c147/sd_happy.webp -left -next;
+은랑:쪽지만 남고 서랍이 비어 있으면? 404. 그게 끊어진 링크야.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c147/basic.webp -left -next;
+은랑:파일 하나에 하드 링크가 3개 있어. 그중 2개를 지우면 파일 내용은 어떻게 될까?;
+choose:바로 지워진다:q3_wrong|그대로 남아 있다:q3_right|3분의 1만 남는다:q3_wrong|심볼릭 링크로 바뀐다:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c147/sd_happy.webp -left -next;
+은랑:맞아. 계수가 아직 1이거든.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c147/sd_thinking.webp -left -next;
+은랑:참조 계수가 3에서 1이 됐을 뿐이야. 0이 아니니까 「그대로」 있어.;
+label:q3_end;
+
+; ===== 13.4 보호 =====
+changeFigure:c017/explain.webp -right -next;
+아를란:이제 내 차례군. 모두에게 모든 서랍을 열어 줄 수는 없다.;
+아를란:누가 무엇을 할 수 있는지 정하는 것이 「접근 제어」다.;
+studyBoard:대상^소유자 (owner)^그룹 (group)^그 밖 (others)|글자^rwx^r−x^r−−|이진수^111^101^100|숫자^7^5^4 -title=UNIX의 접근 권한: 9비트 -kind=table -note=읽기 r = 4, 쓰기 w = 2, 실행 x = 1을 더한다. 그래서 754 -visual=os_w20/perm -exam=권한을 숫자로 바꾸기;
+changeFigure:c017/sd_basic.webp -right -next;
+아를란:세 사람 몫을 세 자리 숫자로 적는다. 754라면 주인은 전부, 같은 조는 읽고 실행, 나머지는 읽기만.;
+changeFigure:c145/sd_thinking.webp -right -next;
+Mar. 7th:그럼 777이면 누구나 다 되는 거네? 위험하겠다!;
+changeFigure:c017/sd_thinking.webp -right -next;
+아를란:그렇지. 그런 문은 문이 아니다.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c017/basic.webp -right -next;
+아를란:소유자는 읽고 쓰고, 그룹은 읽기만, 나머지는 아무것도 못 하게 하려면 숫자 세 자리는?;
+getUserInput:q4_ans -title=권한 숫자 세 자리 -answer=640 -right=q4_right -wrong=q4_wrong -hint=읽기 4, 쓰기 2, 실행 1을 더해요;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c017/sd_happy.webp -right -next;
+아를란:맞아. 암호 키 파일은 그 정도가 알맞지.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c017/sd_thinking.webp -right -next;
+아를란:소유자는 4 + 2 = 6, 그룹은 4, 나머지는 0. 「640」이다.;
+label:q4_end;
+studyBoard:방법^뜻^장단점|접근 제어 리스트 (ACL)^파일마다 사용자별로 할 수 있는 일을 적은 목록^자세하지만 목록이 길어짐|소유자, 그룹, 나머지^세 무리로만 나눔^간단하지만 한 사람만 예외로 두기 어려움|암호^파일마다 암호를 둠^외울 것이 많아짐 -title=더 자세히 정하고 싶을 때 -kind=table -note=요즘은 세 무리에 ACL을 더해서 함께 쓴다;
+changeFigure:c017/sd_basic.webp -right -next;
+아를란:예외가 한 명이면 ACL에 한 줄 더하면 된다.;
+아를란:…아스타 아가씨는 재무 보고서만 읽기 금지로 해 두었다. 밤새우시니까.;
+changeFigure:c016/sd_surprised.webp -left -next;
+아스타:그래서 안 열렸던 거야?!;
+studyBoard:갈래^뜻|공유 잠금^여럿이 동시에 얻을 수 있음. 읽을 때|배타적 잠금^한 번에 하나만 얻음. 쓸 때|강제적 잠금^잠긴 파일은 운영체제가 접근을 막음|권고적 잠금^막지 않음. 프로그램들이 스스로 잠금을 확인해야 함 -title=함께 쓰는 파일을 잠그기 -kind=table;
+아를란:11주차의 reader와 writer 그대로야. 읽는 사람은 여럿, 고치는 사람은 하나.;
+studyBoard:close;
+
+; ===== 13.5 메모리 사상 파일 =====
+studyBoard:파일을 프로세스의 가상 주소 공간에 이어 붙임|처음 쓸 때만 페이지 폴트로 읽어 옴|그다음부터는 read(), write() 대신 배열처럼 읽고 씀|여러 프로세스가 같은 파일을 이으면 공유 메모리처럼 쓸 수 있음 -title=메모리 사상 파일 (memory-mapped file) -kind=note;
+changeFigure:c147/sd_explain.webp -left -next;
+은랑:파일을 메모리처럼 쓰는 꼼수야. 시스템 콜을 매번 안 부르니까 빨라. 요구 페이징을 배워 둔 보람이 있지?;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c147/basic.webp -left -next;
+은랑:파일마다 사용자별로 허용하는 일을 적어 둔 목록의 이름은?;
+choose:페이지 테이블:q5_wrong|오픈 파일 테이블:q5_wrong|디렉터리:q5_wrong|접근 제어 리스트:q5_right;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c147/sd_happy.webp -left -next;
+은랑:퍼펙트. 영어 줄임말은 ACL.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c147/sd_thinking.webp -left -next;
+은랑:접근을 제어하는 리스트. 이름에 다 쓰여 있어. 「접근 제어 리스트」.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c017/basic.webp -right -next;
+아를란:이름으로 찾고, 번호로 읽고, 권한으로 지킨다. 그게 전부다.;
+changeFigure:c016/happy.webp -left -next;
+아스타:퀴즈는 5문제 중에 {score}문제! 좋아, 보관소를 트리 구조로 싹 바꾸자! 결정!;
+changeFigure:c145/happy.webp -right -next;
+Mar. 7th:이제 한 번만 더 배우면 이 정거장도 마지막이네! 저 서가 속에 상자를 어떻게 넣는지, 그거지?;
+changeFigure:c147/basic.webp -left -next;
+은랑:응. 최종 스테이지. 늦지 마.;
+setVar:lesson_os_w20=score -global;
+end;

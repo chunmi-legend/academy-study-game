@@ -1,0 +1,165 @@
+; 운영체제 14주차 - 메인 메모리 1: 연속 할당, 페이징, TLB (9장) (Silberschatz 운영체제 10판 9장, 교재 383~409쪽)
+; 지역: r05 헤르타 우주정거장 (운영체제) / 수업 id: os_w14
+; 등장인물: c147 은랑, c145 Mar. 7th, c144 웰트, c143 히메코
+setVar:score=0;
+changeBg:r05.webp -next;
+:은하열차 객실 구석. 은랑이 게임기를 두드리는 옆에서, 화면의 지도 위로 숫자들이 타일처럼 흩어졌다 모인다.;
+changeFigure:c147/basic.webp -left -next;
+은랑:왔어? 지금 중요한 구간이니까 그냥 말할게. 오늘 공략할 맵은 메모리. 규칙만 알면 쉬운 스테이지야.;
+changeFigure:c145/happy.webp -right -next;
+Mar. 7th:오, 공략! 그런데 메모리는 지난번에도 나왔잖아. 그냥 숫자 칸이 쭉 있는 거 아니야?;
+changeFigure:c147/happy.webp -left -next;
+은랑:맞아. 그런데 칸은 하나인데 프로그램은 여러 개지. 그래서 모두에게 가짜 지도를 나눠 줘. 그게 「논리 주소」야.;
+
+; ===== 9.1 논리 주소와 물리 주소 =====
+studyBoard:주소^누가 보나^비유|논리 주소 (가상 주소)^프로그램과 CPU가 만들어 냄^게임 속 지도의 좌표|물리 주소^실제 메모리의 칸 번호^진짜 땅의 위치|MMU^논리 주소를 물리 주소로 바꾸는 하드웨어^좌표를 바꿔 주는 번역기 -title=두 가지 주소 -kind=table -note=실행하면서 주소를 정하면 두 주소가 달라진다;
+changeFigure:c147/sd_explain.webp -left -next;
+은랑:가장 단순한 번역은 더하기야. 「재배치 레지스터」에 시작 위치를 넣어 두고, 논리 주소에 더하면 끝.;
+studyBoard:재배치 레지스터 = 14000, 상한 레지스터 = 3000|논리 주소 346 → 346 < 3000 이므로 통과 → 14000 + 346 = 14346|논리 주소 3200 → 3200 ≥ 3000 이므로 트랩 (주소 오류) -title=재배치 레지스터와 상한 레지스터 -kind=note -note=먼저 상한과 비교하고, 통과한 것만 더한다;
+changeFigure:c145/sd_thinking.webp -right -next;
+Mar. 7th:내 방 안에서의 자리에 방의 시작 번호를 더하는 거네. 방 밖이면 경보가 울리고!;
+studyBoard:때^뜻^옮길 수 있나|컴파일 시간^번역할 때 물리 주소까지 정함 (절대 코드)^옮기려면 다시 번역|적재 시간^메모리에 올릴 때 정함 (재배치 가능 코드)^다시 올려야 함|실행 시간^실행하면서 MMU가 바꿈^실행 중에도 옮길 수 있음 -title=주소를 정하는 때 (주소 바인딩) -kind=table -note=요즘 운영체제는 대부분 실행 시간에 정한다;
+changeFigure:c147/sd_basic.webp -left -next;
+은랑:플레이 도중에도 땅을 옮길 수 있는 건 마지막뿐이야. 그래서 다들 그걸 써.;
+studyBoard:close;
+
+; ===== 9.2 연속 메모리 할당 =====
+changeFigure:c144/explain.webp -left -next;
+웰트:이제 메모리를 나누어 보세. 가장 오래된 방법은 프로세스마다 이어진 한 덩어리를 통째로 주는 것이네.;
+studyBoard:방법^고르는 곳^180KB를 요청하면|최초 적합 (first-fit)^앞에서부터 찾아 처음 맞는 곳^500KB 자리|최적 적합 (best-fit)^들어갈 수 있는 것 중 가장 작은 곳^200KB 자리|최악 적합 (worst-fit)^가장 큰 곳^650KB 자리 -title=빈 곳을 고르는 세 가지 방법 -kind=table -note=빈 곳이 앞에서부터 150, 500, 200, 300, 650KB일 때 -visual=os_w14/fit;
+changeFigure:c144/sd_basic.webp -left -next;
+웰트:최초와 최적이 최악보다 낫고, 속도는 최초가 가장 빠르다네. 그런데 셋 모두 피하지 못하는 문제가 있지.;
+studyBoard:종류^뜻^해결|외부 단편화^빈 곳의 합은 충분한데 흩어져 있어 쓰지 못함^압축(compaction), 페이징|내부 단편화^받은 조각 안에서 쓰지 않고 남는 부분^조각을 작게 나눔 -title=단편화 -kind=table -note=연속 할당은 외부 단편화, 페이징은 내부 단편화가 생긴다 -exam=두 단편화의 구별;
+changeFigure:c143/sd_happy.webp -right -next;
+히메코:외부 단편화는 식당에 빈 의자가 네 개인데 모두 떨어져 있어서, 네 명 일행이 앉지 못하는 거야.;
+changeFigure:c145/sd_happy.webp -right -next;
+Mar. 7th:내부 단편화는 4인석에 나 혼자 앉아서 세 자리가 남는 거고!;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c144/basic.webp -left -next;
+웰트:빈 곳이 100, 400, 250, 300KB일 때, 240KB를 최적 적합으로 넣으면 어디인가?;
+choose:100KB:q1_wrong|400KB:q1_wrong|250KB:q1_right|300KB:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c144/sd_happy.webp -left -next;
+웰트:그렇지. 들어갈 수 있는 것 가운데 가장 작은 곳일세.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c144/sd_thinking.webp -left -next;
+웰트:240이 들어가는 곳은 400, 250, 300이네. 그 가운데 가장 작은 「250KB」일세.;
+label:q1_end;
+
+; ===== 9.3 페이징 =====
+changeFigure:c147/explain.webp -left -next;
+은랑:여기서 발상을 바꿔. 꼭 붙어 있을 필요가 있어?;
+은랑:조각내서 아무 데나 흩어 놓고, 어디 있는지 표만 들고 있으면 되잖아.;
+studyBoard:낱말^뜻|페이지 (page)^논리 메모리를 같은 크기로 자른 조각|프레임 (frame)^물리 메모리를 같은 크기로 자른 칸|페이지 테이블^몇 번 페이지가 몇 번 프레임에 있는지 적은 표|페이지 번호 p, 오프셋 d^논리 주소를 둘로 나눈 것 -title=페이징의 낱말 -kind=table -note=페이지와 프레임의 크기는 같다. 어디든 들어가니 외부 단편화가 없다;
+changeFigure:c145/sd_happy.webp -right -next;
+Mar. 7th:퍼즐 조각이랑 퍼즐 판이네! 크기가 똑같으니까 아무 칸에나 끼울 수 있어!;
+studyBoard:페이지 번호 p = 논리 주소 ÷ 페이지 크기 (몫)|오프셋 d = 논리 주소 ÷ 페이지 크기 (나머지)|물리 주소 = 프레임 번호 × 페이지 크기 + d -title=주소 바꾸기 -kind=formula;
+changeFigure:c147/sd_basic.webp -left -next;
+은랑:몫으로 표를 찾고, 나머지는 그대로 붙여. 직접 해 볼게. 페이지 크기가 4바이트인 미니 맵이야.;
+studyBoard:페이지^프레임^논리 주소|0^3^0 ~ 3|1^6^4 ~ 7|2^0^8 ~ 11|3^5^12 ~ 15 -title=미니 맵: 페이지 크기 4바이트 -kind=table -note=논리 주소 6 → 페이지 1, 오프셋 2 → 프레임 6 → 6 × 4 + 2 = 26 -visual=os_w14/paging -exam=논리 주소를 물리 주소로 바꾸기;
+changeFigure:c147/sd_explain.webp -left -next;
+은랑:6을 4로 나누면 몫 1, 나머지 2. 1번 페이지는 6번 프레임.;
+은랑:그래서 24에 2를 더해 26. 끝. 이거 하나면 이번 스테이지 절반은 깬 거야.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c147/thinking.webp -left -next;
+은랑:페이지가 4바이트고, 페이지 0, 1, 2, 3이 프레임 3, 6, 0, 5에 있어.;
+은랑:논리 주소 13의 물리 주소는?;
+getUserInput:q2_ans -title=페이지 4바이트, 페이지 0~3이 프레임 3, 6, 0, 5일 때 논리 주소 13의 물리 주소 -answer=21|21번지 -right=q2_right -wrong=q2_wrong -hint=13 ÷ 4의 몫은 3, 나머지는 1이에요. 페이지 3은 프레임 5예요;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c147/sd_happy.webp -left -next;
+은랑:클리어. 5 × 4 + 1. 나쁘지 않은 기록인데?;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c147/sd_thinking.webp -left -next;
+은랑:13은 페이지 3, 오프셋 1. 프레임 5니까 20 더하기 1, 「21」. 다시 해 봐, 금방 익숙해져.;
+label:q2_end;
+studyBoard:페이지 크기가 2의 n제곱이면, 아래 n비트가 오프셋|논리 주소 8비트, 페이지 크기 16바이트(2의 4제곱)|1010 0111 → 페이지 1010(10번), 오프셋 0111|10번 페이지가 프레임 0011에 있다면|물리 주소 = 0011 0111 -title=이진수로 하면 더 쉽다 -kind=note -note=앞부분만 갈아 끼우고, 오프셋은 손대지 않는다;
+changeFigure:c147/sd_happy.webp -left -next;
+은랑:곱셈도 필요 없어. 앞자리만 바꿔 끼우는 거야. 그래서 페이지 크기는 항상 2의 거듭제곱이지.;
+changeFigure:c145/sd_surprised.webp -right -next;
+Mar. 7th:우와, 진짜 코드 바꿔치기 같아!;
+studyBoard:페이지 크기 2,048바이트, 프로세스 크기 72,766바이트|72,766 ÷ 2,048 = 35개와 나머지 1,086바이트|필요한 프레임 = 36개|내부 단편화 = 2,048 − 1,086 = 962바이트 -title=페이징에서 남는 자리 -kind=note -note=마지막 페이지에서만 남는다. 페이지가 작으면 덜 남지만 페이지 테이블이 커진다 -exam=페이지 크기와 낭비;
+changeFigure:c143/sd_basic.webp -right -next;
+히메코:조각을 작게 자르면 남는 건 줄지만, 적어야 할 이름표가 많아져. 무엇이든 적당한 크기가 있는 법이지.;
+studyBoard:close;
+
+; ===== 9.3.2 TLB =====
+changeFigure:c147/explain.webp -left -next;
+은랑:문제가 하나 있어. 페이지 테이블도 메모리에 있거든.;
+은랑:데이터 하나 읽는데 메모리를 두 번 가야 해. 표 보러 한 번, 데이터 보러 한 번.;
+changeFigure:c145/flustered.webp -right -next;
+Mar. 7th:그럼 두 배로 느려지는 거잖아!;
+changeFigure:c147/happy.webp -left -next;
+은랑:그래서 최근에 본 번역을 적어 두는 작은 고속 메모리를 둬. 「TLB」. 즐겨찾기 같은 거야.;
+studyBoard:경우^하는 일^시간 (TLB 10ns, 메모리 100ns)|TLB 적중^TLB에서 프레임을 찾음 → 메모리 1번^10 + 100 = 110ns|TLB 실패^TLB → 페이지 테이블 → 메모리^10 + 100 + 100 = 210ns -title=TLB가 있을 때의 시간 -kind=table -note=적중률이 90%이면 평균 = 0.9 × 110 + 0.1 × 210 = 120ns (실질 메모리 접근 시간) -visual=os_w14/tlb -exam=적중과 실패의 시간 계산;
+changeFigure:c144/sd_explain.webp -left -next;
+웰트:평균이 겨우 120이네. 메모리 한 번의 시간과 거의 다르지 않지. 한번 쓴 것을 또 쓰는 「지역성」 덕분일세.;
+changeFigure:c147/sd_basic.webp -left -next;
+은랑:문맥 교환이 되면 지도가 바뀌니까 TLB를 비워야 해. 프로세스 번호(ASID)를 같이 적어 두면 안 비워도 되고.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c144/basic.webp -left -next;
+웰트:TLB 접근이 20ns, 메모리 접근이 80ns일 때, TLB에서 찾지 못한 경우 데이터를 읽기까지 걸리는 시간은?;
+choose:80ns:q3_wrong|100ns:q3_wrong|160ns:q3_wrong|180ns:q3_right;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c144/sd_happy.webp -left -next;
+웰트:정확하네. 20 더하기 80, 다시 80일세.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c144/sd_thinking.webp -left -next;
+웰트:TLB를 보고(20), 페이지 테이블을 보고(80), 데이터를 읽네(80). 더하면 「180ns」일세.;
+label:q3_end;
+
+; ===== 9.3.3 보호와 공유 =====
+studyBoard:비트^뜻|유효/무효 비트 (valid/invalid)^이 프로세스가 쓸 수 있는 페이지인가|보호 비트^읽기만, 읽고 쓰기, 실행 가능 -title=페이지 테이블에 함께 적는 것 -kind=table -note=무효인 페이지를 쓰려고 하면 트랩이 걸린다;
+changeFigure:c147/sd_explain.webp -left -next;
+은랑:읽기만 하는 코드라면 여럿이 같은 프레임을 가리키면 돼.;
+은랑:열 명이 같은 편집기를 써도 코드는 한 벌. 그게 공유 페이지야.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c147/basic.webp -left -next;
+은랑:페이징에서 생기지 않는 것은?;
+choose:내부 단편화:q4_wrong|페이지 테이블:q4_wrong|외부 단편화:q4_right|TLB 실패:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c147/sd_happy.webp -left -next;
+은랑:맞아. 어느 칸이든 딱 맞으니까, 흩어져서 못 쓰는 일이 없어.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c147/sd_thinking.webp -left -next;
+은랑:프레임 크기가 모두 같잖아. 빈 칸이면 어디든 들어가니까 「외부 단편화」는 없어.;
+label:q4_end;
+
+; ===== 퀴즈 5 =====
+changeFigure:c147/basic.webp -left -next;
+은랑:마지막. 페이지 크기가 1KB(1,024바이트)면 오프셋은 몇 비트?;
+getUserInput:q5_ans -title=페이지 크기가 1KB일 때 오프셋의 비트 수 -answer=10|10비트|열 -right=q5_right -wrong=q5_wrong -hint=2를 몇 번 곱하면 1,024인가요?;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c147/sd_happy.webp -left -next;
+은랑:노 미스네. 2의 10제곱이 1,024.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c147/sd_thinking.webp -left -next;
+은랑:2를 열 번 곱하면 1,024야. 그래서 「10」비트.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c147/basic.webp -left -next;
+은랑:정리. 몫으로 표를 찾고, 나머지는 그대로 붙인다. TLB에 있으면 한 번, 없으면 두 번. 끝.;
+changeFigure:c145/happy.webp -right -next;
+Mar. 7th:퀴즈는 5문제 중에 {score}문제! 그런데 있잖아, 페이지 테이블이 너무 커지면 어떡해?;
+changeFigure:c147/happy.webp -left -next;
+은랑:그건 다음 스테이지. 표를 위한 표가 나오거든.;
+setVar:lesson_os_w14=score -global;
+end;

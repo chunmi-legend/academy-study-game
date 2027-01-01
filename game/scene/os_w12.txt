@@ -1,0 +1,153 @@
+; 운영체제 12주차 - 교착 상태 1: 네 조건과 예방 (8장) (Silberschatz 운영체제 10판 8장, 교재 347~362쪽)
+; 지역: r05 헤르타 우주정거장 (운영체제) / 수업 id: os_w12
+; 등장인물: c145 Mar. 7th, c148 Dr. 레이시오, c016 아스타, c017 아를란
+setVar:score=0;
+changeBg:r05.webp -next;
+:우주정거장의 좁은 복도. 짐수레 두 대가 마주 본 채 꼼짝하지 못하고, 양쪽 사람들이 서로 비키라며 기다리고 있다.;
+changeFigure:c145/flustered.webp -right -next;
+Mar. 7th:저기요, 먼저 비켜 주세요! …아니, 저쪽도 똑같은 말을 하고 있잖아!;
+changeFigure:c148/happy.webp -left -next;
+Dr. 레이시오:훌륭한 교재로군. 저것이 「교착 상태」다. 모두가 상대가 먼저 움직이기를 기다리고, 그래서 아무도 움직이지 못한다.;
+changeFigure:c016/flustered.webp -right -next;
+아스타:교재가 아니라 내 화물이야! 오늘 안에 창고에 넣어야 한다고!;
+
+; ===== 8.1 교착 상태란 =====
+studyBoard:낱말^뜻|요청 → 사용 → 방출^자원을 달라고 하고, 쓰고, 돌려주는 순서|교착 상태 (deadlock)^한 집합의 모두가, 그 집합의 다른 누군가만 일으킬 수 있는 일을 기다리는 상태|라이브락 (livelock)^멈추지는 않았지만, 실패하는 행동을 되풀이하며 나아가지 못하는 상태|기아 (starvation)^계속 밀려서 오래 기다리는 상태. 다른 것들은 잘 나아감 -title=자원을 쓰는 세 단계와 교착 상태 -kind=table -note=라이브락은 복도에서 서로 같은 쪽으로 비키기를 되풀이하는 모습과 같다;
+changeFigure:c148/sd_explain.webp -left -next;
+Dr. 레이시오:구별해라. 교착 상태는 모두 멈췄고, 라이브락은 모두 바쁘지만 제자리고, 기아는 한쪽만 굶는다.;
+studyBoard:// 스레드 1                      // 스레드 2|lock(&first_mutex)\;             lock(&second_mutex)\;|lock(&second_mutex)\;            lock(&first_mutex)\;|/* 일을 한다 */                  /* 일을 한다 */|unlock(&second_mutex)\;          unlock(&first_mutex)\;|unlock(&first_mutex)\;           unlock(&second_mutex)\; -title=락 두 개로 생기는 교착 상태 -kind=code;
+changeFigure:c017/sd_basic.webp -left -next;
+아를란:각자 첫 줄만 실행한 순간에 바뀌면 끝이야. 하나씩 쥐고 상대 것을 기다리지.;
+아를란:타이밍이 맞지 않으면 멀쩡히 돌아가서 더 무섭다.;
+studyBoard:close;
+
+; ===== 8.3 네 가지 필요조건 =====
+studyBoard:조건^뜻^복도에서는|상호 배제^자원을 한 번에 하나만 쓸 수 있음^복도에 수레 하나만 지나감|점유하며 대기^자원을 쥔 채 다른 자원을 기다림^자리를 차지하고 앞이 비기를 기다림|비선점^쥐고 있는 자원을 강제로 빼앗을 수 없음^남의 수레를 치울 수 없음|순환 대기^기다림이 원을 이룸^서로 상대를 기다림 -title=교착 상태의 네 가지 필요조건 -kind=table -note=네 조건이 동시에 모두 성립해야 교착 상태가 생길 수 있다 -visual=os_w12/wait -exam=네 조건의 이름과 뜻;
+changeFigure:c148/sd_explain.webp -left -next;
+Dr. 레이시오:하나라도 빠지면 교착 상태는 없다. 그러니 이 표는 병의 원인이면서 동시에 치료법의 목록이다.;
+changeFigure:c145/sd_thinking.webp -right -next;
+Mar. 7th:혼자만 쓰고, 쥐고 기다리고, 못 뺏고, 빙 돌고! 앞 글자를 따면 상점비순!;
+changeFigure:c148/sd_thinking.webp -left -next;
+Dr. 레이시오:외우는 방식은 마음에 들지 않지만… 틀리지 않았으니 넘어가지.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c148/basic.webp -left -next;
+Dr. 레이시오:교착 상태의 필요조건이 아닌 것을 골라라.;
+choose:순환 대기:q1_wrong|점유하며 대기:q1_wrong|비선점:q1_wrong|한정된 대기:q1_right;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c148/sd_happy.webp -left -next;
+Dr. 레이시오:맞다. 한정된 대기는 임계구역 문제의 조건이지. 이름이 비슷하다고 섞으면 0점이다.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c148/sd_thinking.webp -left -next;
+Dr. 레이시오:「한정된 대기」는 임계구역의 세 조건 가운데 하나다. 두 목록을 나란히 적어 비교해라.;
+label:q1_end;
+
+; ===== 8.3.2 자원 할당 그래프 =====
+studyBoard:그림^뜻|원 T^스레드 (프로세스)|네모 R^자원의 종류. 안의 점 하나가 자원 한 개 (인스턴스)|T → R (요청 간선)^T가 R을 달라고 기다림|R → T (할당 간선)^R의 하나를 T가 가지고 있음 -title=자원 할당 그래프를 읽는 법 -kind=table -note=화살표가 사람에게 오면 가진 것, 사람에게서 나가면 원하는 것;
+changeFigure:c017/sd_explain.webp -left -next;
+아를란:화살표의 방향만 헷갈리지 마. 자원에서 나온 화살표는 이미 준 것, 사람에게서 나간 화살표는 부탁이다.;
+studyBoard:그래프^판단|사이클이 없음^교착 상태가 아님|사이클이 있고, 자원이 종류마다 하나씩^반드시 교착 상태|사이클이 있고, 자원이 여러 개^교착 상태일 수도, 아닐 수도 있음 -title=사이클과 교착 상태 -kind=table -note=자원이 여러 개일 때 사이클은 필요조건이지만 충분조건은 아니다 -visual=os_w12/rag -exam=그래프로 교착 상태 판단;
+changeFigure:c148/sd_explain.webp -left -next;
+Dr. 레이시오:그림을 봐라. 사이클은 있지만, 사이클 밖의 T4가 R2를 하나 돌려주면 T3가 받아서 끝난다.;
+Dr. 레이시오:그래서 교착 상태가 아니다.;
+changeFigure:c145/sd_thinking.webp -right -next;
+Mar. 7th:원 바깥에서 도와줄 사람이 있으면 풀리는 거구나!;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c148/basic.webp -left -next;
+Dr. 레이시오:모든 자원이 하나씩뿐인 시스템의 자원 할당 그래프에서 사이클이 발견되었다. 결론은?;
+choose:교착 상태일 수도 있다:q2_wrong|교착 상태가 아니다:q2_wrong|반드시 교착 상태다:q2_right|알 수 없다:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c148/sd_happy.webp -left -next;
+Dr. 레이시오:그렇다. 하나뿐이면 밖에서 돌려줄 사람이 없다.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c148/sd_thinking.webp -left -next;
+Dr. 레이시오:자원이 하나뿐이면 사이클 밖에서 도와줄 수 없다. 「반드시」 교착 상태다. 조건을 읽고 답해라.;
+label:q2_end;
+
+; ===== 8.4 네 가지 처리 방법 =====
+studyBoard:방법^생각^예|무시^없는 척한다. 드물게 생기니 비용을 아낌^Linux, Windows|예방 (prevention)^네 조건 가운데 하나를 아예 못 생기게 함^자원에 번호를 붙임|회피 (avoidance)^미리 정보를 받아, 위험하면 주지 않음^은행원 알고리즘|탐지와 회복^생기게 두고, 찾아내서 푼다^데이터베이스 -title=교착 상태를 다루는 방법 -kind=table -note=예방은 규칙으로 막고, 회피는 그때그때 계산해서 피한다;
+changeFigure:c016/sd_surprised.webp -right -next;
+아스타:무시한다고?! 그래도 되는 거야?;
+changeFigure:c148/sd_basic.webp -left -next;
+Dr. 레이시오:한 달에 한 번 생길까 말까 한 일에 매초 비용을 치를 것인가. 합리적인 선택이지. 대신 책임은 프로그래머가 진다.;
+studyBoard:close;
+
+; ===== 8.5 교착 상태 예방 =====
+studyBoard:깨는 조건^방법^문제점|상호 배제^함께 써도 되는 자원으로 바꿈 (읽기 전용 파일)^락처럼 나눌 수 없는 자원이 있음|점유하며 대기^시작할 때 한꺼번에 받음. 또는 가진 것이 없을 때만 요청^자원 이용률이 낮고 기아가 생길 수 있음|비선점^더 못 얻으면 가진 것을 모두 내놓음^락이나 세마포에는 쓰기 어려움|순환 대기^자원에 번호를 매기고 작은 번호부터 요청^순서를 지키는 것은 프로그래머의 몫 -title=조건을 하나씩 깨는 방법 -kind=table -note=실제로 가장 쓸 만한 것은 순환 대기를 깨는 방법이다 -exam=예방법과 깨지는 조건 연결;
+changeFigure:c017/sd_explain.webp -left -next;
+아를란:우리 방위과는 넷째를 쓴다. 열쇠마다 번호가 있고, 반드시 작은 번호부터 가져가. 그러면 원이 생길 수 없어.;
+changeFigure:c145/sd_thinking.webp -right -next;
+Mar. 7th:왜 못 생겨?;
+changeFigure:c017/sd_basic.webp -left -next;
+아를란:원이 되려면 누군가는 큰 번호를 쥐고 작은 번호를 기다려야 하거든. 그걸 금지했으니까.;
+studyBoard:// first_mutex = 1번, second_mutex = 2번|// 스레드 1                      // 스레드 2|lock(&first_mutex)\;   // 1       lock(&first_mutex)\;   // 1|lock(&second_mutex)\;  // 2       lock(&second_mutex)\;  // 2|/* 일을 한다 */                  /* 일을 한다 */ -title=번호를 붙여 고친 코드 -kind=code;
+changeFigure:c017/sd_happy.webp -left -next;
+아를란:고친 것은 스레드 2의 순서 하나뿐이야. 둘 다 1번 앞에서 줄을 서니, 쥐고 엇갈릴 일이 없다.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c017/basic.webp -left -next;
+아를란:필요한 자원을 실행 전에 한꺼번에 모두 받게 하면, 네 조건 가운데 무엇이 깨질까?;
+getUserInput:q3_ans -title=자원을 처음에 한꺼번에 모두 받을 때 깨지는 조건 -answer=점유하며 대기|점유와 대기|점유 대기|점유하며대기|점유 및 대기|hold and wait|hold-and-wait -right=q3_right -wrong=q3_wrong -hint=쥔 채로 더 달라고 할 일이 없어져요;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c017/sd_happy.webp -left -next;
+아를란:그래. 이미 다 받았으니 쥔 채로 기다릴 일이 없다.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c017/sd_thinking.webp -left -next;
+아를란:다 받고 시작하면, 쥔 채로 또 기다릴 일이 없지. 「점유하며 대기」가 깨진다.;
+label:q3_end;
+
+; ===== 퀴즈 4 =====
+changeFigure:c017/basic.webp -left -next;
+아를란:프린터가 3번, 스캐너가 5번, 테이프가 8번이다. 지금 5번을 쥔 스레드가 요청할 수 있는 것은?;
+choose:프린터만:q4_wrong|테이프만:q4_right|프린터와 테이프 둘 다:q4_wrong|아무것도 없음:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c017/sd_happy.webp -left -next;
+아를란:맞아. 쥔 것보다 큰 번호만 요청할 수 있어.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c017/sd_thinking.webp -left -next;
+아를란:작은 번호부터 차례로다. 5번을 쥐었으니 그보다 큰 8번, 「테이프만」 요청할 수 있어.;
+label:q4_end;
+studyBoard:void transaction(Account from, Account to, double amount) {|    lock1 = get_lock(from)\;|    lock2 = get_lock(to)\;|    acquire(lock1)\;      // 보내는 쪽부터 잠근다|    acquire(lock2)\;|    /* 돈을 옮긴다 */|}|// 스레드 1: transaction(A, B, 25)|// 스레드 2: transaction(B, A, 50) -title=송금 함수의 함정 -kind=code;
+changeFigure:c148/sd_thinking.webp -left -next;
+Dr. 레이시오:같은 함수, 같은 순서다. 그런데 두 스레드가 A와 B를 바꾸어 부르면 결국 반대로 잠근다.;
+Dr. 레이시오:순서는 계좌 번호로 정해야 한다.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c148/basic.webp -left -next;
+Dr. 레이시오:네 조건 가운데, 자원에 번호를 매겨 오름차순으로만 요청하게 해서 깨는 조건은?;
+getUserInput:q5_ans -title=자원을 번호 순서로만 요청할 때 깨지는 조건 -answer=순환 대기|순환대기|환형 대기|환형대기|circular wait -right=q5_right -wrong=q5_wrong -hint=기다림이 원을 이루지 못해요;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c148/sd_happy.webp -left -next;
+Dr. 레이시오:만점이다. 번호가 계속 커지기만 하니 처음으로 돌아올 수 없다.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c148/sd_thinking.webp -left -next;
+Dr. 레이시오:번호가 커지기만 하면 원을 그리며 돌아올 수 없다. 「순환 대기」가 깨지는 것이다.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c148/explain.webp -left -next;
+Dr. 레이시오:상호 배제, 점유하며 대기, 비선점, 순환 대기.;
+Dr. 레이시오:네 조건과 그것을 깨는 방법을 짝지어 써라. 그것이 오늘의 전부다.;
+changeFigure:c016/happy.webp -right -next;
+아스타:저 수레들, 한쪽을 뒤로 물리니까 풀렸어! 이것도 예방이야?;
+changeFigure:c148/basic.webp -left -next;
+Dr. 레이시오:이미 막힌 뒤였으니 예방이 아니라 회복이다. 그 이야기는 다음 시간이지.;
+changeFigure:c145/happy.webp -right -next;
+Mar. 7th:퀴즈는 5문제 중에 {score}문제! 다음엔 은행원이 나온대! 돈 빌려주는 그 은행원!;
+setVar:lesson_os_w12=score -global;
+end;

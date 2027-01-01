@@ -1,0 +1,363 @@
+{
+  "lessonId": "os_w11",
+  "regionId": "r05",
+  "title": "11주차 고전적 동기화 문제 (7장)",
+  "summary": [
+    {
+      "id": "os11-note-1",
+      "topic": "유한 버퍼 문제",
+      "points": [
+        "세마포의 처음 값: {{mutex = 1, empty = n, full = 0}}.",
+        "생산자: {{wait(empty), wait(mutex)}}, 넣기, {{signal(mutex), signal(full)}}.",
+        "소비자: {{wait(full), wait(mutex)}}, 꺼내기, {{signal(mutex), signal(empty)}}.",
+        "wait(mutex)를 먼저 하면 {{교착 상태}}가 생길 수 있다."
+      ],
+      "examKeywords": [
+        "empty와 full",
+        "wait의 순서"
+      ]
+    },
+    {
+      "id": "os11-note-2",
+      "topic": "Readers-Writers 문제",
+      "points": [
+        "reader끼리는 함께 읽을 수 있고 {{writer는 혼자}}여야 한다.",
+        "{{첫 번째 reader}}가 wait(rw_mutex), {{마지막 reader}}가 signal(rw_mutex)를 한다.",
+        "mutex는 {{read_count}}를 바꿀 때의 상호 배제를 위한 것이다.",
+        "첫 번째 문제의 해결책에서는 {{writer}}가, 두 번째에서는 {{reader}}가 굶을 수 있다."
+      ],
+      "examKeywords": [
+        "read_count",
+        "writer의 기아"
+      ]
+    },
+    {
+      "id": "os11-note-3",
+      "topic": "식사하는 철학자들",
+      "points": [
+        "모두가 왼쪽 젓가락을 동시에 집으면 {{교착 상태}}가 된다.",
+        "해결: {{최대 4명}}만 앉기, {{두 짝을 한꺼번에}} 집기, 홀수와 짝수가 {{반대쪽부터}} 집기.",
+        "교착 상태가 없어도 {{기아}}는 남을 수 있다."
+      ],
+      "examKeywords": [
+        "순환 대기",
+        "비대칭 해결"
+      ]
+    }
+  ],
+  "focus": {
+    "level": 2,
+    "asked": [],
+    "points": [
+      "개수 세마포를 먼저, mutex를 나중에 wait해요",
+      "read_count가 1일 때 잠그고 0일 때 열어요",
+      "철학자 문제의 해결책 세 가지를 이유와 함께 외워요",
+      "empty + full은 작업이 없을 때 항상 n이에요"
+    ],
+    "trap": "signal의 순서는 바꾸어도 교착 상태가 생기지 않아요. 문제가 되는 것은 wait의 순서예요",
+    "history": [
+      {
+        "t": "Readers-Writers 문제",
+        "q": [
+          "2010학년도 1차 15번",
+          "2007학년도 전공 10번"
+        ]
+      },
+      {
+        "t": "식사하는 철학자",
+        "q": [
+          "2006학년도 전공 10번"
+        ]
+      }
+    ],
+    "how": [
+      {
+        "y": "2010",
+        "t": "세마포로 만든 reader 코드의 빈칸과 동작 고르기"
+      },
+      {
+        "y": "2007",
+        "t": "readers-writers 코드의 빈칸 채우기"
+      },
+      {
+        "y": "2006",
+        "t": "철학자 문제에서 교착 상태가 생기는 까닭과 해결책"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "t": "유한 버퍼",
+      "d": "칸의 수가 정해진 저장 공간. 생산자가 넣고 소비자가 꺼내요."
+    },
+    {
+      "t": "reader",
+      "d": "공유 데이터를 읽기만 하는 프로세스. 여럿이 함께 읽어도 안전해요."
+    },
+    {
+      "t": "writer",
+      "d": "공유 데이터를 바꾸는 프로세스. 반드시 혼자 들어가야 해요."
+    },
+    {
+      "t": "read_count",
+      "d": "지금 읽고 있는 reader의 수를 세는 변수예요."
+    },
+    {
+      "t": "식사하는 철학자들",
+      "d": "여러 자원을 나누어 쓸 때의 교착 상태와 기아를 보여 주는 문제예요."
+    },
+    {
+      "t": "교착 상태",
+      "d": "서로 상대가 가진 것을 기다리며 아무도 나아가지 못하는 상태예요."
+    },
+    {
+      "t": "기아",
+      "d": "다른 프로세스에 계속 밀려 끝없이 기다리는 상태예요."
+    }
+  ],
+  "questions": [
+    {
+      "id": "os11-q01",
+      "type": "short",
+      "topic": "full의 값",
+      "prompt": "[기입형] 칸이 8개인 버퍼에서 생산자가 5번 넣고 소비자가 2번 꺼냈다. 아무도 작업 중이 아닐 때 세마포 full의 값을 쓰시오.",
+      "canonicalAnswer": "3",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "hint": "지금 들어 있는 물건의 수입니다.",
+      "explanation": "5 − 2 = 3입니다. empty는 5입니다.",
+      "keywords": [
+        "full",
+        "empty"
+      ]
+    },
+    {
+      "id": "os11-q02",
+      "type": "choice",
+      "topic": "생산자의 순서",
+      "prompt": "생산자가 버퍼에 넣기 전에 실행할 연산의 순서로 알맞은 것은?",
+      "options": [
+        "wait(mutex), wait(empty)",
+        "wait(empty), wait(mutex)",
+        "wait(full), wait(mutex)",
+        "signal(empty), wait(mutex)"
+      ],
+      "answerIndex": 1,
+      "explanation": "빈칸이 있는지 먼저 확인하고 나서 버퍼를 잠가야 교착 상태가 생기지 않습니다.",
+      "keywords": [
+        "wait의 순서"
+      ]
+    },
+    {
+      "id": "os11-q03",
+      "type": "choice",
+      "topic": "read_count",
+      "prompt": "reader 코드에서 signal(rw_mutex)를 실행하는 때는?",
+      "options": [
+        "모든 reader가 나갈 때마다",
+        "read_count가 1이 되었을 때",
+        "read_count가 0이 되었을 때",
+        "writer가 도착했을 때"
+      ],
+      "answerIndex": 2,
+      "explanation": "마지막 reader가 나가면서 writer가 들어갈 수 있게 풀어 줍니다.",
+      "keywords": [
+        "마지막 reader"
+      ]
+    },
+    {
+      "id": "os11-q04",
+      "type": "choice",
+      "topic": "철학자 문제",
+      "prompt": "식사하는 철학자 문제에서 교착 상태를 막는 방법이 아닌 것은?",
+      "options": [
+        "최대 4명만 앉게 한다",
+        "두 짝을 한꺼번에 집게 한다",
+        "홀수와 짝수가 서로 반대쪽부터 집게 한다",
+        "모두가 왼쪽부터 집게 한다"
+      ],
+      "answerIndex": 3,
+      "explanation": "모두가 같은 쪽부터 집으면 기다림이 원을 이루어 교착 상태가 생길 수 있습니다.",
+      "keywords": [
+        "순환 대기"
+      ]
+    },
+    {
+      "id": "os11-q05",
+      "type": "essay",
+      "topic": "wait의 순서",
+      "prompt": "[서술형] 유한 버퍼 문제에서 소비자가 wait(mutex)를 wait(full)보다 먼저 실행하면 어떤 문제가 생기는지 서술하시오.",
+      "modelAnswer": "버퍼가 비어 있을 때 소비자가 mutex를 얻은 채 wait(full)에서 기다리게 된다. 생산자는 mutex를 얻지 못해 물건을 넣을 수 없고 signal(full)도 할 수 없으므로 둘 다 영원히 기다리는 교착 상태가 된다.",
+      "rubric": [
+        "버퍼가 비었을 때 소비자가 mutex를 쥔 채 기다림을 썼다",
+        "생산자가 mutex를 얻지 못해 교착 상태가 됨을 썼다"
+      ],
+      "passCount": 2,
+      "explanation": "비었을 때와 가득 찼을 때를 나누어 생각하세요.",
+      "keywords": [
+        "교착 상태",
+        "mutex"
+      ]
+    },
+    {
+      "id": "os11-x1",
+      "type": "exam",
+      "points": 2,
+      "topic": "유한 버퍼와 세마포",
+      "prompt": "다음은 칸이 4개인 버퍼를 생산자와 소비자가 함께 쓰는 코드의 일부이다. <조건>을 고려하여 <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "semaphore mutex = 1, empty = 4, full = 0;\n\n// 생산자               // 소비자\nwait(  ㉠  );           wait(full);\nwait(mutex);            wait(mutex);\n/* 넣는다 */            /* 꺼낸다 */\nsignal(mutex);          signal(mutex);\nsignal(  ㉡  );         signal(empty);"
+        }
+      ],
+      "todo": [
+        "㉠, ㉡에 들어갈 세마포를 순서대로 쓸 것.",
+        "이때 empty와 full의 값을 순서대로 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "empty"
+              ]
+            },
+            {
+              "label": "㉡",
+              "a": [
+                "full"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "empty",
+              "a": [
+                "2"
+              ]
+            },
+            {
+              "label": "full",
+              "a": [
+                "2"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "empty는 4 − 3 + 1 = 2, full은 0 + 3 − 1 = 2입니다. 합은 칸의 수 4와 같습니다.",
+      "keywords": [
+        "empty",
+        "full"
+      ],
+      "given": [
+        "생산자가 세 번 넣기를 마치고 소비자가 한 번 꺼내기를 마쳤다.",
+        "그 뒤로 실행 중인 프로세스는 없다."
+      ]
+    },
+    {
+      "id": "os11-x2",
+      "type": "exam",
+      "points": 4,
+      "topic": "Readers-Writers 문제",
+      "prompt": "다음은 여러 프로세스가 함께 쓰는 데이터를 읽는 프로세스와 쓰는 프로세스의 코드이다. <조건>을 고려하여 <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "semaphore db = 1, m = 1;\nint rc = 0;\n\n// 쓰는 프로세스        // 읽는 프로세스\nwait(db);               wait(m);\n/* write */             rc = rc + 1;\nsignal(db);             if (  ㉠  ) wait(db);\n                        signal(m);\n                        /* read */\n                        wait(m);\n                        rc = rc - 1;\n                        if (  ㉡  ) signal(db);\n                        signal(m);"
+        },
+        {
+          "kind": "talk",
+          "lines": [
+            [
+              "학생 1",
+              "㉢ 읽는 쪽이 계속 들어오면 쓰는 쪽은 어떻게 돼?"
+            ],
+            [
+              "학생 2",
+              "그리고 ㉣ m이라는 세마포가 꼭 필요한지도 궁금해."
+            ]
+          ]
+        }
+      ],
+      "todo": [
+        "㉠, ㉡에 들어갈 조건을 순서대로 쓸 것.",
+        "쓰는 프로세스가 쓰고 있을 때 읽는 프로세스 셋이 차례로 도착하면, db에서 기다리는 것과 m에서 기다리는 것은 각각 몇 개인지 순서대로 쓸 것.",
+        "㉢에 대한 답을 서술할 것.",
+        "㉣에 대하여 m이 없을 때 생기는 문제를 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "rc == 1",
+                "rc==1"
+              ]
+            },
+            {
+              "label": "㉡",
+              "a": [
+                "rc == 0",
+                "rc==0"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "db에서 기다리는 것",
+              "a": [
+                "1",
+                "1개"
+              ]
+            },
+            {
+              "label": "m에서 기다리는 것",
+              "a": [
+                "2",
+                "2개"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "㉢의 답",
+          "model": "rc가 0이 되지 않아 db가 풀리지 않으므로, 쓰는 프로세스가 끝없이 기다리는 기아 상태에 빠질 수 있다.",
+          "rubric": [
+            "rc가 0이 되지 않아 쓰는 프로세스가 기아에 빠짐을 썼다"
+          ]
+        },
+        {
+          "label": "㉣의 답",
+          "model": "여러 프로세스가 rc를 동시에 바꾸어 경쟁 조건이 생긴다. rc의 값이 틀어지면 db를 잠그거나 풀지 못해 상호 배제가 깨지거나 쓰는 프로세스가 들어가지 못할 수 있다.",
+          "rubric": [
+            "rc에 대한 경쟁 조건이 생김을 썼다"
+          ]
+        }
+      ],
+      "explanation": "첫 번째 읽는 프로세스는 m을 쥔 채 db에서 기다리므로, 뒤에 온 둘은 m에서 기다립니다.",
+      "keywords": [
+        "읽는 프로세스의 수",
+        "기아",
+        "경쟁 조건"
+      ],
+      "given": [
+        "wait는 P 연산, signal은 V 연산과 같다.",
+        "프로세스는 어느 문장 사이에서든 바뀔 수 있다."
+      ],
+      "like": "2010학년도 1차 15번"
+    }
+  ]
+}

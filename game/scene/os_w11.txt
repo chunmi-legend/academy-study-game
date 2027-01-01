@@ -1,0 +1,149 @@
+; 운영체제 11주차 - 고전적 동기화 문제 (7장) (Silberschatz 운영체제 10판 7장, 교재 319~327쪽)
+; 지역: r05 헤르타 우주정거장 (운영체제) / 수업 id: os_w11
+; 등장인물: c148 Dr. 레이시오, c145 Mar. 7th, c017 아를란, c016 아스타
+setVar:score=0;
+changeBg:r05.webp -next;
+:우주정거장 구내식당.;
+:둥근 식탁에 밥그릇 다섯 개와 젓가락 다섯 짝이 놓여 있고, 레이시오가 팔짱을 낀 채 그것을 내려다본다.;
+changeFigure:c148/basic.webp -left -next;
+Dr. 레이시오:앉아라. 오늘은 밥을 먹는 시간이 아니다. 밥을 못 먹는 이유를 증명하는 시간이지.;
+changeFigure:c145/flustered.webp -left -next;
+Mar. 7th:배고픈데! 그런데 왜 젓가락이 다섯 짝밖에 없어? 사람이 다섯인데!;
+changeFigure:c148/happy.webp -left -next;
+Dr. 레이시오:좋은 질문이다. 그 질문에 답하는 것이 오늘의 셋째 문제다. 먼저 쉬운 것부터 간다.;
+
+; ===== 7.1.1 유한 버퍼 문제 =====
+studyBoard:세마포^처음 값^세는 것|mutex^1^버퍼를 만질 때의 상호 배제|empty^n^빈칸의 수|full^0^찬 칸의 수 -title=유한 버퍼 문제 (생산자와 소비자) -kind=table -note=처음에는 모두 비어 있으니 empty = n, full = 0;
+changeFigure:c148/sd_explain.webp -left -next;
+Dr. 레이시오:셋의 역할을 나눠라. mutex는 버퍼의 문, empty는 넣을 자리의 열쇠, full은 꺼낼 물건의 열쇠다.;
+studyBoard:// 생산자                      // 소비자|wait(empty)\;   // 빈칸 하나     wait(full)\;    // 물건 하나|wait(mutex)\;                   wait(mutex)\;|/* 버퍼에 넣는다 */             /* 버퍼에서 꺼낸다 */|signal(mutex)\;                 signal(mutex)\;|signal(full)\;  // 물건 생김     signal(empty)\; // 빈칸 생김 -title=생산자와 소비자의 코드 -kind=code;
+changeFigure:c145/sd_happy.webp -left -next;
+Mar. 7th:생산자는 빈칸을 쓰고 물건을 만들고, 소비자는 물건을 쓰고 빈칸을 만들고! 거울처럼 똑같네!;
+changeFigure:c148/sd_thinking.webp -left -next;
+Dr. 레이시오:그럼 wait 두 줄의 순서를 바꾸면 어떻게 될까. 보지 않고 대답해 봐라.;
+changeFigure:c145/sd_flustered.webp -left -next;
+Mar. 7th:어… 순서만 바꿨는데 뭐가 달라져?;
+studyBoard:버퍼가 가득 찼을 때, 생산자가 wait(mutex)를 먼저 하면|생산자: mutex를 쥔 채 wait(empty)에서 잠듦|소비자: 물건을 꺼내려고 wait(mutex)에서 잠듦|아무도 깨워 줄 수 없음 → 교착 상태 -title=wait의 순서를 바꾸면 -kind=note -note=문을 잠그고 방 안에서 잠든 셈. 개수를 먼저 확인하고, 문은 나중에 잠근다 -visual=os_w11/buf -exam=P 연산의 순서를 바꾸면;
+changeFigure:c148/sd_happy.webp -left -next;
+Dr. 레이시오:들어가기 전에 자리부터 확인해라. 반대로 signal의 순서는 바꾸어도 교착 상태가 생기지 않는다.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c148/basic.webp -left -next;
+Dr. 레이시오:버퍼의 칸이 10개이고 지금 물건이 3개 들어 있다. 아무도 작업 중이 아니라면 empty의 값은?;
+getUserInput:q1_ans -title=버퍼 10칸에 물건이 3개일 때 empty의 값 -answer=7|7개 -right=q1_right -wrong=q1_wrong -hint=빈칸의 수예요;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c148/sd_happy.webp -left -next;
+Dr. 레이시오:10에서 3을 빼면 7. 넣거나 꺼내는 중이 아니라면 empty와 full의 합은 칸의 수다.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c148/sd_thinking.webp -left -next;
+Dr. 레이시오:empty는 빈칸의 수, 10 − 3 = 「7」이다. 이름의 뜻만 알아도 얻는 점수다.;
+label:q1_end;
+
+; ===== 7.1.2 Readers-Writers 문제 =====
+changeFigure:c017/explain.webp -right -next;
+아를란:두 번째는 임무 기록부다. 읽는 사람은 여럿이 함께 봐도 되지만, 고치는 사람은 반드시 혼자여야 해.;
+studyBoard:함께 있어도 되나^reader^writer|reader^됨^안 됨|writer^안 됨^안 됨 -title=Readers-Writers 문제 -kind=table -note=읽기는 값을 바꾸지 않으므로 여럿이 함께 해도 안전하다;
+changeFigure:c016/sd_happy.webp -right -next;
+아스타:공지사항이랑 똑같아! 다 같이 읽는 건 괜찮은데, 내가 고치는 동안엔 가려 놔야 하잖아.;
+studyBoard:semaphore rw_mutex = 1, mutex = 1\;|int read_count = 0\;             // 지금 읽는 사람의 수||// writer                       // reader|wait(rw_mutex)\;                 wait(mutex)\;|/* 쓴다 */                      read_count++\;|signal(rw_mutex)\;               if (read_count == 1)|                                    wait(rw_mutex)\;   // 첫 사람이 문을 잠금|                                signal(mutex)\;|                                /* 읽는다 */|                                wait(mutex)\;|                                read_count--\;|                                if (read_count == 0)|                                    signal(rw_mutex)\; // 마지막 사람이 엶|                                signal(mutex)\; -title=첫 번째 Readers-Writers의 코드 -kind=code;
+changeFigure:c017/sd_basic.webp -right -next;
+아를란:첫 번째 reader가 writer를 막고, 마지막 reader가 풀어 준다. 나머지는 그냥 드나들지.;
+changeFigure:c145/sd_thinking.webp -left -next;
+Mar. 7th:불 켜는 사람은 처음 온 사람, 불 끄는 사람은 마지막에 나가는 사람이네!;
+changeFigure:c017/sd_happy.webp -right -next;
+아를란:그래, 그 비유면 잊지 않겠군. 그런데 mutex는 왜 필요할까. 지난 시간을 떠올려 봐.;
+Mar. 7th:read_count도 여럿이 같이 바꾸는 값이니까… 경쟁 조건이 생겨서!;
+studyBoard:종류^규칙^굶을 수 있는 쪽|첫 번째 문제^writer가 기다려도 새 reader는 바로 들어감^writer|두 번째 문제^writer가 기다리면 새 reader는 기다림^reader -title=누가 굶는가 -kind=table -note=위의 코드는 첫 번째 문제의 해결책이다 -visual=os_w11/rw -exam=writer가 굶을 수 있음;
+changeFigure:c016/sd_flustered.webp -right -next;
+아스타:읽는 사람이 계속 오면 공지를 영영 못 고치는 거잖아! 내가 바로 그 writer야!;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c017/basic.webp -right -next;
+아를란:reader 셋이 읽는 중에 네 번째가 왔다. 이 reader는 rw_mutex에 wait를 하는가?;
+choose:반드시 한다:q2_wrong|하지 않는다:q2_right|writer가 있을 때만 한다:q2_wrong|먼저 나갈 때만 한다:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c017/sd_happy.webp -right -next;
+아를란:맞아. read_count가 4가 되니 조건에 걸리지 않아. 첫 사람만 한다.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c017/sd_thinking.webp -right -next;
+아를란:read_count가 1일 때만 wait를 해. 네 번째는 4가 되니 「하지 않는다」.;
+label:q2_end;
+
+; ===== 퀴즈 3 =====
+changeFigure:c017/basic.webp -right -next;
+아를란:위의 해결책에서 reader가 끊임없이 들어오면 영영 기다릴 수 있는 쪽은?;
+getUserInput:q3_ans -title=굶을 수 있는 쪽 -answer=writer|라이터|쓰는 쪽|작성자|쓰기 프로세스|writers|쓰는 사람 -right=q3_right -wrong=q3_wrong -hint=read_count가 0이 되지 않으면 문이 열리지 않아요;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c017/sd_happy.webp -right -next;
+아를란:그래. read_count가 0이 되어야 문이 열리니까.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c017/sd_thinking.webp -right -next;
+아를란:read_count가 0이 되지 않으면 「writer」는 들어갈 수 없어. 그래서 굶게 된다.;
+label:q3_end;
+
+; ===== 7.1.3 식사하는 철학자들 =====
+changeFigure:c148/basic.webp -left -next;
+Dr. 레이시오:이제 본론이다. 철학자 다섯이 둥글게 앉아 생각하다가, 배가 고프면 양옆의 젓가락 두 짝을 집어 먹는다.;
+studyBoard:semaphore chopstick[5]\;      // 모두 1||// 철학자 i|wait(chopstick[i])\;              // 왼쪽|wait(chopstick[(i + 1) % 5])\;    // 오른쪽|/* 먹는다 */|signal(chopstick[i])\;|signal(chopstick[(i + 1) % 5])\; -title=단순한 해결책 -kind=code -quiz=on;
+changeFigure:c148/sd_thinking.webp -left -next;
+Dr. 레이시오:이웃한 둘이 함께 먹는 일은 없다. 상호 배제는 지켜졌지. 그런데 다섯이 동시에 왼쪽을 집으면?;
+
+; ===== 퀴즈 4 =====
+changeFigure:c148/sd_basic.webp -left -next;
+Dr. 레이시오:답해라. 다섯 명이 모두 왼쪽 젓가락을 하나씩 집었다. 그다음은?;
+choose:한 명은 먹을 수 있다:q4_wrong|두 명은 먹을 수 있다:q4_wrong|차례로 모두 먹는다:q4_wrong|아무도 먹지 못하고 영원히 기다린다:q4_right;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c148/sd_happy.webp -left -next;
+Dr. 레이시오:그렇다. 모두가 하나를 쥐고 옆 사람의 것을 기다린다. 교착 상태다.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c148/sd_thinking.webp -left -next;
+Dr. 레이시오:젓가락 다섯 짝이 모두 누군가의 손에 있다. 「아무도」 두 번째를 얻지 못하고 영원히 기다린다.;
+label:q4_end;
+studyBoard:close;
+studyBoard:철학자 0은 1번 젓가락을, 1은 2번을, 2는 3번을,|3은 4번을, 4는 0번을 기다림|기다림이 한 바퀴 돌아 원이 됨 -title=다섯이 동시에 왼쪽을 집으면 -kind=note -note=모두가 하나를 쥔 채 옆 사람 것을 기다린다 -visual=os_w11/phil -exam=교착 상태가 생기는 이유;
+changeFigure:c145/sd_surprised.webp -left -next;
+Mar. 7th:으악, 밥이 앞에 있는데 다 같이 굶는 거야?!;
+studyBoard:방법^왜 되나|최대 4명만 앉게 한다^젓가락 5짝을 4명이 나누면 누군가는 두 짝을 얻음|두 짝을 모두 집을 수 있을 때만 집는다^하나만 쥐고 기다리는 일이 없음|홀수는 왼쪽부터, 짝수는 오른쪽부터 집는다 (비대칭)^기다림이 원을 이루지 못함 -title=교착 상태를 막는 세 가지 -kind=table -note=교착 상태가 없다고 해서 기아까지 없는 것은 아니다;
+changeFigure:c148/sd_explain.webp -left -next;
+Dr. 레이시오:셋 다 고리를 끊는 방법이다. 다음 시간에 배울 교착 상태의 네 조건과 그대로 이어지니 기억해 둬라.;
+changeFigure:c016/sd_happy.webp -right -next;
+아스타:나는 셋째가 마음에 들어! 서로 반대쪽부터 집으면 부딪치자마자 한 사람이 양보하게 되잖아.;
+changeFigure:c148/sd_basic.webp -left -next;
+Dr. 레이시오:모니터로 만들 수도 있다.;
+Dr. 레이시오:생각 중, 배고픔, 먹는 중의 세 상태를 두고, 양옆이 모두 먹는 중이 아닐 때만 먹게 하지.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c148/basic.webp -left -next;
+Dr. 레이시오:마지막이다. 철학자를 네 명만 앉게 하면 교착 상태가 생기지 않는 이유로 옳은 것은?;
+choose:적어도 한 명은 젓가락 두 짝을 얻는다:q5_right|젓가락을 아무도 집지 않는다:q5_wrong|네 명이 동시에 먹을 수 있다:q5_wrong|기아도 함께 사라진다:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c148/sd_happy.webp -left -next;
+Dr. 레이시오:정확하다. 넷이 하나씩 쥐어도 한 짝이 남는다. 그 한 짝이 고리를 끊지.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c148/sd_thinking.webp -left -next;
+Dr. 레이시오:넷이 한 짝씩 쥐어도 한 짝이 남는다. 그래서 「적어도 한 명은 두 짝」을 얻는다.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c148/explain.webp -left -next;
+Dr. 레이시오:외울 것은 세 줄이다. 개수를 먼저 확인하고 문을 잠근다.;
+Dr. 레이시오:첫 reader가 잠그고 마지막이 연다. 모두가 왼쪽을 집으면 굶는다.;
+changeFigure:c145/happy.webp -left -next;
+Mar. 7th:퀴즈는 5문제 중에 {score}문제! 그럼 이제 진짜 밥 먹어도 돼?;
+changeFigure:c148/flustered.webp -left -next;
+Dr. 레이시오:…젓가락은 두 짝을 한 번에 집어라. 다음 시간에는 교착 상태를 해부한다.;
+setVar:lesson_os_w11=score -global;
+end;

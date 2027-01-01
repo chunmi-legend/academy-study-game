@@ -1,0 +1,172 @@
+; 운영체제 21주차 - 파일 시스템의 구현과 내부 구조 (14~15장) (Silberschatz 운영체제 10판 14~15장, 교재 617~680쪽)
+; 지역: r05 헤르타 우주정거장 (운영체제) / 수업 id: os_w21
+; 등장인물: c015 더 헤르타, c145 Mar. 7th, c147 은랑, c016 아스타
+setVar:score=0;
+changeBg:r05.webp -next;
+:우주정거장 기록 보관소의 가장 깊은 방. 더 헤르타가 벽에 손을 대자, 빛나는 블록들이 바둑판처럼 펼쳐진다.;
+changeFigure:c015/basic.webp -left -next;
+더 헤르타:마지막 수업이니 내가 직접 왔어. 이 벽의 칸 하나하나가 디스크 블록이야. 파일을 어떻게 넣으면 좋을까?;
+changeFigure:c145/happy.webp -right -next;
+Mar. 7th:그냥 순서대로 차곡차곡 넣으면 되지 않아?;
+changeFigure:c015/happy.webp -left -next;
+더 헤르타:좋은 시작이야. 그리고 모두가 처음에 하는 실수지. 세 가지 방법을 차례로 보여 줄게.;
+
+; ===== 14.2 디스크 위의 구조 =====
+studyBoard:이름^내용^UNIX에서 부르는 이름|부트 제어 블록^운영체제를 불러오는 데 필요한 정보^부트 블록|볼륨 제어 블록^블록의 수와 크기, 빈 블록의 수^슈퍼블록|디렉터리 구조^파일 이름과 번호의 짝^파일 이름 + inode 번호|파일 제어 블록^파일마다의 권한, 크기, 블록의 위치^inode -title=디스크에 저장되는 것 -kind=table;
+changeFigure:c147/sd_explain.webp -left -next;
+은랑:게임 디스크로 치면 시작 화면, 전체 지도, 아이템 목록, 아이템마다의 상세 정보. 이 네 개야.;
+studyBoard:close;
+
+; ===== 14.4 블록을 나누어 주는 방법 =====
+changeFigure:c015/explain.webp -left -next;
+더 헤르타:첫째, 연속 할당. 시작 번호와 개수만 적으면 끝.;
+더 헤르타:읽기도 가장 빨라. 하지만 메모리에서 본 그 문제가 그대로 돌아와.;
+studyBoard:디렉터리: 파일 이름, 시작 블록, 길이|시작 14, 길이 3 → 블록 14, 15, 16|i번째 블록(0부터)은 시작 + i → 바로 갈 수 있음|단점: 외부 단편화가 생기고, 파일이 커지기 어려움 -title=연속 할당 (contiguous allocation) -kind=note -visual=os_w21/cont;
+changeFigure:c145/sd_thinking.webp -right -next;
+Mar. 7th:뒤 칸에 다른 파일이 있으면 더 못 쓰는 거구나. 영화관에서 옆자리가 이미 찬 것처럼!;
+changeFigure:c015/sd_explain.webp -left -next;
+더 헤르타:그래서 둘째, 연결 할당. 아무 데나 흩어 놓고, 블록마다 다음 블록의 번호를 적어 두는 거야. 보물찾기 쪽지처럼.;
+studyBoard:디렉터리: 시작 블록 5|5 → 12 → 3 → 끝|장점: 외부 단편화가 없고 파일이 마음대로 커짐|단점: i번째 블록을 보려면 앞에서부터 따라가야 함|단점: 쪽지 하나가 지워지면 그 뒤를 모두 잃음 -title=연결 할당 (linked allocation) -kind=note -visual=os_w21/linked;
+changeFigure:c147/sd_basic.webp -left -next;
+은랑:세 번째 블록을 보려면 세 번 읽어야 해. 스킵이 안 되는 컷신이지.;
+studyBoard:블록 번호^FAT에 적힌 값^뜻|2^9^다음은 9번|5^0^빈 블록|6^2^다음은 2번|9^−1^마지막 블록 -title=FAT: 쪽지를 한곳에 모으기 -kind=table -note=파일의 시작이 6이면 6 → 2 → 9. 표만 메모리에 두면 따라가기가 빠르다 -visual=os_w21/fat -exam=FAT을 따라 블록 찾기;
+changeFigure:c015/sd_happy.webp -left -next;
+더 헤르타:쪽지를 블록마다 두지 않고 표 하나에 모았어. 표가 메모리에 있으면 디스크를 읽지 않고도 길을 알 수 있지.;
+studyBoard:블록 크기 1,024바이트, 파일의 블록은 6 → 2 → 9|오프셋 2,100은 어디?|2,100 ÷ 1,024 = 몫 2, 나머지 52|몫 2 → 세 번째 블록 = 9번 블록의 52번째|파일 크기가 2,500이면 마지막 블록에 남는 것 = 3,072 − 2,500 = 572바이트 -title=FAT에서 오프셋 찾기 -kind=note -note=몫이 0이면 첫 번째 블록이다;
+changeFigure:c147/sd_basic.webp -left -next;
+은랑:페이징이랑 똑같지? 몫으로 블록을 찾고, 나머지는 그대로. 새로운 공략은 없어.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c147/basic.webp -left -next;
+은랑:블록은 1,024바이트, 파일은 6 → 2 → 9로 이어져. 오프셋 1,500은 몇 번 블록에 있을까?;
+getUserInput:q1_ans -title=블록 1,024바이트, 6 → 2 → 9인 파일에서 오프셋 1,500이 있는 블록 번호 -answer=2|2번 -right=q1_right -wrong=q1_wrong -hint=1,500 ÷ 1,024의 몫은 1. 두 번째 블록이에요;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c147/sd_happy.webp -left -next;
+은랑:노 미스. 몫이 1이면 두 번째.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c147/sd_thinking.webp -left -next;
+은랑:몫이 1이니까 두 번째 블록. 6 다음은 「2」야. 0부터 세는 걸 잊지 마.;
+label:q1_end;
+changeFigure:c015/explain.webp -left -next;
+더 헤르타:셋째, 색인 할당. 블록 번호를 모두 모아 색인 블록 하나에 적어. 그러면 몇 번째든 바로 갈 수 있지.;
+studyBoard:비교^연속^연결^색인|외부 단편화^있음^없음^없음|파일 키우기^어려움^쉬움^쉬움|직접 접근^빠름^느림^빠름|추가로 드는 것^없음^블록마다 포인터^색인 블록|i번째 블록(0부터) 읽기^1번^i + 1번^2번 -title=세 가지 할당 방법 -kind=table -note=디렉터리는 메모리에 있고, 색인 블록은 디스크에 하나 있을 때의 읽기 횟수 -visual=os_w21/index -exam=디스크 접근 횟수의 비교;
+changeFigure:c016/sd_thinking.webp -right -next;
+아스타:작은 파일 하나에도 색인 블록을 하나씩 써야 하잖아. 한 줄짜리 메모에 서류철 하나를 쓰는 셈이네. 아까워!;
+changeFigure:c015/sd_happy.webp -left -next;
+더 헤르타:눈이 좋네. 그래서 작은 것과 큰 것을 섞어 쓰는 방법이 나왔어.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c015/basic.webp -left -next;
+더 헤르타:FAT가 없는 연결 할당이고, 논리 블록은 0번부터 세. 논리 블록 5를 읽으려면 디스크를 몇 번 읽지?;
+choose:1번:q2_wrong|2번:q2_wrong|5번:q2_wrong|6번:q2_right;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c015/sd_happy.webp -left -next;
+더 헤르타:0번부터 5번까지 여섯 개. 잘 셌어.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c015/sd_thinking.webp -left -next;
+더 헤르타:0, 1, 2, 3, 4, 5. 손가락으로 세어 봐. 「6번」이야.;
+label:q2_end;
+studyBoard:포인터^개수^담을 수 있는 크기 (블록 4KB, 포인터 4바이트)|직접 블록^12개^12 × 4KB = 48KB|단일 간접 블록^1개^1,024 × 4KB = 4MB|이중 간접 블록^1개^1,024 × 1,024 × 4KB = 4GB|삼중 간접 블록^1개^4TB -title=UNIX의 inode: 작은 파일은 빠르게, 큰 파일도 되게 -kind=table -note=블록 하나에 들어가는 포인터 수 = 4,096 ÷ 4 = 1,024개 -visual=os_w21/inode;
+changeFigure:c147/sd_happy.webp -left -next;
+은랑:작은 파일은 inode만 보면 끝. 커지면 색인을 한 겹, 두 겹 더. 2단계 페이징이랑 형제야.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c147/basic.webp -left -next;
+은랑:블록이 1KB, 포인터가 4바이트면 단일 간접 블록 하나로 가리킬 수 있는 데이터는?;
+choose:4KB:q3_wrong|64KB:q3_wrong|256KB:q3_right|1MB:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c147/sd_happy.webp -left -next;
+은랑:맞아. 1,024 나누기 4는 256개. 거기에 1KB.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c147/sd_thinking.webp -left -next;
+은랑:블록 하나에 포인터가 1,024 ÷ 4 = 256개. 하나가 1KB씩이니까 「256KB」야.;
+label:q3_end;
+
+; ===== 14.5 빈 공간 관리 =====
+studyBoard:방법^어떻게^특징|비트 벡터^블록마다 1비트. 비었으면 1, 쓰면 0^이어진 빈 곳을 찾기 쉬움. 메모리에 두어야 빠름|연결 리스트^빈 블록끼리 이어 둠^공간이 안 듦. 여러 개를 찾기는 느림|그룹핑^빈 블록 하나에 다른 빈 블록들의 번호를 적음^한꺼번에 많이 찾음|계수^이어진 빈 곳의 시작 번호와 개수를 적음^이어진 빈 곳이 많을 때 짧음 -title=빈 블록을 기억하는 방법 -kind=table -note=책에 따라 비트의 뜻을 반대로 쓰기도 하니 조건을 확인한다;
+changeFigure:c016/sd_basic.webp -right -next;
+아스타:주차장 전광판이네! 빈자리는 1, 찬 자리는 0!;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c016/basic.webp -right -next;
+아스타:비었으면 1, 쓰고 있으면 0! 비트 벡터가 0001 1011이면 번호가 가장 작은 빈 블록은? 왼쪽이 0번이야!;
+getUserInput:q4_ans -title=0001 1011에서 가장 작은 빈 블록의 번호 (1이 빈 블록) -answer=3|3번 -right=q4_right -wrong=q4_wrong -hint=왼쪽부터 0, 1, 2, …로 세어 처음 나오는 1을 찾아요;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c016/sd_happy.webp -right -next;
+아스타:정답! 3번 자리에 주차하세요!;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c016/sd_thinking.webp -right -next;
+아스타:0번, 1번, 2번은 0이고, 처음 나오는 1은 「3」번이야!;
+label:q4_end;
+
+; ===== 14.7 복구 =====
+changeFigure:c015/explain.webp -left -next;
+더 헤르타:쓰다가 전원이 나가면? 블록은 차지했는데 디렉터리에는 없는, 앞뒤가 안 맞는 상태가 돼.;
+studyBoard:방법^뜻|일관성 검사 (fsck)^디스크 전체를 훑어서 맞지 않는 곳을 고침. 오래 걸림|로그 (저널링)^할 일을 먼저 로그에 적고, 나중에 실제로 바꿈. 고장 나면 로그를 보고 마저 함|스냅숏^옛 블록을 덮어쓰지 않고 새 곳에 써서, 옛 모습을 남겨 둠|백업^전체를 복사한 뒤, 바뀐 것만 더 복사함 (증분 백업) -title=앞뒤를 맞추는 방법 -kind=table;
+changeFigure:c147/sd_basic.webp -left -next;
+은랑:로그는 퀘스트 일지야. 튕겨도 어디까지 했는지 적혀 있으니까 이어서 하면 돼.;
+studyBoard:close;
+
+; ===== 15장 파일 시스템 내부 =====
+changeFigure:c015/explain.webp -left -next;
+더 헤르타:이제 보관소 여러 개를 하나처럼 보이게 해 볼까. 내가 좋아하는 이야기, 가상화야.;
+studyBoard:낱말^뜻|마운트 (mount)^다른 저장장치의 파일 시스템을 디렉터리 하나에 이어 붙임|마운트 포인트^이어 붙이는 자리의 디렉터리|가상 파일 시스템 (VFS)^종류가 달라도 같은 open(), read()로 쓰게 해 주는 층|NFS^네트워크 너머의 디렉터리를 내 것처럼 마운트해서 씀 -title=여러 파일 시스템을 하나로 -kind=table -note=VFS가 파일의 종류를 보고 알맞은 파일 시스템의 함수를 불러 준다 -visual=os_w21/vfs;
+changeFigure:c145/sd_happy.webp -right -next;
+Mar. 7th:USB를 꽂으면 폴더가 하나 생기는 게 마운트구나! 안에서는 다른 방식인데, 쓰는 나는 몰라도 되고!;
+changeFigure:c015/sd_happy.webp -left -next;
+더 헤르타:그래. 복잡한 것을 감추고 단순한 문 하나만 보여 주는 것. 운영체제가 처음부터 끝까지 한 일이 바로 그거야.;
+studyBoard:의미^내가 쓴 것이 남에게 보이는 때|UNIX 의미^쓰는 즉시|세션 의미^파일을 닫은 뒤, 새로 여는 사람에게만|불변 공유 파일^아예 고칠 수 없음 -title=함께 쓰는 파일은 언제 바뀌어 보이나 -kind=table;
+changeFigure:c016/sd_thinking.webp -right -next;
+아스타:실시간 공동 편집이랑, 다 쓰고 저장해야 남들이 보는 문서의 차이네.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c015/basic.webp -left -next;
+더 헤르타:마지막 문제야. 서로 다른 파일 시스템을 같은 방법으로 쓰게 해 주는 층의 이름은?;
+choose:FAT:q5_wrong|가상 파일 시스템:q5_right|슈퍼블록:q5_wrong|비트 벡터:q5_wrong;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c015/sd_happy.webp -left -next;
+더 헤르타:완벽해. 내 정거장에서 마지막으로 낼 문제로 딱 알맞았지.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c015/sd_thinking.webp -left -next;
+더 헤르타:진짜 모습을 감추고 하나로 보이게 한다. 그러니 「가상 파일 시스템」, VFS야.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c147/basic.webp -left -next;
+은랑:연속은 빠르고, 연결은 자유롭고, 색인은 둘 다. 엔딩까지 왔네.;
+changeFigure:c016/happy.webp -right -next;
+아스타:퀴즈는 5문제 중에 {score}문제!;
+jumpLabel:seal_ok -when=score>=3;
+changeFigure:c015/thinking.webp -left -next;
+더 헤르타:흠. 아직 이 벽의 블록 몇 개가 비어 있네. 인장은 그 칸이 채워지면 줄게.;
+아스타:괜찮아! 우리 정거장은 언제든 열려 있어! 다시 풀어 보면 금방이야!;
+jumpLabel:lesson_end;
+label:seal_ok;
+changeFigure:c015/happy.webp -left -next;
+더 헤르타:인정할게. 프로세스부터 파일까지, 자원을 다스리는 법을 네 머리로 이해했어. 이 정거장의 인장, 가져가.;
+:인장첩의 아홉 번째 칸에 헤르타 우주정거장 인장이 찍혔다.;
+아스타:축하해! 여기 처음 왔을 때는 경보 소리에 깜짝 놀라던 사람이, 이제는 경보가 왜 울리는지 설명할 수 있잖아!;
+changeFigure:c147/happy.webp -left -next;
+은랑:클리어 축하. 세이브는 해 뒀어. 다음 맵은 눈으로 덮인 도시, 벨로보그야.;
+changeFigure:c145/happy.webp -right -next;
+Mar. 7th:거기서는 소프트웨어공학을 배운대! 무너진 도시를 다시 짓듯이, 큰 프로그램을 계획하고 만들고 고치는 방법!;
+Mar. 7th:이 몸이 사진도 잔뜩 찍어 줄게!;
+:은하열차의 기적 소리가 울린다. 창밖으로 우주정거장의 불빛이 점점 작아진다.;
+label:lesson_end;
+setVar:lesson_os_w21=score -global;
+end;

@@ -1454,7 +1454,305 @@
         "동기화, 교착상태",
         "가상메모리"
       ],
-      "lessons": [],
+      "lessons": [
+        {
+          "id": "os_w01",
+          "title": "1주차 운영체제의 역할과 인터럽트 (1장)",
+          "scene": "os_w01.txt",
+          "study": "os_w01.json",
+          "quizzes": 5,
+          "characters": [
+            "c143",
+            "c145",
+            "c144",
+            "c146",
+            "c015"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "os_w02",
+          "title": "2주차 운영체제의 구조와 시스템 콜 (2장)",
+          "scene": "os_w02.txt",
+          "study": "os_w02.json",
+          "quizzes": 5,
+          "characters": [
+            "c015",
+            "c145",
+            "c147",
+            "c143"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "os_w03",
+          "title": "3주차 프로세스의 상태와 생성, 종료 (3장)",
+          "scene": "os_w03.txt",
+          "study": "os_w03.json",
+          "quizzes": 5,
+          "characters": [
+            "c142",
+            "c145",
+            "c143",
+            "c146"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "os_w04",
+          "title": "4주차 프로세스 간 통신 (3장)",
+          "scene": "os_w04.txt",
+          "study": "os_w04.json",
+          "quizzes": 5,
+          "characters": [
+            "c016",
+            "c145",
+            "c147",
+            "c143"
+          ],
+          "exam": 1
+        },
+        {
+          "id": "os_w05",
+          "title": "5주차 스레드와 병행성 (4장)",
+          "scene": "os_w05.txt",
+          "study": "os_w05.json",
+          "quizzes": 5,
+          "characters": [
+            "c147",
+            "c145",
+            "c016",
+            "c015",
+            "c146"
+          ],
+          "exam": 1
+        },
+        {
+          "id": "os_w06",
+          "title": "6주차 CPU 스케줄링 1: FCFS, SJF, 라운드로빈 (5장)",
+          "scene": "os_w06.txt",
+          "study": "os_w06.json",
+          "quizzes": 5,
+          "characters": [
+            "c144",
+            "c145",
+            "c016",
+            "c143"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "os_w07",
+          "title": "7주차 CPU 스케줄링 2: 우선순위와 다단계 피드백 큐 (5장)",
+          "scene": "os_w07.txt",
+          "study": "os_w07.json",
+          "quizzes": 5,
+          "characters": [
+            "c016",
+            "c145",
+            "c144",
+            "c017"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "os_w08",
+          "title": "8주차 CPU 스케줄링 3: 실시간, 다중 처리기, CFS (5장)",
+          "scene": "os_w08.txt",
+          "study": "os_w08.json",
+          "quizzes": 5,
+          "characters": [
+            "c143",
+            "c145",
+            "c144",
+            "c015",
+            "c016"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "os_w09",
+          "title": "9주차 경쟁 조건과 임계구역, 락 (6장)",
+          "scene": "os_w09.txt",
+          "study": "os_w09.json",
+          "quizzes": 5,
+          "characters": [
+            "c017",
+            "c145",
+            "c016",
+            "c148"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "os_w10",
+          "title": "10주차 세마포와 모니터, 우선순위 역전 (6장)",
+          "scene": "os_w10.txt",
+          "study": "os_w10.json",
+          "quizzes": 5,
+          "characters": [
+            "c146",
+            "c017",
+            "c145",
+            "c148"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "os_w11",
+          "title": "11주차 고전적 동기화 문제 (7장)",
+          "scene": "os_w11.txt",
+          "study": "os_w11.json",
+          "quizzes": 5,
+          "characters": [
+            "c148",
+            "c145",
+            "c017",
+            "c016"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "os_w12",
+          "title": "12주차 교착 상태 1: 네 조건과 예방 (8장)",
+          "scene": "os_w12.txt",
+          "study": "os_w12.json",
+          "quizzes": 5,
+          "characters": [
+            "c145",
+            "c148",
+            "c016",
+            "c017"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "os_w13",
+          "title": "13주차 교착 상태 2: 은행원 알고리즘과 회복 (8장)",
+          "scene": "os_w13.txt",
+          "study": "os_w13.json",
+          "quizzes": 5,
+          "characters": [
+            "c016",
+            "c148",
+            "c145",
+            "c017"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "os_w14",
+          "title": "14주차 메인 메모리 1: 연속 할당, 페이징, TLB (9장)",
+          "scene": "os_w14.txt",
+          "study": "os_w14.json",
+          "quizzes": 5,
+          "characters": [
+            "c147",
+            "c145",
+            "c144",
+            "c143"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "os_w15",
+          "title": "15주차 메인 메모리 2: 페이지 테이블의 구조와 세그먼테이션 (9장)",
+          "scene": "os_w15.txt",
+          "study": "os_w15.json",
+          "quizzes": 5,
+          "characters": [
+            "c145",
+            "c147",
+            "c015",
+            "c144"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "os_w16",
+          "title": "16주차 가상 메모리 1: 요구 페이징과 페이지 교체 (10장)",
+          "scene": "os_w16.txt",
+          "study": "os_w16.json",
+          "quizzes": 5,
+          "characters": [
+            "c145",
+            "c147",
+            "c142",
+            "c143"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "os_w17",
+          "title": "17주차 가상 메모리 2: 스래싱과 작업 집합, 커널 메모리 (10장)",
+          "scene": "os_w17.txt",
+          "study": "os_w17.json",
+          "quizzes": 5,
+          "characters": [
+            "c145",
+            "c017",
+            "c147",
+            "c016"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "os_w18",
+          "title": "18주차 대용량 저장장치: 디스크 스케줄링과 RAID (11장)",
+          "scene": "os_w18.txt",
+          "study": "os_w18.json",
+          "quizzes": 5,
+          "characters": [
+            "c145",
+            "c017",
+            "c144",
+            "c016"
+          ],
+          "exam": 3
+        },
+        {
+          "id": "os_w19",
+          "title": "19주차 입출력 시스템: 폴링, 인터럽트, DMA (12장)",
+          "scene": "os_w19.txt",
+          "study": "os_w19.json",
+          "quizzes": 5,
+          "characters": [
+            "c148",
+            "c145",
+            "c143",
+            "c016"
+          ],
+          "exam": 2
+        },
+        {
+          "id": "os_w20",
+          "title": "20주차 파일과 디렉터리, 보호 (13장)",
+          "scene": "os_w20.txt",
+          "study": "os_w20.json",
+          "quizzes": 5,
+          "characters": [
+            "c016",
+            "c147",
+            "c017",
+            "c145"
+          ],
+          "exam": 1
+        },
+        {
+          "id": "os_w21",
+          "title": "21주차 파일 시스템의 구현과 내부 구조 (14~15장)",
+          "scene": "os_w21.txt",
+          "study": "os_w21.json",
+          "quizzes": 5,
+          "characters": [
+            "c015",
+            "c145",
+            "c147",
+            "c016"
+          ],
+          "exam": 2
+        }
+      ],
       "chapter": 9,
       "story": "별바다의 첫 정거장. 수많은 구역과 자원을 굴리는 정거장처럼, 컴퓨터 자원을 다스리는 운영체제를 배운다."
     },

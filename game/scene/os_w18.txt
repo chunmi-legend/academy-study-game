@@ -1,0 +1,153 @@
+; 운영체제 18주차 - 대용량 저장장치: 디스크 스케줄링과 RAID (11장) (Silberschatz 운영체제 10판 11장, 교재 491~525쪽)
+; 지역: r05 헤르타 우주정거장 (운영체제) / 수업 id: os_w18
+; 등장인물: c145 Mar. 7th, c017 아를란, c144 웰트, c016 아스타
+setVar:score=0;
+changeBg:r05.webp -next;
+:우주정거장 중앙 승강기 앞. 버튼마다 불이 들어와 있고, 승강기는 3층과 40층 사이를 정신없이 오르내리고 있다.;
+changeFigure:c145/flustered.webp -right -next;
+Mar. 7th:벌써 20분째야! 왜 우리 층만 지나치는 거야?;
+changeFigure:c017/explain.webp -left -next;
+아를란:버튼이 눌린 순서대로 움직이게 되어 있거든.;
+아를란:3층, 40층, 5층, 38층. 일하는 시간보다 오가는 시간이 더 길다.;
+changeFigure:c144/happy.webp -left -next;
+웰트:마침 잘됐군. 하드 디스크가 똑같은 고민을 한다네. 승강기를 고치면서 디스크를 배워 보세.;
+
+; ===== 11.1 하드 디스크와 SSD =====
+studyBoard:낱말^뜻|플래터^자성 물질을 입힌 둥근 판|트랙^판 위의 동그란 줄 하나|섹터^트랙을 자른 조각. 가장 작은 전송 단위|실린더^모든 판에서 같은 위치에 있는 트랙의 모임|헤드와 암^데이터를 읽는 바늘과 그것을 움직이는 팔 -title=하드 디스크의 낱말 -kind=table -note=레코드판 여러 장을 겹쳐 놓은 모양이라고 생각하면 된다;
+changeFigure:c144/sd_explain.webp -left -next;
+웰트:데이터를 읽으려면 팔을 옮기고, 판이 돌아오기를 기다린 다음, 읽네. 그래서 시간이 세 가지로 나뉘지.;
+studyBoard:탐색 시간 (seek time): 팔이 그 실린더까지 가는 시간|회전 지연 시간 (rotational latency): 그 섹터가 헤드 아래로 오는 시간|전송 시간: 데이터를 읽어 보내는 시간|6,000rpm → 1초에 100바퀴 → 한 바퀴 10ms → 평균 회전 지연 5ms (반 바퀴) -title=디스크를 읽는 시간 -kind=formula -note=가장 긴 것은 보통 탐색 시간. 그래서 팔의 이동을 줄이는 것이 목표;
+changeFigure:c017/sd_basic.webp -left -next;
+아를란:승강기로 치면 층 사이를 오가는 시간이다. 문 여닫는 시간보다 훨씬 길지.;
+studyBoard:비교^HDD^SSD (비휘발성 메모리)|움직이는 부품^있음^없음|탐색과 회전 지연^있음^없음|덮어쓰기^바로 가능^먼저 지워야 함. 지우는 횟수에 한계가 있음|스케줄링^헤드의 이동을 줄임^보통 간단한 FCFS -title=HDD와 SSD -kind=table -note=SSD는 지우는 횟수를 골고루 나누는데 이것을 마모 평준화라고 한다;
+changeFigure:c145/sd_happy.webp -right -next;
+Mar. 7th:SSD는 승강기가 아니라 순간 이동이네! 그럼 순서를 고민할 필요가 없고!;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c144/basic.webp -left -next;
+웰트:헤드를 원하는 실린더까지 옮기는 데 걸리는 시간을 무엇이라고 하는가?;
+choose:전송 시간:q1_wrong|탐색 시간:q1_right|회전 지연 시간:q1_wrong|대기 시간:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c144/sd_happy.webp -left -next;
+웰트:그렇네. 디스크 스케줄링이 줄이려고 하는 바로 그 시간이지.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c144/sd_thinking.webp -left -next;
+웰트:판이 도는 시간은 회전 지연이고, 팔이 움직이는 시간은 「탐색 시간」일세.;
+label:q1_end;
+
+; ===== 11.2 디스크 스케줄링 =====
+changeFigure:c017/explain.webp -left -next;
+아를란:이제 순서를 정한다. 지금 헤드는 80번에 있고, 기다리는 요청은 여섯 개. 승강기라면 80층에 있는 셈이지.;
+studyBoard:요청: 55, 110, 20, 140, 70, 95 (헤드 80, 실린더 0~199)|80 → 55 → 110 → 20 → 140 → 70 → 95|25 + 55 + 90 + 120 + 70 + 25 = 385 -title=FCFS: 온 순서대로 -kind=note -note=공평하지만 왔다 갔다 한다 -visual=os_w18/fcfs;
+changeFigure:c016/sd_surprised.webp -right -next;
+아스타:385층이나 움직였다고? 전기 요금이 얼마야, 이게!;
+studyBoard:80 → 70 → 55 → 20 → 95 → 110 → 140|10 + 15 + 35 + 75 + 15 + 30 = 180 -title=SSTF: 지금 가장 가까운 것부터 -kind=note -note=많이 줄지만, 가까운 요청이 계속 오면 먼 요청은 영영 못 받는다 (기아) -visual=os_w18/sstf -exam=SSTF의 순서와 기아;
+changeFigure:c017/sd_explain.webp -left -next;
+아를란:승강기가 1층부터 5층 사이만 바쁘게 오가면 40층 사람은 온종일 기다린다. 그게 기아지.;
+studyBoard:처음 방향은 번호가 커지는 쪽|80 → 95 → 110 → 140 → (199) → 70 → 55 → 20|(199 − 80) + (199 − 20) = 119 + 179 = 298|LOOK은 마지막 요청에서 바로 돌아옴: (140 − 80) + (140 − 20) = 180 -title=SCAN: 끝까지 갔다가 돌아오기 (승강기 알고리즘) -kind=note -note=SCAN은 요청이 없어도 끝까지 간다 -visual=os_w18/scan -exam=SCAN의 이동 거리 계산;
+changeFigure:c144/sd_happy.webp -left -next;
+웰트:올라갈 때 올라가는 손님을 다 태우고, 내려올 때 내려가는 손님을 다 태우는 걸세.;
+웰트:그래서 이름도 엘리베이터 알고리즘이지.;
+studyBoard:C-SCAN: 80 → 95 → 110 → 140 → (199) → (0) → 20 → 55 → 70|C-LOOK: 80 → 95 → 110 → 140 → 20 → 55 → 70|C-LOOK의 거리 = (140 − 80) + (140 − 20) + (70 − 20) = 60 + 120 + 50 = 230 -title=C-SCAN과 C-LOOK: 한 방향으로만 -kind=note -note=한쪽으로만 처리해서 기다리는 시간이 고르다. 돌아가는 거리를 세는지는 조건을 볼 것 -visual=os_w18/clook -exam=C-LOOK에서 마지막 요청;
+changeFigure:c145/sd_thinking.webp -right -next;
+Mar. 7th:C가 붙으면 한 방향으로만 일하고 휙 돌아가고, LOOK이 붙으면 끝까지 안 가고 손님 있는 데까지만 가고!;
+웰트:그 두 가지만 알면 네 이름이 한꺼번에 정리되네. 훌륭하군.;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c017/basic.webp -left -next;
+아를란:헤드가 50번이고 요청이 40, 90, 62, 12, 75다. SSTF라면 가장 먼저 처리하는 것은?;
+choose:12:q2_wrong|62:q2_wrong|40:q2_right|90:q2_wrong;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c017/sd_happy.webp -left -next;
+아를란:맞아. 거리 10이 가장 짧지.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c017/sd_thinking.webp -left -next;
+아를란:40까지는 10, 62까지는 12. 더 가까운 「40」이 먼저다.;
+label:q2_end;
+
+; ===== 퀴즈 3 =====
+changeFigure:c017/basic.webp -left -next;
+아를란:실린더는 0~99, 헤드는 50, 요청은 40, 90, 62, 12, 75다.;
+아를란:SCAN으로 커지는 쪽부터 가면 이동 거리는?;
+getUserInput:q3_ans -title=실린더 0~99, 헤드 50, 요청 40, 90, 62, 12, 75일 때 SCAN(커지는 쪽부터)의 이동 거리 -answer=136 -right=q3_right -wrong=q3_wrong -hint=(99 − 50) + (99 − 12);
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c017/sd_happy.webp -left -next;
+아를란:49 더하기 87, 136. 정확하다.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c017/sd_thinking.webp -left -next;
+아를란:끝인 99까지 49, 거기서 가장 작은 12까지 87. 더하면 「136」이다.;
+label:q3_end;
+
+; ===== 퀴즈 4 =====
+changeFigure:c144/basic.webp -left -next;
+웰트:먼 곳의 요청이 끝없이 밀릴 수 있는, 곧 기아가 생길 수 있는 방법은 무엇인가?;
+choose:FCFS:q4_wrong|SSTF:q4_right|C-SCAN:q4_wrong|C-LOOK:q4_wrong;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c144/sd_happy.webp -left -next;
+웰트:그렇지. 눈앞의 이득만 좇다 보면 그런 일이 생기네.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c144/sd_thinking.webp -left -next;
+웰트:늘 가장 가까운 것만 고르는 방법, 「SSTF」일세. 나머지는 언젠가 차례가 온다네.;
+label:q4_end;
+
+; ===== 11.5 저장장치 관리 =====
+studyBoard:일^내용|저수준 포맷^디스크를 섹터로 나누고 오류 검사 자리를 만듦|논리적 포맷^파일 시스템을 만듦|부트 블록^전원을 켰을 때 운영체제를 불러오는 작은 프로그램이 있는 곳|손상 블록 처리^망가진 섹터를 예비 섹터로 바꿔 씀|스왑 공간^메모리에서 내보낸 페이지를 두는 곳 -title=디스크를 쓰기 전에 -kind=table;
+changeFigure:c016/sd_basic.webp -right -next;
+아스타:창고를 사면 선반부터 달고, 목록표 만들고, 망가진 칸은 표시해 두잖아. 똑같네.;
+studyBoard:close;
+
+; ===== 11.8 RAID =====
+changeFigure:c016/explain.webp -right -next;
+아스타:그런데 창고가 통째로 고장 나면? 디스크는 많아질수록 그중 하나가 고장 날 가능성도 커지거든.;
+changeFigure:c144/explain.webp -left -next;
+웰트:그래서 여러 디스크를 하나처럼 묶으면서, 빨라지게도 하고 튼튼하게도 만드네. 그것이 「RAID」일세.;
+studyBoard:재료^뜻^좋은 점|스트라이핑 (striping)^데이터를 나눠 여러 디스크에 동시에 씀^빠르다|미러링 (mirroring)^똑같은 것을 하나 더 둠^튼튼하다|패리티 (parity)^데이터들을 XOR한 값을 둠^적은 비용으로 튼튼하다 -title=RAID의 두 가지 재료 -kind=table -note=같은 수끼리 XOR하면 0, 다르면 1;
+changeFigure:c016/sd_thinking.webp -right -next;
+아스타:두 벌을 사면 돈이 두 배잖아. 패리티는 한 벌만 더 사면 되네? 마음에 들어!;
+studyBoard:레벨^방법^디스크 고장을^데이터 4개 분량에 필요한 디스크|RAID 0^스트라이핑만^못 견딤^4개|RAID 1^미러링^견딤^8개|RAID 4^패리티를 한 디스크에 모음^1개까지^5개|RAID 5^패리티를 모든 디스크에 흩어 둠^1개까지^5개|RAID 6^서로 다른 검사 값 두 개^2개까지^6개 -title=RAID 레벨 -kind=table -note=RAID 4는 쓸 때마다 패리티 디스크에 몰린다. 그래서 RAID 5는 흩어 놓는다 -visual=os_w18/raid -exam=RAID 5의 패리티와 복구;
+changeFigure:c016/sd_happy.webp -right -next;
+아스타:빠른 0번이랑 튼튼한 1번을 합치면 안 돼? 살 거면 좋은 걸로 사야지!;
+studyBoard:이름^만드는 순서^디스크 하나가 고장 나면|RAID 0+1^먼저 스트라이핑, 그 전체를 미러링^그 디스크가 든 스트라이프 묶음 전체를 못 씀|RAID 1+0^먼저 둘씩 미러링, 그 짝들을 스트라이핑^그 디스크만 못 씀. 짝이 대신함 -title=RAID 0과 1을 합치기 -kind=table -note=디스크 수는 둘 다 두 배. 고장에는 1+0이 더 잘 견딘다;
+changeFigure:c144/sd_explain.webp -left -next;
+웰트:시험에는 5번이 자주 나오네. 하나를 잃어도 나머지로 되살릴 수 있지. 어떻게 하는지 숫자로 보세.;
+studyBoard:D1 = 1010, D2 = 0110, D3 = 1101|P = D1 XOR D2 XOR D3 = 0001|디스크 2가 고장 나면?|D2 = D1 XOR D3 XOR P = 1010 XOR 1101 XOR 0001 = 0110 -title=패리티로 되살리기 -kind=note -note=남은 것을 모두 XOR하면 잃어버린 것이 나온다;
+changeFigure:c017/sd_happy.webp -left -next;
+아를란:세로로 1의 개수를 세면 된다. 홀수면 1, 짝수면 0. 암호 키를 맞출 때도 쓰는 방법이지.;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c017/basic.webp -left -next;
+아를란:RAID 5에서 한 줄의 데이터가 1100, 0101, 0011이다. 패리티 블록의 값은?;
+getUserInput:q5_ans -title=1100, 0101, 0011의 패리티 블록 -answer=1010 -right=q5_right -wrong=q5_wrong -hint=자리마다 1의 개수가 홀수이면 1, 짝수이면 0이에요;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c017/sd_happy.webp -left -next;
+아를란:완벽해. 이제 디스크 하나가 고장 나도 안심이군.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c017/sd_thinking.webp -left -next;
+아를란:왼쪽부터 1의 개수를 세면 1, 2, 1, 2개. 홀수는 1, 짝수는 0이니 「1010」이다.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c144/basic.webp -left -next;
+웰트:순서를 바꾸는 것만으로 이동 거리가 절반이 되고, XOR 하나로 잃어버린 것을 되찾았네.;
+웰트:작은 생각이 큰일을 하는 법일세.;
+changeFigure:c017/happy.webp -left -next;
+아를란:승강기도 고쳤다. 이제 올라가면서 모두 태운다.;
+changeFigure:c016/happy.webp -right -next;
+아스타:퀴즈는 5문제 중에 {score}문제! 전기 요금 아낀 걸로 오늘 간식은 내가 살게!;
+changeFigure:c145/happy.webp -right -next;
+Mar. 7th:와! 그럼 다음엔 키보드랑 프린터 이야기를 들으면서 먹자!;
+setVar:lesson_os_w18=score -global;
+end;

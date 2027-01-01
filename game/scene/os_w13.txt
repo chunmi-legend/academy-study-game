@@ -1,0 +1,162 @@
+; 운영체제 13주차 - 교착 상태 2: 은행원 알고리즘과 회복 (8장) (Silberschatz 운영체제 10판 8장, 교재 363~377쪽)
+; 지역: r05 헤르타 우주정거장 (운영체제) / 수업 id: os_w13
+; 등장인물: c016 아스타, c148 Dr. 레이시오, c145 Mar. 7th, c017 아를란
+setVar:score=0;
+changeBg:r05.webp -next;
+:소장 대행 집무실. 아스타가 금고 앞에 장부를 펼쳐 놓고, 레이시오가 빨간 펜을 들고 그 옆에 서 있다.;
+changeFigure:c016/flustered.webp -right -next;
+아스타:연구팀 세 곳이 동시에 예산을 더 달래! 다 줄 돈은 없고, 안 주면 연구가 멈춘대!;
+changeFigure:c148/happy.webp -left -next;
+Dr. 레이시오:멈출지 아닐지는 기분이 아니라 계산으로 정한다. 오늘은 네가 은행원이다.;
+changeFigure:c145/happy.webp -left -next;
+Mar. 7th:오, 은행원 놀이! 이 몸이 손님 할게!;
+
+; ===== 8.6 회피와 안전 상태 =====
+studyBoard:낱말^뜻|안전 순서^이 순서로 하면 모두가 최대 요구를 받고 끝낼 수 있는 차례|안전 상태^안전 순서가 하나라도 있는 상태|불안전 상태^안전 순서가 하나도 없는 상태. 교착 상태가 될 수도 있음 -title=안전 상태와 안전 순서 -kind=table -note=교착 상태는 모두 불안전 상태이지만, 불안전 상태가 모두 교착 상태인 것은 아니다 -visual=os_w13/safe -exam=안전 순서를 찾아 쓰기;
+changeFigure:c148/sd_explain.webp -left -next;
+Dr. 레이시오:회피란 안전 상태에서 벗어나지 않는 것이다. 돈을 빌려준 뒤에도 모두를 끝까지 도울 길이 하나라도 남아 있는가.;
+studyBoard:팀^최대 요구 (Max)^지금 가진 것^더 필요한 것 (Need)|T0^10^5^5|T1^4^2^2|T2^9^2^7 -title=자원이 한 종류일 때 -kind=table -note=자원은 모두 12개. 나간 것이 9개이므로 남은 것은 3개;
+changeFigure:c148/sd_basic.webp -left -next;
+Dr. 레이시오:금고에 3이 있다. 누구부터 도와야 모두 끝나겠나?;
+changeFigure:c016/sd_thinking.webp -right -next;
+아스타:3으로 도울 수 있는 건 2만 더 필요한 T1뿐이네. T1이 끝나면 가졌던 2까지 돌려주니까 금고는 5!;
+changeFigure:c148/sd_happy.webp -left -next;
+Dr. 레이시오:계속해라.;
+changeFigure:c016/sd_happy.webp -right -next;
+아스타:5면 T0를 도울 수 있어! T0가 끝나면 5가 돌아와서 10.;
+아스타:마지막으로 T2의 7도 줄 수 있어! 순서는 T1, T0, T2!;
+changeFigure:c148/sd_explain.webp -left -next;
+Dr. 레이시오:그것이 안전 순서다. 금고의 돈이 3, 5, 10, 12로 불어났지.;
+Dr. 레이시오:최대 요구를 주고, 다 쓰면 가진 것 전부를 돌려받는다.;
+changeFigure:c148/sd_thinking.webp -left -next;
+Dr. 레이시오:그런데 처음에 T2에게 1을 더 줘 버렸다면 어떨까? 금고에는 2가 남고, T2가 더 필요한 양은 6이 된다.;
+studyBoard:close;
+
+; ===== 퀴즈 1 =====
+changeFigure:c148/basic.webp -left -next;
+Dr. 레이시오:남은 것은 2, Need는 T0 5, T1 2, T2 6. T1이 끝나면 2를 돌려준다. 이 상태는?;
+choose:안전하다:q1_wrong|불안전하다:q1_right|이미 교착 상태다:q1_wrong|판단할 수 없다:q1_wrong;
+label:q1_right;
+setVar:score=score+1;
+changeFigure:c148/sd_happy.webp -left -next;
+Dr. 레이시오:정확하다. T1을 도와도 금고는 4. T0의 5도, T2의 6도 줄 수 없다.;
+jumpLabel:q1_end;
+label:q1_wrong;
+changeFigure:c148/sd_thinking.webp -left -next;
+Dr. 레이시오:T1을 돕고 나면 금고는 4다. T0는 5, T2는 6이 필요하니 더 도울 수 없지. 「불안전」하다.;
+label:q1_end;
+changeFigure:c145/surprised.webp -left -next;
+Mar. 7th:겨우 1 더 준 건데 길이 막혀 버렸네!;
+changeFigure:c017/explain.webp -right -next;
+아를란:그래서 달라는 대로 주지 않는 거다. 남은 것이 있어도, 주고 나서 위험해지면 기다리게 한다.;
+
+; ===== 8.6.3 은행원 알고리즘 =====
+studyBoard:이름^뜻|Available^지금 남아 있는 자원의 수|Max^프로세스가 최대로 요구할 수 있는 수. 시작할 때 미리 신고함|Allocation^지금 가지고 있는 수|Need^앞으로 더 요구할 수 있는 수. Need = Max − Allocation -title=은행원 알고리즘의 네 가지 표 -kind=table -note=자원의 종류마다 개수가 여러 개일 때 쓰는 회피 알고리즘;
+changeFigure:c148/sd_explain.webp -left -next;
+Dr. 레이시오:자원이 여러 종류여도 똑같다. 달라지는 것은 숫자 하나 대신 여러 개를 한꺼번에 비교한다는 것뿐이지.;
+studyBoard:팀^Allocation (A B)^Max (A B)^Need (A B)|T0^1 0^4 3^3 3|T1^2 1^3 2^1 1|T2^1 1^2 2^1 1 -title=자원이 두 종류일 때 -kind=table -note=남은 자원 Available = (1, 1);
+changeFigure:c148/sd_basic.webp -left -next;
+Dr. 레이시오:먼저 Need를 채워라. Max에서 Allocation을 뺀다. 여기서 틀리면 뒤는 전부 0점이다.;
+studyBoard:차례^남은 것 (Work)^고른 팀^그 팀의 Need^돌려받은 뒤의 Work|1^1 1^T1^1 1^1+2, 1+1 = 3 2|2^3 2^T2^1 1^3+1, 2+1 = 4 3|3^4 3^T0^3 3^4+1, 3+0 = 5 3 -title=안전성 알고리즘을 손으로 -kind=table -note=안전 순서는 T1, T2, T0. 마지막 Work는 전체 자원의 수 (5, 3)과 같아야 한다 -visual=os_w13/bank -exam=Work가 늘어나는 표 채우기;
+changeFigure:c148/sd_explain.webp -left -next;
+Dr. 레이시오:세 가지만 되풀이한다.;
+Dr. 레이시오:Need가 Work 이하인 팀을 찾는다, 끝난 것으로 친다, 그 팀의 Allocation을 Work에 더한다.;
+changeFigure:c145/sd_flustered.webp -left -next;
+Mar. 7th:어, 나는 Need를 더할 뻔했어!;
+changeFigure:c148/sd_basic.webp -left -next;
+Dr. 레이시오:그 실수가 가장 흔하다.;
+Dr. 레이시오:Need만큼 빌려줬다가 Need와 Allocation을 함께 돌려받으니, 늘어나는 것은 Allocation뿐이다.;
+changeFigure:c016/sd_happy.webp -right -next;
+아스타:검산도 쉽네! 마지막 금고가 처음 전체와 같아야 하니까, 장부가 맞는지 바로 보여!;
+studyBoard:close;
+
+; ===== 퀴즈 2 =====
+changeFigure:c148/basic.webp -left -next;
+Dr. 레이시오:계산해라. 남은 자원이 (2, 1)이고, 어떤 팀의 Allocation이 (1, 2), Need가 (2, 0)이다.;
+Dr. 레이시오:이 팀이 끝난 뒤의 Work를 써라.;
+getUserInput:q2_ans -title=남은 자원 (2, 1), 가진 것 (1, 2)일 때 끝난 뒤의 Work -answer=(3, 3)|3, 3|3 3|(3,3)|3,3 -right=q2_right -wrong=q2_wrong -hint=Work에 Allocation을 더해요;
+label:q2_right;
+setVar:score=score+1;
+changeFigure:c148/sd_happy.webp -left -next;
+Dr. 레이시오:2에 1, 1에 2. (3, 3)이다. Need를 더하지 않았군.;
+jumpLabel:q2_end;
+label:q2_wrong;
+changeFigure:c148/sd_thinking.webp -left -next;
+Dr. 레이시오:Work에 Allocation을 더한다. (2 + 1, 1 + 2), 「(3, 3)」이다.;
+label:q2_end;
+
+; ===== 자원 요청 알고리즘 =====
+studyBoard:1. Request ≤ Need 인가? 아니면 신고한 것보다 많으니 오류|2. Request ≤ Available 인가? 아니면 기다린다|3. 준 것처럼 장부를 고쳐 본다|   Available − Request, Allocation + Request, Need − Request|4. 안전한가? 안전하면 진짜로 주고, 아니면 되돌리고 기다리게 한다 -title=요청이 들어왔을 때의 순서 -kind=note -note=남은 것이 있어도 4번에서 불안전하면 주지 않는다 -exam=요청을 들어줄 수 있는지와 이유;
+changeFigure:c016/sd_explain.webp -right -next;
+아스타:종이 장부에 연필로 먼저 써 보고, 괜찮으면 볼펜으로 쓰는 거네. 회계의 기본이지!;
+studyBoard:요청^바뀐 Available^바뀐 Need^안전한가|T1이 (1, 0)^0 1^T1: 0 1^안전. T1, T2, T0의 순서로 끝남|T0이 (1, 0)^0 1^T0: 2 3^불안전. (0, 1)로 끝낼 수 있는 팀이 없음 -title=두 가지 요청 -kind=table -note=같은 (1, 0)인데 T1에게는 주고 T0에게는 주지 않는다;
+changeFigure:c145/sd_surprised.webp -left -next;
+Mar. 7th:똑같이 하나 달라고 했는데 한 명은 되고 한 명은 안 돼?;
+changeFigure:c148/sd_explain.webp -left -next;
+Dr. 레이시오:T1은 조금만 더 받으면 끝내고 돌려준다.;
+Dr. 레이시오:T0는 받아도 끝내지 못하고 쥐고만 있지. 공평이 아니라 안전이 기준이다.;
+studyBoard:close;
+
+; ===== 퀴즈 3 =====
+changeFigure:c148/basic.webp -left -next;
+Dr. 레이시오:요청한 만큼의 자원이 남아 있는데도 은행원 알고리즘이 들어주지 않는 경우는?;
+choose:요청한 프로세스의 우선순위가 낮을 때:q3_wrong|다른 프로세스가 먼저 요청했을 때:q3_wrong|들어주면 불안전 상태가 될 때:q3_right|자원이 한 종류일 때:q3_wrong;
+label:q3_right;
+setVar:score=score+1;
+changeFigure:c148/sd_happy.webp -left -next;
+Dr. 레이시오:그렇다. 남아 있다는 것과 안전하다는 것은 다르다.;
+jumpLabel:q3_end;
+label:q3_wrong;
+changeFigure:c148/sd_thinking.webp -left -next;
+Dr. 레이시오:기준은 하나다. 주고 나서 안전 순서가 남는가. 「불안전 상태」가 되면 주지 않는다.;
+label:q3_end;
+
+; ===== 8.7 탐지 =====
+studyBoard:경우^방법|자원이 종류마다 하나^대기 그래프에서 사이클을 찾음. 있으면 교착 상태|자원이 여러 개^은행원과 비슷하게 계산. Need 대신 지금의 요청(Request)으로 비교|언제 하나^요청이 막힐 때마다, 또는 정해진 시간마다, CPU 이용률이 떨어졌을 때 -title=교착 상태의 탐지 -kind=table -note=대기 그래프(wait-for graph)는 자원 할당 그래프에서 자원을 지우고 T끼리 이은 것 -visual=os_w13/wfg;
+changeFigure:c017/sd_explain.webp -right -next;
+아를란:회피는 최악을 가정해서 Need로 보고, 탐지는 지금 막혔는지를 보니 Request로 본다. 차이는 그것뿐이야.;
+studyBoard:close;
+
+; ===== 퀴즈 4 =====
+changeFigure:c017/basic.webp -right -next;
+아를란:대기 그래프에서 T1 → T2는 무슨 뜻일까?;
+choose:T1이 T2보다 먼저 끝난다:q4_wrong|T1이 T2에게 자원을 주었다:q4_wrong|T2가 T1을 기다린다:q4_wrong|T1이 T2가 가진 자원을 기다린다:q4_right;
+label:q4_right;
+setVar:score=score+1;
+changeFigure:c017/sd_happy.webp -right -next;
+아를란:맞아. 화살표는 기다리는 쪽에서 나간다.;
+jumpLabel:q4_end;
+label:q4_wrong;
+changeFigure:c017/sd_thinking.webp -right -next;
+아를란:화살표는 「기다리는 쪽에서」 나가. T1이 T2가 가진 것을 기다린다는 뜻이다.;
+label:q4_end;
+
+; ===== 8.8 회복 =====
+studyBoard:방법^내용^생각할 점|모두 종료^교착 상태의 프로세스를 전부 끝냄^확실하지만 지금까지의 일을 잃음|하나씩 종료^풀릴 때까지 하나씩 끝내고 다시 탐지^탐지를 되풀이하는 비용|자원 선점^자원을 빼앗아 다른 프로세스에 줌^희생자 선택, 후퇴(rollback), 기아 -title=교착 상태에서 벗어나는 방법 -kind=table -note=늘 같은 것이 희생되면 기아가 생기므로, 희생된 횟수를 비용에 넣는다;
+changeFigure:c016/sd_thinking.webp -right -next;
+아스타:지난번 복도에서 수레 한 대를 뒤로 물린 게 자원 선점이었구나. 맨날 같은 사람만 물러나면 억울하니까 횟수를 세고!;
+studyBoard:close;
+
+; ===== 퀴즈 5 =====
+changeFigure:c017/basic.webp -right -next;
+아를란:자원을 빼앗긴 프로세스를 안전했던 이전 상태로 되돌려 다시 시작하게 하는 일을 뭐라고 할까?;
+getUserInput:q5_ans -title=이전 상태로 되돌리는 일 -answer=후퇴|롤백|rollback|복귀 -right=q5_right -wrong=q5_wrong -hint=영어로 rollback이에요;
+label:q5_right;
+setVar:score=score+1;
+changeFigure:c017/sd_happy.webp -right -next;
+아를란:그래. 저장해 둔 지점으로 돌아가서 다시 하는 거지.;
+jumpLabel:q5_end;
+label:q5_wrong;
+changeFigure:c017/sd_thinking.webp -right -next;
+아를란:뒤로 물러난다는 뜻의 「후퇴」, 영어로 rollback이다.;
+label:q5_end;
+
+; ===== 마무리 =====
+changeFigure:c148/explain.webp -left -next;
+Dr. 레이시오:Need는 빼고, Work에는 Allocation을 더하고, 마지막은 전체와 같다. 세 줄이면 은행원은 끝이다.;
+changeFigure:c016/happy.webp -right -next;
+아스타:결정했어! 예산은 두 번째 팀부터! 안전 순서대로 줄 거야!;
+changeFigure:c145/happy.webp -left -next;
+Mar. 7th:퀴즈는 5문제 중에 {score}문제! 다음엔 메모리 이야기래. 게임 잘하는 해커가 기다린다는데?;
+setVar:lesson_os_w13=score -global;
+end;
