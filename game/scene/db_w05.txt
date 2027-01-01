@@ -3,30 +3,30 @@
 ; 등장인물: c113 레일라, c114 파루잔, c109 닐루, c019 알하이탐
 setVar:score=0;
 changeBg:r06.webp -next;
-:새벽의 지혜의 전당. 별자리 도표를 덮은 책상 위에서 누군가 꾸벅꾸벅 졸다가 벌떡 일어난다.;
+:새벽의 지혜의 전당. 별자리 도표가 펼쳐진 책상 위에서 누군가 꾸벅꾸벅 졸다가 화들짝 일어난다.;
 changeFigure:c113/surprised.webp -left -next;
-레일라:앗, 안 잤어요! 저는 레일라예요. 명론파고, 논문 때문에 사흘째… 아니, 나흘째인가요?;
+레일라:으앗, 안 잤어요! 저, 저는 명론파의 레일라예요… 논문 마감 때문에 사흘째… 아니, 벌써 나흘째인가요? 후아…;
 changeFigure:c114/basic.webp -left -next;
-파루잔:쯧쯧, 후배야. 잠을 줄인다고 별이 가까워지지는 않는다. 오늘은 이 파루잔 선배님이 쉽게 알려 주마.;
+파루잔:쯧쯧, 후배야. 잠을 줄인다고 별이 가까워지지는 않는다. 오늘은 이 파루잔 선배님이 쉽게 가르쳐 주마!;
 changeFigure:c109/thinking.webp -right -next;
-닐루:지난번에 500번 학생이 조인에서 빠졌잖아요. 그 학생도 결과에 남기는 방법이 궁금해요.;
+닐루:레일라 씨, 너무 무리하지 마세요. 아, 지난번에 500번 학생이 조인에서 빠졌잖아요? 그 학생도 결과에 남기는 방법이 궁금해요!;
 changeFigure:c019/basic.webp -right -next;
-알하이탐:그게 오늘의 첫 번째 연산이다. 「외부 조인」(outer join).;
+알하이탐:그게 오늘의 첫 번째 연산이다. 「외부 조인」(outer join). 바로 시작하지.;
 
 ; ===== 외부 조인 =====
 studyBoard:조인^짝이 없는 튜플|내부 조인 (보통의 조인)^결과에서 빠짐|왼쪽 외부 조인^왼쪽 릴레이션의 것은 널을 채워 남김|오른쪽 외부 조인^오른쪽 릴레이션의 것은 널을 채워 남김|완전 외부 조인^양쪽 모두 널을 채워 남김 -title=내부 조인과 외부 조인 -kind=table -note=교재에서 그냥 외부 조인(⋈+)이라고 하면 양쪽을 모두 살리는 완전 외부 조인이다 -visual=db_w05/outer -exam=외부 조인의 차수와 튜플 수;
 changeFigure:c113/sd_thinking.webp -left -next;
-레일라:500번은 등록이 없으니까, 과목번호와 성적이 널인 채로 한 줄이 생기는 거군요.;
+레일라:아… 500번은 등록이 없으니까, 과목번호와 성적이 널인 채로 한 줄이 생기는 거군요. 별자리 빈칸 채우는 것 같아요…;
 changeFigure:c019/sd_explain.webp -right -next;
 알하이탐:세는 법은 간단하다. 내부 조인의 튜플 수에, 살려야 하는 짝 없는 튜플 수를 더해라.;
 studyBoard:내부 조인(자연 조인): 8개|왼쪽(학생)에서 짝이 없는 튜플: 500번, 1개|왼쪽 외부 조인: 8 + 1 = 9개|자연 조인 방식이면 학번이 한 번만 나온다. 차수는 4 + 5 − 1 = 8 -title=튜플 수 세기: 학생 왼쪽 외부 조인 등록 -kind=note -note=SQL에서 SELECT * 와 ON으로 이으면 학번이 두 번 나온다. 그때의 열은 4 + 5 = 9;
 changeFigure:c109/sd_happy.webp -right -next;
-닐루:이제 모두에게 초대장을 보낼 수 있겠어요!;
+닐루:우와, 다행이에요! 이제 빠지는 사람 없이 모두에게 공연 초대장을 보낼 수 있겠어요!;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
 changeFigure:c019/basic.webp -right -next;
-알하이탐:R(A, B)에 <1, a> <2, b> <3, c>가, S(B, C)에 <a, x> <a, y> <d, z>가 있다.;
+알하이탐:바로 계산해 보지. R(A, B)에 <1, a> <2, b> <3, c>가, S(B, C)에 <a, x> <a, y> <d, z>가 있다.;
 알하이탐:B로 R을 왼쪽에 두고 왼쪽 외부 조인하면 튜플은 몇 개인가?;
 choose:2개:q1_wrong|3개:q1_wrong|4개:q1_right|5개:q1_wrong;
 label:q1_right;
@@ -36,41 +36,41 @@ changeFigure:c019/sd_happy.webp -right -next;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c019/sd_thinking.webp -right -next;
-알하이탐:내부 조인은 <1, a, x>와 <1, a, y>로 2개.;
+알하이탐:차근차근 세어라. 내부 조인은 <1, a, x>와 <1, a, y>로 2개.;
 알하이탐:왼쪽에서 짝이 없는 <2, b>와 <3, c>를 더하면 「4개」다. 오른쪽의 d는 살리지 않는다.;
 label:q1_end;
 
 ; ===== 세미 조인, 외부 합집합 =====
 studyBoard:연산^뜻|세미 조인 R ⋉ S^자연 조인에 참여할 수 있는 R의 튜플만 남김. R의 속성만 나옴|외부 합집합^완전히 합병 가능하지 않은 두 릴레이션을 합침. 없는 속성은 널|집계 연산^SUM, AVG, MAX, MIN, COUNT|그룹 짓기 GROUP^속성 값이 같은 튜플끼리 묶은 다음 집계 -title=더 알아 둘 확장 연산 -kind=table -note=GROUP과목번호 AVG기말(등록)은 과목별 기말 평균이다 -exam=세미 조인의 결과 속성;
 changeFigure:c114/sd_explain.webp -left -next;
-파루잔:학생 ⋉ 등록은 한 과목이라도 듣는 학생의 줄이다. 학생의 속성만 나오고, 500번은 빠지지.;
+파루잔:잘 보거라! 학생 ⋉ 등록은 한 과목이라도 듣는 학생의 줄이다. 학생의 속성만 나오고, 500번은 빠지지.;
 changeFigure:c113/sd_basic.webp -left -next;
-레일라:순서를 바꾼 등록 ⋉ 학생은 등록의 속성만 나오니까, 전혀 다른 결과네요.;
+레일라:그럼 순서를 바꾼 등록 ⋉ 학생은 등록의 속성만 나오니까… 전혀 다른 결과가 되네요.;
 studyBoard:close;
 
 ; ===== 디비전 =====
 changeFigure:c114/explain.webp -left -next;
-파루잔:자, 이제 가장 헷갈리는 「디비전」(division)이다. 모든, 전부라는 말이 나오면 이걸 떠올리거라.;
+파루잔:자, 이제 후배들이 가장 헷갈려 하는 「디비전」(division)이다. 모든, 전부라는 말이 나오면 이걸 떠올리거라!;
 studyBoard:뜻: S의 모든 튜플과 짝을 이룬 것만 남긴다|보기: 수강(학번, 과목번호) ÷ 명론과목(과목번호)|결과: 명론과목을 하나도 빠짐없이 들은 학생의 학번|결과의 속성: R의 속성에서 S의 속성을 뺀 것 -title=디비전 R ÷ S -kind=note -note=R의 차수가 m + n, S의 차수가 n이면 결과의 차수는 m -visual=db_w05/div -exam=모든 과목을 들은 학생;
 changeFigure:c113/sd_thinking.webp -left -next;
-레일라:한 과목이라도 빠지면 탈락이네요… 졸업 요건처럼 냉정해요.;
+레일라:한 과목이라도 빠지면 탈락이네요… 으으, 학부 졸업 요건처럼 냉정해요…;
 changeFigure:c019/sd_basic.webp -right -next;
-알하이탐:푸는 법은 이렇다. 학번마다 들은 과목을 모은 다음, 나누는 쪽의 과목이 모두 들어 있는지 확인해라.;
+알하이탐:푸는 법은 단순하다. 학번마다 들은 과목을 모은 다음, 나누는 쪽의 과목이 모두 들어 있는지 확인해라.;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
 changeFigure:c114/basic.webp -left -next;
-파루잔:수강에 <1, 가> <1, 나> <2, 가> <3, 나> <3, 가> <3, 다>가 있다.;
-파루잔:이것을 {가, 나}로 나누면 남는 학번은?;
+파루잔:자, 이 선배가 내는 문제다! 수강에 <1, 가> <1, 나> <2, 가> <3, 나> <3, 가> <3, 다>가 있다.;
+파루잔:이것을 {가, 나}로 나누면 남는 학번은 무엇인고?;
 choose:1:q2_wrong|1, 3:q2_right|1, 2, 3:q2_wrong|3:q2_wrong;
 label:q2_right;
 setVar:score=score+1;
 changeFigure:c114/sd_happy.webp -left -next;
-파루잔:그렇지! 3번은 다까지 더 들었지만, 가와 나를 모두 들었으니 남는다.;
+파루잔:그렇지, 제법이구나! 3번은 다까지 더 들었지만, 가와 나를 모두 들었으니 남는다.;
 jumpLabel:q2_end;
 label:q2_wrong;
 changeFigure:c114/sd_thinking.webp -left -next;
-파루잔:2번은 나를 듣지 않아 탈락이다. 3번은 더 들은 것이 있어도 상관없지. 답은 「1, 3」이니라.;
+파루잔:꼼꼼히 따져야지! 2번은 나를 듣지 않아 탈락이다. 3번은 더 들은 것이 있어도 상관없지. 답은 「1, 3」이니라.;
 label:q2_end;
 
 ; ===== 5.1.3 기본 연산과 복합 연산 =====
@@ -78,10 +78,10 @@ changeFigure:c019/explain.webp -right -next;
 알하이탐:지금까지 배운 여덟 연산은 기본 연산과 복합 연산으로 나뉜다.;
 studyBoard:갈래^연산^성질|기본 연산 (5개)^합집합, 차집합, 카티션 프로덕트, 실렉트, 프로젝트^다른 연산으로 대신할 수 없음|복합 연산 (3개)^교집합, 조인, 디비전^기본 연산을 엮어 대신할 수 있음 -title=기본 연산과 복합 연산 -kind=table -note=교집합 R ∩ S = R − (R − S), 조인 R ⋈AθB S = σAθB(R × S) -exam=기본 연산 다섯 가지;
 changeFigure:c113/sd_basic.webp -left -next;
-레일라:복합 연산은 못 하던 일을 하게 해 주는 게 아니라, 식을 짧게 줄여 주는 거네요.;
+레일라:아… 복합 연산은 못 하던 일을 새로 하게 해 주는 게 아니라, 긴 식을 짧게 줄여 주는 거네요. 논문 쓸 때처럼요…;
 studyBoard:R(D, Y) ÷ S(Y) = ΠD(R) − ΠD((ΠD(R) × S) − R)|1. 학생마다 모든 과목을 다 들었다고 쳐 본다: ΠD(R) × S|2. 실제로 들은 것을 뺀다. 남은 것이 안 들은 과목: − R|3. 안 들은 과목이 있는 학생을 뺀다 -title=디비전도 기본 연산으로 -kind=note;
 changeFigure:c114/sd_happy.webp -left -next;
-파루잔:빠뜨린 게 있는 사람을 뺀다! 모두 들은 사람을 찾는 영리한 방법이지.;
+파루잔:빠뜨린 게 있는 사람을 빼 버린다! 모두 들은 사람을 찾는 참 영리한 방법이지 않느냐?;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
@@ -101,11 +101,11 @@ label:q3_end;
 
 ; ===== 5.2 관계해석 =====
 changeFigure:c114/explain.webp -left -next;
-파루잔:관계대수는 어떻게 구하는지를 차례로 적었지. 무엇을 원하는지만 적는 방법도 있다.;
-파루잔:「관계해석」(relational calculus)이니라.;
+파루잔:관계대수는 어떻게 구하는지를 차례로 적었지. 하지만 무엇을 원하는지만 적는 방법도 있다.;
+파루잔:바로 「관계해석」(relational calculus)이니라!;
 studyBoard:구분^관계대수^관계해석|성격^절차적^비절차적 (선언적)|적는 것^연산의 차례^원하는 튜플의 조건|종류^연산 8가지^튜플 관계해석, 도메인 관계해석 -title=관계대수와 관계해석 -kind=table -note=표현할 수 있는 것은 서로 똑같다 (능력이 동등) -exam=절차적과 비절차적;
 changeFigure:c113/sd_thinking.webp -left -next;
-레일라:지난번 찻집 비유랑 같네요. 만드는 법을 말하느냐, 먹고 싶은 것을 말하느냐…;
+레일라:어… 저번에 들었던 찻집 비유랑 같네요. 만드는 법을 말하느냐, 마시고 싶은 차를 말하느냐…;
 studyBoard:{s.이름 \| 학생(s) ∧ s.학과 = 명론파}|막대 왼쪽: 얻고 싶은 것. 막대 오른쪽: 지켜야 할 조건|읽기: 학생의 튜플 s 가운데 학과가 명론파인 s의 이름 -title=튜플 관계해석식 읽기 -kind=note -note=s처럼 튜플을 하나씩 값으로 갖는 변수를 튜플 변수라고 한다 -visual=db_w05/calc;
 changeFigure:c019/sd_basic.webp -right -next;
 알하이탐:두 릴레이션을 이을 때는 정량자를 쓴다. 기호가 둘뿐이니 겁먹을 것 없다.;
@@ -114,21 +114,21 @@ changeFigure:c114/sd_explain.webp -left -next;
 파루잔:∃와 ∀로 묶인 변수는 속박 변수, 묶이지 않은 변수는 자유 변수다. 막대 왼쪽에는 자유 변수만 올 수 있지.;
 studyBoard:{s.이름 \| 학생(s) ∧ (∃e)(등록(e) ∧ s.학번 = e.학번 ∧ e.과목번호 = C4)}|읽기: 학생 s의 이름. 단, s와 학번이 같고 과목번호가 C4인 등록 e가 적어도 하나 있다|s는 자유 변수, e는 속박 변수 -title=보기: 과목 C4를 듣는 학생의 이름 -kind=note;
 changeFigure:c113/sd_surprised.webp -left -next;
-레일라:어, 말로 읽으니까 그냥 문장이네요!;
+레일라:어, 기호만 보면 어지러웠는데… 말로 읽으니까 그냥 문장이네요! 다행이에요…;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====
 changeFigure:c114/basic.webp -left -next;
-파루잔:모든 과목을 들은 학생처럼, 모든 것에 대해 조건이 참이어야 할 때 쓰는 정량자의 이름은?;
+파루잔:모든 과목을 들은 학생처럼, 모든 것에 대해 조건이 참이어야 할 때 쓰는 정량자의 이름은 무엇인고?;
 getUserInput:q4_ans -title=기호 ∀, 모든 것에 대해 참이어야 하는 정량자의 이름 -answer=전칭 정량자|전칭|universal quantifier|전칭정량자 -right=q4_right -wrong=q4_wrong -hint=존재 정량자의 짝이에요;
 label:q4_right;
 setVar:score=score+1;
 changeFigure:c114/sd_happy.webp -left -next;
-파루잔:훌륭하다! ∀는 영어 All의 A를 뒤집은 것이라 외우면 쉽지.;
+파루잔:훌륭하다! 역시 이 파루잔 선배님의 제자답구나! ∀는 영어 All의 A를 뒤집은 것이라 외우면 쉽지.;
 jumpLabel:q4_end;
 label:q4_wrong;
 changeFigure:c114/sd_thinking.webp -left -next;
-파루잔:적어도 하나는 존재 정량자 ∃, 모두는 「전칭 정량자」 ∀이니라. All의 A를 뒤집은 모양이지.;
+파루잔:적어도 하나는 존재 정량자 ∃, 모두는 「전칭 정량자」 ∀이니라. All의 A를 뒤집은 모양이니 잊지 말거라.;
 label:q4_end;
 changeFigure:c019/basic.webp -right -next;
 알하이탐:관계해석으로 나타낼 수 있는 질의를 모두 나타낼 수 있는 언어를 「관계적으로 완전하다」고 한다. SQL도 그렇다.;
@@ -136,17 +136,17 @@ changeFigure:c019/basic.webp -right -next;
 ; ===== 도메인 관계해석과 QBE =====
 studyBoard:도메인 관계해석: 변수가 튜플이 아니라 속성 값 하나를 가짐|QBE (Query By Example): 도메인 관계해석을 바탕으로 만든, 표를 채워 묻는 언어|빈 표에 P.(출력), I.(삽입), D.(삭제), U.(갱신)과 조건을 적음|조건을 한 행에 적으면 AND, 두 행에 나눠 적으면 OR -title=도메인 관계해석과 QBE -kind=note -note=예제 원소 _STX는 변수 역할을 하며, 두 표에 같은 것을 쓰면 조인이 된다 -visual=db_w05/qbe;
 changeFigure:c109/sd_happy.webp -right -next;
-닐루:표에 빈칸을 채워서 물어보는 거네요. 귀여워요!;
+닐루:우와, 표에 빈칸을 채워서 물어보는 거네요! 무대 배치표 같아서 귀여워요!;
 studyBoard:close;
 
 ; ===== 퀴즈 5 =====
 changeFigure:c019/basic.webp -right -next;
-알하이탐:튜플 관계해석과 도메인 관계해석의 차이는?;
+알하이탐:마지막 질문이다. 튜플 관계해석과 도메인 관계해석의 차이는?;
 choose:변수가 값으로 갖는 것이 튜플인가 속성 값인가:q5_right|표현 능력의 크기:q5_wrong|절차적인가 비절차적인가:q5_wrong|정량자를 쓸 수 있는가:q5_wrong;
 label:q5_right;
 setVar:score=score+1;
 changeFigure:c019/sd_happy.webp -right -next;
-알하이탐:좋다. 이름에 답이 있지.;
+알하이탐:좋다. 이름에 답이 있지. 간결하군.;
 jumpLabel:q5_end;
 label:q5_wrong;
 changeFigure:c019/sd_thinking.webp -right -next;
@@ -155,11 +155,11 @@ label:q5_end;
 
 ; ===== 마무리 =====
 changeFigure:c114/explain.webp -left -next;
-파루잔:오늘의 열쇠다. 외부 조인은 널로 살리고, 디비전은 모두.;
-파루잔:기본 연산 다섯, 복합 연산 셋. 대수는 절차적, 해석은 비절차적!;
+파루잔:오늘의 열쇠를 새겨 두거라! 외부 조인은 널로 살리고, 디비전은 모두.;
+파루잔:기본 연산 다섯, 복합 연산 셋. 대수는 절차적, 해석은 비절차적이니라!;
 changeFigure:c113/happy.webp -left -next;
-레일라:퀴즈는 5문제 중에 {score}문제 맞히셨어요! 저, 오늘은 조금 잘 수 있을 것 같아요…;
+레일라:다, 다행이에요! 퀴즈는 5문제 중에 {score}문제 맞히셨어요! 저도 오늘은 별 보면서 조금 잘 수 있을 것 같아요…;
 changeFigure:c019/basic.webp -right -next;
-알하이탐:다음은 SQL이다. 지금까지 배운 것을 실제로 입력하는 말이지.;
+알하이탐:다음은 SQL이다. 지금까지 배운 이론을 실제로 입력하는 언어지. 늦지 마라.;
 setVar:lesson_db_w05=score -global;
 end;

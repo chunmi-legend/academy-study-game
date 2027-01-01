@@ -5,11 +5,11 @@ setVar:score=0;
 changeBg:r06.webp -next;
 :달빛이 비치는 별 관측대. 레일라가 번호표 뭉치를 안고 꾸벅꾸벅 졸고 있다.;
 changeFigure:c113/flustered.webp -left -next;
-레일라:자물쇠를 기다리다가 밤을 새웠어요… 기다리지 않는 방법은 없을까요?;
+레일라:으으… 자물쇠가 풀리길 기다리다가 또 밤을 새웠어요… 기다리지 않는 방법은 없을까요?;
 changeFigure:c114/happy.webp -right -next;
-파루잔:있고말고! 이 파루잔 선배님이 알려 주지. 번호표대로만 하면 아무도 기다릴 필요가 없느니라!;
+파루잔:있고말고! 이 파루잔 선배님께서 친히 알려 주마. 번호표대로만 하면 아무도 기다릴 필요가 없느니라!;
 changeFigure:c116/basic.webp -left -next;
-세토스:온 순서대로 번호를 주고, 그 순서를 어기는 연산은 물리치는 거지.;
+세토스:들어온 순서대로 번호표를 나눠 주고, 그 순서를 어기는 연산은 깔끔하게 물리치는 거지.;
 
 ; ===== 16.7 타임스탬프 =====
 studyBoard:기호^뜻|TS(Ti)^Ti가 시스템에 들어온 순서로 받은 번호. 작을수록 먼저|read_TS(x)^x를 읽은 트랜잭션의 번호 가운데 가장 큰 것|write_TS(x)^x를 쓴 트랜잭션의 번호 가운데 가장 큰 것 -title=타임스탬프 순서 기법 -kind=table -note=번호 순서대로 하나씩 실행한 것과 같은 결과를 보장한다. 기다리지 않으니 교착상태가 없다. 대신 되풀이되는 복귀와 연쇄 복귀는 생길 수 있다 -exam=read_TS와 write_TS의 값 구하기;
@@ -27,7 +27,7 @@ choose:허용된다:q1_right|거부되어 복귀한다:q1_wrong|8번이 복귀�
 label:q1_right;
 setVar:score=score+1;
 changeFigure:c114/sd_happy.webp -right -next;
-파루잔:오호, 기특하구나! 읽기는 write_TS만 보면 되느니라!;
+파루잔:오호, 제법 기특하구나! 읽기는 write_TS만 보면 되느니라! 역시 내 후배답군!;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c114/sd_thinking.webp -right -next;
@@ -41,7 +41,7 @@ choose:허용된다:q2_wrong|쓰기만 무시한다:q2_wrong|8번이 복귀한�
 label:q2_right;
 setVar:score=score+1;
 changeFigure:c116/sd_happy.webp -left -next;
-세토스:맞아. 8번이 이미 옛 값을 읽어 갔으니까.;
+세토스:빙고! 8번이 이미 옛 값을 읽어 갔으니 어쩔 수 없지.;
 jumpLabel:q2_end;
 label:q2_wrong;
 changeFigure:c116/sd_thinking.webp -left -next;
@@ -65,7 +65,7 @@ choose:TS가 write_TS보다 작을 때:q3_wrong|TS가 read_TS보다 작을 때:q
 label:q3_right;
 setVar:score=score+1;
 changeFigure:c113/sd_happy.webp -left -next;
-레일라:맞았어요… 덕분에 잠이 조금 깼어요.;
+레일라:다, 다행이에요, 맞았어요… 덕분에 졸음이 조금 가셨어요.;
 jumpLabel:q3_end;
 label:q3_wrong;
 changeFigure:c113/sd_thinking.webp -left -next;
@@ -74,7 +74,7 @@ label:q3_end;
 
 ; ===== 16.8 다중 버전 =====
 changeFigure:c018/explain.webp -right -next;
-나히다:이번에는 옛 값을 버리지 않고 모두 간직하는 방법이야. 책이 고쳐질 때마다 새 판을 찍는 거지.;
+나히다:이번에는 옛 기억을 버리지 않고 모두 간직하는 방법이야. 세계수의 책이 고쳐질 때마다 새 판을 찍어 두는 거지.;
 studyBoard:하려는 일^규칙|read(x)^write_TS가 내 번호 이하인 버전 가운데 가장 최근 것을 읽음. 언제나 성공|write(x)^그 버전을 나보다 늦은 번호가 이미 읽었으면 복귀. 아니면 새 버전을 만듦 -title=다중 버전 병행 제어 (MVCC) -kind=table -note=읽기를 거부하지도 기다리게 하지도 않는다. 읽기가 많은 시스템에 알맞다 -visual=db_w23/mvcc -exam=번호에 맞는 버전 고르기;
 changeFigure:c113/sd_thinking.webp -left -next;
 레일라:제 번호에 맞는 시절의 별자리를 볼 수 있는 거네요. 지나간 하늘도 지워지지 않고요.;
@@ -97,7 +97,7 @@ label:q4_end;
 ; ===== 16.9 낙관적 =====
 studyBoard:단계^하는 일|판독 단계 (R)^검사 없이 실행. 바뀐 값은 내 작업 구역의 사본에만|확인 단계 (V)^직렬 가능성을 어기지 않는지 한꺼번에 검사|기록 단계 (W)^통과하면 DB에 반영, 아니면 복귀 -title=낙관적 병행 제어 (확인 기법) -kind=table -note=충돌이 드물 것이라고 낙관한다. 충돌이 잦으면 복귀만 늘어난다. 교착상태와 연쇄 복귀는 없다 -visual=db_w23/opt -exam=세 단계의 이름과 알맞은 상황;
 changeFigure:c114/sd_happy.webp -right -next;
-파루잔:일단 저지르고 나중에 검사한다! 젊은이들다운 방식이로구나.;
+파루잔:일단 저지르고 나중에 검사한다! 참으로 요즘 젊은이들다운 방식이로구나.;
 studyBoard:close;
 
 ; ===== 퀴즈 5 =====
@@ -107,7 +107,7 @@ choose:모두가 같은 데이터를 고친다:q5_wrong|갱신이 아주 많다:
 label:q5_right;
 setVar:score=score+1;
 changeFigure:c114/sd_happy.webp -right -next;
-파루잔:훌륭하도다! 과연 이 선배의 후배로구나!;
+파루잔:훌륭하도다! 과연 이 파루잔 선배님의 후배로구나!;
 jumpLabel:q5_end;
 label:q5_wrong;
 changeFigure:c114/sd_thinking.webp -right -next;
@@ -116,7 +116,7 @@ label:q5_end;
 
 ; ===== 16.10 팬텀 =====
 changeFigure:c116/explain.webp -left -next;
-세토스:마지막은 유령 이야기야. 잠글 수도 없는, 아직 없는 튜플과 부딪히는 거지.;
+세토스:자, 마지막은 사막 밤에 어울리는 유령 이야기야. 잠글 수도 없는, 아직 존재하지 않는 튜플과 부딪히는 거지.;
 studyBoard:트랜잭션^하는 일|T1^명론파 학생 수를 센다|T2^명론파 학생을 새로 한 명 넣는다 -title=팬텀 충돌 (phantom conflict) -kind=table -note=겹치는 튜플이 없는데도 순서에 따라 결과가 달라진다. 해결: 릴레이션 전체를 잠그거나, 인덱스의 명론파 칸을 잠근다(인덱스 로킹) -visual=db_w23/ghost -exam=팬텀의 뜻과 해결 방법;
 changeFigure:c113/sd_surprised.webp -left -next;
 레일라:유, 유령이요? 아… 데이터 이야기였죠. 정말 다행이에요.;
@@ -132,11 +132,11 @@ studyBoard:close;
 
 ; ===== 마무리 =====
 changeFigure:c114/explain.webp -right -next;
-파루잔:자, 정리하마! 늦은 번호가 먼저 다녀갔으면 복귀.;
+파루잔:자, 이 선배가 깔끔하게 정리해 주마! 늦은 번호가 먼저 다녀갔으면 복귀.;
 파루잔:이미 덮어쓰인 쓰기는 무시해도 좋으니라. 버전을 남기면 읽기는 늘 성공!;
 changeFigure:c116/happy.webp -left -next;
-세토스:낙관적 기법은 판독, 확인, 기록. 퀴즈는 5문제 중에 {score}문제!;
+세토스:낙관적 기법은 판독, 확인, 기록! 오늘 퀴즈는 5문제 중에 {score}문제 맞혔네. 제법인데?;
 changeFigure:c113/basic.webp -left -next;
-레일라:다음은 데이터를 지키는 이야기래요. 규칙과 권한… 이제 거의 다 왔어요.;
+레일라:다음은 데이터를 지키는 이야기래요. 규칙과 권한… 과제 마감처럼 이제 정말 거의 다 왔어요.;
 setVar:lesson_db_w23=score -global;
 end;

@@ -7,7 +7,7 @@ changeBg:r06.webp -next;
 changeFigure:c111/basic.webp -left -next;
 캔디스:이곳의 규칙은 간단해요. 쓰기 전에 잠그고, 다 쓰면 푼다. 그것이 「로킹」(locking)입니다.;
 changeFigure:c112/happy.webp -right -next;
-도리:자물쇠라면 튼튼한 걸로 팔아 드릴게요! 공용도 있고 전용도 있답니다!;
+도리:호호홋, 자물쇠라면 이 도리에게 맡겨 주세요! 공용도 있고 전용도 있답니다~ 모라가 반짝반짝~!;
 
 ; ===== 16.4 로크 =====
 studyBoard:로크^건 쪽이 할 수 있는 일^다른 트랜잭션은|공용 로크 lock-S^읽기만^공용 로크를 함께 걸 수 있음|전용 로크 lock-X^읽기와 쓰기^어떤 로크도 걸 수 없음 -title=두 가지 로크 -kind=table -note=S는 shared, X는 exclusive -visual=db_w22/sx -exam=읽기와 쓰기에 필요한 로크;
@@ -25,7 +25,7 @@ choose:바로 걸린다:q1_wrong|T1이 풀 때까지 기다린다:q1_right|T1의
 label:q1_right;
 setVar:score=score+1;
 changeFigure:c111/sd_happy.webp -left -next;
-캔디스:네, 순서를 지켜 주셔서 고맙습니다.;
+캔디스:훌륭합니다. 아루 마을의 규칙처럼 순서를 지켜 주셔서 고맙습니다.;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c111/sd_thinking.webp -left -next;
@@ -34,7 +34,7 @@ label:q1_end;
 
 ; ===== 로킹만으로 부족 =====
 changeFigure:c107/thinking.webp -right -next;
-타이나리:그런데 잠그고 푸는 것만 지키면 정말 안전해?;
+타이나리:잠깐, 그냥 잠그고 푸는 것만 지키면 정말 안전할까? 독버섯처럼 숨은 함정이 있을 텐데.;
 studyBoard:순서^T1 (+100)^T2 (×2)|1^x를 잠그고 더한 뒤 바로 풂^|2^^x를 잠그고 2배, 풂|3^^y를 잠그고 2배, 풂|4^y를 잠그고 더한 뒤 풂^ -title=잠그고 풀었는데도 틀린 경우: x = 100, y = 200 -kind=table -note=결과는 (400, 500). 차례로 했다면 (400, 600)이나 (300, 500)이어야 한다 -exam=너무 일찍 풀어서 생기는 문제;
 changeFigure:c106/sd_explain.webp -left -next;
 사이노:T1이 x를 너무 일찍 풀었다. 아직 y의 일이 남았는데. 그 틈에 T2가 끼어든 것이다.;
@@ -53,7 +53,7 @@ choose:lock(x) unlock(x) lock(y) unlock(y):q2_wrong|lock(x) lock(y) unlock(x) lo
 label:q2_right;
 setVar:score=score+1;
 changeFigure:c106/sd_happy.webp -left -next;
-사이노:옳다. 거는 일이 모두 끝난 뒤에야 풀기 시작했다.;
+사이노:옳다. 거는 일이 모두 끝난 뒤에야 풀기 시작했다. 규약을 지킨 자에겐 심판이 내리지 않는다.;
 jumpLabel:q2_end;
 label:q2_wrong;
 changeFigure:c106/sd_thinking.webp -left -next;
@@ -72,7 +72,7 @@ choose:교착상태:q3_wrong|병행성의 감소:q3_wrong|로크의 수 증가:q
 label:q3_right;
 setVar:score=score+1;
 changeFigure:c111/sd_happy.webp -left -next;
-캔디스:훌륭하세요. 완료될 때까지 문을 지키고 있으니까요.;
+캔디스:훌륭하세요. 완료될 때까지 방패처럼 문을 지키고 있으니까요.;
 jumpLabel:q3_end;
 label:q3_wrong;
 changeFigure:c111/sd_thinking.webp -left -next;
@@ -81,10 +81,10 @@ label:q3_end;
 
 ; ===== 16.5 교착상태 =====
 changeFigure:c112/flustered.webp -right -next;
-도리:앗, 큰일이에요! 저는 타이나리 님의 열쇠를 기다리고, 타이나리 님은 제 열쇠를 기다려요!;
+도리:으악, 큰일이에요! 저는 타이나리 님의 열쇠를 기다리고, 타이나리 님은 제 열쇠를 기다리느라 장사를 못 하잖아요!;
 studyBoard:다루는 법^내용|예방^시작하기 전에 필요한 것을 모두 잠금. 또는 정해진 순서대로만 잠금|회피^로크를 줄 때마다 위험한지 따짐. 타임스탬프를 이용|탐지^대기 그래프에 사이클이 생겼는지 살피고, 하나를 골라 취소 -title=교착상태 (deadlock) -kind=table -note=네 조건: 상호 배제, 대기(점유하며 기다림), 선취 금지, 순환 대기 -visual=db_w22/dead -exam=대기 그래프의 사이클;
 changeFigure:c107/sd_explain.webp -right -next;
-타이나리:대기 그래프의 화살표는 기다리는 쪽에서 쥐고 있는 쪽으로 그려. 선행 그래프와 헷갈리지 마.;
+타이나리:자, 귀 기울여서 잘 들어. 대기 그래프의 화살표는 기다리는 쪽에서 쥐고 있는 쪽으로 그려. 선행 그래프와 헷갈리지 마.;
 studyBoard:기법^고참이 신참의 것을 원하면^신참이 고참의 것을 원하면|wait-die^고참이 기다림^신참이 복귀 (die)|wound-wait^신참을 복귀시킴 (wound)^신참이 기다림 -title=타임스탬프로 회피하기 (작을수록 고참) -kind=table -note=복귀해도 처음 타임스탬프를 그대로 쓴다. 언젠가 최고참이 되니 기아가 없다 -visual=db_w22/wd -exam=누가 기다리고 누가 복귀하나;
 changeFigure:c106/sd_explain.webp -left -next;
 사이노:이름을 풀면 된다. 앞말은 고참이 원할 때, 뒷말은 신참이 원할 때의 일. 그리고 복귀하는 쪽은 언제나 신참이다.;
@@ -97,7 +97,7 @@ choose:T2가 복귀한다:q4_right|T1이 기다린다:q4_wrong|T1이 복귀한�
 label:q4_right;
 setVar:score=score+1;
 changeFigure:c107/sd_happy.webp -right -next;
-타이나리:좋아. 작은 쪽이 고참이라는 것부터 챙겼구나.;
+타이나리:이해가 빠르네, 좋아. 숫자가 작은 쪽이 고참이라는 것부터 정확히 챙겼구나.;
 jumpLabel:q4_end;
 label:q4_wrong;
 changeFigure:c107/sd_thinking.webp -right -next;
@@ -107,7 +107,7 @@ label:q4_end;
 ; ===== 16.6 로킹 단위 =====
 studyBoard:단위^병행성^로크 관리|크다 (DB, 파일)^낮음^간단함|작다 (레코드, 필드)^높음^로크가 많아 복잡함 -title=로킹 단위: 얼마나 크게 잠글까 -kind=table -note=큰 것과 작은 것을 함께 쓰는 것이 다중 단위 로킹 -exam=단위의 크기와 병행성;
 changeFigure:c112/sd_thinking.webp -right -next;
-도리:창고를 통째로 잠그면 편하지만 손님이 줄을 서고, 상자마다 잠그면 자물쇠 값이 많이 들고요.;
+도리:창고를 통째로 잠그면 편하지만 손님이 줄을 서고, 상자마다 잠그면 자물쇠 값이 너무 들어서 모라가 훅 날아간다고요!;
 studyBoard:로크^뜻|IS^자손을 S로 잠글 것이다|IX^자손을 X나 S로 잠글 것이다|SIX^이 노드 전체는 S로 잠갔고, 자손 일부를 X로 잠글 것이다 -title=의도 로크: 아래쪽에 로크가 있다는 표지 -kind=table -note=루트에서 내려가며 의도 로크를 걸고 목표를 잠근다. 풀 때는 아래에서 위로. IS와 IX는 양립, S와 IX는 충돌 -visual=db_w22/intent -exam=레코드를 고칠 때 위쪽에 거는 로크;
 changeFigure:c111/sd_explain.webp -left -next;
 캔디스:복도 문에 「안쪽 방을 쓰는 중」이라는 표지를 붙이는 거예요. 그러면 방마다 열어 보지 않아도 되지요.;
@@ -120,7 +120,7 @@ choose:IS:q5_wrong|IX:q5_right|S:q5_wrong|X:q5_wrong;
 label:q5_right;
 setVar:score=score+1;
 changeFigure:c112/sd_happy.webp -right -next;
-도리:정답이에요! 자물쇠 가게를 물려드려도 되겠어요!;
+도리:정답이에요! 특별 할인가로 자물쇠 가게를 물려드려도 되겠는걸요~ 호호홋!;
 jumpLabel:q5_end;
 label:q5_wrong;
 changeFigure:c112/sd_thinking.webp -right -next;
@@ -129,11 +129,11 @@ label:q5_end;
 
 ; ===== 마무리 =====
 changeFigure:c111/explain.webp -left -next;
-캔디스:정리할게요. 공용끼리만 양립해요. 확장 단계에서 걸고, 축소 단계에서 푼다.;
-캔디스:지키면 직렬 가능, 하지만 교착상태는 생길 수 있어요.;
+캔디스:정리할게요. 공용끼리만 양립해요. 확장 단계에서 걸고, 축소 단계에서 푼답니다.;
+캔디스:지키면 직렬 가능이 보장되지만, 교착상태는 생길 수 있어요.;
 changeFigure:c107/basic.webp -right -next;
-타이나리:퀴즈는 5문제 중에 {score}문제 맞혔어. wait-die와 wound-wait는 한 번 더 써 봐.;
+타이나리:퀴즈는 5문제 중에 {score}문제 맞혔어. wait-die와 wound-wait는 헷갈리기 쉬우니 한 번 더 복습해 둬.;
 changeFigure:c106/happy.webp -left -next;
-사이노:다음은 자물쇠 없이 순서표만으로 다스리는 법이다. 내 카드 게임의 차례처럼.;
+사이노:다음은 자물쇠 없이 순서표만으로 다스리는 법이다. 일곱 성인의 소환에서 차례를 정하는 것처럼. …참고로 자물쇠를 안 쓰니 「풀릴」 일도 없지. 훗, 이해했나?;
 setVar:lesson_db_w22=score -global;
 end;

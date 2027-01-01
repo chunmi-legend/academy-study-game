@@ -3,140 +3,140 @@
 ; 등장인물: c109 닐루, c115 방랑자, c110 데히야, c106 사이노
 setVar:score=0;
 changeBg:r06.webp -next;
-:축제가 끝난 그랜드 바자르. 닐루가 같은 하루를 수없이 되풀이했던 그 축제를 떠올리며 무대를 정리한다.;
+:축제가 끝난 그랜드 바자르. 닐루가 같은 하루를 수없이 되풀이했던 화신 탄신 축제를 떠올리며 조용히 무대를 정리한다.;
 changeFigure:c109/thinking.webp -right -next;
-닐루:그날은 눈을 뜨면 늘 축제의 아침이었어요. 잘못되면 처음으로 되돌아가고, 또 되돌아가고…;
+닐루:그날은 눈을 뜨면 늘 축제의 아침이었어요. 무언가 잘못되면 처음으로 되돌아가고, 또 되돌아가고…;
 changeFigure:c115/basic.webp -right -next;
-방랑자:흥. 데이터베이스는 그 되돌리기를 일부러 한다. 사고가 나면 멀쩡하던 때로 돌아가야 하니까.;
+방랑자:흥, 데이터베이스는 그 되돌리기를 일부러 한다. 사고가 터지면 멀쩡하던 상태로 돌려놓아야 하니까.;
 changeFigure:c110/happy.webp -left -next;
-데히야:용병 일도 그래! 하다 만 의뢰가 제일 골치거든. 다 하든가, 아예 안 하든가!;
+데히야:하, 용병 일도 똑같아! 하다 만 의뢰가 제일 골치 아프거든. 끝까지 다 하든가, 아예 손도 안 대든가!;
 changeFigure:c106/explain.webp -left -next;
-사이노:그것이 오늘의 첫 번째 규율이다. 전부 아니면 전무.;
+사이노:그것이 오늘 배울 첫 번째 규율이다. 전부 아니면 전무.;
 
 ; ===== 15.1 장애 =====
 studyBoard:장애^어떤 일인가^무엇이 상하나|트랜잭션 장애^잘못된 입력이나 논리 오류로 더 실행할 수 없음^그 트랜잭션만|시스템 장애^정전이나 오동작으로 메인 메모리의 내용을 잃음^메모리 (디스크는 무사)|미디어 장애^디스크 헤드가 부서지는 등 저장 장치가 고장^디스크의 DB -title=장애의 세 유형 -kind=table -note=회복(recovery)은 장애가 나기 전의 일관된 상태로 되돌려 놓는 것;
 changeFigure:c115/sd_explain.webp -right -next;
-방랑자:되살리는 비결은 하나, 미리 베껴 두는 것이다. 통째로 베끼면 「덤프」, 바뀔 때마다 적으면 「로그」.;
+방랑자:되살리는 비결은 단순해. 미리 기록해 두는 거지. 통째로 베끼면 「덤프」, 바뀔 때마다 적어 두면 「로그」다.;
 studyBoard:조치^뜻^언제|Redo (재실행)^로그의 새 값으로 다시 적음^끝낸 일이 디스크에 안 적혔을 수 있을 때|Undo (취소)^로그의 옛 값으로 되돌림^끝내지 못한 일이 디스크에 적혔을 수 있을 때 -title=Redo와 Undo -kind=table -note=완료한 트랜잭션은 살리고(Redo), 완료하지 못한 것은 지운다(Undo);
 changeFigure:c110/sd_basic.webp -left -next;
-데히야:끝난 의뢰는 장부에 다시 적고, 하다 만 의뢰는 없던 일로. 간단하네!;
+데히야:끝낸 의뢰는 장부에 다시 적고, 하다 만 의뢰는 없던 일로 치운다. 화끈하고 간단하네!;
 studyBoard:close;
 
 ; ===== 트랜잭션 =====
 changeFigure:c106/explain.webp -left -next;
-사이노:트랜잭션은 하나의 논리적인 일을 이루는 연산들의 묶음이다. 계좌 이체를 보자.;
+사이노:트랜잭션은 하나의 논리적인 일을 이루는 연산들의 묶음이다. 계좌 이체를 예로 들지.;
 studyBoard:Read(A)|A = A − 100|Write(A)|Read(B)|B = B + 100|Write(B) -title=계좌 이체 트랜잭션 T -kind=code -note=Write는 메모리의 버퍼만 바꾼다. 디스크에 적는 것은 Output이며 나중에 일어난다 -visual=db_w19/bank -exam=Write와 Output의 차이;
 changeFigure:c109/sd_surprised.webp -right -next;
-닐루:A만 디스크에 적히고 정전이 되면, 100모라가 허공으로 사라지는군요!;
+닐루:어머나, A만 디스크에 적히고 정전이 되면 100모라가 허공으로 사라져 버리는군요!;
 studyBoard:close;
 
 ; ===== ACID =====
 changeFigure:c106/basic.webp -left -next;
-사이노:그래서 트랜잭션이 지켜야 할 네 가지 규율이 있다. 머리글자로 ACID.;
+사이노:그래서 트랜잭션이 반드시 지켜야 할 네 가지 규율이 있다. 머리글자를 따서 ACID다.;
 studyBoard:성질^뜻|원자성 (Atomicity)^연산이 모두 실행되거나 하나도 실행되지 않음|일관성 (Consistency)^실행이 끝나면 DB는 모순 없는 상태|격리성 (Isolation)^실행 도중의 중간 결과를 다른 트랜잭션이 볼 수 없음|영속성 (Durability)^완료된 결과는 어떤 일이 있어도 사라지지 않음 -title=트랜잭션의 네 가지 성질 (ACID) -kind=table -note=이체 전후에 A와 B의 합계가 같아야 한다는 것이 일관성의 예 -exam=상황을 보고 성질 이름 쓰기;
 changeFigure:c106/sd_happy.webp -left -next;
-사이노:재미있는 농담을 하나 하지. 트랜잭션이 싫어하는 음식은? 반만 먹고 남긴 밥이다. 원자성 위반이니까.;
+사이노:여기서 재미있는 농담을 하나 하지. 트랜잭션이 제일 싫어하는 음식은? 반만 먹고 남긴 밥이다. 원자성 위반이니까.;
 changeFigure:c115/sd_flustered.webp -right -next;
-방랑자:…방금 그 말도 롤백해 줘.;
+방랑자:…하, 방금 네 그 말부터 롤백해 줘.;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
 changeFigure:c106/basic.webp -left -next;
-사이노:이체를 마쳤다는 화면이 뜬 직후 정전이 되었다. 그래도 이체 결과가 남아 있어야 한다는 성질은?;
+사이노:규율을 시험해 보겠다. 이체를 마쳤다는 화면이 뜬 직후 정전이 되었다. 그래도 이체 결과가 남아 있어야 한다는 성질은?;
 choose:원자성:q1_wrong|격리성:q1_wrong|영속성:q1_right|일관성:q1_wrong;
 label:q1_right;
 setVar:score=score+1;
 changeFigure:c106/sd_happy.webp -left -next;
-사이노:옳다. 완료된 일은 영원히 남는다.;
+사이노:옳다. 한번 완료된 판결— 아니, 거래는 영원히 남는다.;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c106/sd_thinking.webp -left -next;
-사이노:이미 「완료된」 일이 사라지지 않아야 한다는 것이다. 반쯤 하다 만 일이라면 원자성이지만, 이것은 「영속성」이다.;
+사이노:잘 봐라. 이미 「완료된」 일이 사라지지 않아야 한다는 것이다. 반쯤 하다 만 일이라면 원자성이지만, 이것은 「영속성」이다.;
 label:q1_end;
 
 ; ===== 상태 =====
 studyBoard:상태^뜻|활동^실행을 시작했거나 실행 중|부분 완료^마지막 명령문까지 실행한 직후|완료^Commit을 수행해 성공으로 끝남|실패^정상 실행을 계속할 수 없어 멈춤|철회^Rollback을 수행해 실행 전으로 되돌림 -title=트랜잭션의 다섯 상태 -kind=table -note=부분 완료에서도 디스크에 적기 전에 사고가 나면 실패가 된다 -visual=db_w19/state -exam=빈칸의 상태 이름;
 changeFigure:c109/sd_basic.webp -right -next;
-닐루:마지막 춤 동작을 마쳤어도, 막이 내려와야 공연이 끝나는 거죠. 그 사이가 부분 완료네요.;
+닐루:마지막 춤 동작을 마쳤어도, 무대 막이 내려와야 공연이 완전히 끝나는 거죠. 딱 그 사이가 부분 완료네요!;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
 changeFigure:c109/basic.webp -right -next;
-닐루:트랜잭션이 마지막 명령문을 실행한 직후, 아직 Commit은 하지 않은 상태는 무엇일까요?;
+닐루:제가 문제를 내 볼게요! 트랜잭션이 마지막 명령문을 실행한 직후, 아직 Commit은 하지 않은 상태는 무엇일까요?;
 getUserInput:q2_ans -title=마지막 명령문을 실행했지만 아직 Commit하지 않은 트랜잭션의 상태 -answer=부분 완료|부분완료 -right=q2_right -wrong=q2_wrong -hint=반쯤 완료되었다는 뜻이에요;
 label:q2_right;
 setVar:score=score+1;
 changeFigure:c109/sd_happy.webp -right -next;
-닐루:정답이에요! 이제 막만 내리면 되겠네요.;
+닐루:정답이에요, 박수! 이제 무대 막만 내리면 완벽해요!;
 jumpLabel:q2_end;
 label:q2_wrong;
 changeFigure:c109/sd_thinking.webp -right -next;
-닐루:할 일은 다 했지만 아직 완료가 선언되지 않았어요. 그래서 「부분 완료」라고 불러요.;
+닐루:괜찮아요! 할 일은 다 했지만 아직 완료가 선언되지 않았어요. 그래서 「부분 완료」라고 불러요.;
 label:q2_end;
 
 ; ===== 로그 =====
 changeFigure:c115/explain.webp -right -next;
-방랑자:로그는 이렇게 생겼다. 순서대로 읽어라. 거기에 모든 일이 적혀 있다.;
+방랑자:로그는 이렇게 생겼다. 눈 똑바로 뜨고 순서대로 읽어. 거기에 일어난 모든 일이 적혀 있으니까.;
 studyBoard:레코드^뜻|<T1, Start>^T1이 시작함|<T1, A, 1000, 900>^T1이 A를 1000(옛 값)에서 900(새 값)으로 바꿈|<T1, Commit>^T1이 완료함 -title=로그 레코드의 모양 -kind=table -note=데이터를 디스크에 적기 전에 로그부터 적는다. 이것이 로그 우선 기록 규약(WAL) -exam=로그에서 옛 값과 새 값 읽기;
 changeFigure:c110/sd_thinking.webp -left -next;
-데히야:왜 로그가 먼저야?;
+데히야:잠깐, 왜 데이터보다 로그를 먼저 적어?;
 changeFigure:c115/sd_explain.webp -right -next;
-방랑자:데이터부터 바꾸고 로그를 적기 전에 쓰러지면, 옛 값이 무엇이었는지 아무도 모르게 된다.;
+방랑자:생각 좀 해 봐. 데이터부터 바꾸고 로그를 적기 전에 쓰러지면, 옛 값이 무엇이었는지 아무도 모르게 되잖아.;
 studyBoard:close;
 
 ; ===== 지연 갱신 =====
 studyBoard:비교^지연 갱신^즉시 갱신|DB에 적는 때^부분 완료된 다음에 한꺼번에^실행하는 도중에도 바로|로그에 필요한 값^새 값만^옛 값과 새 값|Commit이 있는 것^Redo^Redo|Commit이 없는 것^할 일 없음 (로그를 버림)^Undo -title=지연 갱신과 즉시 갱신 -kind=table -note=지연 갱신은 디스크를 건드리지 않았으니 되돌릴 것이 없다 -exam=기법에 따라 Undo가 필요한지;
 changeFigure:c110/sd_happy.webp -left -next;
-데히야:지연 갱신은 일이 다 끝난 다음에야 장부에 적는 거네. 중간에 망하면 메모지만 찢으면 되고!;
+데히야:오, 지연 갱신은 일이 다 끝난 다음에야 장부에 적는 거네! 중간에 망하면 메모지만 찢어 버리면 되니까 속 편하겠어!;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
 changeFigure:c110/basic.webp -left -next;
-데히야:지연 갱신을 쓰는 시스템이 멈췄어. 로그에 T2의 Start는 있는데 Commit이 없다면 T2는 어떻게 해?;
+데히야:자, 감 잡았나 보자! 지연 갱신을 쓰는 시스템이 멈췄어. 로그에 T2의 Start는 있는데 Commit이 없다면 T2는 어떻게 해?;
 choose:아무 회복 연산도 하지 않는다:q3_right|Undo를 한다:q3_wrong|Redo를 한다:q3_wrong|Undo한 다음 Redo한다:q3_wrong;
 label:q3_right;
 setVar:score=score+1;
 changeFigure:c110/sd_happy.webp -left -next;
-데히야:그렇지! 메모지만 버리고 처음부터 다시 하면 돼!;
+데히야:좋아, 화끈하게 맞혔네! 메모지만 버리고 처음부터 다시 하면 돼!;
 jumpLabel:q3_end;
 label:q3_wrong;
 changeFigure:c110/sd_thinking.webp -left -next;
-데히야:지연 갱신은 Commit 전에는 디스크에 손도 안 대. 되돌릴 게 없으니 「아무 회복 연산도 하지 않는」 거야.;
+데히야:아깝네! 지연 갱신은 Commit 전에는 디스크에 손도 안 대. 되돌릴 게 없으니 「아무 회복 연산도 하지 않는」 거야.;
 label:q3_end;
 
 ; ===== 즉시 갱신 예제 =====
 studyBoard:번호^로그|1^<T1, Start>|2^<T1, A, 1000, 900>|3^<T1, B, 2000, 2100>|4^<T1, Commit>|5^<T2, Start>|6^<T2, C, 3000, 2800>|장애^여기에서 시스템이 멈춤 -title=즉시 갱신의 로그: 처음에 A=1000, B=2000, C=3000 -kind=table -note=T1은 Commit이 있으니 Redo, T2는 없으니 Undo. 결과는 A=900, B=2100, C=3000 -visual=db_w19/imm -exam=회복한 뒤의 값 쓰기;
 changeFigure:c115/sd_basic.webp -right -next;
-방랑자:순서도 외워라. Undo를 먼저, 로그를 거꾸로 읽으며. 그다음 Redo를, 로그를 차례대로 읽으며.;
+방랑자:순서도 단단히 외워 둬. Undo를 먼저, 로그를 거꾸로 읽으며. 그다음 Redo를, 로그를 차례대로 읽으며 실행한다.;
 changeFigure:c109/sd_thinking.webp -right -next;
-닐루:회복하다가 또 정전이 되면요?;
+닐루:저기, 회복하는 도중에 또 정전이 나면 어떻게 되나요?;
 changeFigure:c115/sd_explain.webp -right -next;
-방랑자:처음부터 다시 하면 된다. Redo도 Undo도 여러 번 해도 결과가 한 번 한 것과 같으니까.;
-방랑자:이것이 「멱등성」(idempotent)이다.;
+방랑자:흥, 처음부터 다시 하면 그만이야. Redo도 Undo도 몇 번을 되풀이해도 결과가 한 번 한 것과 똑같으니까.;
+방랑자:이걸 「멱등성」(idempotent)이라고 부르지.;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====
 changeFigure:c115/basic.webp -right -next;
-방랑자:즉시 갱신이다. T1이 X를 50에서 70, 다시 90으로 바꾸고 Commit 없이 멈췄다. 회복한 X는?;
+방랑자:어디, 이 정도는 풀 수 있겠지? 즉시 갱신이다. T1이 X를 50에서 70, 다시 90으로 바꾸고 Commit 없이 멈췄다. 회복한 X는?;
 getUserInput:q4_ans -title=즉시 갱신에서 T1이 X를 50→70→90으로 바꾸고 Commit 없이 멈췄을 때 회복한 X의 값 -answer=50 -right=q4_right -wrong=q4_wrong -hint=거꾸로 되돌리면 마지막에 무엇이 남나요;
 label:q4_right;
 setVar:score=score+1;
 changeFigure:c115/sd_happy.webp -right -next;
-방랑자:흥, 제법이군. 거꾸로 되돌리면 맨 처음 값이 남는다.;
+방랑자:…뭐, 나쁘진 않네. 거꾸로 되돌리면 맨 처음 값이 남는다. 자만하진 마.;
 jumpLabel:q4_end;
 label:q4_wrong;
 changeFigure:c115/sd_thinking.webp -right -next;
-방랑자:Commit이 없으니 Undo다. 90을 70으로, 다시 70을 50으로. 로그를 거꾸로 읽으니 「50」이 남는다.;
+방랑자:이 정도도 헷갈리다니 한심하군. Commit이 없으니 Undo다. 90을 70으로, 다시 70을 50으로. 로그를 거꾸로 읽으니 「50」이 남는다.;
 label:q4_end;
 
 ; ===== 퀴즈 5 =====
 changeFigure:c106/basic.webp -left -next;
-사이노:즉시 갱신에서 완료된 T1과 완료되지 않은 T2가 있다. 올바른 회복 순서는?;
+사이노:마지막 심판이다. 즉시 갱신에서 완료된 T1과 완료되지 않은 T2가 있다. 올바른 회복 순서는?;
 choose:T1을 Undo한 뒤 T2를 Redo:q5_wrong|T1을 Redo만 하고 끝:q5_wrong|T2를 Redo한 뒤 T1을 Undo:q5_wrong|T2를 Undo한 뒤 T1을 Redo:q5_right;
 label:q5_right;
 setVar:score=score+1;
 changeFigure:c106/sd_happy.webp -left -next;
-사이노:판결에 이의 없다.;
+사이노:훌륭하다. 판결에 이의 없다.;
 jumpLabel:q5_end;
 label:q5_wrong;
 changeFigure:c106/sd_thinking.webp -left -next;
@@ -146,10 +146,10 @@ label:q5_end;
 
 ; ===== 마무리 =====
 changeFigure:c106/explain.webp -left -next;
-사이노:정리한다. 원자성, 일관성, 격리성, 영속성. Commit이 있으면 Redo, 없으면 Undo.;
+사이노:정리한다. 원자성, 일관성, 격리성, 영속성. Commit이 있으면 Redo, 없으면 Undo다.;
 changeFigure:c110/happy.webp -left -next;
-데히야:퀴즈는 5문제 중에 {score}문제! 지연 갱신은 Undo가 필요 없다는 것도 꼭 기억해!;
+데히야:퀴즈는 5문제 중에 {score}문제! 지연 갱신은 Undo가 필요 없다는 것도 잊지 마!;
 changeFigure:c115/basic.webp -right -next;
-방랑자:그런데 로그가 산더미처럼 쌓이면 어쩔 거지? 다음에는 그 산을 자르는 법을 보여 주마.;
+방랑자:그런데 로그가 산더미처럼 쌓이면 어쩔 거지? 다음에는 그 거대한 산을 잘라 내는 법을 보여 주마.;
 setVar:lesson_db_w19=score -global;
 end;

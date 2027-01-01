@@ -3,153 +3,153 @@
 ; 등장인물: c020 카베, c019 알하이탐, c106 사이노, c108 콜레이
 setVar:score=0;
 changeBg:r06.webp -next;
-:아카데미아의 회의실. 벽 하나가 통째로 커다란 표로 덮여 있다. 카베가 자를 입에 물고 선을 긋는다.;
+:아카데미아의 회의실. 벽 하나가 통째로 커다란 표로 덮여 있다. 카베가 자를 입에 물고 한 치의 오차도 없이 선을 긋는다.;
 changeFigure:c020/happy.webp -left -next;
-카베:왔구나! 난 카베, 묘론파의 건축가야. 이 표 좀 봐. 행과 열의 비율이 완벽하지 않아?;
+카베:왔구나! 난 카베, 묘론파의 건축가야. 자, 이 표 좀 봐! 행과 열의 황금 비율이 완벽하지 않아?;
 changeFigure:c019/basic.webp -right -next;
-알하이탐:벽에 그린 표의 재료비는 누구 앞으로 달았지?;
+알하이탐:감상은 생략하고, 벽에 그린 표의 재료비는 대체 누구 앞으로 달았지?;
 changeFigure:c020/flustered.webp -left -next;
-카베:그, 그건 나중에 얘기하자! 오늘은 「관계 데이터 모델」이야. 1970년에 코드(E. F. Codd)가 제안했지.;
+카베:아, 아니 알하이탐 그 녀석은 왜 항상—! 그건 나중에 정산하자고! 아무튼 오늘은 「관계 데이터 모델」이야. 1970년에 코드(E. F. Codd)가 제안했지.;
 changeFigure:c106/basic.webp -left -next;
-사이노:나는 사이노. 대풍기관이다. 기록에는 지켜야 할 규칙이 있다. 그 규칙을 어기면 내가 찾아간다.;
+사이노:나는 사이노. 아카데미아의 대풍기관이다. 기록에는 반드시 지켜야 할 규칙이 있다. 규칙 위반은 용납 못 해. 어기면 내가 찾아간다.;
 changeFigure:c108/happy.webp -right -next;
-콜레이:표로 그리면 저도 이해할 수 있을 것 같아요!;
+콜레이:우와, 이렇게 표로 그리니까 한눈에 들어와요! 저도 이해할 수 있을 것 같아요!;
 
 ; ===== 4.1 용어 =====
 changeFigure:c020/explain.webp -left -next;
-카베:관계 모델은 모든 데이터를 표로 나타내. 다만 학술 용어가 따로 있으니까 먼저 짝을 지어 두자.;
+카베:관계 모델은 모든 데이터를 깔끔한 표로 나타내. 다만 학술 용어가 따로 있으니까, 설계 전에 이름부터 짝을 지어 두자.;
 studyBoard:표에서 부르는 말^관계 모델의 말^우리 예에서|표^릴레이션 (relation)^학생|열^애트리뷰트 (attribute), 속성^학번, 이름, 학년, 학과|행^튜플 (tuple)^<100, 레일라, 4, 명론파>|칸에 들어갈 수 있는 값의 모임^도메인 (domain)^학년은 1부터 4까지 -title=표의 말과 관계 모델의 말 -kind=table -note=값은 더 쪼갤 수 없는 원자 값이어야 한다 -visual=db_w03/rel -exam=용어 짝짓기;
 changeFigure:c019/sd_basic.webp -right -next;
-알하이탐:교재에서는 투플이라고 적는다. 시험지에는 튜플이라고 나오니 튜플로 외워라.;
+알하이탐:교재에서는 투플이라고 적는다. 하지만 시험지에는 튜플이라고 나오니 튜플로 외워라.;
 changeFigure:c108/sd_thinking.webp -right -next;
-콜레이:도메인은 데이터 타입이랑 비슷하네요. 정해진 값만 들어갈 수 있으니까요.;
+콜레이:도메인은 데이터 타입이랑 비슷하네요! 정해진 범위의 값만 들어갈 수 있으니까요.;
 studyBoard:낱말^세는 것^학생 릴레이션에서|차수 (degree)^애트리뷰트의 수^4|카디널리티 (cardinality)^튜플의 수^5 -title=차수와 카디널리티 -kind=table -note=튜플은 늘 들고 나므로 카디널리티는 변하고, 차수는 변하지 않는다 -exam=차수와 튜플 수를 세기;
 changeFigure:c020/sd_explain.webp -left -next;
-카베:스키마는 학생(학번, 이름, 학년, 학과)처럼 뼈대만 적은 것, 인스턴스는 지금 이 순간 들어 있는 튜플 전체야.;
+카베:스키마는 학생(학번, 이름, 학년, 학과)처럼 건축물의 뼈대만 적은 것, 인스턴스는 지금 이 순간 들어 있는 튜플 전체야.;
 changeFigure:c106/sd_thinking.webp -left -next;
-사이노:뼈대는 그대로인데 내용은 계속 바뀐다. 스키마는 정적이고, 인스턴스는 동적이라는 뜻이군.;
+사이노:뼈대는 그대로인데 안의 내용은 계속 바뀐다. 스키마는 정적이고, 인스턴스는 동적이라는 뜻이군.;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
 changeFigure:c020/basic.webp -left -next;
-카베:과목(과목번호, 과목이름, 학점, 학과, 담당) 릴레이션에 튜플이 4개 있어. 차수와 카디널리티는?;
+카베:자, 실전 감각을 깨워 볼까! 과목(과목번호, 과목이름, 학점, 학과, 담당) 릴레이션에 튜플이 4개 있어. 차수와 카디널리티는?;
 choose:차수 4, 카디널리티 5:q1_wrong|차수 5, 카디널리티 4:q1_right|차수 5, 카디널리티 20:q1_wrong|차수 4, 카디널리티 4:q1_wrong;
 label:q1_right;
 setVar:score=score+1;
 changeFigure:c020/sd_happy.webp -left -next;
-카베:바로 그거야! 이 정확함, 이 명쾌함! 괄호 안의 속성이 5개니까 차수는 5야.;
+카베:바로 그거야! 이 정확함, 이 명쾌한 구조미! 괄호 안의 속성이 5개니까 차수는 5야.;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c020/sd_thinking.webp -left -next;
-카베:차수는 가로로 센 속성의 수, 카디널리티는 세로로 센 튜플의 수야.;
+카베:잠깐, 가로세로가 헷갈렸나 봐! 차수는 가로로 센 속성의 수, 카디널리티는 세로로 센 튜플의 수야.;
 카베:속성이 5개, 튜플이 4개니까 「차수 5, 카디널리티 4」야.;
 label:q1_end;
 
 ; ===== 4.3 릴레이션의 특성 =====
 changeFigure:c019/explain.webp -right -next;
-알하이탐:표와 릴레이션은 닮았지만 같지 않다. 릴레이션은 튜플의 「집합」이다. 여기서 네 가지 특성이 나온다.;
+알하이탐:표와 릴레이션은 닮았지만 같지 않다. 릴레이션은 튜플의 「집합」이다. 이 전제에서 네 가지 특성이 논리적으로 도출된다.;
 studyBoard:특성^까닭|튜플의 유일성: 똑같은 튜플이 둘 있을 수 없다^집합에는 같은 원소가 중복되지 않음|튜플의 무순서성: 튜플 사이에 순서가 없다^집합의 원소에는 순서가 없음|애트리뷰트의 무순서성: 속성 사이에 순서가 없다^스키마가 속성의 집합임|애트리뷰트의 원자성: 값은 원자 값이다^반복 그룹(값의 집합)을 허용하지 않음 -title=릴레이션의 네 가지 특성 -kind=table -note=유일, 무순서, 무순서, 원자 -exam=특성 네 가지;
 changeFigure:c108/sd_thinking.webp -right -next;
-콜레이:그럼 한 칸에 전화번호를 두 개 적으면 안 되겠네요?;
+콜레이:그럼 한 칸에 연락처를 두 개씩 뭉쳐서 적으면 안 되겠네요?;
 changeFigure:c019/sd_basic.webp -right -next;
 알하이탐:그래. 그 모임은 값의 집합이니까. 원자 값만 있는 릴레이션을 「정규화 릴레이션」이라고 한다.;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
 changeFigure:c019/basic.webp -right -next;
-알하이탐:릴레이션의 특성으로 옳지 않은 것은?;
+알하이탐:확인하지. 릴레이션의 특성으로 옳지 않은 것은?;
 choose:똑같은 튜플이 둘 있을 수 없다:q2_wrong|속성의 값은 원자 값이다:q2_wrong|튜플은 기본 키의 순서대로 놓여 있다:q2_right|속성 사이에는 순서가 없다:q2_wrong;
 label:q2_right;
 setVar:score=score+1;
 changeFigure:c019/sd_happy.webp -right -next;
-알하이탐:정확해.;
+알하이탐:정확해. 논리의 빈틈이 없군.;
 jumpLabel:q2_end;
 label:q2_wrong;
 changeFigure:c019/sd_basic.webp -right -next;
-알하이탐:집합의 원소에는 순서가 없다. 그러니 튜플에도 「순서가 없다」.;
-알하이탐:정렬해 보여 주는 것은 표로 나타내는 방법일 뿐이다.;
+알하이탐:전제를 잊었군. 집합의 원소에는 순서가 없다. 그러니 튜플에도 「순서가 없다」.;
+알하이탐:정렬해 보여 주는 것은 표로 나타내는 표현 방식일 뿐이다.;
 label:q2_end;
 
 ; ===== 4.5 키 =====
 changeFigure:c020/explain.webp -left -next;
-카베:이제 튜플을 하나만 콕 집어내는 방법, 「키」(key)야. 두 가지 성질을 꼭 기억해.;
+카베:이제 튜플을 하나만 콕 집어내는 핵심 구조, 「키」(key)야. 두 가지 성질을 꼭 기억해.;
 studyBoard:성질^뜻|유일성 (uniqueness)^그 값으로 튜플을 하나만 가려낼 수 있음|최소성 (minimality)^속성을 하나라도 빼면 유일성이 깨짐. 꼭 필요한 것만 있음 -title=키의 두 가지 성질 -kind=table;
 changeFigure:c019/sd_explain.webp -right -next;
 알하이탐:이 두 성질을 몇 개나 만족하는가, 그리고 누가 뽑혔는가. 그것으로 키의 이름이 정해진다.;
 studyBoard:키^뜻|슈퍼 키 (super key)^유일성만 만족|후보 키 (candidate key)^유일성과 최소성을 모두 만족|기본 키 (primary key)^후보 키 중에서 설계자가 고른 하나. 널을 가질 수 없음|대체 키 (alternate key)^기본 키로 뽑히지 않은 나머지 후보 키|외래 키 (foreign key)^다른 릴레이션의 기본 키를 참조하는 속성 -title=키의 종류 -kind=table -visual=db_w03/keys -exam=슈퍼 키와 후보 키의 차이;
 changeFigure:c020/sd_happy.webp -left -next;
-카베:건축으로 치면 후보 키는 군더더기 없는 기둥이야. 하나만 빼도 무너지지. 슈퍼 키는 쓸데없는 기둥이 더 붙은 거고!;
+카베:건축으로 치면 후보 키는 군더더기 없는 핵심 기둥이야! 하나만 빼도 무너지지. 슈퍼 키는 쓸데없는 기둥이 더 붙은 거고!;
 changeFigure:c019/sd_basic.webp -right -next;
-알하이탐:네 설계에는 슈퍼 키가 많더군.;
+알하이탐:그래서 네 설계에는 슈퍼 키가 유독 많더군.;
 changeFigure:c020/sd_flustered.webp -left -next;
-카베:그건 장식이야, 장식!;
+카베:그건 장식이야, 장식! 미학을 모르는 문약한 학자랑은 말이 안 통한다니까!;
 changeFigure:c108/sd_thinking.webp -right -next;
-콜레이:학번만으로 학생을 찾을 수 있으면, {학번, 이름}은 슈퍼 키지만 후보 키는 아니네요. 이름을 빼도 되니까요.;
+콜레이:하하… 그러니까 학번만으로 학생을 찾을 수 있으면, {학번, 이름}은 슈퍼 키지만 후보 키는 아니네요. 이름을 빼도 유일하니까요.;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
 changeFigure:c020/basic.webp -left -next;
-카베:학번도 후보 키이고 {이름, 학과}도 후보 키인 학생 릴레이션이 있어.;
+카베:좋아, 이 열기 그대로 문제! 학번도 후보 키이고 {이름, 학과}도 후보 키인 학생 릴레이션이 있어.;
 카베:학번을 기본 키로 정하면 {이름, 학과}는 무엇이 될까?;
 getUserInput:q3_ans -title=기본 키로 뽑히지 않은 나머지 후보 키를 부르는 이름 -answer=대체 키|대체키|alternate key|alternate -right=q3_right -wrong=q3_wrong -hint=기본 키를 대신할 수 있다는 뜻이에요;
 label:q3_right;
 setVar:score=score+1;
 changeFigure:c020/sd_happy.webp -left -next;
-카베:멋지다! 역시 널 가르친 보람이 있어!;
+카베:멋지다! 완벽해! 역시 널 가르친 보람이 있어!;
 jumpLabel:q3_end;
 label:q3_wrong;
 changeFigure:c020/sd_thinking.webp -left -next;
-카베:후보 키 가운데 뽑히지 않은 것은 「대체 키」야. 언제든 대신할 수 있는 후보 선수지.;
+카베:아깝다! 후보 키 가운데 뽑히지 않은 것은 「대체 키」야. 언제든 기본 키를 대신할 수 있는 후보 선수지.;
 label:q3_end;
 
 ; ===== 4.5.2 외래 키 =====
 changeFigure:c106/explain.webp -left -next;
-사이노:외래 키는 내가 설명하지. 릴레이션 사이를 잇는 다리다. 그래서 가장 많은 사건이 여기서 일어난다.;
+사이노:외래 키는 내가 직접 설명하지. 릴레이션 사이를 잇는 다리다. 그래서 가장 많은 규칙 위반 사건이 여기서 일어난다.;
 studyBoard:학생(학번, 이름, 학년, 학과): 기본 키는 학번|과목(과목번호, 과목이름, 학점, 학과, 담당): 기본 키는 과목번호|등록(학번, 과목번호, 성적): 기본 키는 {학번, 과목번호}|등록의 학번은 학생을, 등록의 과목번호는 과목을 참조하는 외래 키 -title=학생과 등록 -kind=note -note=참조하는 쪽이 참조 릴레이션(등록), 참조되는 쪽이 피참조 릴레이션(학생) -visual=db_w03/fk;
 changeFigure:c106/sd_basic.webp -left -next;
-사이노:외래 키는 기본 키에 들어 있을 수도, 아닐 수도 있다. 자기 자신의 릴레이션을 참조할 수도 있지.;
+사이노:외래 키는 기본 키에 들어 있을 수도, 아닐 수도 있다. 심지어 자기 자신의 릴레이션을 참조할 수도 있지.;
 changeFigure:c108/sd_thinking.webp -right -next;
-콜레이:자기 자신을요?;
+콜레이:어, 자기 자신을요?;
 changeFigure:c106/sd_explain.webp -left -next;
 사이노:순찰관(번호, 이름, 대장번호)에서 대장번호는 같은 릴레이션의 번호를 참조한다. 대장도 순찰관이니까.;
 studyBoard:close;
 
 ; ===== 4.6 무결성 =====
 changeFigure:c106/explain.webp -left -next;
-사이노:이제 규칙이다. 두 가지 무결성 제약은 언제나 지켜야 한다.;
+사이노:이제 심판의 기준이다. 두 가지 무결성 제약은 어떤 상황에서도 지켜야 한다.;
 studyBoard:제약^내용|개체 무결성 (entity integrity)^기본 키에 속한 속성은 널 값을 가질 수 없다|참조 무결성 (referential integrity)^외래 키의 값은 참조하는 릴레이션의 기본 키 값과 같거나 널이어야 한다 -title=두 가지 무결성 제약 -kind=table -note=널(null)은 아직 모르거나 해당이 없다는 특수한 값. 0이나 빈칸과 다르다 -exam=위반한 제약의 이름과 까닭 쓰기;
 changeFigure:c106/sd_basic.webp -left -next;
-사이노:등록에 학번 600이 있는데 학생에 600이 없다면, 그 등록은 유령이 한 것이다. 참조 무결성 위반이지.;
+사이노:등록에 학번 600이 있는데 학생에 600이 없다면, 그 등록은 유령이 한 것이다. 명백한 참조 무결성 위반이지.;
 changeFigure:c106/sd_happy.webp -left -next;
-사이노:유령이 등록하면 뭐라고 하는지 아나? 「등골」 오싹 「등록」이라고 한다. …「등」이 겹치는 게 핵심이다.;
+사이노:유령이 등록하면 뭐라고 하는지 아나? 「등골」 오싹 「등록」이라고 한다. …이 개그가 웃긴 이유는 「등」이 겹치기 때문이다.;
 changeFigure:c108/sd_flustered.webp -right -next;
-콜레이:사이노 아저씨…!;
+콜레이:으으… 사이노 아저씨, 제발요…!;
 changeFigure:c019/sd_basic.webp -right -next;
-알하이탐:계속하지.;
+알하이탐:…쓸데없는 소음은 무시하고 계속하지.;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====
 changeFigure:c106/basic.webp -left -next;
-사이노:등록의 기본 키는 {학번, 과목번호}다. 다음 중 개체 무결성을 어긴 튜플은?;
+사이노:심판의 시간이다. 등록의 기본 키는 {학번, 과목번호}다. 다음 중 개체 무결성을 어긴 튜플은?;
 choose:<100, C4, 널>:q4_wrong|<700, C1, A>:q4_wrong|<300, C9, B>:q4_wrong|<200, 널, B>:q4_right;
 label:q4_right;
 setVar:score=score+1;
 changeFigure:c106/sd_happy.webp -left -next;
-사이노:규칙을 잘 지켰군. 기본 키의 일부라도 널이면 위반이다.;
+사이노:규칙을 잘 지켰군. 기본 키의 일부라도 널이면 개체 무결성 위반이다.;
 jumpLabel:q4_end;
 label:q4_wrong;
 changeFigure:c106/sd_thinking.webp -left -next;
-사이노:<700, C1, A>나 <300, C9, B>는 없는 값을 가리키니 참조 무결성 문제다.;
+사이노:죄목을 혼동했다. <700, C1, A>나 <300, C9, B>는 없는 값을 가리키니 참조 무결성 문제다.;
 사이노:성적은 기본 키가 아니라 널이어도 된다. 과목번호가 널인 「<200, 널, B>」가 답이다.;
 label:q4_end;
 studyBoard:연산^참조되는 학생에서^참조하는 등록에서|삽입^개체 무결성^개체 무결성, 참조 무결성|삭제^참조 무결성^문제없음|갱신^개체 무결성, 참조 무결성^개체 무결성, 참조 무결성 -title=연산마다 어떤 제약이 깨질 수 있나 -kind=table -note=학생을 지우면 그 학번을 가리키던 등록이 갈 곳을 잃는다 -visual=db_w03/viol -exam=삭제와 갱신이 부르는 위반;
 changeFigure:c106/sd_explain.webp -left -next;
-사이노:삭제를 조심해라. 등록 쪽을 지우는 것은 안전하지만, 학생 쪽을 지우면 가리키던 등록이 허공을 가리킨다.;
+사이노:삭제를 특히 조심해라. 등록 쪽을 지우는 것은 안전하지만, 학생 쪽을 지우면 가리키던 등록이 허공을 가리킨다.;
 studyBoard:close;
 
 ; ===== 퀴즈 5 =====
 changeFigure:c106/basic.webp -left -next;
-사이노:등록에 <100, C1, A>가 있는데, 학생에서 학번 100인 튜플만 지우려 한다. 어떤 제약이 깨지나?;
+사이노:마지막 심판이다. 등록에 <100, C1, A>가 있는데, 학생에서 학번 100인 튜플만 지우려 한다. 어떤 제약이 깨지나?;
 getUserInput:q5_ans -title=등록의 학번 100이 가리킬 학생이 사라질 때 깨지는 무결성 -answer=참조 무결성|참조|참조 무결성 제약|referential integrity -right=q5_right -wrong=q5_wrong -hint=외래 키가 가리키는 것에 대한 규칙이에요;
 label:q5_right;
 setVar:score=score+1;
@@ -158,15 +158,15 @@ changeFigure:c106/sd_happy.webp -left -next;
 jumpLabel:q5_end;
 label:q5_wrong;
 changeFigure:c106/sd_thinking.webp -left -next;
-사이노:기본 키에 널이 생긴 게 아니다. 외래 키가 가리킬 대상이 사라졌으니 「참조 무결성」이 깨진다.;
+사이노:아니다. 기본 키에 널이 생긴 게 아니지. 외래 키가 가리킬 대상이 사라졌으니 「참조 무결성」이 깨진다.;
 label:q5_end;
 
 ; ===== 마무리 =====
 changeFigure:c020/explain.webp -left -next;
-카베:오늘의 열쇠! 튜플, 속성, 도메인, 차수와 카디널리티. 유일성과 최소성. 그리고 개체 무결성과 참조 무결성.;
+카베:후우, 오늘의 열쇠 정리! 튜플, 속성, 도메인, 차수와 카디널리티. 유일성과 최소성. 그리고 개체 무결성과 참조 무결성!;
 changeFigure:c108/happy.webp -right -next;
-콜레이:퀴즈는 5문제 중에 {score}문제 맞혔어요! 저는 표를 한 장 더 그려 볼래요!;
+콜레이:퀴즈는 5문제 중에 {score}문제 맞혔어요! 저는 오늘 배운 표를 노트에 한 장 더 그려 볼래요!;
 changeFigure:c019/basic.webp -right -next;
-알하이탐:다음은 관계대수다. 표에서 원하는 것을 꺼내는 연산이지. 여덟 개뿐이니 걱정할 것 없다.;
+알하이탐:다음은 관계대수다. 표에서 원하는 것을 꺼내는 연산이지. 여덟 개뿐이니 겁먹을 것 없다.;
 setVar:lesson_db_w03=score -global;
 end;

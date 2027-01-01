@@ -5,62 +5,62 @@ setVar:score=0;
 changeBg:r06.webp -next;
 :완성된 무대 배치도를 앞에 두고, 카베와 도리가 공사 일정표를 사이에 둔 채 실랑이를 벌인다.;
 changeFigure:c112/happy.webp -left -next;
-도리:카베 님, 설계는 얼른얼른! 시간은 곧 모라랍니다! 바로 만들기부터 하면 안 될까요?;
+도리:어머, 카베 님! 설계는 얼른얼른 끝내셔야지요! 시간은 곧 반짝반짝한 모라랍니다! 바로 짓기부터 하면 안 될까요~?;
 changeFigure:c020/surprised.webp -left -next;
-카베:안 돼! 설계 없이 지으면 나중에 다 허물어야 한다고! 그게 돈이 더 들어!;
+카베:절대 안 돼! 설계 없이 지으면 나중에 다 허물고 다시 세워야 한다고! 그게 모라가 훨씬 더 들어!;
 changeFigure:c019/basic.webp -right -next;
-알하이탐:그 말은 맞다. 데이터베이스는 한 번 만들면 구조를 바꾸기 어렵다. 그래서 순서대로 설계한다.;
+알하이탐:드물게 카베의 말이 논리적으로 맞다. 데이터베이스는 한 번 만들면 구조를 바꾸기 어렵다. 그래서 순서대로 설계한다.;
 
 ; ===== 9.1 설계 단계 =====
 studyBoard:단계^하는 일^결과물|요구조건 분석^사용자와 용도를 알아냄^요구조건 명세|개념적 설계^DBMS와 상관없이 그림^개념 스키마 (E-R 그림)|논리적 설계^목표 DBMS에 맞춤^논리적 스키마 (릴레이션)|물리적 설계^저장과 접근 방법을 정함^내부 스키마|구현^DDL로 만들고 데이터를 넣음^운영 데이터베이스 -title=데이터베이스 설계의 다섯 단계 -kind=table -note=문제가 생기면 앞 단계로 되돌아간다(피드백) -visual=db_w14/steps -exam=단계마다 결과물 짝짓기;
 changeFigure:c109/sd_thinking.webp -right -next;
-닐루:대본을 쓰고, 그림을 그리고, 무대 도면을 만들고, 자재를 정하고, 그다음에 무대를 세우는 거네요.;
+닐루:대본을 쓰고, 그림을 그리고, 무대 도면을 만들고, 자재를 정하고, 그다음에 무대를 세우는 순서네요!;
 changeFigure:c019/sd_explain.webp -right -next;
-알하이탐:구별하는 질문은 하나다. 어떤 DBMS를 쓸지 알아야 할 수 있는 일인가?;
+알하이탐:구별하는 질문은 하나뿐이다. 어떤 DBMS를 쓸지 알아야 할 수 있는 일인가?;
 알하이탐:아니라면 개념적 설계, 그렇다면 논리적 설계부터다.;
 changeFigure:c112/sd_thinking.webp -left -next;
-도리:인덱스를 어디에 달지는요? 그게 속도와 모라를 좌우하는데!;
+도리:그렇다면 인덱스를 어디에 달지는요? 그게 속도와 모라를 좌우하는데 말이지요!;
 changeFigure:c019/sd_basic.webp -right -next;
 알하이탐:접근 경로를 정하는 일이니 물리적 설계다.;
 studyBoard:close;
 
 ; ===== 퀴즈 1 =====
 changeFigure:c020/basic.webp -left -next;
-카베:요구 사항을 읽고, 어느 DBMS를 쓸지 모르는 채로 E-R 다이어그램을 그렸어. 어느 단계일까?;
+카베:자, 설계 점검이야. 요구 사항을 읽고, 어느 DBMS를 쓸지 모르는 채로 E-R 다이어그램을 그렸어. 어느 단계일까?;
 choose:요구조건 분석:q1_wrong|개념적 설계:q1_right|논리적 설계:q1_wrong|물리적 설계:q1_wrong;
 label:q1_right;
 setVar:score=score+1;
 changeFigure:c020/sd_happy.webp -left -next;
-카베:바로 그거야! 개념을 그리는 단계지.;
+카베:바로 그거야! 도면의 뼈대, 개념을 그리는 단계지.;
 jumpLabel:q1_end;
 label:q1_wrong;
 changeFigure:c020/sd_thinking.webp -left -next;
-카베:요구 사항은 이미 다 모았고, DBMS에 맞춘 것도 아니야. 개념을 그림으로 나타내는 「개념적 설계」야.;
+카베:요구 사항은 이미 다 모았고, 특정 DBMS에 맞춘 것도 아니야. 개념을 그림으로 나타내는 「개념적 설계」야.;
 label:q1_end;
 studyBoard:단계^데이터 쪽^처리 쪽|개념적^개념 스키마 모델링^트랜잭션 모델링|논리적^논리적 모델로 변환, 평가와 정제(정규화)^트랜잭션 인터페이스 설계|물리적^저장 레코드 양식, 레코드 집중, 접근 경로^트랜잭션 세부 설계 -title=각 설계 단계에서 하는 일 -kind=table -note=두 가지를 나란히 진행한다. 데이터 중심과 처리 중심 -exam=논리적과 물리적 설계의 일;
 changeFigure:c019/sd_basic.webp -right -next;
 알하이탐:물리적 설계에서는 응답 시간, 저장 공간, 트랜잭션 처리도를 함께 따진다.;
 studyBoard:방법^방향^순서|뷰 통합^하향식^부문별 그림을 그린 뒤 하나로 합침|애트리뷰트 합성^상향식^속성을 모두 모은 뒤 개체로 묶음 -title=개념 스키마를 만드는 두 방법 -kind=table -note=추상화 방법에는 집단화(속성을 묶어 개체로)와 일반화(개체를 묶어 더 큰 개체로)가 있다;
 changeFigure:c109/sd_happy.webp -right -next;
-닐루:저는 뷰 통합이 좋아요. 의상 팀, 조명 팀 그림을 모아 하나로 합치는 거잖아요.;
+닐루:저는 뷰 통합이 좋아요. 의상 팀과 조명 팀 그림을 모아 하나의 무대로 합치는 거잖아요!;
 studyBoard:close;
 
 ; ===== 9.4 변환 =====
 changeFigure:c112/happy.webp -left -next;
-도리:자, 드디어 본론! E-R 그림을 테이블로 바꾸는 법이랍니다. 테이블이 적을수록 창고도 덜 쓰지요!;
+도리:자, 드디어 본론! E-R 그림을 테이블로 바꾸는 특급 비법을 알려 드리지요~ 테이블이 적을수록 창고비도 굳는 법이랍니다!;
 studyBoard:E-R 그림^릴레이션|강한 개체^릴레이션 하나. 속성은 그대로, 키는 기본 키|복합 속성^쪼갠 단순 속성들만 넣음|유도 속성^보통 넣지 않음|약한 개체^강한 개체의 키를 외래 키로 더함. 기본 키는 {강한 개체의 키, 부분 키}|다중 값 속성^따로 릴레이션 하나. {개체의 키, 그 속성}이 기본 키 -title=1단계: 개체 → 릴레이션 -kind=table -note=다중 값을 한 칸에 넣으면 1NF가 아니다 -exam=약한 개체와 다중 값 속성;
 changeFigure:c020/sd_explain.webp -left -next;
-카베:다중 값은 한 칸에 못 넣으니까 별채를 하나 짓는 거야. 배우전화(배우번호, 전화) 이렇게!;
+카베:다중 값은 한 칸에 못 넣으니까 별채를 하나 짓는 거야. 배우전화(배우번호, 전화) 이렇게 깔끔하게!;
 studyBoard:close;
 
 ; ===== 퀴즈 2 =====
 changeFigure:c109/basic.webp -right -next;
-닐루:배우(배우번호, 이름)에 취미가 여러 개인 다중 값 속성이 있어요. 취미를 담을 릴레이션의 기본 키는요?;
+닐루:배우(배우번호, 이름)에 취미가 여러 개인 다중 값 속성이 있어요. 취미를 담을 릴레이션의 기본 키는 무엇일까요?;
 choose:배우번호:q2_wrong|취미:q2_wrong|이름:q2_wrong|{배우번호, 취미}:q2_right;
 label:q2_right;
 setVar:score=score+1;
 changeFigure:c109/sd_happy.webp -right -next;
-닐루:맞아요! 한 배우의 취미가 여러 줄이 되니까요.;
+닐루:맞아요, 박수! 한 배우의 취미가 여러 줄이 되니까요.;
 jumpLabel:q2_end;
 label:q2_wrong;
 changeFigure:c109/sd_thinking.webp -right -next;
@@ -70,10 +70,10 @@ label:q2_end;
 ; ===== 관계의 변환 =====
 studyBoard:관계^옮기는 법|n : m^관계 릴레이션을 새로 만듦. 양쪽 키를 외래 키로, 합쳐서 기본 키로. 관계의 속성도 여기에|1 : n^n쪽 릴레이션에 1쪽의 키를 외래 키로 더함. 관계의 속성도 n쪽에|1 : 1^한쪽에 다른 쪽의 키를 외래 키로. 전체 참여인 쪽에 넣으면 널이 없음 -title=2단계: 관계 → 릴레이션 -kind=table -note=1 : n을 1쪽에 넣으면 1쪽 튜플이 되풀이되어 중복이 생긴다 -visual=db_w14/conv -exam=최소 릴레이션 수 세기;
 changeFigure:c112/sd_surprised.webp -left -next;
-도리:1 대 n은 새 테이블을 안 만들어도 된다니! 창고비가 굳었네요!;
+도리:오호! 1 대 n은 새 테이블을 안 만들어도 된다니! 모라가 차르르 굳는 소리가 들리네요!;
 changeFigure:c019/sd_explain.webp -right -next;
-알하이탐:이유를 알아야 한다. 학생은 지도교수가 하나뿐이니 학생 쪽에 한 칸이면 된다.;
-알하이탐:교수 쪽에 학번을 넣으면 학생 수만큼 교수의 행이 되풀이된다.;
+알하이탐:이유를 정확히 알아야 한다. 학생은 지도교수가 하나뿐이니 학생 쪽에 한 칸이면 충분하다.;
+알하이탐:반대로 교수 쪽에 학번을 넣으면 학생 수만큼 교수의 행이 되풀이된다.;
 studyBoard:close;
 
 ; ===== 퀴즈 3 =====
@@ -83,7 +83,7 @@ choose:직원에 부서번호를 둔다:q3_right|부서에 직원번호를 둔�
 label:q3_right;
 setVar:score=score+1;
 changeFigure:c019/sd_happy.webp -right -next;
-알하이탐:정확하다. n쪽에 둔다.;
+알하이탐:정확하다. n쪽에 둔다. 합리적인 선택이군.;
 jumpLabel:q3_end;
 label:q3_wrong;
 changeFigure:c019/sd_thinking.webp -right -next;
@@ -93,20 +93,20 @@ label:q3_end;
 ; ===== 전체 예제 =====
 studyBoard:E-R 그림^결과 릴레이션|교수(교수번호, 이름, 전공)^교수(교수번호, 이름, 전공)|학생, 지도(교수 1 : n 학생)^학생(학번, 이름, 학년, 교수번호 FK)|과목, 강의(교수 1 : n 과목, 속성 시간)^과목(과목번호, 이름, 교수번호 FK, 시간)|등록(학생 n : m 과목, 속성 성적)^등록(학번 FK, 과목번호 FK, 성적) -title=학사 데이터베이스를 옮기기 -kind=table -note=개체 3개, n : m 관계 1개이니 릴레이션은 모두 4개 -visual=db_w14/tonum;
 changeFigure:c020/sd_happy.webp -left -next;
-카베:관계마다 하나씩 만들면 여섯 개, 합칠 수 있는 것을 합치면 네 개. 시험에서 최소라고 하면 네 개야!;
+카베:관계마다 하나씩 만들면 여섯 개, 합칠 수 있는 것을 합치면 네 개. 시험에서 최소라고 하면 네 개야! 알하이탐, 이 정도면 구조가 꽤 우아하지 않아?;
 changeFigure:c112/sd_basic.webp -left -next;
-도리:공식으로 정리해 드릴게요. 최소 개수는 강한 개체 + 약한 개체 + 다중 값 속성 + n 대 m 관계랍니다.;
+도리:후후, 특별 할인가로 공식만 쏙 뽑아 정리해 드리지요~ 최소 개수는 강한 개체 + 약한 개체 + 다중 값 속성 + n 대 m 관계랍니다!;
 studyBoard:close;
 
 ; ===== 퀴즈 4 =====
 changeFigure:c020/basic.webp -left -next;
-카베:강한 개체 3개, 약한 개체 1개, n 대 m 관계 2개, 1 대 n 관계 2개, 다중 값 속성 1개.;
-카베:릴레이션은 최소 몇 개?;
+카베:자, 실전 계산이야. 강한 개체 3개, 약한 개체 1개, n 대 m 관계 2개, 1 대 n 관계 2개, 다중 값 속성 1개.;
+카베:릴레이션은 최소 몇 개일까?;
 getUserInput:q4_ans -title=강한 3, 약한 1, n:m 2, 1:n 2, 다중 값 1일 때 최소 릴레이션 수 -answer=7|7개 -right=q4_right -wrong=q4_wrong -hint=1:n 관계는 새 릴레이션이 필요 없어요;
 label:q4_right;
 setVar:score=score+1;
 changeFigure:c020/sd_happy.webp -left -next;
-카베:구조 계산이 정확해! 안심하고 맡기겠어.;
+카베:후우, 구조 계산이 정확해! 이 정도면 안심하고 설계를 맡기겠어.;
 jumpLabel:q4_end;
 label:q4_wrong;
 changeFigure:c020/sd_thinking.webp -left -next;
@@ -114,30 +114,30 @@ changeFigure:c020/sd_thinking.webp -left -next;
 label:q4_end;
 studyBoard:① 개체 자신의 단순 속성 (복합은 쪼갠 수만큼, 다중 값과 유도는 빼기)|② 약한 개체라면 강한 개체의 키를 더하기|③ n쪽으로 들어온 1 : n 관계마다 외래 키를 더하기|④ 그 관계에 붙은 속성을 더하기 -title=차수(열의 수)를 세는 순서 -kind=note -note=학생(학번, 이름, 학년) + 지도(교수번호) → 차수 4 -exam=변환된 릴레이션의 차수;
 changeFigure:c109/sd_thinking.webp -right -next;
-닐루:들어오는 선을 놓치지 말아야겠네요. 선마다 열이 하나씩 늘어나니까요.;
+닐루:들어오는 선을 놓치지 말아야겠네요. 선마다 열이 하나씩 늘어나니까요!;
 studyBoard:close;
 
 ; ===== 퀴즈 5 =====
 changeFigure:c112/basic.webp -left -next;
-도리:물건(번호, 이름, 가격)이 상인과 n 대 1 관계이고, 그 관계에 입고일이 붙어 있어요.;
-도리:물건 릴레이션의 차수는요?;
+도리:마지막은 저 도리의 문제랍니다~ 물건(번호, 이름, 가격)이 상인과 n 대 1 관계이고, 그 관계에 입고일이 붙어 있어요.;
+도리:물건 릴레이션의 차수는 얼마일까요?;
 choose:3:q5_wrong|4:q5_wrong|5:q5_right|6:q5_wrong;
 label:q5_right;
 setVar:score=score+1;
 changeFigure:c112/sd_happy.webp -left -next;
-도리:계산이 빠르시네요! 저희 가게에서 일하실래요?;
+도리:모라가 반짝반짝~! 계산이 아주 빠르시네요! 알 카자르자레궁 상단에서 일해 보실래요?;
 jumpLabel:q5_end;
 label:q5_wrong;
 changeFigure:c112/sd_thinking.webp -left -next;
-도리:원래 3개에 상인의 키 1개, 입고일 1개를 더해요. 물건이 n쪽이니 둘 다 이리로 와서 「5」랍니다.;
+도리:원래 3개에 상인의 키 1개, 입고일 1개를 더해요. 물건이 n쪽이니 둘 다 이리로 와서 「5」랍니다~;
 label:q5_end;
 
 ; ===== 마무리 =====
 changeFigure:c020/explain.webp -left -next;
-카베:요구조건 분석, 개념적, 논리적, 물리적 설계, 구현.;
+카베:오늘의 설계 순서! 요구조건 분석, 개념적, 논리적, 물리적 설계, 구현.;
 카베:n 대 m은 새 릴레이션, 1 대 n은 n쪽에 외래 키, 다중 값은 따로!;
 changeFigure:c112/happy.webp -left -next;
-도리:퀴즈는 5문제 중에 {score}문제! 튼튼하게 지은 집이 결국 제일 싸답니다.;
+도리:퀴즈는 5문제 중에 {score}문제! 튼튼하게 지은 집이 결국 제일 모라가 덜 드는 법이랍니다~;
 changeFigure:c019/basic.webp -right -next;
 알하이탐:다음은 그 물리적 설계의 속이다. 데이터가 디스크에 어떻게 누워 있는지 보게 될 거다.;
 setVar:lesson_db_w14=score -global;
