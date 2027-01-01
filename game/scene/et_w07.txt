@@ -75,7 +75,7 @@ changeFigure:c123/sd_flustered.webp -right -next;
 label:q2_end;
 
 ; ===== 공격 =====
-studyBoard:이름^하는 짓|스푸핑 (Spoofing)^주소 등을 꾸며 다른 사람이나 컴퓨터인 척함|스니핑 (Sniffing)^오가는 자료를 몰래 엿봄|서비스 거부 (DoS)^한 곳에서 요청을 쏟아부어 서비스를 멈춤|분산 서비스 거부 (DDoS)^감염시킨 여러 컴퓨터로 한꺼번에 공격함 -title=네트워크를 노리는 공격 -kind=table -note=스푸핑은 속이기, 스니핑은 엿듣기 -visual=et_w07/ddos;
+studyBoard:이름^하는 짓|스푸핑 (Spoofing)^주소 등을 꾸며 다른 사람이나 컴퓨터인 척함|스니핑 (Sniffing)^오가는 자료를 몰래 엿봄|서비스 거부 (DoS)^한 곳에서 요청을 쏟아부어 서비스를 멈춤|분산 서비스 거부 (DDoS)^감염시킨 여러 컴퓨터로 한꺼번에 공격함 -title=네트워크를 노리는 공격 -kind=table -note=스푸핑은 속이기, 스니핑은 엿듣기 -visual=et_w07/ddos -film=et_w07/ddos3d;
 changeFigure:c119/sd_explain.webp -left -next;
 리니:스푸핑은 변장, 스니핑은 엿듣기! 발음이 비슷하니까 「속일 스푸, 냄새 맡을 스니」로 외워.;
 changeFigure:c123/sd_explain.webp -right -next;

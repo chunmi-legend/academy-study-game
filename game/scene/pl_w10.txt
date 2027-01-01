@@ -54,7 +54,7 @@ studyBoard:close;
 studyBoard:struct A \{ char c\; int i\; char d\; \}\;|struct B \{ int i\; char c\; char d\; \}\;|printf("%d ", (int)sizeof(struct A))\;|printf("%d\n", (int)sizeof(struct B))\;|printf("%d\n", (int)offsetof(struct A, i))\; -title=크기는 부품의 합이 아니다 -kind=code -note=Turbo C는 채우지 않아 합과 같지만, 요즘 컴파일러는 자리를 맞춘다;
 changeFigure:c076/sd_surprised.webp -right -next;
 카치나:1 + 4 + 1이니까 6인 줄 알았는데 12예요!;
-studyBoard:struct A \{ char c\; int i\; char d\; \}\;|struct B \{ int i\; char c\; char d\; \}\;|printf("%d ", (int)sizeof(struct A))\;|printf("%d\n", (int)sizeof(struct B))\;|printf("%d\n", (int)offsetof(struct A, i))\; -title=크기는 부품의 합이 아니다 -kind=code -note=Turbo C는 채우지 않아 합과 같지만, 요즘 컴파일러는 자리를 맞춘다 -visual=pl_w10/pad;
+studyBoard:struct A \{ char c\; int i\; char d\; \}\;|struct B \{ int i\; char c\; char d\; \}\;|printf("%d ", (int)sizeof(struct A))\;|printf("%d\n", (int)sizeof(struct B))\;|printf("%d\n", (int)offsetof(struct A, i))\; -title=크기는 부품의 합이 아니다 -kind=code -note=Turbo C는 채우지 않아 합과 같지만, 요즘 컴파일러는 자리를 맞춘다 -visual=pl_w10/pad -film=pl_w10/padding3d;
 실로닌:int는 4의 배수 번지에 있어야 빨리 읽거든. 그래서 빈틈을 끼워 넣어. 교재에서도 TC는 15, MSC는 16으로 갈렸지.;
 카치나:칸을 그려 볼게요. c가 0번, 그다음 4의 배수는 4번이니까 1, 2, 3번은 빈칸. i가 4번부터 7번까지예요.;
 카치나:d가 8번이고, 전체도 4의 배수가 되어야 해서 뒤에 세 칸을 더해요. 0번부터 11번까지, 그래서 12예요!;

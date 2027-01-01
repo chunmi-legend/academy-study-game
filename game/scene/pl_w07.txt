@@ -60,7 +60,7 @@ studyBoard:close;
 ; ===== 주소를 넘기는 함수 =====
 studyBoard:void swap(int *ip, int *jp) \{|  int t = *ip\;|  *ip = *jp\;|  *jp = t\;|\}|int main(void) \{|  int x = 10, y = 20\;|  swap(&x, &y)\;          /* 주소를 넘긴다 */|  printf("%d %d\n", x, y)\;|  return 0\;|\} -title=이번에는 바뀌는 swap -kind=code -note=참조에 의한 호출의 효과. C에서는 주소라는 값을 넘겨 흉내 낸다 -exam=주소를 넘기는 까닭;
 키니치:지난번 swap은 복사본만 바꿨다. 주소를 넘기면 함수가 그 주소로 찾아가 원본을 바꾼다.;
-studyBoard:void swap(int *ip, int *jp) \{|  int t = *ip\;|  *ip = *jp\;|  *jp = t\;|\}|int main(void) \{|  int x = 10, y = 20\;|  swap(&x, &y)\;          /* 주소를 넘긴다 */|  printf("%d %d\n", x, y)\;|  return 0\;|\} -title=이번에는 바뀌는 swap -kind=code -note=참조에 의한 호출의 효과. C에서는 주소라는 값을 넘겨 흉내 낸다 -visual=pl_w07/swap;
+studyBoard:void swap(int *ip, int *jp) \{|  int t = *ip\;|  *ip = *jp\;|  *jp = t\;|\}|int main(void) \{|  int x = 10, y = 20\;|  swap(&x, &y)\;          /* 주소를 넘긴다 */|  printf("%d %d\n", x, y)\;|  return 0\;|\} -title=이번에는 바뀌는 swap -kind=code -note=참조에 의한 호출의 효과. C에서는 주소라는 값을 넘겨 흉내 낸다 -visual=pl_w07/swap -film=pl_w07/swap3d;
 changeFigure:c076/sd_happy.webp -right -next;
 카치나:아! scanf에 &를 붙이는 것도 그래서군요. 제 변수에 값을 넣어 달라고 주소를 준 거예요!;
 changeFigure:c008/sd_happy.webp -left -next;
@@ -94,7 +94,7 @@ studyBoard:close;
 ; ===== 포인터의 연산 =====
 studyBoard:int a[4] = \{10, 20, 30, 40\}\;|int *p = a, *q = &a[3]\;|printf("%d %d\n", *(p + 1), (int)(q - p))\;|p++\;                             /* 다음 원소로 */|printf("%d %d\n", *p, (int)((char *)p - (char *)a))\; -title=포인터에 1을 더하면 -kind=code -note=p + n의 주소 = p의 주소 + n × sizeof(가리키는 유형);
 키니치:포인터에 1을 더하면 주소는 1이 아니라 원소 하나의 크기만큼 늘어난다. int가 4바이트면 4가 늘지.;
-studyBoard:int a[4] = \{10, 20, 30, 40\}\;|int *p = a, *q = &a[3]\;|printf("%d %d\n", *(p + 1), (int)(q - p))\;|p++\;                             /* 다음 원소로 */|printf("%d %d\n", *p, (int)((char *)p - (char *)a))\; -title=포인터에 1을 더하면 -kind=code -note=p + n의 주소 = p의 주소 + n × sizeof(가리키는 유형) -visual=pl_w07/arith;
+studyBoard:int a[4] = \{10, 20, 30, 40\}\;|int *p = a, *q = &a[3]\;|printf("%d %d\n", *(p + 1), (int)(q - p))\;|p++\;                             /* 다음 원소로 */|printf("%d %d\n", *p, (int)((char *)p - (char *)a))\; -title=포인터에 1을 더하면 -kind=code -note=p + n의 주소 = p의 주소 + n × sizeof(가리키는 유형) -visual=pl_w07/arith -film=pl_w07/ptrstep3d;
 키니치:포인터끼리 빼면 몇 바이트가 아니라 원소가 몇 개 떨어져 있는지가 나온다. 포인터끼리 더하는 건 뜻이 없으니 금지야.;
 changeFigure:c076/sd_thinking.webp -right -next;
 카치나:교재의 Turbo C는 int가 2바이트라서 FFD2에서 FFD4로, 2씩 늘었어요. 크기는 조건을 보고 정해야겠네요!;

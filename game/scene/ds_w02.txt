@@ -102,7 +102,7 @@ changeFigure:c011/sd_explain.webp -left -next;
 다이루크:3n + 3 = O(n²)은 참, Ω(n²)은 거짓. 그래서 Θ(n²)도 거짓이다. Θ는 O와 Ω가 모두 참일 때만 쓴다.;
 
 ; ===== 자주 나오는 복잡도 =====
-studyBoard:O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2ⁿ)|n = 32일 때: log n = 5, n log n = 160, n² = 1024, n³ = 32768|              2ⁿ = 4294967296|1초에 10억 단계인 컴퓨터로 2ⁿ 단계: n = 40이면 약 18.3분, n = 50이면 약 13일 -title=증가하는 빠르기의 순서 -kind=note -note=다항식 시간과 지수 시간의 차이는 컴퓨터를 바꿔도 메울 수 없음 -visual=ds_w02/grow;
+studyBoard:O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2ⁿ)|n = 32일 때: log n = 5, n log n = 160, n² = 1024, n³ = 32768|              2ⁿ = 4294967296|1초에 10억 단계인 컴퓨터로 2ⁿ 단계: n = 40이면 약 18.3분, n = 50이면 약 13일 -title=증가하는 빠르기의 순서 -kind=note -note=다항식 시간과 지수 시간의 차이는 컴퓨터를 바꿔도 메울 수 없음 -visual=ds_w02/grow -film=ds_w02/growth3d;
 다이루크:순서를 외워라. 상수, 로그, 선형, n log n, 제곱, 세제곱, 지수. O(n²)을 O(n log n)으로 줄이는 것이 이 과목의 절반이다.;
 changeFigure:c085/sd_surprised.webp -right -next;
 케이아:n이 40에서 50으로 열 개 늘었을 뿐인데 18분이 13일이 된다고? 2ⁿ은 술값보다 무섭네.;
