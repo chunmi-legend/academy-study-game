@@ -386,6 +386,80 @@
         "NO ACTION"
       ],
       "like": "2021학년도 전공B 9번"
+    },
+    {
+      "id": "db06-x3",
+      "type": "exam",
+      "like": "2018학년도 전공A 14번",
+      "points": 4,
+      "topic": "표의 정의와 삭제",
+      "prompt": "다음은 대원(대원번호, 이름) 테이블을 만든 뒤에 실행한 SQL 문이다. <조건>을 고려하여 <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "CREATE TABLE 참여 (\n  대원번호 INT,\n  임무번호 INT,\n  역할 VARCHAR(10) ( ㉠ ) NULL,\n  ( ㉡ ) KEY (대원번호, 임무번호),\n  FOREIGN KEY (대원번호) ( ㉢ ) 대원 (대원번호)\n);\n\nALTER TABLE 대원 ( ㉣ ) 전화 VARCHAR(20);"
+        }
+      ],
+      "todo": [
+        "㉠, ㉡에 들어갈 SQL 낱말을 순서대로 쓸 것.",
+        "㉢, ㉣에 들어갈 SQL 낱말을 순서대로 쓸 것.",
+        "참여에 튜플이 있을 때 DROP TABLE 대원;이 실행되지 않는 이유를 쓰고, DROP TABLE과 DELETE FROM의 차이를 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉠",
+              "a": [
+                "NOT"
+              ]
+            },
+            {
+              "label": "㉡",
+              "a": [
+                "PRIMARY"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "㉢",
+              "a": [
+                "REFERENCES"
+              ]
+            },
+            {
+              "label": "㉣",
+              "a": [
+                "ADD",
+                "ADD COLUMN"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "삭제할 수 없는 이유와 차이",
+          "model": "참여의 외래 키가 대원을 참조하고 있어 대원을 없애면 참조할 대상이 사라지기 때문이다. DROP TABLE은 테이블의 정의와 데이터를 모두 없애고, DELETE FROM은 튜플만 지우고 테이블의 구조는 남긴다.",
+          "rubric": [
+            "참여가 외래 키로 대원을 참조하고 있다고 썼다",
+            "DROP은 구조까지, DELETE는 튜플만 없앤다고 썼다"
+          ]
+        }
+      ],
+      "explanation": "NOT NULL은 빈 값을 막고, 속성 두 개로 된 기본 키는 표 수준의 제약으로 적습니다. 참조하는 표를 먼저 없애거나 DROP TABLE 대원 CASCADE CONSTRAINTS처럼 제약까지 없애야 대원을 없앨 수 있습니다.",
+      "keywords": [
+        "NOT NULL",
+        "REFERENCES",
+        "ALTER TABLE ADD"
+      ],
+      "given": [
+        "대원의 기본 키는 대원번호이고, 참여의 기본 키는 두 속성을 묶은 것이다.",
+        "역할에는 반드시 값이 있어야 하며, 마지막 문은 대원에 새 속성을 더한다."
+      ]
     }
   ]
 }

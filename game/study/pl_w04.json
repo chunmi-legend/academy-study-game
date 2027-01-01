@@ -355,6 +355,63 @@
         "반복 조건",
         "for의 실행 순서"
       ]
+    },
+    {
+      "id": "pl04-x3",
+      "type": "exam",
+      "like": "2026학년도 전공B 11번",
+      "points": 4,
+      "topic": "중첩 반복의 break와 continue",
+      "prompt": "다음은 반복문을 겹쳐 쓴 C 프로그램이다. <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "#include <stdio.h>\nint main(void) {\n    int i, j, cnt = 0;\n    for (i = 1; i <= 4; i++) {\n        for (j = 1; j <= 4; j++) {\n            if (j == i)\n                continue;\n            if (i * j > 6)\n                break;\n            printf(\"%d\", i * j);\n            cnt++;\n        }\n        printf(\"/\");\n    }\n    printf(\"\\ncnt = %d\\n\", cnt);\n    return 0;\n}"
+        }
+      ],
+      "todo": [
+        "첫째 줄의 출력 결과를 쓸 것.",
+        "둘째 줄에 출력되는 cnt의 값을 쓸 것.",
+        "break가 실행된 뒤에도 바깥쪽 반복이 계속되는 이유를 쓰고, continue를 break로 바꾸면 i가 1일 때 아무 숫자도 출력되지 않는 이유를 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "첫째 줄",
+              "a": [
+                "234/26/36/4/"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "cnt의 값",
+              "a": [
+                "8"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "break와 continue",
+          "model": "break는 자기를 둘러싼 가장 안쪽의 반복문 하나만 끝낸다. i가 1이면 j도 1로 시작하므로 첫 번째 검사에서 바로 break가 실행되어 안쪽 반복이 숫자를 출력하기 전에 끝난다.",
+          "rubric": [
+            "break는 가장 안쪽의 반복문만 끝낸다고 썼다",
+            "i = 1, j = 1에서 바로 안쪽 반복이 끝난다고 썼다"
+          ]
+        }
+      ],
+      "explanation": "i = 1이면 2, 3, 4가, i = 2이면 2, 6이 출력되고 8에서 멈춥니다. i = 3이면 3, 6이 출력되고 12에서, i = 4이면 4가 출력되고 8에서 멈춥니다. 출력된 숫자는 모두 8개입니다.",
+      "keywords": [
+        "가장 안쪽의 반복",
+        "continue",
+        "추적표"
+      ]
     }
   ]
 }

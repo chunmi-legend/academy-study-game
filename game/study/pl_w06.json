@@ -528,6 +528,128 @@
         "정적 링크",
         "디스플레이"
       ]
+    },
+    {
+      "id": "pl06-x4",
+      "type": "exam",
+      "like": "2027학년도 전공B 10번",
+      "points": 4,
+      "topic": "두 파일에 나뉜 변수",
+      "prompt": "(가)와 (나)는 함께 컴파일하여 하나로 연결하는 두 파일이다. <작성 방법>에 따라 서술하시오. [4점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "static int n = 10;\nint m = 1;\nvoid up(void) {\n    static int c;\n    c++;\n    n += c;\n    m += n;\n}\nint get(void) { return n; }",
+          "label": "(가) count.c"
+        },
+        {
+          "kind": "code",
+          "code": "#include <stdio.h>\nextern int m;\nint n = 5;\nvoid up(void);\nint get(void);\nint main(void) {\n    int i;\n    for (i = 0; i < 3; i++)\n        up();\n    {\n        int m = 100;\n        n += m;\n    }\n    printf(\"%d %d %d\\n\", n, m, get());\n    return 0;\n}",
+          "label": "(나) main.c"
+        }
+      ],
+      "todo": [
+        "출력되는 첫 번째 값과 세 번째 값을 순서대로 쓸 것.",
+        "출력되는 두 번째 값을 쓸 것.",
+        "두 파일에 n이 따로 있는데도 연결할 때 오류가 나지 않는 이유와, 함수 up의 c가 호출할 때마다 0으로 돌아가지 않는 이유를 서술할 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "첫 번째",
+              "a": [
+                "105"
+              ]
+            },
+            {
+              "label": "세 번째",
+              "a": [
+                "16"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "두 번째",
+              "a": [
+                "41"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "n과 c의 성질",
+          "model": "(가)의 n은 static으로 선언한 전역 변수여서 그 파일 안에서만 보이므로 (나)의 n과 서로 다른 변수로 다루어진다. c는 static 지역 변수여서 프로그램이 시작할 때 한 번만 0으로 초기화되고 끝날 때까지 남는다.",
+          "rubric": [
+            "static 전역 변수는 그 파일 안에서만 쓰인다고 썼다",
+            "static 지역 변수는 한 번만 초기화되고 값이 유지된다고 썼다"
+          ]
+        }
+      ],
+      "explanation": "c는 1, 2, 3이 되어 (가)의 n은 11, 13, 16이 되고 m은 1 + 11 + 13 + 16 = 41입니다. 안쪽 블록의 m은 100이므로 (나)의 n은 105이고, 출력문의 m은 전역 변수 41입니다.",
+      "keywords": [
+        "내부 연결",
+        "extern",
+        "한 번만 초기화"
+      ]
+    },
+    {
+      "id": "pl06-x5",
+      "type": "exam",
+      "like": "2027학년도 전공B 10번",
+      "points": 2,
+      "topic": "정적 지역 변수와 가려진 전역 변수",
+      "prompt": "다음은 C 프로그램이다. <작성 방법>에 따라 쓰시오. [2점]",
+      "parts": [
+        {
+          "kind": "code",
+          "code": "#include <stdio.h>\nint x = 2;\nint f(void) {\n    static int s = 1;\n    int a = 1;\n    s *= x;\n    a *= x;\n    x++;\n    return s + a;\n}\nint main(void) {\n    int i, x = 10;\n    for (i = 0; i < 2; i++)\n        printf(\"%d \", f());\n    printf(\"%d\\n\", x);\n    return 0;\n}"
+        }
+      ],
+      "todo": [
+        "출력되는 첫 번째 값과 두 번째 값을 순서대로 쓸 것.",
+        "출력되는 세 번째 값을 쓸 것."
+      ],
+      "answers": [
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "첫 번째",
+              "a": [
+                "4"
+              ]
+            },
+            {
+              "label": "두 번째",
+              "a": [
+                "9"
+              ]
+            }
+          ]
+        },
+        {
+          "points": 1,
+          "fills": [
+            {
+              "label": "세 번째",
+              "a": [
+                "10"
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation": "첫 번째 호출에서 s = 2, a = 2이고 전역 x는 3이 됩니다. 두 번째 호출에서 s는 2 × 3 = 6, a는 새로 1이 되어 3이므로 9입니다. main의 x는 지역 변수이므로 10 그대로입니다.",
+      "keywords": [
+        "static 지역 변수",
+        "가려진 전역 변수"
+      ]
     }
   ]
 }
